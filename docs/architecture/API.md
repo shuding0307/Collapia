@@ -1,0 +1,388 @@
+# COLLAPIA API · 엔드포인트 명세 (초안 v0.1)
+
+> 작성일 2026-12-04 · 상태: 초안 (검토 후 확정)
+> 알림 상세: [NOTIFICATIONS](./NOTIFICATIONS.md)
+> 기준: [mvp-spec.md](../mvp-spec.md) 13개 화면 · [ARCHITECTURE](./ARCHITECTURE.md) · [SECURITY](./SECURITY.md) · [ADR-0002](../adr/0002-nextjs-without-separate-backend.md)
+
+---
+
+## 0. 먼저 읽기: COLLAPIA 의 "API" 는 5종류
+
+별도 백엔드 서버가 없으므로(ADR-0002) 전통적인 REST API 대신 아래 5가지로 나눈다.
+
+| 종류 | 어디에 | 언제 쓰나 | 표기 |
+|---|---|---|---|
+| **① 페이지 라우트** | 루트 `app/**/page.tsx` | 화면 URL. 서버에서 데이터 조회 후 렌더 | `GET /jobs/[id]` |
+| **② 조회 쿼리 (Query)** | `src/entities/*/api/*.query.ts` | 서버 컴포넌트에서 Supabase 로 읽기 (RLS 적용) | `getJobById(id)` |
+| **③ Server Action (변경)** | `src/features/*/api/*.action.ts` | 폼 제출·버튼 클릭 등 모든 쓰기 | `applyToJob(input)` |
+| **④ DB 함수 (RPC)** | `supabase/migrations` 의 Postgres 함수 | 여러 테이블을 한 번에 바꾸거나 규칙을 DB 가 강제해야 할 때. Server Action 이 호출 | `rpc('change_application_status')` |
+| **⑤ Route Handler** | `app/api/**/route.ts` | 외부가 HTTP 로 불러야 하는 것만: OAuth 콜백, 웹훅, 크론, 파일 서명 | `POST /api/webhooks/...` |
+| (+) **Realtime 채널** | 클라이언트 구독 | 채팅·알림 실시간 수신 | `conversation:{id}` |
+
+원칙
+- 쓰기는 **Server Action 만** 통한다. 브라우저에서 supabase-js 로 직접 insert/update 하지 않는다. (예외: Storage 업로드, Realtime 구독)
+- 읽기는 서버 컴포넌트에서 쿼리 함수로. 클라이언트에서 다시 불러야 하면(무한 스크롤 등) 읽기 전용 Server Action 또는 `GET /api/...` 를 만든다.
+- **확장 대비 3층 구조**: Server Action·Route Handler 는 얇은 입구일 뿐, 실제 로직은 프레임워크와 무관한 **순수 함수**(`*.service.ts`, `(supabase, input) => result`)에 둔다. 규칙 자체는 DB 함수(④)와 RLS 에 둔다.
+  ```
+  [입구]   Server Action  ·  Route Handler(/api/v1, 나중)  ·  모바일 앱(supabase-js)
+               ↓                    ↓                              ↓
+  [로직]   features/*/api/*.service.ts   ← 같은 함수 재사용
+               ↓
+  [규칙]   Postgres 함수(RPC) + RLS      ← 어떤 입구로 와도 동일하게 적용
+  ```
+  나중에 모바일 앱이나 외부 연동이 생기면 `app/api/v1/**` Route Handler 를 추가해 같은 service 함수를 호출하면 REST API 가 된다. 별도 Node 서버로 옮길 때도 service 폴더만 옮기면 된다.
+- 모든 Server Action: ① zod 검증 → ② `getUser()` 로 로그인·역할 확인 → ③ DB 작업 (RLS 가 최종 확인) → ④ `revalidateTag`/`revalidatePath` → ⑤ `ActionResult` 반환.
+
+---
+
+## 1. 공통 규약
+
+### 1-1. 응답 형식 (Server Action)
+
+```ts
+type ActionResult<T> =
+  | { ok: true; data: T }
+  | { ok: false; error: ErrorCode; message: string; fieldErrors?: Record<string, string> };
+```
+
+### 1-2. 에러 코드
+
+| 코드 | 의미 | HTTP (Route Handler 일 때) |
+|---|---|---|
+| `VALIDATION_FAILED` | 입력값 오류 (`fieldErrors` 포함) | 400 |
+| `UNAUTHENTICATED` | 로그인 필요 | 401 |
+| `EMAIL_NOT_VERIFIED` | 이메일 인증 필요 | 403 |
+| `FORBIDDEN` | 권한 없음 (역할·소속 불일치) | 403 |
+| `ONBOARDING_REQUIRED` | 온보딩(역할·정보·동의) 미완료 | 403 |
+| `ORG_NOT_VERIFIED` | 미인증 브랜드라 게시·지원자 관리 불가 | 403 |
+| `NOT_FOUND` | 없거나 볼 권한 없음 (존재 여부를 숨김) | 404 |
+| `CONFLICT` | 중복 (이미 지원함 등) | 409 |
+| `INVALID_TRANSITION` | 허용되지 않은 상태 변경 | 409 |
+| `JOB_CLOSED` | 마감된 공고 | 409 |
+| `CONSENT_REQUIRED` | 광고성 알림을 켜려면 수신 동의 필요 | 403 |
+| `RATE_LIMITED` | 요청 과다 | 429 |
+| `INTERNAL` | 서버 오류 (상세는 로그만) | 500 |
+
+### 1-3. 권한 표기
+
+| 표기 | 뜻 |
+|---|---|
+| 🌐 공개 | 로그인 없이 가능 |
+| 👤 로그인 | 로그인 + 이메일 인증 + 온보딩 완료 |
+| 🎨 크리에이터 | `creator_profiles` 가 있는 사용자 (한 계정이 여러 역할 가능, `account_type` 으로 판단하지 않음) |
+| 🏢 브랜드 멤버 | 해당 org 의 owner/admin/manager (인증 전이면 초안만) |
+| 🏢✅ 인증 브랜드 멤버 | 위 + org 인증 완료 (매니저는 그 브랜드에 대한 인증) |
+| 👑 owner | 해당 org 의 owner/admin |
+| 🛡 관리자 | `account_type = admin` + MFA |
+
+### 1-4. 목록 조회 공통
+
+- 페이지네이션은 두 가지:
+  - **페이지 번호 방식** (1, 2, 3…): 검색 결과처럼 사용자가 페이지를 오가는 목록 — **공고 검색(08)**, **크리에이터 찾기**. `?page=1&pageSize=20` (최대 50), 응답 `{ items: T[], page, pageSize, totalCount, totalPages }`. 페이지 번호는 URL 에 남겨 뒤로 가기·공유가 되게 한다.
+    - 정렬은 항상 `(정렬키, id)` 로 고정해 페이지 사이 중복·누락을 막는다 (같은 단가·마감일이 많음).
+    - `totalCount` 는 `.select(..., { count: 'exact' })` + `.range()`. 목록이 커져 느려지면 `count: 'estimated'` 로 바꾼다.
+    - `page` 가 `totalPages` 를 넘으면 마지막 페이지로 리다이렉트, 숫자가 아니면 1페이지.
+    - 페이지 이동은 일반 링크(`/jobs?page=2&...`)로 서버 렌더링한다. 필터를 바꾸면 `page` 는 1로 초기화.
+  - **커서 방식**: 계속 쌓이는 목록 — 채팅 메시지, 알림. `?cursor=<마지막 항목의 정렬키>&limit=20`, 응답 `{ items: T[], nextCursor: string | null }`
+- 정렬: `?sort=latest|pay_desc|deadline`
+
+### 1-5. 레이트리밋 (SECURITY 7장)
+
+가입·로그인·비번찾기 IP당 5회/분 · 지원 20건/시간 · 메시지 30건/분 · 업로드 20건/시간 · 제안 30건/일
+
+---
+
+## 2. 페이지 라우트 (①) 와 렌더링
+
+| URL | 화면 | 권한 | 렌더링 | 사용하는 쿼리 |
+|---|---|---|---|---|
+| `/` | 랜딩 | 🌐 | SSG | — |
+| `/signup` · `/login` | 01 가입·로그인 (이메일 또는 카카오만) | 🌐 | SSG | — |
+| `/onboarding` | 가입 후 역할 선택 → 정보 입력·동의 (2단계) | 로그인 + 온보딩 미완료 | SSR | `getViewer` |
+| `/jobs` | 08 공고 검색 (페이지 번호 1, 2, 3…) | 🌐 | 필터 없는 1페이지 ISR(60초) / 필터·2페이지 이후 SSR | `listJobs` |
+| `/jobs/[id]` | 09 공고 상세 | 🌐 (초안은 멤버만) | ISR + 태그 갱신 | `getJobById`, (클라) `getMyApplicationForJob` |
+| `/creators?page=2&…` | 크리에이터 찾기 (페이지 번호 1, 2, 3…) | 🏢✅ (인증 회사·매니저만) | SSR, `noindex` | `searchCreators` |
+| `/creators/[handle]` | 06-1 크리에이터 프로필 (보는 사람마다 다름) | 🌐 기본 정보 · 🎨 본인: 전체 + 편집 버튼 · 🏢✅ 회사·매니저: 전체 + 채팅 걸기 · 🛡 관리자: 전체 + 인증 상태·신고 기록·경고/정지 + 연락처 "보기" | 공개 부분 ISR + 보는 사람별 부분은 로그인 후 채움 | `getCreatorByHandle`, `listPortfolio`, `listExperiences`, `getCreatorForBrand`, `adminGetCreatorModeration` |
+| `/brands/[slug]` | 03 브랜드 페이지 | 🌐 | ISR | `getOrganization`, `listOrgJobs`, `listOrgManagers` |
+| `/managers/[id]` | 04 매니저 프로필 | 🌐 | ISR | `getManagerProfile`, `listManagerBrands` |
+| `/me/profile` | 02/04 내 프로필 편집 | 👤 | SSR | `getMyProfile` |
+| `/me/applications` | 12 내 지원 현황 | 🎨 | SSR | `listMyApplications`, `listMyOffers` |
+| `/me/saved` | 관심 공고 | 🎨 | SSR | `listSavedJobs` |
+| `/me/verify` | 05 인증 신청 | 🏢 | SSR | `listMyVerificationRequests` |
+| `/studio/jobs` | 내/브랜드 공고 목록 | 🏢 | SSR | `listMyJobs` |
+| `/studio/jobs/new` · `/studio/jobs/[id]/edit` | 07 공고 등록·수정 | 🏢 | SSR | `listMyOrgsForPosting`, `getJobForEdit` |
+| `/studio/jobs/[id]/applicants` | 13 지원자 관리 | 🏢✅ | SSR | `listApplicants`, `getJobStats` |
+| `/studio/brands/[orgId]/settings` | 브랜드 정보·매니저 관리 | 👑 | SSR | `getOrganization`, `listOrgMembers` |
+| `/messages` · `/messages/[conversationId]` | 11 채팅 | 👤 (참여자) | SSR + Realtime | `listConversations`, `getConversation`, `listMessages` |
+| `/notifications` | 알림 | 👤 | SSR + Realtime | `listNotifications` |
+| `/me/settings/notifications` | 알림·수신 동의 설정 | 👤 | SSR | `getNotificationSettings`, `getMyConsents` |
+| `/admin` | A1 관리자 대시보드 | 🛡 | SSR | `adminGetDashboardSummary` |
+| `/admin/verifications` | 06 관리자 인증 승인 | 🛡 | SSR | `adminListVerifications`, `adminGetVerification` |
+| `/admin/stats` | A6 통계 | 🛡 | SSR (+ 기간 변경은 클라이언트) | `adminGetStats` |
+| `/admin/reports` | 신고 처리 | 🛡 | SSR | `adminListReports` |
+
+로그인 필요 경로(`/me`, `/studio`, `/messages`, `/notifications`, `/admin`)는 `middleware.ts` 에서 1차 차단, 모두 `noindex`. 로그인했지만 온보딩 미완료면 이 경로들은 `/onboarding` 으로 보낸다.
+
+---
+
+## 3. 도메인별 명세 (② 조회 · ③ 변경 · ④ DB 함수)
+
+### 3-1. 인증 · 계정 (Auth)
+
+| 종류 | 이름 | 권한 | 입력 | 설명 |
+|---|---|---|---|---|
+| ③ | `signUpWithEmail` | 🌐 | email, password(≥10자) | **로그인 계정만 만든다.** 이메일 인증 메일 발송 → ⑤ 콜백 → `/onboarding`. 트리거가 빈 `profiles`(account_type null) 생성 |
+| ③ | `signIn` | 🌐 | email, password | 실패 메시지 통일 |
+| ③ | `signInWithKakao` | 🌐 | — | 카카오 OAuth → ⑤ 콜백. 처음이면 `/onboarding` 으로, 이미 온보딩했으면 원래 가려던 곳으로 |
+| ③ | `completeOnboarding` | 로그인 + 미완료 | 1단계 accountType(creator\|company\|manager) → 2단계 displayName, country, email?(카카오가 이메일을 안 준 경우만), consents{ age14, terms, privacy, overseasTransfer (필수) · marketingUse?, jobInfoEmail?, marketingEmail? (선택) } | 역할·정보·동의를 한 번에 저장 + `onboarded_at` 기록 + 역할별 초기 레코드(creator_profiles / organizations 등) 생성. 이메일은 로그인 계정 이메일 자동 사용. 여기서 고른 유형은 첫 역할이고, 다른 역할은 `addRole` 로 추가 |
+| ③ | `addRole` | 👤 | role(creator\|company\|manager) + 역할별 최소 정보 | 크리에이터 → `creator_profiles`, 회사 → `organizations` + owner 멤버, 매니저 → `manager_profiles` 생성. 이미 있는 역할이면 `CONFLICT`. 상단 메뉴에 역할 전환이 생김 (2026-12-05 복수 역할 허용) |
+| (보류) | `signInWithGoogle` | 🌐 | — | 해외 사용자 늘면 추가 (2026-12-04 보류) |
+| ③ | `signOut` | 👤 | — | |
+| ③ | `requestPasswordReset` / `updatePassword` | 🌐 / 👤 | email / newPassword | 변경 시 다른 세션 로그아웃 |
+| ③ | `deleteAccount` | 👤 | confirmText | 탈퇴: 프로필·영상 삭제 예약 (SECURITY 8장) |
+| ③ | `enrollMfa` / `verifyMfa` | 👤 | factorId, code | 관리자·owner 필수 |
+| ② | `getViewer` | 👤 | — | 로그인 사용자 + 역할 + 소속 org 목록 (모든 로그인 화면 공통) |
+
+### 3-2. 프로필 · 포트폴리오 (02, 04)
+
+| 종류 | 이름 | 권한 | 입력 / 반환 | 설명 |
+|---|---|---|---|---|
+| ② | `getCreatorByHandle` | 🌐 | handle → 공개 프로필 | 연락처 필드는 절대 포함 X |
+| ② | `getMyProfile` | 👤 | → 내 프로필 전체 | |
+| ③ | `updateCreatorProfile` | 🎨 | avatar, displayName, headline, country, languages[], faceVisibility(yes\|no\|any), rateAmount, currency(USD\|KRW\|EUR), categories[] | handle 변경은 30일 1회 |
+| ③ | `addSocialAccount` / `updateSocialAccount` / `removeSocialAccount` | 🎨 | platform(tiktok\|instagram\|youtube\|facebook\|naver_clip), url, label(계정 이름, 예: "앱 전용 계정", ≤30자), description?(≤200자), isDedicatedAppAccount / id, … / id | 프로필 설정에서 크리에이터가 직접 입력. 플랫폼마다 여러 개 |
+| ③ | `addPortfolioVideo` | 🎨 | videoPath(업로드 완료 경로), title, platform | 직접 업로드한 영상. 업로드는 5장 흐름 |
+| ③ | `addPortfolioLink` | 🎨 | url, platform(tiktok\|instagram\|youtube\|facebook\|naver_clip), title? | 계정·영상 링크. **허용 도메인만**(tiktok.com, instagram.com, youtube.com, youtu.be, facebook.com, fb.watch, 네이버 클립 공유 주소 — naver.com·naver.me 중 클립 경로, 실제 공유 URL 형식은 구현 때 확인), https 만. 서버가 그 URL 을 가져오지 않음 (썸네일은 나중에 oEmbed 검토) |
+| ③ | `addExperience` / `updateExperience` / `deleteExperience` | 🎨 | companyName, projectName?, startMonth(YYYY-MM), endMonth?, isCurrent, description(≤1000자), socialAccountIds[]?(내 SNS 계정 중 이 경험에 쓴 것, 최대 10개) / id, … / id | 프로필 "경험" 섹션. 최대 30개, 시작 ≤ 종료 검사 |
+| ② | `listExperiences` | 🌐 | creatorId | 최근 순, 연결된 SNS 계정(플랫폼·핸들·링크) 포함 |
+| ③ | `updatePortfolioItem` / `deletePortfolioItem` / `reorderPortfolio` | 🎨 | id, … / id / ids[] | 삭제 시 Storage 파일도 삭제 |
+| ② | `getManagerProfile` | 🌐 | managerId | |
+| ③ | `updateManagerProfile` | 👤(manager) | avatar, name, agencyName, managerType(individual\|agency), countries[], languages[], specialties[] | |
+| ② | `searchCreators` | 🏢✅ | q, countries[], languages[], categories[], faceVisibility, platforms[](tiktok\|instagram\|youtube\|facebook\|naver_clip), rateMin, rateMax, currency, sort(recent\|rate_asc\|rate_desc), page, pageSize(기본 20) → `{ items, page, totalCount, totalPages }` | 크리에이터 찾기 화면 + 13 "먼저 제안하기". **목록 카드 반환 필드는 최소로**: handle, 사진, 활동명, 한 줄 소개, 국가, 언어, 카테고리, 얼굴 노출, 플랫폼만 (조회수·선정 횟수·단가·영상·저장 기능 없음, 카드를 누르면 프로필 페이지로). 인증된 회사·매니저만, 페이지당 20명·하루 조회 상한 (스크래핑 방지). `is_public=false` 크리에이터는 제외 |
+| ② | `getCreatorForBrand` | 🏢✅ | handle | 브랜드 전용 정보: 비공개 포트폴리오 제외한 전체, 이 브랜드 공고 지원 이력, 기존 대화방 여부. 연락처는 여전히 제외 |
+
+### 3-3. 브랜드 · 멤버 (03)
+
+| 종류 | 이름 | 권한 | 입력 | 설명 |
+|---|---|---|---|---|
+| ② | `getOrganization` | 🌐 | slug | 인증 배지·요약 수치(진행 공고, 누적 선정, 평균 응답시간) |
+| ② | `listOrgJobs` / `listOrgManagers` | 🌐 | orgId | |
+| ③ | `createOrganization` | 👤(company/manager) | name, website, industry, country | 생성자를 owner(회사) 또는 manager(대행)로 등록, 상태 `unverified` |
+| ③ | `updateOrganization` | 👑 | logo, cover, description, website, industry | |
+| ③ | `inviteManager` | 👑✅ | email 또는 managerId | 초대 메일 발송. **인증된 브랜드가 초대한 매니저는 수락 즉시 인증** |
+| ③ | `respondToInvite` | 👤 | inviteId, accept | ④ `accept_org_invite` |
+| ③ | `removeMember` | 👑 | profileId | 진행 중 공고 담당자는 다른 멤버로 이관 후 삭제 |
+| ④ | `accept_org_invite(invite_id)` | | | 멤버 등록 + 인증 상태 상속을 한 트랜잭션으로 |
+
+### 3-4. 인증 신청 · 관리자 (05, 06)
+
+| 종류 | 이름 | 권한 | 입력 | 설명 |
+|---|---|---|---|---|
+| ③ | `submitVerification` | 🏢 | orgId(또는 새 브랜드 정보), role(employee\|external_manager), methods[]: domain_email · business_registration · brand_invite · other_proof, evidencePaths[] | 상태 `pending`. 하나 이상 방법 필수 |
+| ③ | `sendDomainEmailCode` / `confirmDomainEmailCode` | 🏢 | workEmail / code | 브랜드 웹사이트와 도메인 일치 + 무료메일 차단. 코드 확인 후 ④ `auto_approve_domain_verification` 로 **자동 승인** (2026-12-05): 같은 도메인을 쓰는 인증 org 없음 + 같은 이름(`name_normalized`)의 인증 org 없음이면 즉시 배지(`approved_via='domain_auto'`), 아니면 `pending` 으로 관리자 검토 |
+| ③ | `requestBrandInvite` | 🏢 | orgId | 인증된 브랜드 owner 에게 요청 알림 |
+| ③ | `resubmitVerification` | 🏢 | requestId, 추가 증빙 | 반려·추가자료요청 후 재제출 |
+| ② | `listMyVerificationRequests` | 🏢 | — | 상태·반려 사유 |
+| ② | `adminListVerifications` | 🛡 | status(pending\|approved\|rejected\|needs_info\|auto_review\|all), cursor | `auto_review` = 자동 승인됐지만 관리자가 아직 확인 안 한 건 ("자동 승인 · 확인 필요" 탭) |
+| ② | `adminGetVerification` | 🛡 | id | 증빙은 5분 서명 URL, 같은 브랜드 중복 계정 경고 포함 |
+| ③ | `adminApproveVerification` | 🛡 | id, checklist{domainMatch, docNameMatch, noDuplicate} | ④ `approve_verification` |
+| ③ | `adminRejectVerification` | 🛡 | id, reason(필수) | 알림 메일 |
+| ③ | `adminRequestMoreInfo` | 🛡 | id, message | 상태 `needs_info` |
+| ③ | `adminConfirmAutoApproval` / `adminRevokeVerification` | 🛡 | id / id, reason(필수) | 자동 승인 사후 확인(`post_reviewed_at` 기록) / 배지 취소 → org `unverified`, 미인증 게시 제한(3개) 다시 적용, 신청자 알림, 감사 로그 |
+| ④ | `approve_verification(id, reviewer)` | service role | | org(또는 매니저-브랜드) 인증 + 감사 로그 + 알림 |
+
+### 3-5. 공고 (07, 08, 09)
+
+| 종류 | 이름 | 권한 | 입력 / 반환 | 설명 |
+|---|---|---|---|---|
+| ② | `listJobs` | 🌐 | q, sort, jobType[], platforms[], faceRequirement, languages[], countries[], payType, payMin, payMax, currency, productShipping, noSampleRequired, verifiedOnly, rollingOnly?, page, pageSize | `status=open` 만. 카드에 지원자 수·D-day (상시모집은 "상시모집" 표시). 마감 임박순 정렬에서 상시모집은 맨 뒤 |
+| ② | `getJobById` | 🌐 | id | open 은 공개, draft/closed 는 멤버만. 캐시 태그 `job:{id}` |
+| ② | `listMyJobs` | 🏢 | status? | 내가 멤버인 모든 브랜드 공고 |
+| ② | `listMyOrgsForPosting` | 🏢 | — | 공고 브랜드 선택 목록 (인증 여부 표시) |
+| ③ | `saveJobDraft` | 🏢 | jobId?, orgId, title, jobType(canvas_ugc\|single_ugc\|review_unboxing), headcount, payType(per_video\|fixed), payAmount(정수, 최소단위), currency, videosPerCreator, videoLengthSec, isRolling(상시모집), deadline(isRolling=false 일 때 필수, 오늘 이후), faceRequirement(required\|not_allowed\|any), platforms[](tiktok\|instagram\|youtube\|facebook\|naver_clip), languages[], countries[], productShipping, sampleRequired, usageRights(organic\|ads_30d\|ads_90d\|unlimited), brief, templateSteps[], referenceVideoUrls[], attachmentPaths[], questions[](아래 지원서 질문) | 인증 전에도 가능. 부분 저장 허용 |
+| ③ | `publishJob` | 🏢✅ | jobId | 전체 필드 검증 후 `open`. ④ `publish_job` |
+| ② | `listQuestionPresets` | 🏢 | jobType? | 질문 템플릿 목록 (예: canvas_ugc → "전용 계정 운영 가능?", "하루 업로드 가능 개수") |
+| ③ | `saveJobQuestions` | 🏢 | jobId, questions[]: { id?, kind, label, helpText?, options?[], required, knockout?, sortOrder } (최대 10개) | 공고 등록 화면의 "지원서 질문" 편집. 지원자가 1명이라도 생기면 기존 질문 수정·삭제 불가, 선택 질문 추가만 가능 |
+| ② | `getJobQuestionsForApplicant` | 👤 | jobId | 지원 화면용. **자동 불합격 조건(knockout)은 빼고** 질문만 반환 |
+| ③ | `updateJob` | 🏢 | jobId, 변경 필드 | open 상태에서 보수·조건 변경 시 기존 지원자에게 알림 |
+| ③ | `closeJob` | 🏢 | jobId | `closed`, 남은 지원자에게 안내 |
+| ③ | `deleteJobDraft` | 🏢 | jobId | draft 만 삭제 가능 |
+| ③ | `saveJob` / `unsaveJob` | 🎨 | jobId | 관심 공고 |
+| ② | `listSavedJobs` | 🎨 | cursor | |
+| ④ | `publish_job(job_id)` | | | org 인증 확인(RLS 이중) + status 변경 + published_at |
+
+### 3-6. 지원 · 제안 · 선정 (10, 12, 13)
+
+| 종류 | 이름 | 권한 | 입력 | 설명 |
+|---|---|---|---|---|
+| ③ | `applyToJob` | 🎨 | jobId, portfolioItemIds[](≤3), sampleVideoPaths[](공고가 필수면 ≥1), answers[]: { questionId, value }, message | ④ `apply_to_job`: 필수 질문 답변 검사(형식은 질문 kind 기준) → 지원 생성 + 답변 저장 + knockout 판정 + 채팅방 생성 + 시스템 메시지 + 알림. 중복 지원 `CONFLICT`, 마감 `JOB_CLOSED`. 내가 `active` 멤버인 org 의 공고에는 지원 불가 `FORBIDDEN` (복수 역할 허용에 따른 자기 공고 지원 방지) |
+| ③ | `withdrawApplication` | 🎨 | applicationId | `withdrawn` (선정 전만) |
+| ② | `listMyApplications` | 🎨 | tab(all\|active\|selected\|closed) | 진행 바용 상태 포함 |
+| ② | `getMyApplicationForJob` | 🎨 | jobId | 공고 상세의 "이미 지원함" 표시 (클라이언트에서 호출) |
+| ② | `listApplicants` | 🏢✅ | jobId, view(board\|list), faceVisibility?, language?, hasSample?, meetsRequirements?, answerFilters?[] | 연락처 제외, 샘플 영상은 서명 URL, 질문 답변과 조건 충족 여부 포함 |
+| ② | `getJobStats` | 🏢✅ | jobId | 선정 n / 모집 m, 상태별 수 |
+| ③ | `changeApplicationStatus` | 🏢✅ | applicationId, toStatus(reviewing\|selected\|rejected), rejectionReason? | ④ `change_application_status`. 시스템 메시지 + 알림. 선정 = 모집 인원이면 마감 안내 |
+| ③ | `sendOffer` | 🏢✅ | jobId, creatorId, message | 제안 + 채팅방 생성. 하루 30건 제한 |
+| ③ | `respondToOffer` | 🎨 | offerId, action(accept_and_apply\|decline) | 수락 시 지원서 작성 화면으로 → `applyToJob` 에 offerId 연결 |
+| ② | `listMyOffers` | 🎨 | — | "받은 제안" 탭 |
+| ④ | `apply_to_job(...)` | | | 한 트랜잭션: application + videos + conversation + participants + system message |
+| ④ | `change_application_status(app_id, to, reason)` | | | 허용 전이만 통과 (아래 표), history 기록 |
+
+지원서 질문 (LinkedIn Easy Apply 방식)
+
+| 질문 형식 `kind` | 답변 `value` | 자동 불합격 조건 `knockout` 예시 |
+|---|---|---|
+| `yes_no` | `true/false` | `{ "equals": true }` (아니오면 불합격) |
+| `single_choice` | 선택지 id | `{ "in": ["opt_a", "opt_b"] }` |
+| `multi_choice` | 선택지 id[] | `{ "includesAll": ["opt_a"] }` |
+| `number` | 숫자 | `{ "min": 3 }` (예: 하루 업로드 3개 이상) |
+| `short_text` / `long_text` | 문자열 (≤200 / ≤2000자) | 없음 |
+| `url` | https URL | 없음 |
+
+- 조건에 맞지 않는 지원은 **바로 `rejected` 로 바꾸지 않고** `meets_requirements = false` 로 표시해 지원자 관리 화면에서 "조건 미충족" 칸으로 따로 모은다. 브랜드가 한 번에 불합격 처리하거나 살릴 수 있다. (공고 설정 `autoRejectOnKnockout = true` 이면 지원 즉시 불합격 + 부드러운 안내 문구)
+- knockout 조건은 크리에이터에게 보이지 않는다 (조건을 보고 답을 맞추는 것 방지). RLS 로 `job_questions.knockout` 컬럼은 브랜드 멤버만 조회.
+
+허용 상태 전이
+
+상태 흐름: 지원 완료(applied) → 검토 중(reviewing) → 선정(selected) / 불합격(rejected). "최종 후보" 단계는 없음 (2026-12-04 수현 결정).
+
+| 현재 → | reviewing | selected | rejected | withdrawn | expired |
+|---|---|---|---|---|---|
+| applied | 브랜드 | 브랜드 | 브랜드 | 크리에이터 | 시스템 (상시모집, 90일 변화 없음) |
+| reviewing | — | 브랜드 | 브랜드 | 크리에이터 | 시스템 (상시모집, 90일 변화 없음) |
+| selected | — | — | — | — | — |
+| rejected | 브랜드(되돌리기 24시간 내) | — | — | — | — |
+
+`expired`(만료)는 크리에이터에게 "응답 없이 만료됐어요"로 알린다. 샘플 영상 삭제 시점은 5장 끝 참고.
+
+### 3-7. 채팅 (11)
+
+| 종류 | 이름 | 권한 | 입력 | 설명 |
+|---|---|---|---|---|
+| ② | `listConversations` | 👤 | cursor | 상대, 마지막 메시지, 안 읽은 수, 지원 상태 |
+| ② | `getConversation` | 참여자 | id | 오른쪽 패널: 공고 요약(누르면 `/jobs/[id]` 로 이동), 지원 상태. 공유 파일 모아보기는 없음 (메시지 안 첨부만) |
+| ② | `listMessages` | 참여자 | conversationId, before?, limit | 위로 스크롤 시 이전 메시지 |
+| ③ | `sendMessage` | 참여자 | conversationId, body(≤2000자), attachmentPaths[]? | 원문 그대로 저장·표시 (연락처 자동 가림 없음, 2026-12-04 결정). 차단된 상대면 `FORBIDDEN` |
+| ③ | `markConversationRead` | 참여자 | conversationId | `last_read_at` 갱신 |
+| ③ | `blockUser` / `unblockUser` | 👤 | profileId | |
+| ③ | `sendChatRequest` | 🏢✅ | creatorId, message(≤1000자), jobId? | **크리에이터 프로필 페이지에서만** "채팅 걸기" (목록 카드에는 버튼 없음). [미정: 수락 필요 여부, 기본값 = 수락 필요] 대화방을 `pending` 으로 만들고 첫 메시지 1개만 전달. 같은 크리에이터에게 열린 요청이 있으면 `CONFLICT`. 브랜드당 하루 20건 |
+| ③ | `respondToChatRequest` | 🎨 | conversationId, accept | 수락 → `active`, 거절 → `declined` (회사에는 "응답하지 않았어요"처럼 부드럽게) |
+| ⑤ 크론 | 채팅 요청 만료 | | | 7일 동안 응답 없으면 `expired` 로 닫힘 (`/api/cron/expire-chat-requests`, 매시간) |
+| 대화방 생성 | (직접 생성 API 없음) | | | `apply_to_job`, `sendOffer`, `sendChatRequest` 에서만 생성 |
+
+### 3-8. 알림 · 신고
+
+| 종류 | 이름 | 권한 | 입력 | 설명 |
+|---|---|---|---|---|
+| ② | `listNotifications` | 👤 | cursor | TanStack Query 로 캐시, Realtime 새 알림 시 갱신 |
+| ② | `getUnreadNotificationCount` | 👤 | — | 헤더 종 아이콘 배지 |
+| ③ | `markNotificationsRead` | 👤 | ids[] 또는 all | |
+| ② | `getNotificationSettings` | 👤 | — | 그룹×채널 설정 + 현재 동의 상태 |
+| ③ | `updateNotificationSettings` | 👤 | group, channel(in_app\|email), enabled | 광고 그룹은 동의 없으면 `CONSENT_REQUIRED` |
+| ③ | `updateConsent` | 👤 | consentType(marketing_use\|job_info_email\|marketing_email), granted | `consent_records` 기록 + 처리 결과 통지(`consent.changed`) |
+| ② | `getMyConsents` | 👤 | — | 동의 항목별 최신 상태·일시 |
+| ③ | `acceptLegalDocuments` | 👤 | documentIds[] | 약관 개정 시 재동의 |
+| ④ | `notify(type, recipient_ids, payload)` | 내부 | | 모든 알림의 단일 입구. notifications + outbox 를 같은 트랜잭션에 기록 (NOTIFICATIONS 3장) |
+| ③ | `reportContent` | 👤 | targetType(user\|job\|message\|organization), targetId, reason(scam\|external_contact\|external_payment\|inappropriate\|impersonation\|other), detail | 하루 10건 제한 |
+| ② | `adminListReports` | 🛡 | status | 신고된 메시지는 원문 열람 (감사 로그) |
+| ③ | `adminResolveReport` | 🛡 | reportId, action(dismiss\|warn\|suspend\|hide_job), note | |
+| ③ | `adminHideJob` | 🛡 | id, reason | |
+| ③ | `adminWarnUser` | 🛡 | profileId, reason, relatedReportId? | 경고 기록 + 사용자에게 알림. 경고 3회면 정지 검토 표시 |
+| ③ | `adminSuspendUser` / `adminUnsuspendUser` | 🛡 | profileId, reason, until?(기간 정지) | `profiles.status = suspended` → RLS 로 쓰기 차단, 공개 프로필·공고 숨김 |
+| ② | `adminGetCreatorModeration` | 🛡 | profileId | 프로필 화면 관리자 패널: 인증 상태, 신고 기록, 경고·정지 이력 |
+| ③ | `adminRevealContact` | 🛡 + MFA | profileId, reason(필수) | 연락처(이메일·전화번호)는 기본 숨김, "보기" 누를 때만 반환. ④ `reveal_contact` 가 **열람 기록**(누가, 언제, 누구의, 사유)을 `contact_reveal_logs` 에 남김. 시간당 20회 제한 |
+| ② | `adminGetDashboardSummary` | 🛡 | — | A1: 인증 대기 수, 미처리 신고 수, 오늘 가입·공고·지원 수 |
+| ② | `adminGetStats` | 🛡 | range(7d\|30d\|90d\|custom), from?, to?, groupBy(day\|week\|month) | A6 통계: 가입자(역할별), 인증된 브랜드 수, 공고 게시·마감 수, 지원 수, 공고당 평균 지원자, 선정률, 채팅 개설 수, 채팅 요청 수락률, 신고 수, (나중) 결제액. 지표별 기간 합계 + 시계열 |
+
+---
+
+## 4. Route Handler (⑤) — 외부에서 HTTP 로 부르는 것만
+
+| 메서드 · 경로 | 용도 | 보호 |
+|---|---|---|
+| `GET /api/auth/callback` | 카카오 OAuth·이메일 인증 링크 콜백 → 세션 쿠키 설정 → 온보딩 미완료면 `/onboarding`, 아니면 `next` 로 이동 | `next` 는 내부 경로만 허용 |
+| `POST /api/uploads/sign` | 큰 영상 resumable 업로드용 서명 토큰 발급 (경로를 서버가 결정) | 로그인 + 레이트리밋 + 크기·MIME 사전검사 |
+| `POST /api/uploads/complete` | 업로드 완료 후 매직바이트·길이(≤90초) 확인, 불일치 시 삭제 | 로그인, 본인 경로만 |
+| `POST /api/cron/close-expired-jobs` | 마감일 지난 공고 `closed` (Vercel Cron 매시간). 상시모집(`is_rolling`)은 대상 아님. 상시모집은 브랜드가 직접 마감하거나 선정 인원이 차면 마감 안내 | `CRON_SECRET` 헤더 |
+| `POST /api/cron/expire-chat-requests` | 7일 지난 채팅 요청 `expired` 처리 (매시간) | `CRON_SECRET` |
+| `POST /api/cron/cleanup` | 90일 지난 증빙·탈퇴 회원 파일 삭제, 샘플 영상 보관 규칙에 따른 삭제, 상시모집 90일 무응답 지원 `expired` 처리 (매일) | `CRON_SECRET` |
+| `GET·POST /api/notifications/unsubscribe?token=` | 메일의 원클릭 수신 거부 (`List-Unsubscribe-Post`). 서명된 토큰으로 사용자·항목 식별, 로그인 불필요 | 토큰 서명·만료 검증 |
+| `POST /api/cron/consent-reconfirm` | 광고 수신 동의 2년 경과자에게 재확인 메일 (매일) | `CRON_SECRET` |
+| `POST /api/webhooks/email` | 메일 반송·스팸신고 처리 (Resend 등) | 서명 검증 |
+| `POST /api/webhooks/db` | Supabase DB 웹훅 → 오프라인 사용자 메일 알림 | 공유 시크릿 |
+| `GET /sitemap.xml` · `/robots.txt` | `app/sitemap.ts`, `app/robots.ts` | 공개 |
+| (나중) `POST /api/webhooks/payments` | 에스크로·결제 | 서명 + 멱등키 |
+
+---
+
+## 5. 파일 업로드 흐름
+
+```
+1. 클라: 파일 선택 → 형식·크기 1차 확인 (MP4/MOV, 9:16, ≤200MB, 길이 ≤90초)
+2. 클라 → POST /api/uploads/sign { kind: 'portfolio' | 'sample' | 'evidence' | 'avatar' | 'chat', jobId? }
+   서버: 권한 확인 → 경로 생성 {bucket}/{owner|jobId}/{uuid}.mp4 → 업로드 토큰 반환
+3. 클라 → Supabase Storage 직접 업로드 (TUS, 진행률 표시)
+4. 클라 → POST /api/uploads/complete { path } → 서버 검증
+5. 그 path 를 addPortfolioVideo / applyToJob / submitVerification / sendMessage 에 전달
+6. 볼 때: 쿼리가 서명 URL(샘플 10분, 증빙 5분)을 만들어 반환
+```
+
+업로드 후 일정 시간(24시간) 안에 어떤 레코드에도 연결되지 않은 파일은 cleanup 크론이 삭제한다.
+
+공고 전용 샘플 영상 보관 (2026-12-05 확정, 지원 단위):
+- `rejected` · `withdrawn` · `expired` 확정 후 30일 뒤 삭제
+- 공고 종료(`closed` · `filled`) 시 선정 안 된 샘플 30일 뒤, `selected` 샘플 90일 뒤 삭제
+- 지원 마감일(`deadline`)은 삭제 기준이 아니다 (마감 뒤에 선정하는 경우가 많음)
+- 삭제 예정일은 `application_videos.delete_after` 에 기록하고, 상태가 바뀔 때 다시 계산한다 (불합격 되돌리기 시 취소)
+
+---
+
+## 6. Realtime 채널
+
+| 채널 | 구독자 | 이벤트 | 비고 |
+|---|---|---|---|
+| `conversation:{id}` (postgres_changes on `messages`) | 참여자 | INSERT | RLS 로 참여자만 수신 |
+| `conversation:{id}` (broadcast) | 참여자 | `typing` | 저장 안 함 |
+| `user:{id}` (postgres_changes on `notifications`) | 본인 | INSERT | 상단 종 아이콘 배지, TanStack Query 무효화 |
+| `job:{id}:applicants` (postgres_changes on `applications`) | 해당 브랜드 멤버 | INSERT/UPDATE | 지원자 보드 실시간 반영 |
+
+---
+
+## 7. 캐시 갱신 규칙 (revalidate)
+
+| 변경 | 갱신할 태그 |
+|---|---|
+| publishJob / updateJob / closeJob | `job:{id}`, `jobs:list`, `org:{orgId}` |
+| applyToJob / withdrawApplication | `job:{id}` (지원자 수) |
+| updateCreatorProfile / 포트폴리오 변경 | `creator:{handle}` |
+| updateOrganization / 인증 승인 | `org:{orgId}`, 해당 org 공고 전부 |
+
+---
+
+## 8. 스키마 보완 필요 (ARCHITECTURE 5장에 반영 예정)
+
+스펙을 맞춰 보니 아래 테이블·컬럼이 추가로 필요하다.
+
+- `offers` (회사 제안: job_id, creator_id, sent_by, message, status pending|accepted|declined) → MVP 포함
+- `saved_jobs` (creator_id, job_id)
+- `social_accounts` (creator_id, platform, url, label, description, is_dedicated_app_account, sort_order)
+- `portfolio_items.kind` (upload | link), `external_url` — 포트폴리오를 직접 업로드 영상과 링크로 구분
+- `creator_experiences` (id, creator_id, company_name, project_name, start_month, end_month, is_current, description, sort_order)
+- `experience_social_accounts` (experience_id, social_account_id) — 경험 ↔ SNS 계정 연결 (경험 하나에 여러 계정, 계정 하나가 여러 경험에). 둘 다 같은 크리에이터 것만 연결 가능 (DB 체크). SNS 계정을 삭제하면 연결만 사라짐
+- `conversations.origin` (application | offer | direct_request), `status` (pending | active | declined | expired | closed), `requested_by`, `expires_at`
+- `creator_profiles.categories text[]`, `face_visibility` 3단계(yes|no|any)
+- `jobs.job_type`, `face_requirement` 3단계, `template_steps jsonb`, `reference_video_urls text[]`, `attachments`, `usage_rights` enum 4종
+- `job_questions` (id, job_id, sort_order, kind, label, help_text, options jsonb, required, knockout jsonb, preset_key) — 공고별 지원서 질문
+- `application_answers` (application_id, question_id, value jsonb, passes_knockout bool) — unique(application_id, question_id)
+- `question_presets` (key, job_type, kind, label, options) — 질문 템플릿 (관리자 관리)
+- `jobs.auto_reject_on_knockout bool`
+- `applications.meets_requirements bool`, `portfolio_item_ids uuid[]`, `offer_id`, `rejection_reason`
+- `verification_requests.status` 에 `needs_info` 추가, `role`(employee|external_manager), `methods text[]`
+- `org_invites` (org_id, email/profile_id, invited_by, status, expires_at)
+- `messages.kind` (user|system), `attachments`
+- `blocks`, `reports`, `audit_logs`
+- `user_warnings` (id, profile_id, reason, report_id, issued_by, created_at), `profiles.status` (active | suspended), `suspended_until`
+- `profile_contacts` (profile_id, email, phone) — 연락처는 별도 테이블, RLS 로 아무도 직접 조회 불가, `reveal_contact()` 함수(관리자)로만
+- `contact_reveal_logs` (id, admin_id, target_profile_id, reason, ip, created_at) — 지우지 않음
+- `admin_daily_stats` (materialized view, 날짜×지표) — pg_cron 으로 1시간마다 갱신. 통계 화면은 이 뷰만 읽어서 원본 테이블에 부담 없음
+- `organizations.slug`
