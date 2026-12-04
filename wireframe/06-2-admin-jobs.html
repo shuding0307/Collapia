@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>관리자 공고 관리</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#f5f5f5}
+a{color:#1a1a1a}a:hover{color:#000}
+.wf{font-family:'Noto Sans KR',system-ui,sans-serif;color:#1a1a1a;background:#f5f5f5;min-height:100vh}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:14px 32px;border-bottom:1px solid #d4d4d4;background:#1a1a1a;color:#fff}
+.nav a{text-decoration:none;font-size:14px;color:#e6e6e6}
+.box{border:1px solid #d4d4d4;background:#fff;border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:1px solid #1a1a1a;border-radius:6px;background:#fff;color:#1a1a1a;font-size:14px;font-weight:500;text-decoration:none;font-family:inherit;box-sizing:border-box}
+.btn.pri{background:#1a1a1a;color:#fff}
+.chip{display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border:1px solid #bdbdbd;border-radius:999px;font-size:12px;color:#333;background:#fff;white-space:nowrap}
+.chip.on{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+.chip.dash{border-style:dashed}
+.muted{color:#5f5f5f;font-size:13px}
+.ph{background:#e3e3e3;border:1px dashed #8f8f8f;display:flex;align-items:center;justify-content:center;color:#4a4a4a;font-size:12px;text-align:center}
+.inp{width:100%;box-sizing:border-box;min-height:44px;border:1px solid #bdbdbd;border-radius:6px;padding:0 12px;font-size:14px;background:#fff;font-family:inherit;color:#1a1a1a}
+.anno{border:1px dashed #8f8f8f;background:#fff;border-radius:6px;padding:12px 14px;font-size:12px;color:#4a4a4a;line-height:1.6}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;color:#5f5f5f;font-weight:500;padding:10px 12px;border-bottom:1px solid #d4d4d4;white-space:nowrap}
+td{padding:12px;border-bottom:1px solid #ececec;vertical-align:top}
+tr.sel td{background:#efefef}
+.kv{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:8px 0;border-bottom:1px solid #ececec}
+h2{margin:0;font-size:17px}
+</style>
+</head>
+<body>
+<a href="index.html" style="position:fixed;right:12px;bottom:12px;z-index:9;background:#1a1a1a;color:#fff;padding:10px 14px;border-radius:6px;font:13px sans-serif;text-decoration:none">← 화면 목록</a>
+
+
+<div class="wf">
+<nav class="nav" aria-label="관리자 메뉴">
+<strong style="font-size: 17px; margin-right: 12px">COLLAPIA 관리자</strong>
+<a href="06-5-admin-dashboard.html">대시보드</a>
+<a href="06-admin-verify.html">인증 요청</a>
+<a href="06-2-admin-jobs.html" style="font-weight: 700; color: #fff">공고 관리</a>
+<a href="06-3-admin-users.html">회원</a>
+<a href="06-4-admin-reports.html">신고</a>
+</nav>
+<main style="max-width: 1200px; margin: 0 auto; padding: 32px 24px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center">
+<h1 style="margin: 0; font-size: 24px">공고 관리</h1>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><span class="chip on">게시 중 18</span><span class="chip">임시저장 5</span><span class="chip">마감 9</span><span class="chip">숨김 1</span><span class="chip">검토 필요 2</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<input class="inp" style="flex: 1 1 320px" placeholder="공고 제목, 브랜드, 매니저 이름 검색" aria-label="공고 검색" />
+<select class="inp" style="flex: 0 1 180px" aria-label="공고 유형"><option>유형 전체</option><option>캔버스 UGC</option><option>단건 UGC</option><option>리뷰 · 언박싱</option></select>
+<select class="inp" style="flex: 0 1 180px" aria-label="정렬"><option>최신 등록순</option><option>지원자 많은순</option><option>마감 임박순</option></select>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<section class="box" style="flex: 999 1 560px; min-width: 0; padding: 8px 0">
+<div style="overflow-x: auto">
+<table>
+<thead><tr><th>공고</th><th>브랜드 · 등록자</th><th>보수</th><th>지원</th><th>마감</th><th>상태</th></tr></thead>
+<tbody>
+<tr class="sel"><td><strong>무료 체험단 모집 (연락처 기재)</strong><div class="muted">단건 UGC · 12/04 등록</div></td><td>Snacko<div class="muted">Mark Lee</div></td><td>고정 ₩0</td><td>3</td><td>12/10</td><td><span class="chip dash">검토 필요</span></td></tr>
+<tr><td><strong>앱 리뷰 캔버스 UGC · 영상 30개</strong><div class="muted">캔버스 UGC · 12/03 등록</div></td><td>핏플랜<div class="muted">박지훈</div></td><td>영상당 $20</td><td>14</td><td>12/20</td><td><span class="chip">게시 중</span></td></tr>
+<tr><td><strong>선크림 언박싱 후기</strong><div class="muted">리뷰 · 언박싱 · 12/02 등록</div></td><td>글로우랩<div class="muted">이은지</div></td><td>고정 $150</td><td>8</td><td>12/15</td><td><span class="chip">게시 중</span></td></tr>
+<tr><td><strong>간식 구독 서비스 숏폼</strong><div class="muted">단건 UGC · 11/28 등록</div></td><td>Snacko<div class="muted">Mark Lee</div></td><td>영상당 ₩30,000</td><td>31</td><td>12/09</td><td><span class="chip">게시 중</span></td></tr>
+<tr><td><strong>홈트 앱 30일 챌린지</strong><div class="muted">캔버스 UGC · 11/20 등록</div></td><td>핏플랜<div class="muted">박지훈</div></td><td>영상당 $15</td><td>22</td><td>11/30</td><td><span class="chip">마감</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<aside class="box" style="flex: 1 1 360px; min-width: 0">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><h2>무료 체험단 모집</h2><span class="chip dash">검토 필요</span></div>
+<div>
+<div class="kv"><span class="muted">브랜드</span><span>Snacko (인증됨)</span></div>
+<div class="kv"><span class="muted">등록자</span><span>Mark Lee · 매니저</span></div>
+<div class="kv"><span class="muted">보수</span><span>고정 ₩0</span></div>
+<div class="kv"><span class="muted">자동 감지</span><span>브리프에 전화번호 · 보수 0원</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; font-weight: 500">브리프 미리보기</span><div style="border: 1px solid #d4d4d4; border-radius: 6px; padding: 12px; font-size: 13px; line-height: 1.7; color: #333">…지원자는 카톡 ●●●●●로 연락 주세요. 제품만 보내드리고 보수는 없습니다…</div></div>
+<div><label style="font-size: 13px; font-weight: 500; display: block; margin-bottom: 6px" for="jm">처리 사유 (등록자에게 보임)</label><textarea class="inp" id="jm" style="min-height: 72px; padding: 12px" placeholder="예: 외부 연락처 기재는 허용되지 않아요"></textarea></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><a class="btn" href="#ok" style="flex: 1 1 100px">문제 없음</a><a class="btn" href="#edit" style="flex: 1 1 100px">수정 요청</a><a class="btn pri" href="#hide" style="flex: 1 1 100px">숨김</a></div>
+<a class="muted" href="09-job-detail.html">공고 페이지로 이동 →</a>
+</aside>
+</div>
+<div class="anno">자동 감지 규칙(초안): 브리프·제목에 전화번호, 이메일, 메신저 아이디가 있거나 보수가 0원이면 "검토 필요"로 분류돼요. 숨김 처리한 공고는 검색에서 빠지고, 지원자에게는 "공고가 내려갔어요"로 안내돼요.</div>
+</main>
+</div>
+
+</body>
+</html>

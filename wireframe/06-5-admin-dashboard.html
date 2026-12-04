@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>관리자 대시보드</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#f5f5f5}
+a{color:#1a1a1a}a:hover{color:#000}
+.wf{font-family:'Noto Sans KR',system-ui,sans-serif;color:#1a1a1a;background:#f5f5f5;min-height:100vh}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:14px 32px;border-bottom:1px solid #d4d4d4;background:#1a1a1a;color:#fff}
+.nav a{text-decoration:none;font-size:14px;color:#e6e6e6}
+.box{border:1px solid #d4d4d4;background:#fff;border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.chip{display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border:1px solid #bdbdbd;border-radius:999px;font-size:12px;color:#333;background:#fff;white-space:nowrap}
+.muted{color:#5f5f5f;font-size:13px}
+.ph{background:#e3e3e3;border:1px dashed #8f8f8f;display:flex;align-items:center;justify-content:center;color:#4a4a4a;font-size:12px;text-align:center}
+.anno{border:1px dashed #8f8f8f;background:#fff;border-radius:6px;padding:12px 14px;font-size:12px;color:#4a4a4a;line-height:1.6}
+.kpi{border:1px solid #d4d4d4;background:#fff;border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:#1a1a1a}
+.todo{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #ececec;text-decoration:none;color:#1a1a1a;font-size:14px}
+.act{display:flex;gap:12px;font-size:13px;padding:8px 0;border-bottom:1px solid #ececec}
+h2{margin:0;font-size:17px}
+</style>
+</head>
+<body>
+<a href="index.html" style="position:fixed;right:12px;bottom:12px;z-index:9;background:#1a1a1a;color:#fff;padding:10px 14px;border-radius:6px;font:13px sans-serif;text-decoration:none">← 화면 목록</a>
+
+
+<div class="wf">
+<nav class="nav" aria-label="관리자 메뉴">
+<strong style="font-size: 17px; margin-right: 12px">COLLAPIA 관리자</strong>
+<a href="06-5-admin-dashboard.html" style="font-weight: 700; color: #fff">대시보드</a>
+<a href="06-admin-verify.html">인증 요청</a>
+<a href="06-2-admin-jobs.html">공고 관리</a>
+<a href="06-3-admin-users.html">회원</a>
+<a href="06-4-admin-reports.html">신고</a>
+</nav>
+<main style="max-width: 1200px; margin: 0 auto; padding: 32px 24px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center">
+<h1 style="margin: 0; font-size: 24px">대시보드</h1>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><span class="chip">오늘</span><span class="chip" style="background: #1a1a1a; color: #fff; border-color: #1a1a1a">최근 7일</span><span class="chip">최근 30일</span></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<a class="kpi" href="06-admin-verify.html"><span class="muted">인증 대기</span><strong style="font-size: 28px">4</strong><span class="muted">가장 오래된 요청 2일 전</span></a>
+<a class="kpi" href="06-4-admin-reports.html"><span class="muted">미처리 신고</span><strong style="font-size: 28px">3</strong><span class="muted">오늘 새로 2건</span></a>
+<a class="kpi" href="06-2-admin-jobs.html"><span class="muted">검토 필요 공고</span><strong style="font-size: 28px">2</strong><span class="muted">게시 중 18 · 임시저장 5</span></a>
+<a class="kpi" href="06-3-admin-users.html"><span class="muted">신규 가입</span><strong style="font-size: 28px">37</strong><span class="muted">크리에이터 31 · 회사 4 · 매니저 2</span></a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<section class="box" style="flex: 999 1 560px; min-width: 0">
+<h2>오늘 처리할 일</h2>
+<div style="display: flex; flex-direction: column">
+<a class="todo" href="06-admin-verify.html"><span>박지훈 · 핏플랜 매니저 인증 검토</span><span class="chip">인증</span></a>
+<a class="todo" href="06-4-admin-reports.html"><span>외부 연락처 유도 신고 · Mark Lee</span><span class="chip">신고</span></a>
+<a class="todo" href="06-2-admin-jobs.html"><span>무보수 공고 "무료 체험단 모집" 검토</span><span class="chip">공고</span></a>
+<a class="todo" href="06-3-admin-users.html"><span>경고 2회 누적 회원 1명 · 정지 여부 판단</span><span class="chip">회원</span></a>
+</div>
+</section>
+<aside class="box" style="flex: 1 1 340px; min-width: 0">
+<h2>최근 7일 흐름</h2>
+<div class="ph" style="height: 140px; border-radius: 6px">일별 가입 · 공고 · 지원 수 (선 그래프 자리)</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; font-size: 14px">
+<div><div class="muted">새 공고</div><strong>9</strong></div>
+<div><div class="muted">새 지원</div><strong>126</strong></div>
+<div><div class="muted">선정</div><strong>14</strong></div>
+<div><div class="muted">열린 채팅방</div><strong>88</strong></div>
+</div>
+</aside>
+</div>
+<section class="box">
+<h2>최근 관리자 처리 기록</h2>
+<div class="act"><span class="muted" style="width: 90px">12/04 14:10</span><span>Mark Lee 경고 · 공고에 외부 연락처 기재</span></div>
+<div class="act"><span class="muted" style="width: 90px">12/04 11:02</span><span>spam_user01 이용 정지 · 스팸 메시지 신고 3건</span></div>
+<div class="act"><span class="muted" style="width: 90px">12/03 18:45</span><span>글로우랩 회사 인증 승인 · 사업자등록증</span></div>
+</section>
+<div class="anno">숫자는 예시예요. MVP 관리자는 운영자 1~2명 기준이라, 대시보드는 "처리할 일" 목록을 가장 위에 두는 걸 우선했어요.</div>
+</main>
+</div>
+
+</body>
+</html>

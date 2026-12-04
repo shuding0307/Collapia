@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>관리자 신고 처리</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#f5f5f5}
+a{color:#1a1a1a}a:hover{color:#000}
+.wf{font-family:'Noto Sans KR',system-ui,sans-serif;color:#1a1a1a;background:#f5f5f5;min-height:100vh}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:14px 32px;border-bottom:1px solid #d4d4d4;background:#1a1a1a;color:#fff}
+.nav a{text-decoration:none;font-size:14px;color:#e6e6e6}
+.box{border:1px solid #d4d4d4;background:#fff;border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:1px solid #1a1a1a;border-radius:6px;background:#fff;color:#1a1a1a;font-size:14px;font-weight:500;text-decoration:none;font-family:inherit;box-sizing:border-box}
+.btn.pri{background:#1a1a1a;color:#fff}
+.chip{display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border:1px solid #bdbdbd;border-radius:999px;font-size:12px;color:#333;background:#fff;white-space:nowrap}
+.chip.on{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+.chip.dash{border-style:dashed}
+.muted{color:#5f5f5f;font-size:13px}
+.inp{width:100%;box-sizing:border-box;min-height:44px;border:1px solid #bdbdbd;border-radius:6px;padding:0 12px;font-size:14px;background:#fff;font-family:inherit;color:#1a1a1a}
+.anno{border:1px dashed #8f8f8f;background:#fff;border-radius:6px;padding:12px 14px;font-size:12px;color:#4a4a4a;line-height:1.6}
+.rep{display:flex;flex-direction:column;gap:6px;padding:16px;border-bottom:1px solid #ececec;text-decoration:none;color:#1a1a1a}
+.rep.sel{background:#efefef}
+.kv{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:8px 0;border-bottom:1px solid #ececec}
+.msg{font-size:13px;line-height:1.6;padding:8px 12px;border-radius:8px;max-width:85%}
+h2{margin:0;font-size:17px}
+</style>
+</head>
+<body>
+<a href="index.html" style="position:fixed;right:12px;bottom:12px;z-index:9;background:#1a1a1a;color:#fff;padding:10px 14px;border-radius:6px;font:13px sans-serif;text-decoration:none">← 화면 목록</a>
+
+
+<div class="wf">
+<nav class="nav" aria-label="관리자 메뉴">
+<strong style="font-size: 17px; margin-right: 12px">COLLAPIA 관리자</strong>
+<a href="06-5-admin-dashboard.html">대시보드</a>
+<a href="06-admin-verify.html">인증 요청</a>
+<a href="06-2-admin-jobs.html">공고 관리</a>
+<a href="06-3-admin-users.html">회원</a>
+<a href="06-4-admin-reports.html" style="font-weight: 700; color: #fff">신고</a>
+</nav>
+<main style="max-width: 1200px; margin: 0 auto; padding: 32px 24px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center">
+<h1 style="margin: 0; font-size: 24px">신고 처리</h1>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><span class="chip on">미처리 3</span><span class="chip">처리 완료 11</span><span class="chip">기각 2</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<section class="box" style="flex: 1 1 340px; min-width: 0; padding: 0; gap: 0">
+<a class="rep sel" href="#r1"><div style="display: flex; justify-content: space-between; gap: 8px"><strong style="font-size: 14px">외부 연락처 유도</strong><span class="muted">12/04</span></div><span class="muted">채팅 · 김수아 → Mark Lee 신고</span><span class="chip dash" style="align-self: flex-start">미처리</span></a>
+<a class="rep" href="#r2"><div style="display: flex; justify-content: space-between; gap: 8px"><strong style="font-size: 14px">허위 · 무보수 공고</strong><span class="muted">12/04</span></div><span class="muted">공고 · "무료 체험단 모집"</span><span class="chip dash" style="align-self: flex-start">미처리</span></a>
+<a class="rep" href="#r3"><div style="display: flex; justify-content: space-between; gap: 8px"><strong style="font-size: 14px">스팸 메시지</strong><span class="muted">12/03</span></div><span class="muted">채팅 · spam_user01</span><span class="chip dash" style="align-self: flex-start">미처리</span></a>
+<a class="rep" href="#r4"><div style="display: flex; justify-content: space-between; gap: 8px"><strong style="font-size: 14px">샘플 영상 무단 사용</strong><span class="muted">11/29</span></div><span class="muted">크리에이터 → 브랜드 신고</span><span class="chip" style="align-self: flex-start">처리 완료</span></a>
+</section>
+<aside class="box" style="flex: 999 1 560px; min-width: 0">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap"><h2>외부 연락처 유도</h2><span class="chip dash">미처리</span></div>
+<div>
+<div class="kv"><span class="muted">신고자</span><span>김수아 · 크리에이터</span></div>
+<div class="kv"><span class="muted">대상</span><a href="06-3-admin-users.html">Mark Lee · 매니저 (경고 1)</a></div>
+<div class="kv"><span class="muted">관련 공고</span><span>간식 구독 서비스 숏폼</span></div>
+<div class="kv"><span class="muted">신고 사유</span><span>채팅에서 카톡으로 옮기자고 반복 요청</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; background: #fafafa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 14px">
+<span class="muted">신고된 대화 (해당 부분만)</span>
+<div class="msg" style="align-self: flex-start; background: #fff; border: 1px solid #d4d4d4">여기 말고 카톡으로 얘기해요. 아이디 ●●●●●</div>
+<div class="msg" style="align-self: flex-end; background: #1a1a1a; color: #fff">채팅으로만 진행하고 싶어요.</div>
+<div class="msg" style="align-self: flex-start; background: #fff; border: 1px solid #d4d4d4">그럼 선정이 어려워요.</div>
+</div>
+<div><label style="font-size: 13px; font-weight: 500; display: block; margin-bottom: 6px" for="rm">처리 메모 (신고자에게 결과로 보임)</label><textarea class="inp" id="rm" style="min-height: 72px; padding: 12px" placeholder="예: 운영 정책 위반으로 이용 정지했어요"></textarea></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><a class="btn" href="#dismiss" style="flex: 1 1 100px">기각</a><a class="btn" href="#warn" style="flex: 1 1 100px">경고</a><a class="btn" href="#hidejob" style="flex: 1 1 100px">공고 숨김</a><a class="btn pri" href="#suspend" style="flex: 1 1 100px">이용 정지</a></div>
+</aside>
+</div>
+<div class="anno">관리자는 신고된 메시지와 앞뒤 몇 개만 볼 수 있어요. 대화 전체를 열람하지 않아요. 같은 회원이 경고 2회를 받으면 정지 후보로 대시보드에 올라가요.</div>
+</main>
+</div>
+
+</body>
+</html>

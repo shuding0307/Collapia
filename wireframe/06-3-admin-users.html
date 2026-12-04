@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>관리자 회원 관리</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#f5f5f5}
+a{color:#1a1a1a}a:hover{color:#000}
+.wf{font-family:'Noto Sans KR',system-ui,sans-serif;color:#1a1a1a;background:#f5f5f5;min-height:100vh}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:14px 32px;border-bottom:1px solid #d4d4d4;background:#1a1a1a;color:#fff}
+.nav a{text-decoration:none;font-size:14px;color:#e6e6e6}
+.box{border:1px solid #d4d4d4;background:#fff;border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:1px solid #1a1a1a;border-radius:6px;background:#fff;color:#1a1a1a;font-size:14px;font-weight:500;text-decoration:none;font-family:inherit;box-sizing:border-box}
+.btn.pri{background:#1a1a1a;color:#fff}
+.chip{display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border:1px solid #bdbdbd;border-radius:999px;font-size:12px;color:#333;background:#fff;white-space:nowrap}
+.chip.on{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+.chip.dash{border-style:dashed}
+.muted{color:#5f5f5f;font-size:13px}
+.ph{background:#e3e3e3;border:1px dashed #8f8f8f;display:flex;align-items:center;justify-content:center;color:#4a4a4a;font-size:12px;text-align:center}
+.inp{width:100%;box-sizing:border-box;min-height:44px;border:1px solid #bdbdbd;border-radius:6px;padding:0 12px;font-size:14px;background:#fff;font-family:inherit;color:#1a1a1a}
+.anno{border:1px dashed #8f8f8f;background:#fff;border-radius:6px;padding:12px 14px;font-size:12px;color:#4a4a4a;line-height:1.6}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;color:#5f5f5f;font-weight:500;padding:10px 12px;border-bottom:1px solid #d4d4d4;white-space:nowrap}
+td{padding:12px;border-bottom:1px solid #ececec;vertical-align:top}
+tr.sel td{background:#efefef}
+.kv{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:8px 0;border-bottom:1px solid #ececec}
+.log{display:flex;flex-direction:column;gap:2px;font-size:13px;padding:8px 0;border-bottom:1px solid #ececec}
+h2{margin:0;font-size:17px}
+</style>
+</head>
+<body>
+<a href="index.html" style="position:fixed;right:12px;bottom:12px;z-index:9;background:#1a1a1a;color:#fff;padding:10px 14px;border-radius:6px;font:13px sans-serif;text-decoration:none">← 화면 목록</a>
+
+
+<div class="wf">
+<nav class="nav" aria-label="관리자 메뉴">
+<strong style="font-size: 17px; margin-right: 12px">COLLAPIA 관리자</strong>
+<a href="06-5-admin-dashboard.html">대시보드</a>
+<a href="06-admin-verify.html">인증 요청</a>
+<a href="06-2-admin-jobs.html">공고 관리</a>
+<a href="06-3-admin-users.html" style="font-weight: 700; color: #fff">회원</a>
+<a href="06-4-admin-reports.html">신고</a>
+</nav>
+<main style="max-width: 1200px; margin: 0 auto; padding: 32px 24px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center">
+<h1 style="margin: 0; font-size: 24px">회원 관리</h1>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><span class="chip on">전체 214</span><span class="chip">크리에이터 172</span><span class="chip">회사 · 브랜드 26</span><span class="chip">매니저 16</span><span class="chip">정지 3</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<input class="inp" style="flex: 1 1 320px" placeholder="이름, 이메일, 회사명 검색" aria-label="회원 검색" />
+<select class="inp" style="flex: 0 1 180px" aria-label="인증 상태"><option>인증 상태 전체</option><option>인증됨</option><option>미인증</option><option>검토 중</option></select>
+<select class="inp" style="flex: 0 1 180px" aria-label="가입 경로"><option>가입 경로 전체</option><option>이메일</option><option>카카오</option></select>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<section class="box" style="flex: 999 1 560px; min-width: 0; padding: 8px 0">
+<div style="overflow-x: auto">
+<table>
+<thead><tr><th>회원</th><th>유형</th><th>인증</th><th>가입</th><th>활동</th><th>상태</th></tr></thead>
+<tbody>
+<tr class="sel"><td><strong>Mark Lee</strong><div class="muted">mark@●●●.com · 이메일</div></td><td>매니저</td><td>Snacko 인증</td><td>11/26</td><td>공고 2 · 신고받음 1</td><td><span class="chip dash">경고 1</span></td></tr>
+<tr><td><strong>김수아</strong><div class="muted">카카오</div></td><td>크리에이터</td><td>-</td><td>11/20</td><td>지원 4 · 선정 1</td><td><span class="chip">정상</span></td></tr>
+<tr><td><strong>박지훈</strong><div class="muted">링크에이전시 · 이메일</div></td><td>매니저</td><td>검토 중</td><td>12/01</td><td>임시저장 1</td><td><span class="chip">정상</span></td></tr>
+<tr><td><strong>이은지</strong><div class="muted">글로우랩 · 이메일</div></td><td>회사</td><td>글로우랩 인증</td><td>11/15</td><td>공고 3 · 선정 27</td><td><span class="chip">정상</span></td></tr>
+<tr><td><strong>spam_user01</strong><div class="muted">카카오</div></td><td>크리에이터</td><td>-</td><td>12/02</td><td>채팅 40 · 신고받음 3</td><td><span class="chip on">정지</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<aside class="box" style="flex: 1 1 360px; min-width: 0">
+<div style="display: flex; gap: 12px; align-items: center"><div class="ph" style="width: 48px; height: 48px; border-radius: 50%">사진</div><div style="flex: 1"><h2>Mark Lee</h2><span class="muted">매니저 · Snacko 대행</span></div><span class="chip dash">경고 1</span></div>
+<div>
+<div class="kv"><span class="muted">이메일</span><span>mark@●●●.com</span></div>
+<div class="kv"><span class="muted">가입 경로</span><span>이메일 · 11/26</span></div>
+<div class="kv"><span class="muted">인증</span><span>Snacko · 브랜드 초대</span></div>
+<div class="kv"><span class="muted">공고 · 채팅</span><span>공고 2 · 채팅방 18</span></div>
+</div>
+<div style="display: flex; flex-direction: column"><span style="font-size: 13px; font-weight: 500; margin-bottom: 4px">처리 이력</span>
+<div class="log"><span>12/04 경고 · 공고에 외부 연락처 기재</span><span class="muted">처리: 관리자 수현</span></div>
+<div class="log"><span>11/30 Snacko 인증 승인</span><span class="muted">브랜드 초대 수락</span></div>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><a class="btn" href="#warn" style="flex: 1 1 100px">경고</a><a class="btn" href="#revoke" style="flex: 1 1 100px">인증 취소</a><a class="btn pri" href="#suspend" style="flex: 1 1 100px">이용 정지</a></div>
+<a class="muted" href="04-manager-profile.html">프로필 보기 →</a>
+</aside>
+</div>
+<div class="anno">개인정보 보호: 관리자 화면에서도 이메일 · 전화번호는 기본으로 가려 보이고, "보기"를 누르면 열람 기록이 남아요. 정지된 회원은 로그인은 되지만 지원 · 공고 · 채팅을 할 수 없어요.</div>
+</main>
+</div>
+
+</body>
+</html>
