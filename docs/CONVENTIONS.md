@@ -178,9 +178,16 @@ DB snake_case ↔ 코드 camelCase 변환은 `entities/*/api` 에서 한 번만 
 
 흐름:
 
-1. `dev` 에서 작업 브랜치를 딴다. 기능마다 브랜치 하나, type prefix 를 붙인다.
+1. **`dev` 를 최신으로 받고** 작업 브랜치를 딴다. 기능마다 브랜치 하나, type prefix 를 붙인다.
+   ```bash
+   # 이전 작업의 PR 이 머지됐는지 먼저 확인
+   git switch dev
+   git pull --ff-only origin dev
+   git switch -c feat/<scope>-<설명>
+   ```
+   - 다음 작업이 머지 안 된 PR 의 변경에 의존하면 먼저 머지한다. 머지 전에 꼭 이어서 해야 하면 이전 작업 브랜치 위에 쌓고, PR 본문에 의존하는 PR 번호를 적는다 (앞 PR 이 머지되면 뒤 PR 에는 자기 커밋만 남는다).
 2. 작업은 **원자적 커밋**(8-4)으로 쌓고, 커밋하면 작업 브랜치를 원격에 **push** 한다.
-3. 작업이 끝나면 **`dev` 로 PR** → CI 통과 → merge → 작업 브랜치 삭제.
+3. 작업이 끝나면 **`dev` 로 PR** → CI 통과 → merge → 작업 브랜치 삭제 (원격과 로컬 모두, 로컬은 `git branch -d`).
 4. `dev` 에서 충분히 확인되면 **`dev` → `main` PR** 로 배포한다.
 5. `main` 의 긴급 수정만 예외: `main` 에서 `hotfix/…` 를 따서 `main` 으로 PR, 배포 후 같은 수정을 `dev` 에도 합친다.
 

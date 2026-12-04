@@ -22,6 +22,8 @@
 - **Git 흐름** (상세: `docs/CONVENTIONS.md` 8장)
   - `main` 은 배포용, `dev` 는 테스트용 통합 브랜치. 둘 다 직접 push 하지 않는다.
   - 작업은 `dev` 에서 브랜치를 따서 시작한다. **기능마다 브랜치를 따로 만들고** `feat/…` `fix/…` `docs/…` `refactor/…` `chore/…` `db/…` 같은 type prefix 를 붙인다 (예: `feat/apply-to-job-sample-upload`).
+  - **작업 시작 순서**: ① 이전 작업의 PR 이 머지됐는지 확인 → ② `git switch dev && git pull --ff-only origin dev` 로 `dev` 를 최신으로 → ③ 최신 `dev` 에서 새 작업 브랜치를 딴다. 머지된 작업 브랜치는 로컬에서도 지운다 (`git branch -d`).
+  - 다음 작업이 머지 안 된 PR 의 변경에 의존하면 사용자에게 먼저 머지를 요청하고 기다린다. 머지 전에 꼭 이어서 해야 하면 이전 작업 브랜치 위에 쌓고, PR 본문에 의존하는 PR 번호를 적는다.
   - **커밋은 원자적으로** 나눈다 (되돌려도 앞뒤가 멀쩡한 변경 하나). 메시지는 Conventional Commits + 한국어 요약.
   - 커밋한 뒤 **작업 브랜치는 원격에 push 한다** (요청을 기다리지 않는다). `dev` · `main` 에는 push 하지 않는다.
   - 작업이 끝나면 **`dev` 로 향하는 PR** 을 만든다. merge 는 일반 merge(squash 금지, 원자적 커밋 이력 보존). PR 을 머지하는 것과 `dev` → `main` 배포 PR 은 사용자가 요청할 때만 한다.
