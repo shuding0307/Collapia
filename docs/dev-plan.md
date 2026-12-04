@@ -27,19 +27,21 @@
 
 ## 1. 착수 전 수정 (스키마 · 권한) — 중요도 순
 
+> **0단계에서 반영 완료 (2026-12-05)**: 아래 체크한 항목은 ARCHITECTURE 5·6장, API, SECURITY, ADR-0013(RPC 전용 쓰기)에 옮겼다. 마이그레이션은 이제 ARCHITECTURE 5·6장을 기준으로 쓴다. 이 장은 반영 기록으로 남긴다. 체크하지 않은 항목은 보류(1-2, 1-4, 1-9)뿐이다.
+
 ### 1-1. 브랜드 연결 · 인증 배지 스키마 (ADR-0009) 🔴
 
 - **배경**: 회사 인증은 게시 조건이 아니라 선택 배지가 됐다. 이전 안(매니저 멤버십별 인증 → 인증 멤버만 게시)은 폐기한다. 대신 "남의 org 이름으로 게시"는 **멤버 연결 수락**으로 막는다.
 - **수정**
-  - [ ] `org_members.status` 에 `requested` 추가 (invited | requested | active), `role_title`(직원 | 외부 매니저·에이전시), `description` 추가
-  - [ ] `is_org_member(org_id)` 는 `status='active'` 일 때만 참. 게시·지원자 관리·채팅 권한은 이것 하나로 판단 (인증 여부 무관)
-  - [ ] 연결 요청은 본인이 `requested` 로만 insert, `active` 전환은 해당 org owner/admin 만 (RPC 또는 `with check`)
-  - [ ] `publish_job` RPC: 미인증 org 면 동시 open 공고 3개 제한, org 행 `for update` 잠금으로 동시 게시 경쟁 방지 → `ORG_POST_LIMIT`
-  - [ ] `organizations.name_normalized` + 인증된 org 와 같은 이름으로 생성·변경 차단 (트리거 또는 RPC)
-  - [ ] `verification_requests` 는 org 단위 그대로. `organizations.verification_status` 는 배지·게시 제한에만 사용
+  - [x] `org_members.status` 에 `requested` 추가 (invited | requested | active), `role_title`(직원 | 외부 매니저·에이전시), `description` 추가
+  - [x] `is_org_member(org_id)` 는 `status='active'` 일 때만 참. 게시·지원자 관리·채팅 권한은 이것 하나로 판단 (인증 여부 무관)
+  - [x] 연결 요청은 본인이 `requested` 로만 insert, `active` 전환은 해당 org owner/admin 만 (RPC 또는 `with check`)
+  - [x] `publish_job` RPC: 미인증 org 면 동시 open 공고 3개 제한, org 행 `for update` 잠금으로 동시 게시 경쟁 방지 → `ORG_POST_LIMIT`
+  - [x] `organizations.name_normalized` + 인증된 org 와 같은 이름으로 생성·변경 차단 (트리거 또는 RPC)
+  - [x] `verification_requests` 는 org 단위 그대로. `organizations.verification_status` 는 배지·게시 제한에만 사용
 - **결정 (2026-12-05)**: 소유자 없는 org 를 실제 브랜드가 넘겨받는 흐름은 MVP 이후. 지금은 아래만 대비
-  - [ ] `org_members` 에 owner 가 없는 org 허용, `organizations.created_by` 기록
-  - [ ] owner 가 없는 동안 만든 매니저가 org 편집 (RLS: `owner 없음 and created_by = auth.uid()`)
+  - [x] `org_members` 에 owner 가 없는 org 허용, `organizations.created_by` 기록
+  - [x] owner 가 없는 동안 만든 매니저가 org 편집 (RLS: `owner 없음 and created_by = auth.uid()`)
 
 ### 1-2. 채팅 원문을 별도 테이블로 분리 ⏸ 보류
 
@@ -54,10 +56,10 @@
 
 - **문제**: ARCHITECTURE 6장의 `applications` insert 정책은 크리에이터가 직접 insert 하는 것을 허용한다. 그러면 채팅방 없는 지원, 상태를 건너뛴 변경이 가능해진다.
 - **수정**
-  - [ ] `applications`, `conversations`, `conversation_participants`, `application_status_history`, `offers` 에는 **insert/update 정책을 두지 않는다**
-  - [ ] 쓰기는 `apply_to_job`, `change_application_status`, `withdraw_application`, `send_offer`, `respond_to_offer` RPC (security definer, 내부에서 `auth.uid()` 확인) 로만
-  - [ ] ARCHITECTURE 6장 권한표의 해당 칸을 "RPC 전용"으로 수정
-  - [ ] ADR 추가: "다중 테이블 쓰기는 RPC 전용"
+  - [x] `applications`, `conversations`, `conversation_participants`, `application_status_history`, `offers` 에는 **insert/update 정책을 두지 않는다**
+  - [x] 쓰기는 `apply_to_job`, `change_application_status`, `withdraw_application`, `send_offer`, `respond_to_offer` RPC (security definer, 내부에서 `auth.uid()` 확인) 로만
+  - [x] ARCHITECTURE 6장 권한표의 해당 칸을 "RPC 전용"으로 수정
+  - [x] ADR 추가: "다중 테이블 쓰기는 RPC 전용"
 
 ### 1-4. 샘플 영상 Storage 경로 수정 ⏸ 보류
 
@@ -71,46 +73,46 @@
 
 - **결정 (2026-12-05 캔버스와 맞춤)**: 한 계정 여러 역할·역할 전환은 **MVP 제외, 나중에 확장**. MVP 는 한 계정 한 역할이고 바꿀 수 없다. 다만 권한을 `account_type` 단일 컬럼으로 판단하면 나중에 넓히기 어려우므로 판단 방식만 지금 맞춰 둔다.
 - **수정**
-  - [ ] 권한은 **`creator_profiles` / `manager_profiles` / `org_members` 행이 있는지**로 판단
-  - [ ] `account_type` 은 "가입 시 고른 유형" 기록과 화면 분기 기본값으로만 사용
-  - [ ] 관리자는 `account_type` 대신 별도 `admins` 테이블 또는 JWT custom claim 검토
+  - [x] 권한은 **`creator_profiles` / `manager_profiles` / `org_members` 행이 있는지**로 판단
+  - [x] `account_type` 은 "가입 시 고른 유형" 기록과 화면 분기 기본값으로만 사용
+  - [x] 관리자는 `account_type` 대신 별도 `admins` 테이블 또는 JWT custom claim 검토
   - (나중에 확장) `addRole` Server Action, 상단 메뉴 역할 전환, 자기 org 공고 지원 차단
 
 ### 1-6. 통화가 섞인 정렬 · 필터 🟠
 
 - **문제**: 와이어프레임 08 목록에 `₩30,000` 과 `$35` 가 함께 있다. "단가 높은순" 정렬과 금액 범위 필터가 통화를 무시하게 된다.
 - **수정**
-  - [ ] `jobs.pay_usd_equiv`(정렬·필터용 환산값) 컬럼 추가, 게시·수정 시 고정 환율표로 계산
-  - [ ] 통화별 최소 단위 규칙 명시: USD·EUR = cent, KRW = 원 (소수 없음) → `shared/lib/money.ts`
+  - [x] `jobs.pay_usd_equiv`(정렬·필터용 환산값) 컬럼 추가, 게시·수정 시 고정 환율표로 계산
+  - [x] 통화별 최소 단위 규칙 명시: USD·EUR = cent, KRW = 원 (소수 없음) → `shared/lib/money.ts`
   - [x] 공고 목록은 **페이지 번호 방식**(1 2 3 다음)으로 확정 (2026-12-05, API 1-4). 정렬은 `(정렬키, id)` 로 고정해 페이지 사이 중복·누락 방지
 
 ### 1-7. 한국어 검색 방식 🟡
 
 - **문제**: Postgres 기본 tsvector 는 한국어 형태소 분석이 없어 "핏플랜을" 로 "핏플랜" 이 잡히지 않는다.
 - **수정**
-  - [ ] MVP 는 `pg_trgm` + `ILIKE` (제목·브랜드명 GIN trigram 인덱스)
-  - [ ] ARCHITECTURE 1장·SECURITY 6장의 `websearch_to_tsquery` 언급 수정
-  - [ ] 확장 포인트(11장): 검색량이 늘면 Meilisearch 등
+  - [x] MVP 는 `pg_trgm` + `ILIKE` (제목·브랜드명 GIN trigram 인덱스)
+  - [x] ARCHITECTURE 1장·SECURITY 6장의 `websearch_to_tsquery` 언급 수정
+  - [x] 확장 포인트(11장): 검색량이 늘면 Meilisearch 등
 
 ### 1-8. 누락 · 보완할 스키마 🟡
 
 API 8장 목록에 아래를 추가한다.
 
-- [ ] `manager_profiles` (profile_id, agency_name, manager_type, countries[], specialties[]) — API 에 `updateManagerProfile` 은 있는데 테이블이 없음
-- [ ] `organizations`: `cover_path`, `description`, `industry` (03 화면)
-- [ ] `applications.portfolio_item_ids uuid[]` → **연결 테이블 `application_portfolio_items`** 로 변경 (배열은 FK 가 안 걸려 포트폴리오 삭제 시 깨짐). 지원 시점 스냅샷이 필요하면 제목·썸네일도 복사
-- [ ] `offers`: `unique(job_id, creator_id)`, 제안 후 지원하면 **기존 채팅방 재사용** ("공고당 채팅방 1개")
-- [ ] `conversations`: `unique(job_id, creator_id)` 성격의 제약
-- [ ] `applications`: 부분 유니크 인덱스 `(job_id, creator_id) where status not in ('withdrawn','expired')`. 취소·만료는 재지원 가능, 불합격은 `apply_to_job` 에서 차단, 재지원 시 기존 채팅방 재사용 (2026-12-05 확정)
-- [ ] `jobs.usage_rights`: enum 4종(`organic | ads_30d | ads_90d | unlimited`) + 상세용 nullable jsonb
-- [ ] `profiles.status` (`active | suspended`) — SECURITY 7장에서 참조
-- [ ] 지원서 질문: `job_questions` · `application_answers` · `question_presets` (API 반영 완료). 캔버스 UGC 자동 질문도 여기로
-- [ ] `jobs.is_rolling` (상시모집, deadline null), 플랫폼 enum 5개 (`tiktok | instagram | youtube | facebook | naver_clip`)
-- [ ] `social_accounts.label`·`description`, `experiences` + `experience_social_accounts` (경험에 SNS 계정 연결)
-- [ ] 조회수 컬럼은 **두지 않는다** (2026-12-05, 조회수 전부 삭제)
-- [ ] `applications.status` 에 `expired` 추가 (상시모집 90일 무응답), `application_samples` (드라이브 링크 `url`, `delete_after`. 샘플 보관 규칙, API 5장), `push_subscriptions` (웹 푸시, NOTIFICATIONS 1-1장)
-- [ ] `verification_requests`: `approved_via` (admin | domain_auto), `post_reviewed_at` (도메인 자동 승인 사후 확인)
-- [ ] 피드백·후기 (2026-12-05): `reviews`, `application_notes`, `service_feedback`, `applications.completed_at`·`review_opens_at`·`rejection_reason_code`, `messages.kind` 에 `brand_feedback`, 버킷 `feedback-attachments` (ARCHITECTURE 5장, API 3-9장)
+- [x] `manager_profiles` (profile_id, agency_name, manager_type, countries[], specialties[]) — API 에 `updateManagerProfile` 은 있는데 테이블이 없음
+- [x] `organizations`: `cover_path`, `description`, `industry` (03 화면)
+- [x] `applications.portfolio_item_ids uuid[]` → **연결 테이블 `application_portfolio_items`** 로 변경 (배열은 FK 가 안 걸려 포트폴리오 삭제 시 깨짐). 지원 시점 스냅샷이 필요하면 제목·썸네일도 복사
+- [x] `offers`: `unique(job_id, creator_id)`, 제안 후 지원하면 **기존 채팅방 재사용** ("공고당 채팅방 1개")
+- [x] `conversations`: `unique(job_id, creator_id)` 성격의 제약
+- [x] `applications`: 부분 유니크 인덱스 `(job_id, creator_id) where status not in ('withdrawn','expired')`. 취소·만료는 재지원 가능, 불합격은 `apply_to_job` 에서 차단, 재지원 시 기존 채팅방 재사용 (2026-12-05 확정)
+- [x] `jobs.usage_rights`: enum 4종(`organic | ads_30d | ads_90d | unlimited`) + 상세용 nullable jsonb
+- [x] `profiles.status` (`active | suspended`) — SECURITY 7장에서 참조
+- [x] 지원서 질문: `job_questions` · `application_answers` · `question_presets` (API 반영 완료). 캔버스 UGC 자동 질문도 여기로
+- [x] `jobs.is_rolling` (상시모집, deadline null), 플랫폼 enum 5개 (`tiktok | instagram | youtube | facebook | naver_clip`)
+- [x] `social_accounts.label`·`description`, `experiences` + `experience_social_accounts` (경험에 SNS 계정 연결)
+- [x] 조회수 컬럼은 **두지 않는다** (2026-12-05, 조회수 전부 삭제)
+- [x] `applications.status` 에 `expired` 추가 (상시모집 90일 무응답), `application_samples` (드라이브 링크 `url`, `delete_after`. 샘플 보관 규칙, API 5장), `push_subscriptions` (웹 푸시, NOTIFICATIONS 1-1장)
+- [x] `verification_requests`: `approved_via` (admin | domain_auto), `post_reviewed_at` (도메인 자동 승인 사후 확인)
+- [x] 피드백·후기 (2026-12-05): `reviews`, `application_notes`, `service_feedback`, `applications.completed_at`·`review_opens_at`·`rejection_reason_code`, `messages.kind` 에 `brand_feedback`, 버킷 `feedback-attachments` (ARCHITECTURE 5장, API 3-9장)
 
 ### 1-9. 일반인 게시 확장 대비 ⏸ 보류
 
@@ -125,18 +127,21 @@ API 8장 목록에 아래를 추가한다.
 | 항목 | 현재 | 맞출 값 (추천) | 고칠 문서 |
 |---|---|---|---|
 | 비밀번호 최소 길이 | 스펙 8자 / API·SECURITY 10자 | **10자** (반영 완료 2026-12-05) | - |
-| 로그인 후 라우트 | ARCHITECTURE `/company/…`, `/creator/…` / API `/studio/…`, `/me/…` | **API 쪽** (`/me`, `/studio`) | ARCHITECTURE 4장, CONVENTIONS 5장 예시 |
+| 로그인 후 라우트 | ARCHITECTURE `/company/…`, `/creator/…` / API `/studio/…`, `/me/…` | **API 쪽** (`/me`, `/studio`) (반영 완료 2026-12-05) | - |
 | 가입 순서 | 와이어프레임 초안: 가입 화면에서 역할 선택 / ARCHITECTURE: `/onboarding` | **계정 만들기(이메일·카카오) → `/onboarding` 역할 선택 → 정보 입력(회사·매니저도) → 회사 인증 단계(건너뛰기 가능), 매니저는 인증 선택 안내** (2026-12-05 확정, 반영 완료) | - |
-| `offers` 범위 | ERD "나중" / API "MVP 포함" | **MVP 포함** | ARCHITECTURE 5장 |
-| `usage_rights` 타입 | ARCHITECTURE jsonb / API enum | enum + nullable jsonb (1-8) | 둘 다 |
-| `ActionResult.error` 타입 | CONVENTIONS `string` / API `ErrorCode` | **`ErrorCode`** | CONVENTIONS 6장 |
+| `offers` 범위 | ERD "나중" / API "MVP 포함" | **MVP 포함** (반영 완료 2026-12-05) | - |
+| `usage_rights` 타입 | ARCHITECTURE jsonb / API enum | enum + nullable jsonb (반영 완료 2026-12-05) | - |
+| `ActionResult.error` 타입 | CONVENTIONS `string` / API `ErrorCode` | **`ErrorCode`** (반영 완료 2026-12-05) | - |
 | 도메인 메일 인증 | ARCHITECTURE "자동 승인 가능" / 스펙 "수동" | **자동 승인 + 관리자 사후 확인** (2026-12-05 확정, 반영 완료) | - |
 | 샘플 영상 경로 | 세 문서가 다름 | MVP 는 드라이브 링크라 해당 없음 (1-4 보류) | - |
-| `face_visible` | ARCHITECTURE bool / API 3단계 | **3단계** (`yes | no | any`) | ARCHITECTURE 5장 |
+| `face_visible` | ARCHITECTURE bool / API 3단계 | **3단계** (`yes | no | any`) (반영 완료 2026-12-05) | - |
+| 인증 필요 범위 | API `🏢✅` 가 게시·지원자 관리에도 붙어 있음 / ADR-0009 는 인증 선택 | 인증은 크리에이터 찾기·프로필 전체·제안·프로필 채팅 요청에만 (반영 완료 2026-12-05) | - |
 
 ---
 
 ## 3. 와이어프레임 대비 API 누락
+
+API 에 모두 추가함 (2026-12-05).
 
 | 화면 | 필요한 것 | 추가할 API |
 |---|---|---|
@@ -153,7 +158,7 @@ API 8장 목록에 아래를 추가한다.
 직접 검증하지 못한 항목. 1단계 스캐폴딩 때 확인한다.
 
 - [ ] **Next.js 버전**: 16 부터 `middleware.ts` → `proxy.ts` 로 이름이 바뀐 것으로 알고 있음. 쓸 버전 문서로 확인 후 ARCHITECTURE·API 표기 수정
-- [ ] **Vercel Cron**: Hobby 플랜은 하루 1회 제한으로 알고 있음. 마감 판정을 크론에만 맡기지 않고, `apply_to_job` 과 목록 쿼리에서 항상 `deadline > now()` 확인
+- [x] **Vercel Cron**: Hobby 는 하루 1회로 알고 있어 예약 작업을 **Supabase pg_cron** 으로 옮김 (ADR-0014, API 4-1장). 마감 판정은 예약 작업에만 맡기지 않고 `apply_to_job` 과 목록 쿼리에서 항상 `deadline > now()` 확인
 - [x] **Vercel 요금제** (2026-12-05 공식 문서·약관 확인): Hobby 는 약관 4조 "personal or non-commercial use" 전용인데 "commercial" 의 정의는 약관·요금 문서에 없다. 블로그(roundfigure.tistory.com/177, 2026-11-15)에 따르면 Vercel 도움말 "Why has my account or deployment been paused?" 가 "any deployment used for financial gain" 으로 정의하고 예시로 결제 수령·광고 게재·유료 제작/호스팅·제휴 링크가 주목적인 사이트를 든다 (원문 미확인). 기준은 사업자 등록 여부가 아니라 사용 목적이다. **결정 (2026-12-05)**: 수익이 없는 동안은 공개 운영도 **Hobby** 로 하고, 아래 중 하나가 생기면 **Pro($20/월, 개발자 1명 기준, $20 사용 크레딧 포함)** 로 올린다. ① 구글 애드센스 등 광고를 붙일 때 ② 수수료·결제 등 수익이 생길 때 ③ 사용자가 늘어 Hobby 한도(월 CDN 요청 100만, 데이터 전송 100GB, 함수 호출 100만)의 70% 에 가까워질 때 (Hobby 는 한도를 넘으면 추가 구매 없이 사이트가 멈춤). 공개 출시 전에 Vercel 지원팀에 무료 중개 서비스의 Hobby 사용 가능 여부를 한 번 확인한다. 기본 봇 차단(Bot Protection·AI Bots 규칙, BotID Basic)은 모든 요금제 포함. 사용자 방화벽 규칙은 Hobby 3개 / Pro 40개, 정밀 탐지(BotID Deep Analysis)는 Pro 에서 1,000회당 $1. Pro 포함량: CDN 요청 1,000만/월, 데이터 전송 1TB/월
 - [ ] **Supabase Storage**: 서버가 경로를 정하는 업로드 토큰(`createSignedUploadUrl`) 사용 방법. TUS 이어올리기는 영상 직접 업로드를 다시 열 때 확인 (MVP 는 이미지·PDF 만)
 - [x] **Supabase 플랜** (2026-12-05 공식 문서 확인): Free 는 파일 1개 50MB 상한·저장 1GB·전송 5GB·1주 미사용 시 일시정지, Pro($25/월~)는 저장 100GB·전송 250GB·MAU 10만·일시정지 없음. **MVP 는 영상을 업로드받지 않아(ADR-0011) Free 로 시작 가능**(이미지·PDF 는 50MB·1GB 로 충분). 다만 Free 는 자동 백업이 없는 것으로 알고 있어(확인 필요) 실제 사용자 데이터가 쌓이면 Pro 로 올린다
@@ -171,17 +176,17 @@ ARCHITECTURE 13장의 순서(공고 → 지원 → 지원자 → 채팅 → 인�
 
 | 단계 | 화면 | 내용 | 완료 기준 |
 |---|---|---|---|
-| **0. 문서 정리** | - | 1~3장 반영, ADR 추가 (다중 테이블 쓰기 RPC 전용), 6장 결정. 회사 인증 선택화는 ADR-0009 로 반영 완료 | 문서끼리 충돌 없음 |
+| **0. 문서 정리** ✅ | - | 1~3장 반영, ADR-0013(다중 테이블 쓰기 RPC 전용)·ADR-0014(예약 작업 pg_cron) 추가, 6장 결정. 회사 인증 선택화는 ADR-0009 로 반영 (2026-12-05 완료) | 문서끼리 충돌 없음 |
 | **1. 기반** | - | Next.js 생성, TS strict, eslint boundaries, Prettier, Tailwind + shadcn, Pretendard 폰트, Supabase 로컬(CLI), Supabase 클라이언트 3종(서버 세션용 / 쿠키 안 읽는 공개용 / `server-only` admin), `ActionResult`·`ErrorCode`, 보안 헤더, CI (lint · typecheck · RLS 꺼진 테이블 검출) | 빈 앱이 CI 통과 |
 | **2. 스키마 · RLS** | - | MVP 전체 테이블 + RLS + RPC 마이그레이션, Storage 버킷·정책, `supabase gen types`, pgTAP 테스트, 시드(인증·미인증 브랜드, 매니저, 공고, 크리에이터) | "남의 샘플 영상 조회 → 0건", "미인증 브랜드 4번째 공고 open → 실패", "연결 요청 중(`requested`) 매니저가 그 브랜드로 공고 작성 → 실패", "크리에이터가 팀 내부 메모 조회 → 0건", "공개 전 상대 후기 조회 → 0건" 테스트 통과 |
 | **3. 가입 · 로그인** | 01, 01-1~3 | 이메일 가입·로그인, 카카오 OAuth + 콜백, 역할 저장, 이메일 인증 안내, `getViewer`, 보호 경로, 온보딩(역할 선택 → 정보 입력 → 회사 인증 단계 건너뛰기), 역할별 헤더, 우측 상단 프로필 메뉴 | 세 역할로 가입해 각자 첫 화면 진입 |
 | **4. 크리에이터 프로필 + 업로드** | 02 | 프로필 편집, SNS 계정 다중 등록, **업로드 파이프라인** (이미지·PDF용 `/api/uploads/sign`·`complete`, 매직바이트 검사, 저장소 코드는 `shared/api/storage` 한 곳에 S3 방식으로), 포트폴리오 **링크** 추가(SNS·드라이브, 플랫폼 플레이어 임베드, CSP `frame-src`), 공개 프로필(기본 정보만 ISR·색인, 검색 노출 끄기 설정, 전체는 본인·인증된 회사·관리자만, 열람 기록) | 포트폴리오 링크 추가 → 공개 프로필에서 재생, 다른 크리에이터 계정으로는 기본 정보만 보임 |
 | **5. 브랜드 · 공고** | 03, 04, 07, 09, 08 | org 생성·편집(같은 이름의 인증 org 차단), 매니저 프로필·대행 브랜드 등록, 연결 요청·수락, 앱 내 매니저 초대, 공고 임시저장·게시·수정·마감(미인증 동시 게시 제한, "미인증 브랜드" 표시·주의 안내), 공고 상세(ISR + `revalidateTag`, JSON-LD), 목록·필터·검색·정렬, 관심 공고 | 미인증 브랜드로 게시 → 목록에 "미인증 브랜드"로 노출, 수정하면 상세 즉시 갱신 |
 | **6. 지원** | 10, 12 | `apply_to_job` RPC (지원 + 샘플 + 채팅방·참여자·시스템 메시지 행 생성), 지원서 폼, 지원 취소, 내 지원 현황, 공고 상세의 "이미 지원함" | 지원 → 내 지원 현황에 표시 |
-| **7. 지원자 관리** | 13 | 보드·목록 보기, 필터, `change_application_status` RPC, 상태 이력, 지원서 상세 패널, 인앱 알림, 모집 인원 도달 시 마감 안내, 불합격 사유 선택, 팀 내부 메모, "협업 완료"·후기 쓰기(서로 모르게 작성 → 동시 공개, `/api/cron/reviews`), 브랜드 페이지·크리에이터 프로필의 후기 표시 | 상태 변경이 크리에이터 화면에 반영 |
+| **7. 지원자 관리** | 13 | 보드·목록 보기, 필터, `change_application_status` RPC, 상태 이력, 지원서 상세 패널, 인앱 알림, 모집 인원 도달 시 마감 안내, 불합격 사유 선택, 팀 내부 메모, "협업 완료"·후기 쓰기(서로 모르게 작성 → 동시 공개, pg_cron `process_reviews()`), 브랜드 페이지·크리에이터 프로필의 후기 표시 | 상태 변경이 크리에이터 화면에 반영 |
 | **8. 채팅 · 제안** | 11, 12, 13 | 대화 목록·방, Realtime 구독, `send_message` RPC (연락처 가림 없음), 미인증 브랜드 주의 안내 고정, 프로필 채팅 요청(수락·거절·14일 만료, 받은 요청 메일), 파일 첨부(이미지·PDF), **새 메시지 웹 푸시**(Service Worker, `push_subscriptions`, 첫 대화 때 권한 요청, **iPhone 홈 화면 추가 안내·추가 방법 시트**, 웹 앱 매니페스트), 읽음 처리, 차단·신고, 제안 보내기·수락·거절, 지원자에게 주는 "브랜드 의견" 카드, 모바일 목록 → 대화 2단계 | 지원자와 대화, 모바일에서 대화 상단 "공고 보기"로 이동 |
 | **9. 인증 배지 · 관리자 승인 · 의견함** | 05, 06, A7 | 도메인 메일 코드 인증 + 자동 승인, 사업자등록증·기타 증빙 업로드, 신청·재신청, 관리자 목록·상세·승인·반려·추가자료, "자동 승인 · 확인 필요" 탭과 배지 취소, 감사 로그, 관리자 MFA, **의견 보내기**(PC 오른쪽 아래 플로팅 버튼·모바일 프로필 메뉴·오류 화면, 스크린샷)와 관리자 A7 의견함·답변 | 신청 → 승인 → 배지 표시, 게시 제한 해제, "인증된 브랜드만" 필터에 노출, 의견 보내기 → 관리자 답변 → 사용자 알림 |
-| **10. 출시 준비** | - | 메일 알림(Resend), 초대 메일, 크론(마감·정리·샘플 삭제·상시모집 만료), 관리자 공고·회원·신고·숨김, 레이트리밋(공개 페이지 IP 제한 포함), Turnstile, 랜딩·sitemap(공고·브랜드만)·robots(AI·수집 크롤러 차단)·방화벽 봇 차단 (policy/crawling.md), 약관(크롤링 금지 조항 포함)·개인정보처리방침, Sentry | SECURITY 12장 체크리스트 전부 통과 |
+| **10. 출시 준비** | - | 메일 알림(Resend), 초대 메일, 예약 작업(pg_cron: 마감·만료·후기·샘플 링크 정리, Edge Function: 파일 정리. API 4-1장), 관리자 공고·회원·신고·숨김, 레이트리밋(공개 페이지 IP 제한 포함), Turnstile, 랜딩·sitemap(공고·브랜드만)·robots(AI·수집 크롤러 차단)·방화벽 봇 차단 (policy/crawling.md), 약관(크롤링 금지 조항 포함)·개인정보처리방침, Sentry | SECURITY 12장 체크리스트 전부 통과 |
 
 메모
 - 인증 배지(9)는 없어도 서비스가 돌아가므로 뒤로 뺐다. 처음엔 관리자 수동 승인과 도메인 메일 자동 승인을 함께 만든다. 미인증 공고 신고·숨김은 출시 전에 반드시 있어야 하므로 10단계에서 빠뜨리지 않는다.
