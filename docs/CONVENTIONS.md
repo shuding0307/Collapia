@@ -134,7 +134,7 @@ app → pages → widgets → features → entities → shared
 | 타입 / interface | PascalCase, `I` 접두사 X | `Job`, `ApplicationStatus` |
 | 상수 | UPPER_SNAKE_CASE | `MAX_SAMPLE_VIDEO_MB` |
 | enum 값 | 문자열 유니온 (TS `enum` 지양) | `type JobStatus = 'draft' \| 'open'` |
-| 라우트 (URL) | kebab-case, 복수형 | `/jobs/[id]`, `/company/jobs/[id]/applicants` |
+| 라우트 (URL) | kebab-case, 복수형 | `/jobs/[id]`, `/studio/jobs/[id]/applicants` |
 | DB 테이블 / 컬럼 | snake_case, 테이블 복수형 | `applications.creator_id` |
 | 환경변수 | UPPER_SNAKE, 클라이언트용만 `NEXT_PUBLIC_` | `SUPABASE_SERVICE_ROLE_KEY` |
 
@@ -144,9 +144,11 @@ DB snake_case ↔ 코드 camelCase 변환은 `entities/*/api` 에서 한 번만 
 
 ## 6. 데이터 · 에러 처리
 
-- Server Action 반환 형태 통일:
+- Server Action 반환 형태 통일 (에러 코드 목록은 [API 1-2장](./architecture/API.md)):
   ```ts
-  type ActionResult<T> = { ok: true; data: T } | { ok: false; error: string; fieldErrors?: Record<string, string> };
+  type ActionResult<T> =
+    | { ok: true; data: T }
+    | { ok: false; error: ErrorCode; message: string; fieldErrors?: Record<string, string> };
   ```
 - **Server Action 은 얇게**: 검증 → 로그인 확인 → `*.service.ts` 호출 → revalidate 만 한다. 비즈니스 로직은 `features/*/api/*.service.ts` / `entities/*/api/*.service.ts` 의 순수 함수에 두고, 이 함수는 `next/*` 를 import 하지 않는다 (나중에 REST API·모바일·별도 서버에서 재사용하기 위해).
 - Server Action 첫 줄에서 zod 검증 → 로그인/역할 확인 → DB 작업. 권한은 RLS 가 최종 책임이지만 UX 를 위해 1차 확인.

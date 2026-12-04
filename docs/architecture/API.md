@@ -16,7 +16,7 @@
 | **② 조회 쿼리 (Query)** | `src/entities/*/api/*.query.ts` | 서버 컴포넌트에서 Supabase 로 읽기 (RLS 적용) | `getJobById(id)` |
 | **③ Server Action (변경)** | `src/features/*/api/*.action.ts` | 폼 제출·버튼 클릭 등 모든 쓰기 | `applyToJob(input)` |
 | **④ DB 함수 (RPC)** | `supabase/migrations` 의 Postgres 함수 | 여러 테이블을 한 번에 바꾸거나 규칙을 DB 가 강제해야 할 때. Server Action 이 호출 | `rpc('change_application_status')` |
-| **⑤ Route Handler** | `app/api/**/route.ts` | 외부가 HTTP 로 불러야 하는 것만: OAuth 콜백, 웹훅, 크론, 파일 서명 | `POST /api/webhooks/...` |
+| **⑤ Route Handler** | `app/api/**/route.ts` | 외부가 HTTP 로 불러야 하는 것만: OAuth 콜백, 웹훅, 파일 서명 (예약 작업은 pg_cron, 4-1장) | `POST /api/webhooks/...` |
 | (+) **Realtime 채널** | 클라이언트 구독 | 채팅·알림 실시간 수신 | `conversation:{id}` |
 
 원칙
@@ -54,7 +54,8 @@ type ActionResult<T> =
 | `EMAIL_NOT_VERIFIED` | 이메일 인증 필요 | 403 |
 | `FORBIDDEN` | 권한 없음 (역할·소속 불일치) | 403 |
 | `ONBOARDING_REQUIRED` | 온보딩(역할·정보·동의) 미완료 | 403 |
-| `ORG_NOT_VERIFIED` | 미인증 브랜드라 게시·지원자 관리 불가 | 403 |
+| `ORG_NOT_VERIFIED` | 인증된 브랜드만 쓰는 기능 (크리에이터 찾기, 프로필 채팅 요청) | 403 |
+| `ORG_POST_LIMIT` | 미인증 브랜드의 동시 게시 한도(3개) 초과 | 409 |
 | `NOT_FOUND` | 없거나 볼 권한 없음 (존재 여부를 숨김) | 404 |
 | `CONFLICT` | 중복 (이미 지원함 등) | 409 |
 | `INVALID_TRANSITION` | 허용되지 않은 상태 변경 | 409 |
@@ -70,10 +71,10 @@ type ActionResult<T> =
 | 🌐 공개 | 로그인 없이 가능 |
 | 👤 로그인 | 로그인 + 이메일 인증 + 온보딩 완료 |
 | 🎨 크리에이터 | `creator_profiles` 가 있는 사용자 (MVP 는 한 계정 한 역할. 권한은 `account_type` 이 아니라 역할 행 존재로 판단해 나중에 복수 역할로 넓히기 쉽게) |
-| 🏢 브랜드 멤버 | 해당 org 의 owner/admin/manager (인증 전이면 초안만) |
-| 🏢✅ 인증 브랜드 멤버 | 위 + org 인증 완료 (매니저는 그 브랜드에 대한 인증) |
+| 🏢 브랜드 멤버 | 해당 org 의 `active` owner/admin/manager. 인증 여부와 상관없이 공고 게시·지원자 관리·채팅 가능 (ADR-0009, 미인증은 동시 게시 3개 제한) |
+| 🏢✅ 인증 브랜드 멤버 | 위 + org 인증 완료. 크리에이터 찾기, 크리에이터 프로필 전체 보기, 먼저 제안하기, 프로필 채팅 요청에만 필요 |
 | 👑 owner | 해당 org 의 owner/admin |
-| 🛡 관리자 | `account_type = admin` + MFA |
+| 🛡 관리자 | `admins` 테이블에 있는 계정 + MFA |
 
 ### 1-4. 목록 조회 공통
 
@@ -99,6 +100,7 @@ type ActionResult<T> =
 | `/` | 랜딩 | 🌐 | SSG | — |
 | `/signup` · `/login` | 01 가입·로그인 (이메일 또는 카카오만) | 🌐 | SSG | — |
 | `/onboarding` | 가입 후 역할 선택 → 정보 입력·동의 (2단계) | 로그인 + 온보딩 미완료 | SSR | `getViewer` |
+| `/verify-email` | 이메일 인증 안내 · 재발송 | 로그인 + 이메일 미인증 | SSR | — (`resendVerificationEmail`) |
 | `/jobs` | 08 공고 검색 (페이지 번호 1, 2, 3…) | 🌐 | 필터 없는 1페이지 ISR(60초) / 필터·2페이지 이후 SSR | `listJobs` |
 | `/jobs/[id]` | 09 공고 상세 | 🌐 (초안은 멤버만) | ISR + 태그 갱신 | `getJobById`, (클라) `getMyApplicationForJob` |
 | `/creators?page=2&…` | 크리에이터 찾기 (페이지 번호 1, 2, 3…) | 🏢✅ (인증 회사·매니저만) | SSR, `noindex` | `searchCreators` |
@@ -111,7 +113,7 @@ type ActionResult<T> =
 | `/me/verify` | 05 인증 신청 | 🏢 | SSR | `listMyVerificationRequests` |
 | `/studio/jobs` | 내/브랜드 공고 목록 | 🏢 | SSR | `listMyJobs` |
 | `/studio/jobs/new` · `/studio/jobs/[id]/edit` | 07 공고 등록·수정 | 🏢 | SSR | `listMyOrgsForPosting`, `getJobForEdit` |
-| `/studio/jobs/[id]/applicants` | 13 지원자 관리 | 🏢✅ | SSR | `listApplicants`, `getJobStats` |
+| `/studio/jobs/[id]/applicants` | 13 지원자 관리 | 🏢 | SSR | `listApplicants`, `getJobStats` |
 | `/studio/brands/[orgId]/settings` | 브랜드 정보·매니저 관리 | 👑 | SSR | `getOrganization`, `listOrgMembers` |
 | `/messages` · `/messages/[conversationId]` | 11 채팅 | 👤 (참여자) | SSR + Realtime | `listConversations`, `getConversation`, `listMessages` |
 | `/notifications` | 알림 | 👤 | SSR + Realtime | `listNotifications` |
@@ -119,6 +121,8 @@ type ActionResult<T> =
 | `/me/feedback` | 의견 보내기 · 내가 보낸 의견 | 👤 | SSR | `listMyServiceFeedback` |
 | `/admin` | A1 관리자 대시보드 | 🛡 | SSR | `adminGetDashboardSummary` |
 | `/admin/verifications` | 06 관리자 인증 승인 | 🛡 | SSR | `adminListVerifications`, `adminGetVerification` |
+| `/admin/jobs` | A3 공고 관리 | 🛡 | SSR | `adminListJobs` |
+| `/admin/users` | A4 회원 관리 | 🛡 | SSR | `adminListUsers`, `adminGetCreatorModeration` |
 | `/admin/stats` | A6 통계 | 🛡 | SSR (+ 기간 변경은 클라이언트) | `adminGetStats` |
 | `/admin/reports` | 신고 처리 | 🛡 | SSR | `adminListReports` |
 | `/admin/feedback` | A7 의견함 | 🛡 | SSR | `adminListServiceFeedback` |
@@ -140,6 +144,7 @@ type ActionResult<T> =
 | (나중) | `addRole` | 👤 | role + 역할별 최소 정보 | **MVP 제외, 나중에 확장** (2026-12-05 수현): 한 계정 여러 역할 + 상단 메뉴 역할 전환. 권한을 역할 행 존재로 판단해 두었으므로 이 액션과 화면만 추가하면 됨 |
 | (보류) | `signInWithGoogle` | 🌐 | — | 해외 사용자 늘면 추가 (2026-12-04 보류) |
 | ③ | `signOut` | 👤 | — | |
+| ③ | `resendVerificationEmail` | 로그인 + 이메일 미인증 | — | 가입 인증 메일 다시 보내기. 1분에 1번, 하루 5번 (메일 발송량 절약, ADR-0012) |
 | ③ | `requestPasswordReset` / `updatePassword` | 🌐 / 👤 | email / newPassword | 변경 시 다른 세션 로그아웃 |
 | ③ | `deleteAccount` | 👤 | confirmText | 탈퇴: 프로필·영상 삭제 예약 (SECURITY 8장) |
 | ③ | `enrollMfa` / `verifyMfa` | 👤 | factorId, code | 관리자·owner 필수 |
@@ -199,10 +204,10 @@ type ActionResult<T> =
 |---|---|---|---|---|
 | ② | `listJobs` | 🌐 | q, sort, jobType[], platforms[], faceRequirement, languages[], countries[], payType, payMin, payMax, currency, productShipping, noSampleRequired, verifiedOnly, rollingOnly?, page, pageSize | `status=open` 만. 카드에 지원자 수·D-day (상시모집은 "상시모집" 표시). 마감 임박순 정렬에서 상시모집은 맨 뒤 |
 | ② | `getJobById` | 🌐 | id | open 은 공개, draft/closed 는 멤버만. 캐시 태그 `job:{id}` |
-| ② | `listMyJobs` | 🏢 | status? | 내가 멤버인 모든 브랜드 공고 |
+| ② | `listMyJobs` | 🏢 | status? | 내가 멤버인 모든 브랜드 공고. 13 지원자 관리의 공고 선택 드롭다운에도 씀 |
 | ② | `listMyOrgsForPosting` | 🏢 | — | 공고 브랜드 선택 목록 (인증 여부 표시) |
 | ③ | `saveJobDraft` | 🏢 | jobId?, orgId, title, jobType(canvas_ugc\|single_ugc\|review_unboxing), headcount, payType(per_video\|fixed), payAmount(정수, 최소단위), currency, videosPerCreator, videoLengthSec(최대 길이, 1~90초 정수), isRolling(상시모집), deadline(isRolling=false 일 때 필수, 오늘 이후), faceRequirement(required\|not_allowed\|any), platforms[](tiktok\|instagram\|youtube\|facebook\|naver_clip), languages[], countries[], productShipping, sampleRequired, usageRights(organic\|ads_30d\|ads_90d\|unlimited), brief, referenceVideoUrls[], attachmentPaths[], questions[](아래 지원서 질문) | 인증 전에도 가능. 부분 저장 허용 |
-| ③ | `publishJob` | 🏢✅ | jobId | 전체 필드 검증 후 `open`. ④ `publish_job` |
+| ③ | `publishJob` | 🏢 | jobId | 전체 필드 검증 후 `open`. ④ `publish_job` |
 | ② | `listQuestionPresets` | 🏢 | jobType? | 질문 템플릿 목록 (예: canvas_ugc → "전용 계정 운영 가능?", "하루 업로드 가능 개수") |
 | ③ | `saveJobQuestions` | 🏢 | jobId, questions[]: { id?, kind, label, helpText?, options?[], required, knockout?, sortOrder } (최대 10개) | 공고 등록 화면의 "지원서 질문" 편집. 지원자가 1명이라도 생기면 기존 질문 수정·삭제 불가, 선택 질문 추가만 가능 |
 | ② | `getJobQuestionsForApplicant` | 👤 | jobId | 지원 화면용. **자동 불합격 조건(knockout)은 빼고** 질문만 반환 |
@@ -221,9 +226,11 @@ type ActionResult<T> =
 | ③ | `withdrawApplication` | 🎨 | applicationId | `withdrawn` (선정 전만) |
 | ② | `listMyApplications` | 🎨 | tab(all\|active\|selected\|closed) | 진행 바용 상태 포함 |
 | ② | `getMyApplicationForJob` | 🎨 | jobId | 공고 상세의 "이미 지원함" 표시 (클라이언트에서 호출) |
-| ② | `listApplicants` | 🏢✅ | jobId, view(board\|list), faceVisibility?, language?, hasSample?, meetsRequirements?, answerFilters?[] | 연락처 제외, 샘플은 드라이브 링크(이 공고 브랜드 멤버에게만 반환), 질문 답변과 조건 충족 여부 포함 |
-| ② | `getJobStats` | 🏢✅ | jobId | 선정 n / 모집 m, 상태별 수 |
-| ③ | `changeApplicationStatus` | 🏢✅ | applicationId, toStatus(reviewing\|selected\|rejected), rejectionReasonCode?(not_matching\|sample_mismatch\|headcount_filled\|chose_other\|other), rejectionReason?(≤300자) | ④ `change_application_status`. 시스템 메시지 + 알림. 선정 = 모집 인원이면 마감 안내. 불합격 사유는 선택 (policy/feedback-and-reviews) |
+| ② | `getMyApplication` | 🎨 (본인 지원만) | applicationId | 12 "내 지원서": 제출한 포트폴리오·샘플 링크·질문 답변, 상태 이력, 불합격 사유(있으면) |
+| ② | `getApplicationDetail` | 🏢 (그 공고 org 멤버) | applicationId | 13 지원서 상세 패널: 프로필(연락처 제외), 첨부 포트폴리오, 샘플 링크, 질문 답변과 조건 충족 여부, 상태 이력, 팀 메모 수. 열람 한도에 세지 않음 (지원자이므로) |
+| ② | `listApplicants` | 🏢 | jobId, view(board\|list), faceVisibility?, language?, hasSample?, meetsRequirements?, answerFilters?[] | 연락처 제외, 샘플은 드라이브 링크(이 공고 브랜드 멤버에게만 반환), 질문 답변과 조건 충족 여부 포함 |
+| ② | `getJobStats` | 🏢 | jobId | 선정 n / 모집 m, 상태별 수 |
+| ③ | `changeApplicationStatus` | 🏢 | applicationId, toStatus(reviewing\|selected\|rejected), rejectionReasonCode?(not_matching\|sample_mismatch\|headcount_filled\|chose_other\|other), rejectionReason?(≤300자) | ④ `change_application_status`. 시스템 메시지 + 알림. 선정 = 모집 인원이면 마감 안내. 불합격 사유는 선택 (policy/feedback-and-reviews) |
 | ③ | `sendOffer` | 🏢✅ | jobId, creatorId, message | 제안 + 채팅방 생성. 하루 30건 제한 |
 | ③ | `respondToOffer` | 🎨 | offerId, action(accept_and_apply\|decline) | 수락 시 지원서 작성 화면으로 → `applyToJob` 에 offerId 연결 |
 | ② | `listMyOffers` | 🎨 | — | "받은 제안" 탭 |
@@ -269,7 +276,7 @@ type ActionResult<T> =
 | ③ | `blockUser` / `unblockUser` | 👤 | profileId | |
 | ③ | `sendChatRequest` | 🏢✅ | creatorId, message(≤1000자), jobId? | **크리에이터 프로필 페이지에서만** "채팅 걸기" (목록 카드에는 버튼 없음). 크리에이터 수락 필요 (2026-12-05 확정). 대화방을 `pending` 으로 만들고 첫 메시지 1개만 전달. 같은 크리에이터에게 열린 요청이 있으면 `CONFLICT`. 브랜드당 하루 20건 |
 | ③ | `respondToChatRequest` | 🎨 | conversationId, accept | 수락 → `active`, 거절 → `declined` (회사에는 "응답하지 않았어요"처럼 부드럽게) |
-| ⑤ 크론 | 채팅 요청 만료 | | | **14일** 동안 응답 없으면 `expired` 로 닫힘 (`/api/cron/expire-chat-requests`, 매시간) |
+| 예약 작업 | 채팅 요청 만료 | | | **14일** 동안 응답 없으면 `expired` 로 닫힘 (pg_cron `expire_chat_requests()`, 매시간, 4-1장) |
 | 대화방 생성 | (직접 생성 API 없음) | | | `apply_to_job`, `sendOffer`, `sendChatRequest` 에서만 생성 |
 
 ### 3-8. 알림 · 신고
@@ -289,6 +296,8 @@ type ActionResult<T> =
 | ② | `adminListReports` | 🛡 | status | 신고된 메시지는 원문 열람 (감사 로그) |
 | ③ | `adminResolveReport` | 🛡 | reportId, action(dismiss\|warn\|suspend\|hide_job\|hide_review), note | |
 | ③ | `adminHideJob` | 🛡 | id, reason | |
+| ② | `adminListJobs` | 🛡 | status?, reported?(신고된 것만), q?, page | A3 공고 관리: 브랜드, 인증 여부, 게시일, 지원자 수, 신고 수 |
+| ② | `adminListUsers` | 🛡 | q?, accountType?, status?(active\|suspended), page | A4 회원 관리: 가입일, 역할, 경고 수, 신고 수. 연락처는 `adminRevealContact` 로만 |
 | ③ | `adminWarnUser` | 🛡 | profileId, reason, relatedReportId? | 경고 기록 + 사용자에게 알림. 경고 3회면 정지 검토 표시 |
 | ③ | `adminSuspendUser` / `adminUnsuspendUser` | 🛡 | profileId, reason, until?(기간 정지) | `profiles.status = suspended` → RLS 로 쓰기 차단, 공개 프로필·공고 숨김 |
 | ② | `adminGetCreatorModeration` | 🛡 | profileId | 프로필 화면 관리자 패널: 인증 상태, 신고 기록, 경고·정지 이력 |
@@ -304,16 +313,16 @@ type ActionResult<T> =
 | ② | `listMyServiceFeedback` | 👤 | — | "내가 보낸 의견": 상태, 답변 |
 | ② | `adminListServiceFeedback` | 🛡 | status(new\|reviewing\|planned\|done\|closed\|all), category?, page | A7 의견함 |
 | ③ | `adminUpdateServiceFeedback` | 🛡 | id, status, internalNote?, reply? | reply 가 있으면 `feedback.replied` 서비스 안 알림 |
-| ③ | `markCollaborationComplete` | 🏢✅ | applicationId | `selected` 지원만. `applications.completed_at` 기록 → 후기 쓰기 열림 (`review_opens_at = now()`) |
+| ③ | `markCollaborationComplete` | 🏢 | applicationId | `selected` 지원만. `applications.completed_at` 기록 → 후기 쓰기 열림 (`review_opens_at = now()`) |
 | ② | `listMyPendingReviews` | 👤 | — | 내가 쓸 수 있는 후기 (12·13 "후기 쓰기" 버튼용) |
 | ③ | `submitReview` | 👤 (그 협업의 크리에이터 또는 브랜드 멤버) | applicationId, rating(1~5), body(≤500자), paymentReceived?(received\|not_yet\|not_received, 크리에이터만) | ④ `submit_review`: 열린 기간 안에서만, 방향별 1개, 공개 전까지 덮어쓰기. 양쪽 다 쓰면 즉시 공개 |
 | ② | `listOrgReviews` | 🌐 | orgId, page | 브랜드 페이지용, 공개된 크리에이터→브랜드 후기. 평균 별점은 3개 이상일 때만 반환 |
 | ② | `listCreatorReviews` | 본인·🏢✅·🛡 | creatorId, page | 크리에이터 프로필용, 공개된 브랜드→크리에이터 후기. 열람 한도 대상 아님 (프로필 열람에 포함) |
 | ③ | `adminHideReview` | 🛡 | reviewId, reason | 숨김 + 평균에서 제외 + 감사 로그 |
-| ③ | `sendApplicationFeedback` | 🏢✅ | applicationId, body(≤1000자) | 지원 완료·검토 중일 때만. 그 공고 채팅방에 `kind = brand_feedback` 메시지로 넣음 (새 메시지 웹 푸시 규칙 그대로) |
+| ③ | `sendApplicationFeedback` | 🏢 | applicationId, body(≤1000자) | 지원 완료·검토 중일 때만. 그 공고 채팅방에 `kind = brand_feedback` 메시지로 넣음 (새 메시지 웹 푸시 규칙 그대로) |
 | ③ | `addApplicationNote` / `deleteApplicationNote` | 🏢 (그 org 멤버) | applicationId, body(≤1000자) / noteId(본인 것만) | 팀 내부 메모. 크리에이터에게 어떤 API 로도 반환하지 않음 |
 | ② | `listApplicationNotes` | 🏢 (그 org 멤버) | applicationId | 지원서 상세 패널 |
-| ⑤ 크론 | 후기 열기·공개 | | | 매일: 선정 후 30일 지난 협업의 후기 쓰기 열기(`review.requested`), 작성 기간(14일) 끝난 후기 공개(`review.published`) — `/api/cron/reviews` |
+| 예약 작업 | 후기 열기·공개 | | | 매일: 선정 후 30일 지난 협업의 후기 쓰기 열기(`review.requested`), 작성 기간(14일) 끝난 후기 공개(`review.published`) — pg_cron `process_reviews()`, 4-1장 |
 
 ---
 
@@ -324,16 +333,27 @@ type ActionResult<T> =
 | `GET /api/auth/callback` | 카카오 OAuth·이메일 인증 링크 콜백 → 세션 쿠키 설정 → 온보딩 미완료면 `/onboarding`, 아니면 `next` 로 이동 | `next` 는 내부 경로만 허용 |
 | `POST /api/uploads/sign` | 이미지·증빙·채팅 첨부 업로드용 서명 토큰 발급 (경로를 서버가 결정). MVP 는 영상 없음 | 로그인 + 레이트리밋 + 크기·MIME 사전검사 |
 | `POST /api/uploads/complete` | 업로드 완료 후 매직바이트 확인, 불일치 시 삭제 | 로그인, 본인 경로만 |
-| `POST /api/cron/close-expired-jobs` | 마감일 지난 공고 `closed` (Vercel Cron 매시간). 상시모집(`is_rolling`)은 대상 아님. 상시모집은 브랜드가 직접 마감하거나 선정 인원이 차면 마감 안내 | `CRON_SECRET` 헤더 |
-| `POST /api/cron/expire-chat-requests` | 14일 지난 채팅 요청 `expired` 처리 (매시간) | `CRON_SECRET` |
-| `POST /api/cron/reviews` | 후기 쓰기 열기(선정 후 30일)·작성 기간 끝난 후기 공개 (매일) | `CRON_SECRET` |
-| `POST /api/cron/cleanup` | 90일 지난 증빙·탈퇴 회원 파일 삭제, 샘플 영상 보관 규칙에 따른 삭제, 상시모집 90일 무응답 지원 `expired` 처리 (매일) | `CRON_SECRET` |
 | `GET·POST /api/notifications/unsubscribe?token=` | 메일의 원클릭 수신 거부 (`List-Unsubscribe-Post`). 서명된 토큰으로 사용자·항목 식별, 로그인 불필요 | 토큰 서명·만료 검증 |
-| `POST /api/cron/consent-reconfirm` | 광고 수신 동의 2년 경과자에게 재확인 메일 (매일) | `CRON_SECRET` |
 | `POST /api/webhooks/email` | 메일 반송·스팸신고 처리 (Resend 등) | 서명 검증 |
 | `POST /api/webhooks/db` | Supabase DB 웹훅 → 오프라인 사용자 메일 알림 | 공유 시크릿 |
 | `GET /sitemap.xml` · `/robots.txt` | `app/sitemap.ts`, `app/robots.ts` | 공개 |
 | (나중) `POST /api/webhooks/payments` | 에스크로·결제 | 서명 + 멱등키 |
+
+### 4-1. 예약 작업 (Supabase pg_cron, [ADR-0014](../adr/0014-scheduled-jobs-pg-cron.md))
+
+`/api/cron/*` 는 만들지 않는다. DB 만 바꾸는 작업은 pg_cron 이 SQL 함수를 직접 실행하고, 파일 삭제·메일이 필요한 작업은 pg_cron 이 Edge Function 을 부른다.
+
+| 작업 | 주기 | 실행 | 내용 |
+|---|---|---|---|
+| `close_expired_jobs()` | 매시간 | SQL | 마감일 지난 공고 `closed`. 상시모집(`is_rolling`)은 대상 아님 (브랜드가 직접 마감하거나 선정 인원이 차면 마감 안내). 지원·목록은 이와 별개로 항상 `deadline > now()` 확인 |
+| `expire_chat_requests()` | 매시간 | SQL | 14일 지난 채팅 요청 `expired`, 하루 남은 요청에 `chat_request.expiring` |
+| `expire_rolling_applications()` | 매일 | SQL | 상시모집 90일 무응답 지원 `expired` + 알림 |
+| `process_reviews()` | 매일 | SQL | 선정 후 30일 지난 협업의 후기 쓰기 열기(`review.requested`), 작성 기간(14일) 끝난 후기 공개(`review.published`) |
+| `purge_sample_links()` | 매일 | SQL | `application_samples.delete_after` 지난 링크 기록 삭제 + 크리에이터 알림 |
+| `cleanup-files` | 매일 | Edge Function | 90일 지난 증빙, 24시간 넘게 연결 안 된 업로드, 탈퇴 회원 파일 삭제 (Storage API 사용) |
+| `refresh_admin_daily_stats()` | 매시간 | SQL | 관리자 통계 뷰 갱신 |
+| 알림 outbox 재처리 · 매일 요약 메일 | 1분마다 · 매일 09:00 KST | Edge Function | [NOTIFICATIONS 3장](./NOTIFICATIONS.md) |
+| (광고 메일 시작 후) `consent-reconfirm` | 매일 | Edge Function | 광고 수신 동의 2년 경과자 재확인 메일 (MVP 는 광고 메일이 없어 해당 없음) |
 
 ---
 
@@ -351,7 +371,7 @@ MVP 는 영상을 업로드받지 않는다 (ADR-0011). 아래 흐름은 이미�
 6. 볼 때: 쿼리가 비공개 파일의 서명 URL(증빙 5분)을 만들어 반환
 ```
 
-업로드 후 일정 시간(24시간) 안에 어떤 레코드에도 연결되지 않은 파일은 cleanup 크론이 삭제한다.
+업로드 후 일정 시간(24시간) 안에 어떤 레코드에도 연결되지 않은 파일은 예약 작업 `cleanup-files` 가 삭제한다 (4-1장).
 
 공고 전용 샘플 보관 (2026-12-05 확정, 지원 단위). MVP 는 드라이브 링크라 **우리 쪽 링크 기록**을 지운다:
 - `rejected` · `withdrawn` · `expired` 확정 후 30일 뒤 삭제

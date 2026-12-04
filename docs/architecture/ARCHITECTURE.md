@@ -24,7 +24,7 @@ Supabase 자체가 **PostgreSQL** 위에 만들어진 서비스라서, Supabase�
 | 회사·크리에이터·공고·지원·채팅처럼 서로 얽힌 데이터 | 관계형 DB + 외래키가 정확히 이 용도 |
 | "이 영상은 그 브랜드만 볼 수 있음" 같은 권한 | **RLS(Row Level Security)** 로 DB 레벨에서 강제 |
 | 공고 필터(국가·언어·플랫폼·보수) | 인덱스 + enum + 배열 컬럼 |
-| 공고/크리에이터 검색 | Postgres 전문검색(tsvector) 으로 MVP 충분 |
+| 공고/크리에이터 검색 | `pg_trgm` + `ILIKE` 로 MVP 충분 (기본 전문검색 tsvector 는 한국어 형태소 분석이 없어 "핏플랜을"로 "핏플랜"을 못 찾음) |
 | 채팅 실시간 | Supabase Realtime (Postgres 변경 구독) |
 | 나중에 결제·정산 | 트랜잭션 보장(ACID) 이 돈 다루는 데 필수 |
 
@@ -53,7 +53,7 @@ MongoDB 같은 NoSQL 은 이 서비스의 관계형 구조·권한 모델과 안
 │  Postgres  : 모든 데이터 + RLS 권한            │
 │  Storage   : 이미지, 인증 증빙, 채팅 첨부 (영상 X) │
 │  Realtime  : 채팅 메시지, 알림                  │
-│  Edge Fn / pg_cron : 마감 처리, 알림 메일 (선택)│
+│  Edge Fn / pg_cron : 예약 작업 전부, 알림 메일   │
 └──────────────────────────────────────────────┘
                │
                ▼
@@ -109,22 +109,24 @@ Next.js 의 `app/`(라우팅) 과 FSD 의 `app`·`pages` 레이어 이름이 겹
 
 ```
 COLLAPIA/
-├─ app/                          # Next.js 라우팅 전용 (얇게)
+├─ app/                          # Next.js 라우팅 전용 (얇게). 주소 목록은 API 2장이 기준
 │  ├─ layout.tsx                 # src/app 의 Provider 연결
 │  ├─ (public)/
 │  │  ├─ page.tsx                #   → src/pages/landing
 │  │  ├─ jobs/page.tsx           #   → src/pages/job-list
 │  │  ├─ jobs/[id]/page.tsx      #   → src/pages/job-detail
-│  │  ├─ creators/page.tsx          # 크리에이터 찾기 (인증 회사·매니저만)
-│  │  └─ creators/[handle]/page.tsx
-│  ├─ (auth)/login · signup · onboarding
+│  │  ├─ creators/page.tsx       # 크리에이터 찾기 (인증 회사·매니저만)
+│  │  ├─ creators/[handle]/page.tsx
+│  │  ├─ brands/[slug]/page.tsx
+│  │  └─ managers/[id]/page.tsx
+│  ├─ (auth)/login · signup · onboarding · verify-email
 │  ├─ (app)/                     # 로그인 필요 (middleware 보호)
-│  │  ├─ creator/profile/edit · creator/applications
-│  │  ├─ company/jobs/new · jobs/[id]/edit · jobs/[id]/applicants · verify · team
+│  │  ├─ me/profile · me/applications · me/saved · me/verify · me/feedback · me/settings/notifications
+│  │  ├─ studio/jobs · studio/jobs/new · studio/jobs/[id]/edit · studio/jobs/[id]/applicants · studio/brands/[orgId]/settings
 │  │  ├─ messages · messages/[conversationId]
 │  │  └─ notifications
-│  ├─ admin/
-│  ├─ api/webhooks/              # 나중: 결제, 이메일
+│  ├─ admin/                     # verifications · jobs · users · reports · feedback · stats
+│  ├─ api/                       # auth/callback · uploads/* · webhooks/* (예약 작업은 pg_cron, ADR-0014)
 │  ├─ sitemap.ts · robots.ts     # SEO
 ├─ pages/README.md               # 빈 폴더 (Next 가 src/pages 를 Pages Router 로 오인하지 않게)
 ├─ src/
@@ -133,10 +135,10 @@ COLLAPIA/
 │  ├─ widgets/
 │  ├─ features/
 │  ├─ entities/
-│  └─ shared/     (ui/, api/supabase/, lib/, config/, types/)
-├─ middleware.ts                 # 세션 갱신 + 보호 경로
+│  └─ shared/     (ui/, api/supabase/, api/storage/, lib/, config/, types/)
+├─ middleware.ts                 # 세션 갱신 + 보호 경로 (Next 16 이상이면 proxy.ts, dev-plan 4장)
 ├─ supabase/migrations/ · seed.sql
-└─ docs/ (architecture/, adr/, CONVENTIONS.md)
+└─ docs/ (spec/, policy/, architecture/, adr/, CONVENTIONS.md, DESIGN.md)
 ```
 
 ### 슬라이스 내부 (segment)
@@ -184,30 +186,44 @@ SEO 와 첫 로딩 속도를 위해 **"공개 화면은 HTML 을 미리 만들�
 ## 5. 데이터 모델 (ERD)
 
 ```
-auth.users 1─1 profiles ─┬─ 1─1 creator_profiles ─ 1─N portfolio_items
-                         │
-                         └─ N─M organizations (via org_members: role=owner|admin|manager)
-                                  │
+auth.users 1─1 profiles ─┬─ 0..1 creator_profiles ─┬─ 1─N portfolio_items
+                         │                          ├─ 1─N social_accounts
+                         │                          └─ 1─N creator_experiences  (N─M social_accounts via experience_social_accounts)
+                         ├─ 0..1 manager_profiles
+                         └─ N─M organizations (via org_members: role=owner|admin|manager, status=invited|requested|active)
                                   ├─ 1─N verification_requests
-                                  └─ 1─N jobs ─ 1─N applications ─ 1─N application_samples
-                                                        │
-                                                        └─ status_history
+                                  └─ 1─N jobs ─┬─ 1─N job_questions
+                                               ├─ 1─N offers
+                                               └─ 1─N applications ─┬─ 1─N application_samples
+                                                                     ├─ N─M portfolio_items (application_portfolio_items)
+                                                                     ├─ 1─N application_answers
+                                                                     ├─ 1─N application_notes
+                                                                     ├─ 0..2 reviews (방향별 1개)
+                                                                     └─ 1─N application_status_history
 
-conversations ─ N─M profiles (via conversation_participants)
-conversations 1─N messages
-(나중) offers · contracts · payments · deliverables · reports
-(MVP, 2026-12-05) reviews · service_feedback · application_notes
+conversations ─ N─M profiles (via conversation_participants), conversations 1─N messages
+사용자별: notifications · push_subscriptions · saved_jobs · blocks · service_feedback
+운영: reports · audit_logs · admins · currency_rates
+(나중) contracts · payments · deliverables
 ```
+
+- 권한은 `account_type` 이 아니라 **역할 행이 있는지**로 판단한다: 크리에이터 = `creator_profiles` 행, 매니저 = `manager_profiles` 행, 브랜드 멤버 = `org_members(status='active')` 행, 관리자 = `admins` 행 (dev-plan 1-5). `account_type` 은 가입 때 고른 유형 기록과 화면 분기 기본값으로만 쓴다.
+- 금액은 **통화별 최소 단위 정수**로 저장한다: USD·EUR 는 cent, KRW 는 원 (소수 없음). 변환은 `shared/lib/money.ts` 한 곳에서.
 
 ### 주요 테이블
 
 공통 enum `platform` = `tiktok | instagram | youtube | facebook | naver_clip` (화면 표기: TikTok, Instagram Reels, YouTube Shorts, Facebook Reels, 네이버 클립). 공고 플랫폼, 크리에이터 플랫폼·SNS 계정, 포트폴리오 링크, 검색 필터가 모두 이 하나를 쓴다. 플랫폼 추가는 enum 값 + 링크 허용 도메인만 늘리면 된다.
 
 **profiles** — 모든 사용자 공통
-`id (=auth.users.id)`, `account_type` enum(creator | company | manager | admin), `display_name`, `avatar_path`, `country`, `languages text[]`, `created_at`
+`id (=auth.users.id)`, `account_type` enum(creator | company | manager, 가입 유형 기록용), `display_name`, `avatar_path`, `country`, `languages text[]`, `status` (active | suspended), `onboarded_at`, `created_at`
+
+**admins** — 관리자 (운영자 계정 몇 개). `profile_id`, `created_at`. `is_admin()` 은 이 테이블을 본다 (`account_type='admin'` 은 쓰지 않음)
 
 **creator_profiles**
-`profile_id`, `handle` (unique), `bio`, `platforms platform[]`, `niches text[]`, `face_visible bool`, `rate_min`, `currency`, `is_public bool`
+`profile_id`, `handle` (unique), `headline`, `bio`, `platforms platform[]`, `categories text[]`, `face_visibility` enum(yes | no | any), `rate_amount` (최소 단위 정수), `currency` (USD | KRW | EUR), `is_public bool` (크리에이터 찾기 노출), `search_indexable bool` (검색엔진 노출, 기본 true, ADR-0010)
+
+**manager_profiles**
+`profile_id`, `agency_name`, `manager_type` (individual | agency), `countries text[]`, `specialties text[]`
 
 **portfolio_items**
 `id`, `creator_id`, `kind` (upload | link, **MVP 는 link 만**, ADR-0011), `video_path` (upload 일 때, 나중), `external_url` (link 일 때, 허용 도메인만: SNS + `drive.google.com`), `thumbnail_path`, `title`, `platform` (SNS 일 때, 드라이브면 null), `duration_sec`, `visibility` (public | private), `sort_order`
@@ -222,21 +238,26 @@ conversations 1─N messages
 `experience_id`, `social_account_id`, primary key(둘 다). 같은 크리에이터의 경험·계정끼리만 연결 (트리거 검사)
 
 **organizations** — 회사/브랜드
-`id`, `name`, `website`, `logo_path`, `country`, `verification_status` enum(unverified | pending | verified | rejected), `verified_at`
+`id`, `slug` (unique), `name`, `name_normalized` (공백·대소문자 정리, 인증된 org 와 같은 값이면 생성·변경 차단), `website`, `logo_path`, `cover_path`, `description`, `industry`, `country`, `verification_status` enum(unverified | pending | verified | rejected), `verified_at`, `created_by` (owner 가 없을 때 편집 권한, 브랜드 넘겨받기는 MVP 이후)
 
 **org_members** — 회사 ↔ 사람 (매니저/대행사 포함)
-`org_id`, `profile_id`, `role` enum(owner | admin | manager), `invited_by`, `status` (invited | active)
+`org_id`, `profile_id`, `role` enum(owner | admin | manager), `role_title` (employee | external_manager), `description` (업무 설명), `invited_by`, `status` (invited | requested | active)
+→ 권한은 `status='active'` 일 때만. 연결 요청은 본인이 `requested` 로만 만들고, `active` 전환은 그 org 의 owner/admin 만 (`accept_member` RPC). owner 가 없는 org 도 허용.
 → "Brand · 담당 매니저 X" 표시는 `jobs.posted_by` + 이 테이블로 만든다. 한 매니저가 여러 브랜드에 소속 가능.
+
+**org_invites** — 이메일 초대. `id`, `org_id`, `email`, `profile_id` (가입자면), `invited_by`, `status` (pending | accepted | declined | expired), `expires_at`
 
 **verification_requests**
 `id`, `org_id`, `method` enum(domain_email | business_registration | brand_invite | other_proof), `evidence_path`, `email_domain`, `status` (pending | approved | rejected), `approved_via` (admin | domain_auto), `post_reviewed_at` (자동 승인 사후 확인 시각), `reviewed_by`, `review_note`
 
 **jobs** — 공고
-`id`, `org_id`, `posted_by`, `title`, `brief`, `status` enum(draft | open | closed | filled),
-`headcount`, `pay_type` (per_video | fixed), `pay_amount`, `currency`,
-`face_required bool`, `languages text[]`, `countries text[]`, `platforms platform[]`,
-`video_length_sec`, `video_count`, `is_rolling bool` (상시모집), `deadline` (상시모집이면 null, check: `is_rolling or deadline is not null`), `product_shipping bool`,
-`usage_rights` (기간·채널·광고사용 여부 jsonb), `sample_required bool`, `published_at`
+`id`, `org_id`, `posted_by`, `title`, `job_type` (canvas_ugc | single_ugc | review_unboxing), `brief`, `template_steps jsonb`, `reference_video_urls text[]`, `attachment_paths text[]`, `status` enum(draft | open | closed | filled),
+`headcount`, `pay_type` (per_video | fixed), `pay_amount` (최소 단위 정수), `currency`, `pay_usd_equiv` (정렬·금액 필터용 USD cent 환산값, 게시·수정 때 `currency_rates` 로 계산),
+`face_requirement` enum(required | not_allowed | any), `languages text[]`, `countries text[]`, `platforms platform[]`,
+`video_length_sec` (최대 길이 1~90), `video_count`, `is_rolling bool` (상시모집), `deadline` (상시모집이면 null, check: `is_rolling or deadline is not null`), `product_shipping bool`,
+`usage_rights` enum(organic | ads_30d | ads_90d | unlimited) + `usage_rights_detail jsonb` (nullable), `sample_required bool`, `auto_reject_on_knockout bool`, `published_at`
+→ 검색: 제목·브랜드명에 `pg_trgm` GIN 인덱스 + `ILIKE` (한국어 형태소 분석이 없어 tsvector 대신, dev-plan 1-7)
+→ 게시(`open`)는 `publish_job` RPC 로만. 미인증 org 는 동시 open 3개 제한, org 행 `for update` 잠금으로 동시 게시 경쟁 방지 (`ORG_POST_LIMIT`)
 
 **job_questions** — 공고별 지원서 질문 (회사가 직접 작성, LinkedIn Easy Apply 방식)
 `id`, `job_id`, `sort_order`, `kind` (yes_no | single_choice | multi_choice | number | short_text | long_text | url), `label`, `help_text`, `options jsonb`, `required bool`, `knockout jsonb` (자동 불합격 조건, 브랜드 멤버만 조회), `preset_key`
@@ -247,8 +268,15 @@ conversations 1─N messages
 
 **question_presets** — 질문 템플릿 (예: 캔버스 UGC "전용 계정 운영 가능?", "하루 업로드 가능 개수")
 
+**offers** — 회사가 공고로 먼저 보내는 제안 (MVP 포함)
+`id`, `job_id`, `creator_id`, `sent_by`, `message`, `status` (pending | accepted | declined | expired), `conversation_id`, `created_at`, unique(`job_id`, `creator_id`)
+→ 제안을 보내면 채팅방이 생기고, 크리에이터가 수락해 지원하면 그 채팅방을 그대로 쓴다 ("공고당 채팅방 1개")
+
 **applications** — 지원
-`id`, `job_id`, `creator_id`, `cover_note`, `status` enum(applied | reviewing | selected | rejected | withdrawn | expired), `meets_requirements bool` (질문 조건 충족 여부), `created_at`, 부분 유니크 인덱스 `(job_id, creator_id) where status not in ('withdrawn','expired')` (취소·만료 후 재지원 허용, 불합격 후 재지원 차단은 `apply_to_job` 에서 확인)
+`id`, `job_id`, `creator_id`, `offer_id` (제안으로 시작했으면), `cover_note`, `status` enum(applied | reviewing | selected | rejected | withdrawn | expired), `meets_requirements bool` (질문 조건 충족 여부), `created_at`, 부분 유니크 인덱스 `(job_id, creator_id) where status not in ('withdrawn','expired')` (취소·만료 후 재지원 허용, 불합격 후 재지원 차단은 `apply_to_job` 에서 확인)
+
+**application_portfolio_items** — 지원서에 첨부한 포트폴리오 (최대 3개)
+`application_id`, `portfolio_item_id` (on delete set null), `title_snapshot`, `url_snapshot`, `sort_order` — 크리에이터가 나중에 포트폴리오를 지워도 지원서는 깨지지 않게 지원 시점 값을 복사
 
 **application_samples** — 공고 전용 샘플 (MVP 는 구글 드라이브 링크, ADR-0011)
 `id`, `application_id`, `url` (`https://drive.google.com/` 만), `delete_after` (보관 규칙, API 5장). 나중에 직접 업로드를 열면 `video_path`, `duration_sec` 추가
@@ -260,11 +288,20 @@ conversations 1─N messages
 - **reviews**: `id`, `application_id`, `direction` (creator_to_brand | brand_to_creator), `reviewer_id`, `rating` (1~5), `body` (≤500자), `payment_received` (received | not_yet | not_received, creator_to_brand 만, 비공개), `status` (submitted | published | hidden), `submitted_at`, `published_at`, unique(`application_id`, `direction`)
 - **application_notes**: `id`, `application_id`, `author_id`, `body` (≤1000자), `created_at` — 팀 내부 메모
 - **service_feedback**: `id`, `user_id`, `category` (bug | inconvenience | suggestion | other), `body`, `page_url`, `user_agent`, `screenshot_paths[]`, `status` (new | reviewing | planned | done | closed), `internal_note`, `reply`, `replied_at`, `created_at`
-- `messages.kind` 에 `brand_feedback` (지원자에게 주는 브랜드 의견 카드) 추가
+- `messages.kind` 의 `brand_feedback` 은 지원자에게 주는 브랜드 의견 카드 (아래 messages)
 
 **conversations / conversation_participants / messages**
-`conversations`: `id`, `job_id` (null 가능: 프로필에서 건 채팅), `application_id` (null 가능), `origin` (application | offer | direct_request), `status` (pending | active | declined | expired | closed), `requested_by`, `expires_at` (pending 일 때 14일 뒤), `created_by`
-`messages`: `id`, `conversation_id`, `sender_id`, `body`, `attachments`, `created_at`, `read_at`
+`conversations`: `id`, `job_id` (null 가능: 프로필에서 건 채팅), `application_id` (null 가능), `org_id`, `creator_id`, `origin` (application | offer | direct_request), `status` (pending | active | declined | expired | closed), `requested_by`, `expires_at` (pending 일 때 14일 뒤), `created_by`, 부분 유니크 인덱스 `(job_id, creator_id) where job_id is not null` (공고당 채팅방 1개)
+`messages`: `id`, `conversation_id`, `sender_id`, `kind` (user | system | brand_feedback), `body`, `attachments`, `created_at`, `read_at`
+`conversation_participants`: `conversation_id`, `profile_id`, `last_read_at`
+
+**그 밖의 테이블**
+- **saved_jobs**: `creator_id`, `job_id`, `created_at` — 관심 공고
+- **blocks**: `blocker_id`, `blocked_id`, `created_at` — 차단하면 새 대화·메시지 불가
+- **reports**: `id`, `reporter_id`, `target_type` (user | job | message | organization | review), `target_id`, `reason`, `detail`, `status`, `resolved_by`, `resolution`, `created_at`
+- **audit_logs**: `actor_id`, `action`, `target_type`, `target_id`, `ip`, `created_at` — 관리자 행동·인증 승인·상태 변경·권한 변경·탈퇴 (1년 보관)
+- **currency_rates**: `currency`, `usd_per_unit`, `updated_at` — `pay_usd_equiv` 계산용 고정 환율 (관리자가 갱신)
+- **push_subscriptions**: [NOTIFICATIONS.md](./NOTIFICATIONS.md) 4장
 
 **notifications** 외 알림·동의 테이블 (`notification_outbox`, `notification_deliveries`, `notification_preferences`, `consent_records`, `legal_documents`) → [NOTIFICATIONS.md](./NOTIFICATIONS.md) 4장
 
@@ -272,32 +309,45 @@ conversations 1─N messages
 
 ## 6. 권한 (RLS) 정책
 
-공통 헬퍼 함수 (SQL, `security definer`):
-- `is_org_member(org_id)` — 현재 사용자가 그 회사의 owner/admin/manager 인지
-- `is_org_verified(org_id)`
+공통 헬퍼 함수 (SQL, `security definer`, `set search_path = ''`):
+- `is_org_member(org_id)` — 현재 사용자가 그 회사의 `status='active'` 멤버(owner/admin/manager)인지. 게시·지원자 관리·채팅 권한은 이것 하나로 판단 (인증 여부 무관, ADR-0009)
+- `is_org_admin(org_id)` — `active` owner/admin 이거나, owner 가 없는 org 의 `created_by` 인지
+- `is_verified_brand_member()` — 인증된 org 의 `active` 멤버인지 (크리에이터 찾기·프로필 전체 열람)
+- `is_creator()` — `creator_profiles` 행이 있는지
 - `is_conversation_participant(conv_id)`
-- `is_admin()`
+- `is_admin()` — `admins` 행이 있는지 (+ 관리자 화면은 MFA `aal2`)
+
+**여러 테이블에 걸친 쓰기는 RPC 로만** ([ADR-0013](../adr/0013-multi-table-writes-via-rpc.md)). 아래 표에서 "RPC 전용"인 테이블에는 insert/update 정책을 두지 않는다.
 
 | 테이블 | 읽기 | 쓰기 |
 |---|---|---|
-| profiles | 누구나 기본 정보 | 본인만 |
-| creator_profiles / portfolio_items | `is_public` / `visibility=public` 이면 누구나, 아니면 본인 | 본인만 |
-| creator_experiences / social_accounts / experience_social_accounts | 크리에이터 프로필을 볼 수 있는 사람 | 본인만 |
+| profiles | 누구나 기본 정보 | 본인만 (`account_type`·`status` 는 컬럼 권한으로 막음) |
+| admins | 관리자 | service role 만 |
+| creator_profiles / portfolio_items | `is_public` / `visibility=public` 이면 누구나 기본 정보, 전체는 본인·인증된 회사·관리자 (policy/crawling) | 본인만 |
+| manager_profiles | 누구나 | 본인만 |
+| creator_experiences / social_accounts / experience_social_accounts | 크리에이터 프로필 전체를 볼 수 있는 사람 | 본인만 |
 | profile_contacts | 아무도 직접 조회 불가 (`reveal_contact()` 관리자 함수로만, 열람 기록 남김) | 본인 |
 | contact_reveal_logs · user_warnings | 관리자 | 시스템 함수만 |
 | admin_daily_stats | 관리자 | pg_cron |
 | 크리에이터 찾기 (`search_creators` 함수) | `is_verified_brand_member()` 인 사람만 실행 | — |
-| organizations | 누구나 (이름·로고·인증 배지) | 해당 org owner/admin |
+| organizations | 누구나 (이름·로고·인증 배지) | `is_org_admin(org_id)`. `verification_status` 는 관리자 함수로만 |
+| org_members | 같은 org 멤버, 본인 행 | 본인이 `requested` 로만 insert / `active` 전환은 `accept_member` RPC (owner·admin) / 탈퇴는 본인 |
+| org_invites | 그 org owner·admin, 초대받은 본인 | owner·admin |
 | verification_requests | 해당 org 멤버, 관리자 | 생성: org 멤버 / 승인: 관리자만 (service role) |
-| jobs | `status='open'` 이면 누구나, draft 는 org 멤버만 | org 멤버. **`open` 으로 바꾸기는 `is_org_verified` 일 때만** (미인증은 초안만) |
-| applications | 지원한 크리에이터 본인 + 해당 공고 org 멤버 | 생성: 크리에이터 본인(공고 open일 때) / 상태 변경: org 멤버 / 철회: 본인 |
-| application_samples | 지원자 본인 + 해당 공고 org 멤버 **만** (링크 자체를 남에게 보여주지 않음) | 지원자 본인 |
+| jobs | `status='open'` 이면 누구나, draft·closed 는 org 멤버 | org 멤버가 초안 작성·수정. **`open` 전환은 `publish_job` RPC 로만** (미인증 org 동시 3개 제한) |
 | job_questions | 공고를 볼 수 있는 사람 (단 `knockout` 컬럼은 org 멤버만, 크리에이터용은 knockout 뺀 뷰 사용) | org 멤버, 지원자가 생기면 기존 질문 수정·삭제 불가 |
-| application_answers | 지원자 본인 + 해당 공고 org 멤버 | 지원 시 `apply_to_job` 함수로만 (수정 불가) |
-| conversations / messages | 참여자만 | 참여자만, 대화 생성은 서버(Server Action)에서 조건 확인 후 |
-| notifications | 본인 | 시스템(트리거/서버) |
-| reviews | `published` 만: creator_to_brand 는 누구나, brand_to_creator 는 크리에이터 본인·인증된 회사·매니저·관리자. `payment_received` 컬럼은 관리자만 (뷰로 분리). 공개 전에는 작성자 본인만 | `submit_review` RPC 로만 (기간·방향·1개 확인) / 숨김: 관리자 |
+| offers | 받은 크리에이터, 보낸 org 멤버 | **RPC 전용** (`send_offer`, `respond_to_offer`) |
+| applications | 지원한 크리에이터 본인 + 해당 공고 org 멤버 | **RPC 전용** (`apply_to_job`, `withdraw_application`, `change_application_status`) |
+| application_samples · application_answers · application_portfolio_items | 지원자 본인 + 해당 공고 org 멤버 **만** (샘플 링크를 남에게 보여주지 않음) | **RPC 전용** (`apply_to_job`, 수정 불가) |
+| application_status_history | 지원자 본인 + 해당 공고 org 멤버 | **RPC 전용** (상태 변경 함수가 기록) |
 | application_notes | 그 공고 org 의 `active` 멤버**만** (크리에이터 절대 불가) | 그 org 멤버, 삭제는 작성자만 |
+| conversations / conversation_participants / messages | 참여자만 | **RPC 전용** (`apply_to_job`, `send_offer`, `send_chat_request`, `send_message`). 차단된 상대면 거절 |
+| saved_jobs · blocks · push_subscriptions | 본인 | 본인 |
+| reports | 관리자 | 생성: 로그인 사용자 (하루 10건) |
+| audit_logs | 관리자 | 시스템 함수만 |
+| currency_rates | 누구나 | 관리자 |
+| notifications | 본인 | 시스템(트리거/서버) |
+| reviews | `published` 만: creator_to_brand 는 누구나, brand_to_creator 는 크리에이터 본인·인증된 회사·매니저·관리자. `payment_received` 컬럼은 관리자만 (뷰로 분리). 공개 전에는 작성자 본인만 | **RPC 전용** (`submit_review`, 기간·방향·1개 확인) / 숨김: 관리자 |
 | service_feedback | 작성자 본인(답변 포함, `internal_note` 제외), 관리자 | 생성: 로그인 사용자 / 상태·답변: 관리자 |
 
 상태 변경 규칙(applied→reviewing→selected/rejected, 최종 후보 단계 없음)은 DB 함수 `change_application_status` 에서 허용된 전이만 통과시킨다.
@@ -359,7 +409,7 @@ conversations 1─N messages
   - 회사 → organizations 생성 + 본인을 owner 로 org_members 등록
   - 매니저/대행사 → 기존 브랜드 초대 수락·연결 요청 또는 브랜드를 대신 등록 (인증은 선택, ADR-0009)
 - 역할 체크는 두 겹: 화면/Server Action 에서 1차 (UX), RLS 에서 최종.
-- 관리자 = `account_type='admin'` (운영자 계정 몇 개만).
+- 관리자 = `admins` 테이블에 있는 계정 (운영자 계정 몇 개만). `account_type` 으로 판단하지 않는다.
 
 ---
 
@@ -399,7 +449,7 @@ MVP 부터 도메인 이메일은 **자동 승인 + 관리자 사후 확인** (2
 | 리뷰·평판 | **MVP 에 포함** (2026-12-05): 선정 협업 양방향 후기, 동시 공개 | 후기 답글, 항목별 평가, 평판 점수 |
 | 수익 모델 (영상당 $20, 크리에이터 12 / 플랫폼 8) | 통화·금액 컬럼 | `platform_fee` 계산을 payments 에 기록 |
 | 다국어 | 텍스트 하드코딩 피하기 | next-intl |
-| 검색 고도화 | Postgres 전문검색 | 필요 시 Meilisearch/Algolia |
+| 검색 고도화 | `pg_trgm` + `ILIKE` (제목·브랜드명 GIN 인덱스) | 검색량이 늘거나 한국어 형태소 검색이 필요하면 Meilisearch/Algolia |
 | 모바일 앱 | entities·features 의 api 세그먼트에 로직 분리 | 그때 별도 API 서버 검토 (3장) |
 
 ---

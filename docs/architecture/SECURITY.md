@@ -48,10 +48,11 @@
 - 정책은 `select / insert / update / delete` 를 **각각** 작성. `for all using (true)` 금지.
 - `update` 정책에는 `with check` 를 꼭 넣어 **소유자·org_id·status 같은 민감 컬럼을 바꿔치기 못 하게** 한다.
   - 예: 크리에이터는 자기 지원의 `status` 를 `withdrawn` 외로 바꿀 수 없음 → 상태 변경은 DB 함수(`change_application_status`)로만.
-- 사용자가 직접 바꾸면 안 되는 컬럼(`account_type`, `verification_status`, `role`)은 컬럼 권한(`revoke update (...)`)으로 막고, 관리자 함수로만 변경.
+- 사용자가 직접 바꾸면 안 되는 컬럼(`account_type`, `status`, `verification_status`, `role`)은 컬럼 권한(`revoke update (...)`)으로 막고, 관리자 함수로만 변경.
+- 여러 테이블에 걸친 쓰기(지원, 상태 변경, 제안, 채팅, 후기)는 insert/update 정책 없이 DB 함수(RPC)로만 (ADR-0013).
 - `security definer` 함수는 `set search_path = ''` 지정, 함수 안에서 `auth.uid()` 로 권한 재확인, `anon` 에게 execute 권한 회수.
 - **service role 키**: `src/shared/api/supabase/admin.ts` 에서만 사용, 파일 첫 줄 `import 'server-only'`. 관리자 승인·시스템 작업 외 사용 금지 (코드 리뷰 체크 항목).
-- 관리자 = `account_type='admin'` + MFA. 관리자 행동(승인·반려·정지·삭제)은 전부 `audit_logs` 에 기록.
+- 관리자 = `admins` 테이블에 있는 계정 + MFA. 관리자 행동(승인·반려·정지·삭제)은 전부 `audit_logs` 에 기록.
 - **RLS 테스트**: pgTAP 또는 통합 테스트로 "남의 샘플 영상 조회 → 0건", "미인증 회사 공고 open → 실패" 같은 시나리오를 CI 에서 실행.
 - 뷰(view)는 `security_invoker = true` 로 만들어 RLS 우회 방지.
 
@@ -99,7 +100,7 @@ MVP 는 영상을 업로드받지 않는다 (ADR-0011). 영상은 SNS·구글 �
 |---|---|
 | **XSS** | React 기본 이스케이프. `dangerouslySetInnerHTML` 금지 (eslint). 공고 brief 를 서식 있게 보여야 하면 제한된 마크다운 + `sanitize`(DOMPurify/rehype-sanitize) |
 | **CSRF** | Server Actions 는 POST + Origin 검사 내장. Route Handler 의 변경 요청도 Origin 확인. 쿠키 SameSite=Lax |
-| **SQL Injection** | supabase-js 쿼리 빌더/RPC 파라미터만 사용. SQL 문자열 이어붙이기 금지. 검색어는 `websearch_to_tsquery` 로 |
+| **SQL Injection** | supabase-js 쿼리 빌더/RPC 파라미터만 사용. SQL 문자열 이어붙이기 금지. 검색어는 파라미터로 넘기고 `ILIKE` 패턴의 `%`·`_` 는 이스케이프 |
 | **Mass assignment** | Server Action 은 zod 스키마에 정의된 필드만 DB 로 전달 (`schema.parse` 결과만 사용, `...formData` 금지) |
 | **오픈 리다이렉트** | 로그인 후 `?next=` 는 내부 경로(`/` 로 시작, `//` 아님)만 허용 |
 | **SSRF** | 사용자가 준 URL 을 서버가 가져오는 기능 만들지 않음 (포트폴리오 외부 링크는 링크로만 표시) |
