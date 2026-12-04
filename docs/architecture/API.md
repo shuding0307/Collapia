@@ -222,7 +222,7 @@ type ActionResult<T> =
 
 | 종류 | 이름 | 권한 | 입력 | 설명 |
 |---|---|---|---|---|
-| ③ | `applyToJob` | 🎨 | jobId, portfolioItemIds[](≤3), sampleUrls[](구글 드라이브 링크만, 공고가 필수면 ≥1, ADR-0011), answers[]: { questionId, value }, message | ④ `apply_to_job`: 필수 질문 답변 검사(형식은 질문 kind 기준) → 지원 생성 + 답변 저장 + knockout 판정 + 채팅방 생성 + 시스템 메시지 + 알림. 진행 중인 지원이 있으면 `CONFLICT`, 같은 공고에서 불합격된 적이 있으면 `CONFLICT`(재지원 불가), 이전 지원이 `withdrawn`·`expired` 면 새 지원으로 생성하고 기존 채팅방 재사용 (2026-12-05), 마감 `JOB_CLOSED`. |
+| ③ | `applyToJob` | 🎨 | jobId, portfolioItemIds[](≤3), sampleUrls[](구글 드라이브 링크만, 공고가 필수면 ≥1, ADR-0011), answers[]: { questionId, value }, message | ④ `apply_to_job`: 필수 질문 답변 검사(형식은 질문 kind 기준) → 지원 생성 + 답변 저장 + knockout 판정 + 브랜드와의 채팅방 열기·재사용(ADR-0015) + 시스템 메시지 + 알림. 진행 중인 지원이 있으면 `CONFLICT`, 같은 공고에서 불합격된 적이 있으면 `CONFLICT`(재지원 불가), 이전 지원이 `withdrawn`·`expired` 면 새 지원으로 생성하고 기존 채팅방 재사용 (2026-12-05), 마감 `JOB_CLOSED`. |
 | ③ | `withdrawApplication` | 🎨 | applicationId | `withdrawn` (선정 전만) |
 | ② | `listMyApplications` | 🎨 | tab(all\|active\|selected\|closed) | 진행 바용 상태 포함 |
 | ② | `getMyApplicationForJob` | 🎨 | jobId | 공고 상세의 "이미 지원함" 표시 (클라이언트에서 호출) |
@@ -231,7 +231,7 @@ type ActionResult<T> =
 | ② | `listApplicants` | 🏢 | jobId, view(board\|list), faceVisibility?, language?, hasSample?, meetsRequirements?, answerFilters?[] | 연락처 제외, 샘플은 드라이브 링크(이 공고 브랜드 멤버에게만 반환), 질문 답변과 조건 충족 여부 포함 |
 | ② | `getJobStats` | 🏢 | jobId | 선정 n / 모집 m, 상태별 수 |
 | ③ | `changeApplicationStatus` | 🏢 | applicationId, toStatus(reviewing\|selected\|rejected), rejectionReasonCode?(not_matching\|sample_mismatch\|headcount_filled\|chose_other\|other), rejectionReason?(≤300자) | ④ `change_application_status`. 시스템 메시지 + 알림. 선정 = 모집 인원이면 마감 안내. 불합격 사유는 선택 (policy/feedback-and-reviews) |
-| ③ | `sendOffer` | 🏢✅ | jobId, creatorId, message | 제안 + 채팅방 생성. 하루 30건 제한 |
+| ③ | `sendOffer` | 🏢✅ | jobId, creatorId, message | 제안 + 브랜드와의 채팅방 열기·재사용(ADR-0015), 채팅방에 공고 이름이 붙은 제안 카드. 차단된 방이면 `FORBIDDEN`. 하루 30건 제한 |
 | ③ | `respondToOffer` | 🎨 | offerId, action(accept_and_apply\|decline) | 수락 시 지원서 작성 화면으로 → `applyToJob` 에 offerId 연결 |
 | ② | `listMyOffers` | 🎨 | — | "받은 제안" 탭 |
 | ④ | `apply_to_job(...)` | | | 한 트랜잭션: application + videos + conversation + participants + system message |
@@ -268,16 +268,16 @@ type ActionResult<T> =
 
 | 종류 | 이름 | 권한 | 입력 | 설명 |
 |---|---|---|---|---|
-| ② | `listConversations` | 👤 | cursor | 상대, 마지막 메시지, 안 읽은 수, 지원 상태 |
-| ② | `getConversation` | 참여자 | id | 오른쪽 패널: 공고 요약(누르면 `/jobs/[id]` 로 이동), 지원 상태. 공유 파일 모아보기는 없음 (메시지 안 첨부만) |
-| ② | `listMessages` | 참여자 | conversationId, before?, limit | 위로 스크롤 시 이전 메시지 |
-| ③ | `sendMessage` | 참여자 | conversationId, body(≤2000자), attachmentPaths[]? | 원문 그대로 저장·표시 (연락처 자동 가림 없음, 2026-12-04 결정). 차단된 상대면 `FORBIDDEN` |
-| ③ | `markConversationRead` | 참여자 | conversationId | `last_read_at` 갱신 |
-| ③ | `blockUser` / `unblockUser` | 👤 | profileId | |
-| ③ | `sendChatRequest` | 🏢✅ | creatorId, message(≤1000자), jobId? | **크리에이터 프로필 페이지에서만** "채팅 걸기" (목록 카드에는 버튼 없음). 크리에이터 수락 필요 (2026-12-05 확정). 대화방을 `pending` 으로 만들고 첫 메시지 1개만 전달. 같은 크리에이터에게 열린 요청이 있으면 `CONFLICT`. 브랜드당 하루 20건 |
+| ② | `listConversations` | 👤 | cursor, orgId?(여러 브랜드를 맡은 매니저용 필터) | 브랜드 ↔ 크리에이터 방 목록 (ADR-0015): 상대, 마지막 메시지(보낸 사람), 진행 중 공고 수, 안 읽은 수 |
+| ② | `getConversation` | 참여자 | id | 오른쪽 패널: 상대 정보, **이 상대와 진행 중인 공고 목록**(지원·제안 상태, `/jobs/[id]` 링크). 공유 파일 모아보기는 없음 (메시지 안 첨부만) |
+| ② | `listMessages` | 참여자 | conversationId, before?, limit | 위로 스크롤 시 이전 메시지. 메시지마다 `job_id` 가 있으면 공고 이름 포함 |
+| ③ | `sendMessage` | 참여자 | conversationId, body(≤2000자), attachmentPaths[]? | ④ `send_message`. 원문 그대로 저장·표시 (연락처 자동 가림 없음, 2026-12-04 결정). `pending` 방에서 회사 추가 메시지, 차단된 방이면 `FORBIDDEN` |
+| ③ | `markConversationRead` | 참여자 | conversationId | `conversation_reads.last_read_at` 갱신 (사람마다) |
+| ③ | `blockConversation` / `unblockConversation` | 참여자 | conversationId | 방 단위 차단. 크리에이터 또는 브랜드 멤버 누구나, 푼 사람·시각 기록. 해제는 차단한 쪽만 |
+| ③ | `sendChatRequest` | 🏢✅ | creatorId, orgId, message(≤1000자), jobId? | **크리에이터 프로필 페이지에서만** "채팅 걸기" (목록 카드에는 버튼 없음). 크리에이터 수락 필요 (2026-12-05 확정). 그 브랜드와 방이 없거나 거절·만료된 방이면 `pending` 으로 만들고 첫 메시지 1개만 전달. 이미 `active` 방이 있으면 요청 없이 그 방으로 (`CONFLICT` + conversationId 반환), 대기 중 요청이 있으면 `CONFLICT`. 브랜드당 하루 20건 |
 | ③ | `respondToChatRequest` | 🎨 | conversationId, accept | 수락 → `active`, 거절 → `declined` (회사에는 "응답하지 않았어요"처럼 부드럽게) |
 | 예약 작업 | 채팅 요청 만료 | | | **14일** 동안 응답 없으면 `expired` 로 닫힘 (pg_cron `expire_chat_requests()`, 매시간, 4-1장) |
-| 대화방 생성 | (직접 생성 API 없음) | | | `apply_to_job`, `sendOffer`, `sendChatRequest` 에서만 생성 |
+| 대화방 생성 | (직접 생성 API 없음) | | | `apply_to_job`, `sendOffer`, `sendChatRequest` 에서만 열고, 그 브랜드와 크리에이터의 방이 이미 있으면 이어서 씀 |
 
 ### 3-8. 알림 · 신고
 
@@ -319,7 +319,7 @@ type ActionResult<T> =
 | ② | `listOrgReviews` | 🌐 | orgId, page | 브랜드 페이지용, 공개된 크리에이터→브랜드 후기. 평균 별점은 3개 이상일 때만 반환 |
 | ② | `listCreatorReviews` | 본인·🏢✅·🛡 | creatorId, page | 크리에이터 프로필용, 공개된 브랜드→크리에이터 후기. 열람 한도 대상 아님 (프로필 열람에 포함) |
 | ③ | `adminHideReview` | 🛡 | reviewId, reason | 숨김 + 평균에서 제외 + 감사 로그 |
-| ③ | `sendApplicationFeedback` | 🏢 | applicationId, body(≤1000자) | 지원 완료·검토 중일 때만. 그 공고 채팅방에 `kind = brand_feedback` 메시지로 넣음 (새 메시지 웹 푸시 규칙 그대로) |
+| ③ | `sendApplicationFeedback` | 🏢 | applicationId, body(≤1000자) | 지원 완료·검토 중일 때만. 그 브랜드와의 채팅방에 `kind = brand_feedback`, `job_id` 를 붙여 넣음 (새 메시지 웹 푸시 규칙 그대로) |
 | ③ | `addApplicationNote` / `deleteApplicationNote` | 🏢 (그 org 멤버) | applicationId, body(≤1000자) / noteId(본인 것만) | 팀 내부 메모. 크리에이터에게 어떤 API 로도 반환하지 않음 |
 | ② | `listApplicationNotes` | 🏢 (그 org 멤버) | applicationId | 지원서 상세 패널 |
 | 예약 작업 | 후기 열기·공개 | | | 매일: 선정 후 30일 지난 협업의 후기 쓰기 열기(`review.requested`), 작성 기간(14일) 끝난 후기 공개(`review.published`) — pg_cron `process_reviews()`, 4-1장 |
@@ -427,7 +427,7 @@ MVP 는 영상을 업로드받지 않는다 (ADR-0011). 아래 흐름은 이미�
 - `verification_requests.status` 에 `needs_info` 추가, `role`(employee|external_manager), `methods text[]`
 - `org_invites` (org_id, email/profile_id, invited_by, status, expires_at)
 - `messages.kind` (user|system), `attachments`
-- `blocks`, `reports`, `audit_logs`
+- `reports`, `audit_logs` (차단은 `blocks` 테이블 대신 `conversations.blocked_by`, ADR-0015)
 - `user_warnings` (id, profile_id, reason, report_id, issued_by, created_at), `profiles.status` (active | suspended), `suspended_until`
 - `profile_contacts` (profile_id, email, phone) — 연락처는 별도 테이블, RLS 로 아무도 직접 조회 불가, `reveal_contact()` 함수(관리자)로만
 - `contact_reveal_logs` (id, admin_id, target_profile_id, reason, ip, created_at) — 지우지 않음

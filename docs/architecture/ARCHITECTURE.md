@@ -201,8 +201,8 @@ auth.users 1─1 profiles ─┬─ 0..1 creator_profiles ─┬─ 1─N portfo
                                                                      ├─ 0..2 reviews (방향별 1개)
                                                                      └─ 1─N application_status_history
 
-conversations ─ N─M profiles (via conversation_participants), conversations 1─N messages
-사용자별: notifications · push_subscriptions · saved_jobs · blocks · service_feedback
+conversations (org ↔ creator 하나, ADR-0015) 1─N messages, conversation_reads (읽음)
+사용자별: notifications · push_subscriptions · saved_jobs · service_feedback
 운영: reports · audit_logs · admins · currency_rates
 (나중) contracts · payments · deliverables
 ```
@@ -270,7 +270,7 @@ conversations ─ N─M profiles (via conversation_participants), conversations 
 
 **offers** — 회사가 공고로 먼저 보내는 제안 (MVP 포함)
 `id`, `job_id`, `creator_id`, `sent_by`, `message`, `status` (pending | accepted | declined | expired), `conversation_id`, `created_at`, unique(`job_id`, `creator_id`)
-→ 제안을 보내면 채팅방이 생기고, 크리에이터가 수락해 지원하면 그 채팅방을 그대로 쓴다 ("공고당 채팅방 1개")
+→ 제안을 보내면 그 브랜드와 크리에이터의 채팅방이 열리고(이미 있으면 이어서), 크리에이터가 수락해 지원해도 같은 방을 쓴다 (ADR-0015)
 
 **applications** — 지원
 `id`, `job_id`, `creator_id`, `offer_id` (제안으로 시작했으면), `cover_note`, `status` enum(applied | reviewing | selected | rejected | withdrawn | expired), `meets_requirements bool` (질문 조건 충족 여부), `created_at`, 부분 유니크 인덱스 `(job_id, creator_id) where status not in ('withdrawn','expired')` (취소·만료 후 재지원 허용, 불합격 후 재지원 차단은 `apply_to_job` 에서 확인)
@@ -290,14 +290,14 @@ conversations ─ N─M profiles (via conversation_participants), conversations 
 - **service_feedback**: `id`, `user_id`, `category` (bug | inconvenience | suggestion | other), `body`, `page_url`, `user_agent`, `screenshot_paths[]`, `status` (new | reviewing | planned | done | closed), `internal_note`, `reply`, `replied_at`, `created_at`
 - `messages.kind` 의 `brand_feedback` 은 지원자에게 주는 브랜드 의견 카드 (아래 messages)
 
-**conversations / conversation_participants / messages**
-`conversations`: `id`, `job_id` (null 가능: 프로필에서 건 채팅), `application_id` (null 가능), `org_id`, `creator_id`, `origin` (application | offer | direct_request), `status` (pending | active | declined | expired | closed), `requested_by`, `expires_at` (pending 일 때 14일 뒤), `created_by`, 부분 유니크 인덱스 `(job_id, creator_id) where job_id is not null` (공고당 채팅방 1개)
-`messages`: `id`, `conversation_id`, `sender_id`, `kind` (user | system | brand_feedback), `body`, `attachments`, `created_at`, `read_at`
-`conversation_participants`: `conversation_id`, `profile_id`, `last_read_at`
+**conversations / messages / conversation_reads** (브랜드 ↔ 크리에이터 단위, [ADR-0015](../adr/0015-chat-room-per-brand-creator.md))
+`conversations`: `id`, `org_id`, `creator_id`, `origin` (처음 열린 이유: application | offer | direct_request), `status` (pending | active | declined | expired), `requested_by`, `expires_at` (pending 일 때 14일 뒤), `blocked_by` (null | creator | brand), `blocked_by_profile_id`, `blocked_at`, `created_at`, `last_message_at`, **unique(`org_id`, `creator_id`)**
+→ 참여자 행이 따로 없다. 크리에이터 본인(`creator_id`)과 그 org 의 `active` 멤버 전원이 참여자. 거절·만료된 방도 지원·제안이 생기면 다시 `active`
+`messages`: `id`, `conversation_id`, `sender_id`, `kind` (user | system | offer | brand_feedback), `job_id` (null 가능: 어느 공고 이야기인지, 시스템·제안·브랜드 의견은 필수), `application_id` (null 가능), `body`, `attachments`, `created_at`
+`conversation_reads`: `conversation_id`, `profile_id`, `last_read_at` — 사람마다 읽음 위치 (브랜드 멤버도 각자)
 
 **그 밖의 테이블**
 - **saved_jobs**: `creator_id`, `job_id`, `created_at` — 관심 공고
-- **blocks**: `blocker_id`, `blocked_id`, `created_at` — 차단하면 새 대화·메시지 불가
 - **reports**: `id`, `reporter_id`, `target_type` (user | job | message | organization | review), `target_id`, `reason`, `detail`, `status`, `resolved_by`, `resolution`, `created_at`
 - **audit_logs**: `actor_id`, `action`, `target_type`, `target_id`, `ip`, `created_at` — 관리자 행동·인증 승인·상태 변경·권한 변경·탈퇴 (1년 보관)
 - **currency_rates**: `currency`, `usd_per_unit`, `updated_at` — `pay_usd_equiv` 계산용 고정 환율 (관리자가 갱신)
@@ -314,7 +314,7 @@ conversations ─ N─M profiles (via conversation_participants), conversations 
 - `is_org_admin(org_id)` — `active` owner/admin 이거나, owner 가 없는 org 의 `created_by` 인지
 - `is_verified_brand_member()` — 인증된 org 의 `active` 멤버인지 (크리에이터 찾기·프로필 전체 열람)
 - `is_creator()` — `creator_profiles` 행이 있는지
-- `is_conversation_participant(conv_id)`
+- `is_conversation_participant(conv_id)` — 그 방의 `creator_id` 본인이거나 `is_org_member(org_id)` 인지
 - `is_admin()` — `admins` 행이 있는지 (+ 관리자 화면은 MFA `aal2`)
 
 **여러 테이블에 걸친 쓰기는 RPC 로만** ([ADR-0013](../adr/0013-multi-table-writes-via-rpc.md)). 아래 표에서 "RPC 전용"인 테이블에는 insert/update 정책을 두지 않는다.
@@ -341,8 +341,9 @@ conversations ─ N─M profiles (via conversation_participants), conversations 
 | application_samples · application_answers · application_portfolio_items | 지원자 본인 + 해당 공고 org 멤버 **만** (샘플 링크를 남에게 보여주지 않음) | **RPC 전용** (`apply_to_job`, 수정 불가) |
 | application_status_history | 지원자 본인 + 해당 공고 org 멤버 | **RPC 전용** (상태 변경 함수가 기록) |
 | application_notes | 그 공고 org 의 `active` 멤버**만** (크리에이터 절대 불가) | 그 org 멤버, 삭제는 작성자만 |
-| conversations / conversation_participants / messages | 참여자만 | **RPC 전용** (`apply_to_job`, `send_offer`, `send_chat_request`, `send_message`). 차단된 상대면 거절 |
-| saved_jobs · blocks · push_subscriptions | 본인 | 본인 |
+| conversations / messages | 참여자만 (크리에이터 본인 + 그 org 의 `active` 멤버) | **RPC 전용** (`apply_to_job`, `send_offer`, `send_chat_request`, `send_message`, `block_conversation`). 차단된 방이면 거절 |
+| conversation_reads | 본인 | 본인 (`mark_conversation_read`) |
+| saved_jobs · push_subscriptions | 본인 | 본인 |
 | reports | 관리자 | 생성: 로그인 사용자 (하루 10건) |
 | audit_logs | 관리자 | 시스템 함수만 |
 | currency_rates | 누구나 | 관리자 |
@@ -384,14 +385,17 @@ conversations ─ N─M profiles (via conversation_participants), conversations 
 
 ## 8. 채팅 (Realtime)
 
-- 대화방은 세 경우에만 서버(DB 함수)에서 생성 → 그 외 연락 불가를 DB 로 강제.
-  1. 크리에이터가 **지원**할 때 → 바로 `active`
-  2. 회사가 공고로 **제안**할 때 → 바로 `active`
-  3. 인증된 회사·매니저가 **프로필에서 채팅 걸기** → `pending`, 회사의 첫 메시지 1개만 보임. 크리에이터가 수락해야 `active`, 거절하면 `declined`, **14일** 무응답이면 `expired` (수락 필요·14일 만료 2026-12-05 확정)
-- `pending` 상태에서는 회사가 추가 메시지를 보낼 수 없다 (RLS `with check`).
+- 채팅방은 **브랜드(org) ↔ 크리에이터 단위로 하나** ([ADR-0015](../adr/0015-chat-room-per-brand-creator.md)). 같은 브랜드의 여러 공고 이야기가 한 방에 이어지고, 시스템·제안·브랜드 의견 메시지에 `job_id` 를 붙인다.
+- 대화방은 세 경우에만 서버(DB 함수)에서 열린다 → 그 외 연락 불가를 DB 로 강제. 이미 방이 있으면 새로 만들지 않고 이어서 쓴다.
+  1. 크리에이터가 그 브랜드 공고에 **지원**할 때 → `active` (거절·만료된 방이면 다시 `active`)
+  2. 회사가 공고로 **제안**할 때 → `active`
+  3. 인증된 회사·매니저가 **프로필에서 채팅 걸기** (방이 없거나 거절·만료일 때만) → `pending`, 회사의 첫 메시지 1개만 보임. 크리에이터가 수락해야 `active`, 거절하면 `declined`, **14일** 무응답이면 `expired` (수락 필요·14일 만료 2026-12-05 확정)
+- `pending` 상태에서는 회사가 추가 메시지를 보낼 수 없다 (`send_message` 에서 확인).
+- 차단은 방 단위(`blocked_by`). 차단된 방에는 메시지·제안·채팅 요청을 보낼 수 없다.
 - 채팅 메시지의 연락처(전화번호·메신저 아이디 등)는 **자동으로 가리지 않는다** (2026-12-04 수현 결정). 프로필·지원서에는 연락처 필드 자체를 두지 않는다.
 - 클라이언트는 `messages` 테이블의 자기 대화방 INSERT 를 Realtime 으로 구독. RLS 가 적용되므로 남의 대화는 안 옴.
-- 읽음 표시·안 읽은 수는 `read_at` / `conversation_participants.last_read_at` 로.
+- 읽음 표시·안 읽은 수는 `conversation_reads.last_read_at` 으로 사람마다 따로.
+- 새 메시지 웹 푸시 대상: 크리에이터, 브랜드 쪽은 관련 공고의 담당자(`jobs.posted_by`)와 그 방에 메시지를 보낸 적 있는 멤버 (policy/chat).
 
 ---
 
