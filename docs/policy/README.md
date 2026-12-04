@@ -61,3 +61,4 @@
 | 2026-12-05 | iPhone 은 홈 화면에 추가해야 푸시를 받으므로, 안내와 추가 방법 화면을 MVP 에 넣음 | [NOTIFICATIONS 1-2장](../architecture/NOTIFICATIONS.md#1-2-iphone-홈-화면-추가-안내-2026-12-05-mvp-필수), [모바일](../spec/mobile.md#iphone-푸시-알림-안내) |
 | 2026-12-05 | 파일 저장소는 Supabase, 코드는 R2·AWS S3 로 바꿀 수 있게 한 곳에 모음 | [ADR-0011](../adr/0011-mvp-video-links.md) |
 | 2026-12-05 | 피드백 3종(서비스 의견, 선정 협업 후기, 지원자에게 주는 브랜드 의견) 모두 MVP. 후기는 서로 모르게 쓰고 동시 공개 | [feedback-and-reviews](./feedback-and-reviews.md) |
+| 2026-12-05 | 채팅방은 공고 단위가 아니라 브랜드 ↔ 크리에이터 단위로 하나. 브랜드 멤버 전원이 같은 방, 차단도 방 단위 | [chat](./chat.md#채팅방-단위), [ADR-0015](../adr/0015-chat-room-per-brand-creator.md) |
