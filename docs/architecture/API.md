@@ -73,7 +73,7 @@ type ActionResult<T> =
 | 🏢 브랜드 멤버 | 해당 org 의 owner/admin/manager (인증 전이면 초안만) |
 | 🏢✅ 인증 브랜드 멤버 | 위 + org 인증 완료 (매니저는 그 브랜드에 대한 인증) |
 | 👑 owner | 해당 org 의 owner/admin |
-| 🛡 관리자 | `account_type = admin` + MFA |
+| 🛡 관리자 | `admins` 테이블에 있는 계정 + MFA |
 
 ### 1-4. 목록 조회 공통
 

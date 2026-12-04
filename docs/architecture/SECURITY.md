@@ -48,10 +48,11 @@
 - 정책은 `select / insert / update / delete` 를 **각각** 작성. `for all using (true)` 금지.
 - `update` 정책에는 `with check` 를 꼭 넣어 **소유자·org_id·status 같은 민감 컬럼을 바꿔치기 못 하게** 한다.
   - 예: 크리에이터는 자기 지원의 `status` 를 `withdrawn` 외로 바꿀 수 없음 → 상태 변경은 DB 함수(`change_application_status`)로만.
-- 사용자가 직접 바꾸면 안 되는 컬럼(`account_type`, `verification_status`, `role`)은 컬럼 권한(`revoke update (...)`)으로 막고, 관리자 함수로만 변경.
+- 사용자가 직접 바꾸면 안 되는 컬럼(`account_type`, `status`, `verification_status`, `role`)은 컬럼 권한(`revoke update (...)`)으로 막고, 관리자 함수로만 변경.
+- 여러 테이블에 걸친 쓰기(지원, 상태 변경, 제안, 채팅, 후기)는 insert/update 정책 없이 DB 함수(RPC)로만 (ADR-0013).
 - `security definer` 함수는 `set search_path = ''` 지정, 함수 안에서 `auth.uid()` 로 권한 재확인, `anon` 에게 execute 권한 회수.
 - **service role 키**: `src/shared/api/supabase/admin.ts` 에서만 사용, 파일 첫 줄 `import 'server-only'`. 관리자 승인·시스템 작업 외 사용 금지 (코드 리뷰 체크 항목).
-- 관리자 = `account_type='admin'` + MFA. 관리자 행동(승인·반려·정지·삭제)은 전부 `audit_logs` 에 기록.
+- 관리자 = `admins` 테이블에 있는 계정 + MFA. 관리자 행동(승인·반려·정지·삭제)은 전부 `audit_logs` 에 기록.
 - **RLS 테스트**: pgTAP 또는 통합 테스트로 "남의 샘플 영상 조회 → 0건", "미인증 회사 공고 open → 실패" 같은 시나리오를 CI 에서 실행.
 - 뷰(view)는 `security_invoker = true` 로 만들어 RLS 우회 방지.
 

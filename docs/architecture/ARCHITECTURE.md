@@ -309,32 +309,45 @@ conversations ─ N─M profiles (via conversation_participants), conversations 
 
 ## 6. 권한 (RLS) 정책
 
-공통 헬퍼 함수 (SQL, `security definer`):
-- `is_org_member(org_id)` — 현재 사용자가 그 회사의 owner/admin/manager 인지
-- `is_org_verified(org_id)`
+공통 헬퍼 함수 (SQL, `security definer`, `set search_path = ''`):
+- `is_org_member(org_id)` — 현재 사용자가 그 회사의 `status='active'` 멤버(owner/admin/manager)인지. 게시·지원자 관리·채팅 권한은 이것 하나로 판단 (인증 여부 무관, ADR-0009)
+- `is_org_admin(org_id)` — `active` owner/admin 이거나, owner 가 없는 org 의 `created_by` 인지
+- `is_verified_brand_member()` — 인증된 org 의 `active` 멤버인지 (크리에이터 찾기·프로필 전체 열람)
+- `is_creator()` — `creator_profiles` 행이 있는지
 - `is_conversation_participant(conv_id)`
-- `is_admin()`
+- `is_admin()` — `admins` 행이 있는지 (+ 관리자 화면은 MFA `aal2`)
+
+**여러 테이블에 걸친 쓰기는 RPC 로만** ([ADR-0013](../adr/0013-multi-table-writes-via-rpc.md)). 아래 표에서 "RPC 전용"인 테이블에는 insert/update 정책을 두지 않는다.
 
 | 테이블 | 읽기 | 쓰기 |
 |---|---|---|
-| profiles | 누구나 기본 정보 | 본인만 |
-| creator_profiles / portfolio_items | `is_public` / `visibility=public` 이면 누구나, 아니면 본인 | 본인만 |
-| creator_experiences / social_accounts / experience_social_accounts | 크리에이터 프로필을 볼 수 있는 사람 | 본인만 |
+| profiles | 누구나 기본 정보 | 본인만 (`account_type`·`status` 는 컬럼 권한으로 막음) |
+| admins | 관리자 | service role 만 |
+| creator_profiles / portfolio_items | `is_public` / `visibility=public` 이면 누구나 기본 정보, 전체는 본인·인증된 회사·관리자 (policy/crawling) | 본인만 |
+| manager_profiles | 누구나 | 본인만 |
+| creator_experiences / social_accounts / experience_social_accounts | 크리에이터 프로필 전체를 볼 수 있는 사람 | 본인만 |
 | profile_contacts | 아무도 직접 조회 불가 (`reveal_contact()` 관리자 함수로만, 열람 기록 남김) | 본인 |
 | contact_reveal_logs · user_warnings | 관리자 | 시스템 함수만 |
 | admin_daily_stats | 관리자 | pg_cron |
 | 크리에이터 찾기 (`search_creators` 함수) | `is_verified_brand_member()` 인 사람만 실행 | — |
-| organizations | 누구나 (이름·로고·인증 배지) | 해당 org owner/admin |
+| organizations | 누구나 (이름·로고·인증 배지) | `is_org_admin(org_id)`. `verification_status` 는 관리자 함수로만 |
+| org_members | 같은 org 멤버, 본인 행 | 본인이 `requested` 로만 insert / `active` 전환은 `accept_member` RPC (owner·admin) / 탈퇴는 본인 |
+| org_invites | 그 org owner·admin, 초대받은 본인 | owner·admin |
 | verification_requests | 해당 org 멤버, 관리자 | 생성: org 멤버 / 승인: 관리자만 (service role) |
-| jobs | `status='open'` 이면 누구나, draft 는 org 멤버만 | org 멤버. **`open` 으로 바꾸기는 `is_org_verified` 일 때만** (미인증은 초안만) |
-| applications | 지원한 크리에이터 본인 + 해당 공고 org 멤버 | 생성: 크리에이터 본인(공고 open일 때) / 상태 변경: org 멤버 / 철회: 본인 |
-| application_samples | 지원자 본인 + 해당 공고 org 멤버 **만** (링크 자체를 남에게 보여주지 않음) | 지원자 본인 |
+| jobs | `status='open'` 이면 누구나, draft·closed 는 org 멤버 | org 멤버가 초안 작성·수정. **`open` 전환은 `publish_job` RPC 로만** (미인증 org 동시 3개 제한) |
 | job_questions | 공고를 볼 수 있는 사람 (단 `knockout` 컬럼은 org 멤버만, 크리에이터용은 knockout 뺀 뷰 사용) | org 멤버, 지원자가 생기면 기존 질문 수정·삭제 불가 |
-| application_answers | 지원자 본인 + 해당 공고 org 멤버 | 지원 시 `apply_to_job` 함수로만 (수정 불가) |
-| conversations / messages | 참여자만 | 참여자만, 대화 생성은 서버(Server Action)에서 조건 확인 후 |
-| notifications | 본인 | 시스템(트리거/서버) |
-| reviews | `published` 만: creator_to_brand 는 누구나, brand_to_creator 는 크리에이터 본인·인증된 회사·매니저·관리자. `payment_received` 컬럼은 관리자만 (뷰로 분리). 공개 전에는 작성자 본인만 | `submit_review` RPC 로만 (기간·방향·1개 확인) / 숨김: 관리자 |
+| offers | 받은 크리에이터, 보낸 org 멤버 | **RPC 전용** (`send_offer`, `respond_to_offer`) |
+| applications | 지원한 크리에이터 본인 + 해당 공고 org 멤버 | **RPC 전용** (`apply_to_job`, `withdraw_application`, `change_application_status`) |
+| application_samples · application_answers · application_portfolio_items | 지원자 본인 + 해당 공고 org 멤버 **만** (샘플 링크를 남에게 보여주지 않음) | **RPC 전용** (`apply_to_job`, 수정 불가) |
+| application_status_history | 지원자 본인 + 해당 공고 org 멤버 | **RPC 전용** (상태 변경 함수가 기록) |
 | application_notes | 그 공고 org 의 `active` 멤버**만** (크리에이터 절대 불가) | 그 org 멤버, 삭제는 작성자만 |
+| conversations / conversation_participants / messages | 참여자만 | **RPC 전용** (`apply_to_job`, `send_offer`, `send_chat_request`, `send_message`). 차단된 상대면 거절 |
+| saved_jobs · blocks · push_subscriptions | 본인 | 본인 |
+| reports | 관리자 | 생성: 로그인 사용자 (하루 10건) |
+| audit_logs | 관리자 | 시스템 함수만 |
+| currency_rates | 누구나 | 관리자 |
+| notifications | 본인 | 시스템(트리거/서버) |
+| reviews | `published` 만: creator_to_brand 는 누구나, brand_to_creator 는 크리에이터 본인·인증된 회사·매니저·관리자. `payment_received` 컬럼은 관리자만 (뷰로 분리). 공개 전에는 작성자 본인만 | **RPC 전용** (`submit_review`, 기간·방향·1개 확인) / 숨김: 관리자 |
 | service_feedback | 작성자 본인(답변 포함, `internal_note` 제외), 관리자 | 생성: 로그인 사용자 / 상태·답변: 관리자 |
 
 상태 변경 규칙(applied→reviewing→selected/rejected, 최종 후보 단계 없음)은 DB 함수 `change_application_status` 에서 허용된 전이만 통과시킨다.
@@ -396,7 +409,7 @@ conversations ─ N─M profiles (via conversation_participants), conversations 
   - 회사 → organizations 생성 + 본인을 owner 로 org_members 등록
   - 매니저/대행사 → 기존 브랜드 초대 수락·연결 요청 또는 브랜드를 대신 등록 (인증은 선택, ADR-0009)
 - 역할 체크는 두 겹: 화면/Server Action 에서 1차 (UX), RLS 에서 최종.
-- 관리자 = `account_type='admin'` (운영자 계정 몇 개만).
+- 관리자 = `admins` 테이블에 있는 계정 (운영자 계정 몇 개만). `account_type` 으로 판단하지 않는다.
 
 ---
 

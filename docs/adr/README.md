@@ -14,5 +14,6 @@
 | [0010](./0010-crawling-scope.md) | 크롤링 범위: 검색엔진은 공고·브랜드·크리에이터 기본 정보만, AI·수집 봇 차단 (0004 일부 대체) | 승인 |
 | [0011](./0011-mvp-video-links.md) | MVP 영상은 직접 업로드 대신 링크 (포트폴리오 SNS·드라이브, 샘플 드라이브) | 승인 |
 | [0012](./0012-mvp-notifications-minimal.md) | MVP 알림: 메일 3종만, 새 메시지는 웹 푸시 (0008 일부 대체) | 승인 |
+| [0013](./0013-multi-table-writes-via-rpc.md) | 여러 테이블에 걸친 쓰기는 DB 함수(RPC)로만 | 승인 |
 
 새 ADR 은 [0000-template.md](./0000-template.md) 복사해서 다음 번호로.
