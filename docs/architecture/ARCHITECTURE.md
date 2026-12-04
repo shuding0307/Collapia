@@ -57,7 +57,7 @@ MongoDB 같은 NoSQL 은 이 서비스의 관계형 구조·권한 모델과 안
 └──────────────────────────────────────────────┘
                │
                ▼
-     이메일 발송 (Resend 등) · 나중: 결제(에스크로), 영상 처리(Mux 등)
+     이메일 발송 (Resend 등) · 번역 (Azure AI Translator 무료 구간, ADR-0017) · 나중: 결제(에스크로), 영상 처리(Mux 등)
 ```
 
 원칙
@@ -111,6 +111,7 @@ Next.js 의 `app/`(라우팅) 과 FSD 의 `app`·`pages` 레이어 이름이 겹
 COLLAPIA/
 ├─ app/                          # Next.js 라우팅 전용 (얇게). 주소 목록은 API 2장이 기준
 │  ├─ layout.tsx                 # src/app 의 Provider 연결
+│  ├─ [locale]/                  # 아래 라우트 그룹 전체가 이 안에 들어감. ko 는 접두사 없음, en 은 /en (ADR-0016)
 │  ├─ (public)/
 │  │  ├─ page.tsx                #   → src/pages/landing
 │  │  ├─ jobs/page.tsx           #   → src/pages/job-list
@@ -137,6 +138,7 @@ COLLAPIA/
 │  ├─ entities/
 │  └─ shared/     (ui/, api/supabase/, api/storage/, lib/, config/, types/)
 ├─ middleware.ts                 # 세션 갱신 + 보호 경로 (Next 16 이상이면 proxy.ts, dev-plan 4장)
+├─ messages/ (ko.json, en.json) # 화면 문구 (next-intl)
 ├─ supabase/migrations/ · seed.sql
 └─ docs/ (spec/, policy/, architecture/, adr/, CONVENTIONS.md, DESIGN.md)
 ```
@@ -177,6 +179,7 @@ SEO 와 첫 로딩 속도를 위해 **"공개 화면은 HTML 을 미리 만들�
 - 공개 캐시 페이지에서는 **쿠키를 읽지 않는 Supabase 클라이언트**(anon, 공개 데이터만)를 쓴다. 쿠키를 읽으면 페이지 전체가 dynamic 으로 바뀌어 캐시가 깨진다.
 - 공개 페이지 안의 "로그인 사용자 전용" 부분(예: 공고 상세의 "지원하기/이미 지원함" 버튼)은 작은 Client Component 또는 Suspense 로 분리해 나중에 채운다.
 - 기본은 Server Component, `'use client'` 는 상호작용이 필요한 말단 컴포넌트에만.
+- **언어**: 공개 캐시 페이지는 언어(`ko`·`en`)별로 따로 ISR 캐시된다. 각 페이지에 `hreflang` 대체 링크, sitemap 은 언어별 주소를 모두 넣는다. 사용자가 쓴 글은 번역하지 않고 원문으로 색인 (ADR-0016).
 - 이미지 `next/image`, 영상은 클릭 전까지 썸네일만 (lazy).
 - 폰트는 **Pretendard** (CONVENTIONS 7장). npm `pretendard` 패키지의 dynamic subset CSS 를 전역 스타일에서 import 해 우리 도메인에서 제공 → 화면에 쓰인 글자 묶음만 내려받고, 외부 CDN 이 없어 CSP 수정도 필요 없다.
 - `generateMetadata` 로 페이지별 title/description/OG, `app/sitemap.ts`·`robots.ts` 자동 생성. sitemap 에는 공고 상세·브랜드 페이지·검색 노출을 켠 크리에이터 프로필만 넣고, `robots.ts` 에서 AI 학습·수집 크롤러를 차단한다 ([policy/crawling](../policy/crawling.md)).
@@ -215,7 +218,7 @@ conversations (org ↔ creator 하나, ADR-0015) 1─N messages, conversation_re
 공통 enum `platform` = `tiktok | instagram | youtube | facebook | naver_clip` (화면 표기: TikTok, Instagram Reels, YouTube Shorts, Facebook Reels, 네이버 클립). 공고 플랫폼, 크리에이터 플랫폼·SNS 계정, 포트폴리오 링크, 검색 필터가 모두 이 하나를 쓴다. 플랫폼 추가는 enum 값 + 링크 허용 도메인만 늘리면 된다.
 
 **profiles** — 모든 사용자 공통
-`id (=auth.users.id)`, `account_type` enum(creator | company | manager, 가입 유형 기록용), `display_name`, `avatar_path`, `country`, `languages text[]`, `status` (active | suspended), `onboarded_at`, `created_at`
+`id (=auth.users.id)`, `account_type` enum(creator | company | manager, 가입 유형 기록용), `display_name`, `avatar_path`, `country`, `languages text[]`, `status` (active | suspended), `locale` (ko | en, 화면·알림 언어, ADR-0016), `onboarded_at`, `created_at`
 
 **admins** — 관리자 (운영자 계정 몇 개). `profile_id`, `created_at`. `is_admin()` 은 이 테이블을 본다 (`account_type='admin'` 은 쓰지 않음)
 
@@ -251,7 +254,7 @@ conversations (org ↔ creator 하나, ADR-0015) 1─N messages, conversation_re
 `id`, `org_id`, `method` enum(domain_email | business_registration | brand_invite | other_proof), `evidence_path`, `email_domain`, `status` (pending | approved | rejected), `approved_via` (admin | domain_auto), `post_reviewed_at` (자동 승인 사후 확인 시각), `reviewed_by`, `review_note`
 
 **jobs** — 공고
-`id`, `org_id`, `posted_by`, `title`, `job_type` (canvas_ugc | single_ugc | review_unboxing), `brief`, `template_steps jsonb`, `reference_video_urls text[]`, `attachment_paths text[]`, `status` enum(draft | open | closed | filled),
+`id`, `org_id`, `posted_by`, `title`, `job_type` (canvas_ugc | single_ugc | review_unboxing), `brief`, `content_lang` (ko | en, 제목·브리프 원문 언어, 저장 때 한글 포함 여부로 판단), `template_steps jsonb`, `reference_video_urls text[]`, `attachment_paths text[]`, `status` enum(draft | open | closed | filled),
 `headcount`, `pay_type` (per_video | fixed), `pay_amount` (최소 단위 정수), `currency`, `pay_usd_equiv` (정렬·금액 필터용 USD cent 환산값, 게시·수정 때 `currency_rates` 로 계산),
 `face_requirement` enum(required | not_allowed | any), `languages text[]`, `countries text[]`, `platforms platform[]`,
 `video_length_sec` (최대 길이 1~90), `video_count`, `is_rolling bool` (상시모집), `deadline` (상시모집이면 null, check: `is_rolling or deadline is not null`), `product_shipping bool`,
@@ -293,7 +296,7 @@ conversations (org ↔ creator 하나, ADR-0015) 1─N messages, conversation_re
 **conversations / messages / conversation_reads** (브랜드 ↔ 크리에이터 단위, [ADR-0015](../adr/0015-chat-room-per-brand-creator.md))
 `conversations`: `id`, `org_id`, `creator_id`, `origin` (처음 열린 이유: application | offer | direct_request), `status` (pending | active | declined | expired), `requested_by`, `expires_at` (pending 일 때 14일 뒤), `blocked_by` (null | creator | brand), `blocked_by_profile_id`, `blocked_at`, `created_at`, `last_message_at`, **unique(`org_id`, `creator_id`)**
 → 참여자 행이 따로 없다. 크리에이터 본인(`creator_id`)과 그 org 의 `active` 멤버 전원이 참여자. 거절·만료된 방도 지원·제안이 생기면 다시 `active`
-`messages`: `id`, `conversation_id`, `sender_id`, `kind` (user | system | offer | brand_feedback), `job_id` (null 가능: 어느 공고 이야기인지, 시스템·제안·브랜드 의견은 필수), `application_id` (null 가능), `body`, `attachments`, `created_at`
+`messages`: `id`, `conversation_id`, `sender_id`, `kind` (user | system | offer | brand_feedback), `job_id` (null 가능: 어느 공고 이야기인지, 시스템·제안·브랜드 의견은 필수), `application_id` (null 가능), `body`, `lang` (ko | en, 원문 언어, 번역 버튼 표시용), `attachments`, `created_at`
 `conversation_reads`: `conversation_id`, `profile_id`, `last_read_at` — 사람마다 읽음 위치 (브랜드 멤버도 각자)
 
 **그 밖의 테이블**
@@ -301,6 +304,8 @@ conversations (org ↔ creator 하나, ADR-0015) 1─N messages, conversation_re
 - **reports**: `id`, `reporter_id`, `target_type` (user | job | message | organization | review), `target_id`, `reason`, `detail`, `status`, `resolved_by`, `resolution`, `created_at`
 - **audit_logs**: `actor_id`, `action`, `target_type`, `target_id`, `ip`, `created_at` — 관리자 행동·인증 승인·상태 변경·권한 변경·탈퇴 (1년 보관)
 - **currency_rates**: `currency`, `usd_per_unit`, `updated_at` — `pay_usd_equiv` 계산용 고정 환율 (관리자가 갱신)
+- **translations**: `source_type` (message | job), `source_id`, `source_hash` (원문이 바뀌면 다시 번역), `target_lang`, `text`, `engine` (azure), `created_at`, unique(`source_type`, `source_id`, `target_lang`, `source_hash`) — 서버 번역 결과 캐시. 원문이 지워지면 함께 삭제 (ADR-0017)
+- **translation_usage**: `month`, `chars`, `updated_at` — Azure 무료 한도(월 200만 자) 보호용 카운터. 90% 에 닿으면 서버 번역 중단 / `translation_user_daily`: `profile_id`, `day`, `count` — 사용자당 하루 한도
 - **push_subscriptions**: [NOTIFICATIONS.md](./NOTIFICATIONS.md) 4장
 
 **notifications** 외 알림·동의 테이블 (`notification_outbox`, `notification_deliveries`, `notification_preferences`, `consent_records`, `legal_documents`) → [NOTIFICATIONS.md](./NOTIFICATIONS.md) 4장
@@ -347,6 +352,8 @@ conversations (org ↔ creator 하나, ADR-0015) 1─N messages, conversation_re
 | reports | 관리자 | 생성: 로그인 사용자 (하루 10건) |
 | audit_logs | 관리자 | 시스템 함수만 |
 | currency_rates | 누구나 | 관리자 |
+| translations | 직접 조회 불가. `translate_text` 서버 함수가 원문 열람 권한(채팅 참여자 · 공고를 볼 수 있는 사람)을 확인한 뒤 반환 | 서버만 (service role) |
+| translation_usage | 관리자 | 서버만 |
 | notifications | 본인 | 시스템(트리거/서버) |
 | reviews | `published` 만: creator_to_brand 는 누구나, brand_to_creator 는 크리에이터 본인·인증된 회사·매니저·관리자. `payment_received` 컬럼은 관리자만 (뷰로 분리). 공개 전에는 작성자 본인만 | **RPC 전용** (`submit_review`, 기간·방향·1개 확인) / 숨김: 관리자 |
 | service_feedback | 작성자 본인(답변 포함, `internal_note` 제외), 관리자 | 생성: 로그인 사용자 / 상태·답변: 관리자 |
@@ -452,7 +459,7 @@ MVP 부터 도메인 이메일은 **자동 승인 + 관리자 사후 확인** (2
 | 협업 관리 | 지원 상태에 `selected` 까지 | `deliverables` (초안 제출 → 수정요청 → 승인), 상품 배송 추적 |
 | 리뷰·평판 | **MVP 에 포함** (2026-12-05): 선정 협업 양방향 후기, 동시 공개 | 후기 답글, 항목별 평가, 평판 점수 |
 | 수익 모델 (영상당 $20, 크리에이터 12 / 플랫폼 8) | 통화·금액 컬럼 | `platform_fee` 계산을 payments 에 기록 |
-| 다국어 | 텍스트 하드코딩 피하기 | next-intl |
+| 다국어 | **MVP 에 포함** (2026-12-05): 한국어·영어, next-intl, `/en` 주소, 채팅·공고 본문 번역 보기 (ADR-0016·0017) | 다른 언어 추가, 프로필 소개·후기 번역 |
 | 검색 고도화 | `pg_trgm` + `ILIKE` (제목·브랜드명 GIN 인덱스) | 검색량이 늘거나 한국어 형태소 검색이 필요하면 Meilisearch/Algolia |
 | 모바일 앱 | entities·features 의 api 세그먼트에 로직 분리 | 그때 별도 API 서버 검토 (3장) |
 

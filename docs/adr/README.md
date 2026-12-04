@@ -17,5 +17,7 @@
 | [0013](./0013-multi-table-writes-via-rpc.md) | 여러 테이블에 걸친 쓰기는 DB 함수(RPC)로만 | 승인 |
 | [0014](./0014-scheduled-jobs-pg-cron.md) | 예약 작업은 Vercel Cron 대신 Supabase pg_cron | 승인 |
 | [0015](./0015-chat-room-per-brand-creator.md) | 채팅방은 브랜드 ↔ 크리에이터 단위로 하나 | 승인 |
+| [0016](./0016-ui-ko-en-locale-prefix.md) | UI 는 한국어·영어, 영어는 `/en` 주소 | 승인 |
+| [0017](./0017-user-content-translation.md) | 채팅·공고 본문 번역은 Chrome 내장 번역 + Azure 무료 구간 | 승인 |
 
 새 ADR 은 [0000-template.md](./0000-template.md) 복사해서 다음 번호로.

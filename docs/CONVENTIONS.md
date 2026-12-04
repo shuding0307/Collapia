@@ -152,7 +152,8 @@ DB snake_case ↔ 코드 camelCase 변환은 `entities/*/api` 에서 한 번만 
   ```
 - **Server Action 은 얇게**: 검증 → 로그인 확인 → `*.service.ts` 호출 → revalidate 만 한다. 비즈니스 로직은 `features/*/api/*.service.ts` / `entities/*/api/*.service.ts` 의 순수 함수에 두고, 이 함수는 `next/*` 를 import 하지 않는다 (나중에 REST API·모바일·별도 서버에서 재사용하기 위해).
 - Server Action 첫 줄에서 zod 검증 → 로그인/역할 확인 → DB 작업. 권한은 RLS 가 최종 책임이지만 UX 를 위해 1차 확인.
-- 사용자에게 보이는 에러 문구는 `shared/config/messages.ts` 에 모은다 (나중에 다국어 대응).
+- 사용자에게 보이는 모든 문구(버튼·안내·에러)는 코드에 직접 쓰지 않고 next-intl 메시지 파일(`messages/ko.json`, `messages/en.json`)에 두 언어로 둔다. 키는 화면·기능 단위(`jobDetail.applyButton`, `errors.JOB_CLOSED`). 에러 코드 → 문구 연결도 여기서 한다 (ADR-0016).
+- 날짜·금액·숫자는 `Intl`(next-intl 포매터)로 언어에 맞춰 표시한다. 문자열을 이어 붙여 문장을 만들지 않는다 (어순이 언어마다 다름).
 - `console.log` 커밋 금지 (eslint `no-console: warn`, `error`/`warn` 만 허용).
 
 ---

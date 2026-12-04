@@ -21,6 +21,7 @@
 | [reports-and-sanctions.md](./reports-and-sanctions.md) | 신고, 경고·정지, 관리자 열람, 이용 한도 |
 | [crawling.md](./crawling.md) | 검색엔진 색인 범위, AI·수집 크롤러 차단, 수집 방지 장치 |
 | [feedback-and-reviews.md](./feedback-and-reviews.md) | 서비스 의견, 브랜드↔크리에이터 후기, 지원자에게 주는 브랜드 의견 |
+| [language-and-translation.md](./language-and-translation.md) | UI 언어(한국어·영어), 사용자 글 번역 대상·한도·개인정보 |
 | [NOTIFICATIONS 1-1·2-1장](../architecture/NOTIFICATIONS.md) | MVP 발송 범위, 알림 분류, 수신 동의, 광고성 정보 규칙 (설계 문서 안에 있음) |
 
 ## 결정 기록
@@ -32,6 +33,7 @@
 - [ ] **공개 페이지 IP 한도 숫자**: 초안 IP 당 1분 60페이지, 넘으면 확인 화면. 처음 몇 주는 기록만 하고 조정 ([crawling.md](./crawling.md#공개-페이지-ip-한도))
 - [ ] **후기 숫자**: 초안 선정 후 30일 지나면 후기 쓰기 자동 열림, 열린 뒤 14일 안에 작성, 평균 별점은 후기 3개 이상부터 ([feedback-and-reviews.md](./feedback-and-reviews.md#후기))
 - [ ] **서비스 의견 보관 기간**: 초안 처리 후 1년 ([feedback-and-reviews.md](./feedback-and-reviews.md#서비스-의견))
+- [ ] **번역 사용자당 하루 한도**: 초안 100회 ([language-and-translation.md](./language-and-translation.md#번역-보기))
 - [ ] **.com 도메인 확보** (서비스명은 COLLAPIA 로 확정)
 
 ### 정한 것
@@ -62,3 +64,5 @@
 | 2026-12-05 | 파일 저장소는 Supabase, 코드는 R2·AWS S3 로 바꿀 수 있게 한 곳에 모음 | [ADR-0011](../adr/0011-mvp-video-links.md) |
 | 2026-12-05 | 피드백 3종(서비스 의견, 선정 협업 후기, 지원자에게 주는 브랜드 의견) 모두 MVP. 후기는 서로 모르게 쓰고 동시 공개 | [feedback-and-reviews](./feedback-and-reviews.md) |
 | 2026-12-05 | 채팅방은 공고 단위가 아니라 브랜드 ↔ 크리에이터 단위로 하나. 브랜드 멤버 전원이 같은 방, 차단도 방 단위 | [chat](./chat.md#채팅방-단위), [ADR-0015](../adr/0015-chat-room-per-brand-creator.md) |
+| 2026-12-05 | UI 는 한국어·영어 두 언어, 영어는 `/en` 주소 | [language-and-translation](./language-and-translation.md), [ADR-0016](../adr/0016-ui-ko-en-locale-prefix.md) |
+| 2026-12-05 | 채팅·공고 본문만 "번역 보기" (Chrome 내장 번역 + Azure 무료 구간, 월 한도 90% 에서 서버 번역 중단) | [language-and-translation](./language-and-translation.md#번역-보기), [ADR-0017](../adr/0017-user-content-translation.md) |

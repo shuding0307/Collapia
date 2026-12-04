@@ -31,7 +31,8 @@
 | 인증 승인·반려        | -                                | -               | -                 | O            |
 
 - 한 계정에 한 역할 등 계정 규칙: [policy/accounts.md](../policy/accounts.md)
-- 상단 오른쪽 프로필 아이콘: 내 프로필(크리에이터 06-1 / 회사 03 / 매니저 04), 설정(알림·수신 동의), 의견 보내기·내가 보낸 의견([feedback.md](./feedback.md)), 로그아웃
+- 상단 오른쪽 프로필 아이콘: 내 프로필(크리에이터 06-1 / 회사 03 / 매니저 04), 설정(알림·수신 동의·언어), 의견 보내기·내가 보낸 의견([feedback.md](./feedback.md)), 로그아웃
+- 모든 화면은 한국어·영어 두 언어로 제공해요. 영어 주소는 `/en/…` ([language.md](./language.md)).
 
 ## 화면 목록
 
@@ -56,6 +57,7 @@
 | A1~A6 | 관리자 | [admin.md](./admin.md) |
 | 공통 | 모바일 웹 | [mobile.md](./mobile.md) |
 | 공통 | 피드백 · 후기 (의견 보내기, 후기, 지원자 의견) | [feedback.md](./feedback.md) |
+| 공통 | 언어 전환 (한국어·영어) · 번역 보기 | [language.md](./language.md) |
 
 ## MVP 이후
 

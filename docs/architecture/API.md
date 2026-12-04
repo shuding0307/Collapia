@@ -62,6 +62,7 @@ type ActionResult<T> =
 | `JOB_CLOSED` | 마감된 공고 | 409 |
 | `CONSENT_REQUIRED` | 광고성 알림을 켜려면 수신 동의 필요 | 403 |
 | `RATE_LIMITED` | 요청 과다 | 429 |
+| `TRANSLATION_UNAVAILABLE` | 번역 하루 한도 초과 또는 이달 무료 한도 도달 (브라우저 번역 안내) | 429 |
 | `INTERNAL` | 서버 오류 (상세는 로그만) | 500 |
 
 ### 1-3. 권한 표기
@@ -127,7 +128,9 @@ type ActionResult<T> =
 | `/admin/reports` | 신고 처리 | 🛡 | SSR | `adminListReports` |
 | `/admin/feedback` | A7 의견함 | 🛡 | SSR | `adminListServiceFeedback` |
 
-로그인 필요 경로(`/me`, `/studio`, `/messages`, `/notifications`, `/admin`)는 `middleware.ts` 에서 1차 차단, 모두 `noindex`. 로그인했지만 온보딩 미완료면 이 경로들은 `/onboarding` 으로 보낸다.
+**언어 (ADR-0016)**: 위 주소는 한국어 기준이다. 영어는 앞에 `/en` 을 붙인다 (`/en/jobs/[id]`, `/en/me/applications`). `app/[locale]/` 아래에 같은 라우트를 두고, 한국어는 접두사를 생략한다.
+
+로그인 필요 경로(`/me`, `/studio`, `/messages`, `/notifications`, `/admin`, 영어는 `/en/…`)는 `middleware.ts` 에서 1차 차단, 모두 `noindex`. 로그인했지만 온보딩 미완료면 이 경로들은 `/onboarding` 으로 보낸다.
 
 ---
 
@@ -148,7 +151,8 @@ type ActionResult<T> =
 | ③ | `requestPasswordReset` / `updatePassword` | 🌐 / 👤 | email / newPassword | 변경 시 다른 세션 로그아웃 |
 | ③ | `deleteAccount` | 👤 | confirmText | 탈퇴: 프로필·영상 삭제 예약 (SECURITY 8장) |
 | ③ | `enrollMfa` / `verifyMfa` | 👤 | factorId, code | 관리자·owner 필수 |
-| ② | `getViewer` | 👤 | — | 로그인 사용자 + 역할 + 소속 org 목록 (모든 로그인 화면 공통) |
+| ② | `getViewer` | 👤 | — | 로그인 사용자 + 역할 + 소속 org 목록 + `locale` (모든 로그인 화면 공통) |
+| ③ | `updateLocale` | 🌐 / 👤 | locale(ko\|en) | 비로그인은 쿠키만, 로그인은 `profiles.locale` 에도 저장. 같은 화면의 다른 언어 주소로 이동 |
 
 ### 3-2. 프로필 · 포트폴리오 (02, 04)
 
@@ -323,6 +327,16 @@ type ActionResult<T> =
 | ③ | `addApplicationNote` / `deleteApplicationNote` | 🏢 (그 org 멤버) | applicationId, body(≤1000자) / noteId(본인 것만) | 팀 내부 메모. 크리에이터에게 어떤 API 로도 반환하지 않음 |
 | ② | `listApplicationNotes` | 🏢 (그 org 멤버) | applicationId | 지원서 상세 패널 |
 | 예약 작업 | 후기 열기·공개 | | | 매일: 선정 후 30일 지난 협업의 후기 쓰기 열기(`review.requested`), 작성 기간(14일) 끝난 후기 공개(`review.published`) — pg_cron `process_reviews()`, 4-1장 |
+
+### 3-10. 번역 보기 (2026-12-05, [ADR-0017](../adr/0017-user-content-translation.md), [policy/language-and-translation](../policy/language-and-translation.md))
+
+| 종류 | 이름 | 권한 | 입력 | 설명 |
+|---|---|---|---|---|
+| (클라이언트) | Chrome 내장 Translator API | — | — | PC Chrome·Edge 에서 먼저 시도. 사용자 기기 안에서 번역하고 서버로 보내지 않음. 지원 안 되는 브라우저면 아래 서버 번역 |
+| ③ | `translateText` | 원문을 볼 수 있는 사람 (채팅 참여자 · 공고를 볼 수 있는 사람) | sourceType(message\|job), sourceId, targetLang(ko\|en) | ① 권한 확인 ② `translations` 캐시에 있으면 바로 반환 ③ 사용자 하루 한도(초안 100회)·월 사용량(200만 자의 90%) 확인, 넘으면 `TRANSLATION_UNAVAILABLE` ④ Azure Translator 호출 → 캐시 저장 → 사용량 더함. 공고는 제목·브리프를 함께 번역 |
+
+- 원문 언어(`messages.lang`, `jobs.content_lang`)는 저장할 때 한글 포함 여부로 정한다. 보는 사람의 `locale` 과 다를 때만 화면에 "번역 보기" 를 보여준다.
+- Azure 키(`AZURE_TRANSLATOR_KEY`)는 서버 전용 환경변수.
 
 ---
 
