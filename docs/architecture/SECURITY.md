@@ -100,7 +100,7 @@ MVP 는 영상을 업로드받지 않는다 (ADR-0011). 영상은 SNS·구글 �
 |---|---|
 | **XSS** | React 기본 이스케이프. `dangerouslySetInnerHTML` 금지 (eslint). 공고 brief 를 서식 있게 보여야 하면 제한된 마크다운 + `sanitize`(DOMPurify/rehype-sanitize) |
 | **CSRF** | Server Actions 는 POST + Origin 검사 내장. Route Handler 의 변경 요청도 Origin 확인. 쿠키 SameSite=Lax |
-| **SQL Injection** | supabase-js 쿼리 빌더/RPC 파라미터만 사용. SQL 문자열 이어붙이기 금지. 검색어는 `websearch_to_tsquery` 로 |
+| **SQL Injection** | supabase-js 쿼리 빌더/RPC 파라미터만 사용. SQL 문자열 이어붙이기 금지. 검색어는 파라미터로 넘기고 `ILIKE` 패턴의 `%`·`_` 는 이스케이프 |
 | **Mass assignment** | Server Action 은 zod 스키마에 정의된 필드만 DB 로 전달 (`schema.parse` 결과만 사용, `...formData` 금지) |
 | **오픈 리다이렉트** | 로그인 후 `?next=` 는 내부 경로(`/` 로 시작, `//` 아님)만 허용 |
 | **SSRF** | 사용자가 준 URL 을 서버가 가져오는 기능 만들지 않음 (포트폴리오 외부 링크는 링크로만 표시) |

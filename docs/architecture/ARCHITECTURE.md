@@ -24,7 +24,7 @@ Supabase 자체가 **PostgreSQL** 위에 만들어진 서비스라서, Supabase�
 | 회사·크리에이터·공고·지원·채팅처럼 서로 얽힌 데이터 | 관계형 DB + 외래키가 정확히 이 용도 |
 | "이 영상은 그 브랜드만 볼 수 있음" 같은 권한 | **RLS(Row Level Security)** 로 DB 레벨에서 강제 |
 | 공고 필터(국가·언어·플랫폼·보수) | 인덱스 + enum + 배열 컬럼 |
-| 공고/크리에이터 검색 | Postgres 전문검색(tsvector) 으로 MVP 충분 |
+| 공고/크리에이터 검색 | `pg_trgm` + `ILIKE` 로 MVP 충분 (기본 전문검색 tsvector 는 한국어 형태소 분석이 없어 "핏플랜을"로 "핏플랜"을 못 찾음) |
 | 채팅 실시간 | Supabase Realtime (Postgres 변경 구독) |
 | 나중에 결제·정산 | 트랜잭션 보장(ACID) 이 돈 다루는 데 필수 |
 
@@ -449,7 +449,7 @@ MVP 부터 도메인 이메일은 **자동 승인 + 관리자 사후 확인** (2
 | 리뷰·평판 | **MVP 에 포함** (2026-12-05): 선정 협업 양방향 후기, 동시 공개 | 후기 답글, 항목별 평가, 평판 점수 |
 | 수익 모델 (영상당 $20, 크리에이터 12 / 플랫폼 8) | 통화·금액 컬럼 | `platform_fee` 계산을 payments 에 기록 |
 | 다국어 | 텍스트 하드코딩 피하기 | next-intl |
-| 검색 고도화 | Postgres 전문검색 | 필요 시 Meilisearch/Algolia |
+| 검색 고도화 | `pg_trgm` + `ILIKE` (제목·브랜드명 GIN 인덱스) | 검색량이 늘거나 한국어 형태소 검색이 필요하면 Meilisearch/Algolia |
 | 모바일 앱 | entities·features 의 api 세그먼트에 로직 분리 | 그때 별도 API 서버 검토 (3장) |
 
 ---
