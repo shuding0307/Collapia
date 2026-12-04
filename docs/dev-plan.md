@@ -1,12 +1,13 @@
 # COLLAPIA 개발 계획 · 착수 전 수정 사항
 
-> 작성일 2026-12-04 · 상태: 초안 · 변경: 2026-12-05 회사 인증 선택화([ADR-0008](./adr/0008-optional-company-verification.md)) 반영
-> 기준: [mvp-spec.md](./mvp-spec.md) · [ARCHITECTURE](./architecture/ARCHITECTURE.md) · [API](./architecture/API.md) · [SECURITY](./architecture/SECURITY.md) · [CONVENTIONS](./CONVENTIONS.md) · [ADR](./adr/README.md) · `wireframe/` 13개 화면
+> 작성일 2026-12-04 · 상태: 초안 · 변경: 2026-12-05 회사 인증 선택화([ADR-0009](./adr/0009-optional-company-verification.md)) 반영
+> 기준: [기능 명세](./spec/README.md) · [정책](./policy/README.md) · [ARCHITECTURE](./architecture/ARCHITECTURE.md) · [API](./architecture/API.md) · [SECURITY](./architecture/SECURITY.md) · [CONVENTIONS](./CONVENTIONS.md) · [ADR](./adr/README.md) · `wireframe/` 13개 화면
 
 이 문서는 세 가지를 다룬다.
 1. 코드를 쓰기 전에 고칠 설계 문제와 문서 사이 충돌 (1~4장)
 2. 개발 순서 (5장)
 3. 아직 정해야 할 것 (6장)
+4. 배포 후 대시보드에서 할 일 (7장)
 
 스키마는 나중에 바꾸기 가장 비싼 부분이라 **1장은 마이그레이션 작성 전에 끝낸다.**
 
@@ -26,7 +27,7 @@
 
 ## 1. 착수 전 수정 (스키마 · 권한) — 중요도 순
 
-### 1-1. 브랜드 연결 · 인증 배지 스키마 (ADR-0008) 🔴
+### 1-1. 브랜드 연결 · 인증 배지 스키마 (ADR-0009) 🔴
 
 - **배경**: 회사 인증은 게시 조건이 아니라 선택 배지가 됐다. 이전 안(매니저 멤버십별 인증 → 인증 멤버만 게시)은 폐기한다. 대신 "남의 org 이름으로 게시"는 **멤버 연결 수락**으로 막는다.
 - **수정**
@@ -40,8 +41,9 @@
   - [ ] `org_members` 에 owner 가 없는 org 허용, `organizations.created_by` 기록
   - [ ] owner 가 없는 동안 만든 매니저가 org 편집 (RLS: `owner 없음 and created_by = auth.uid()`)
 
-### 1-2. 채팅 원문을 별도 테이블로 분리 🔴
+### 1-2. 채팅 원문을 별도 테이블로 분리 ⏸ 보류
 
+- **보류 (2026-12-05)**: MVP 는 채팅 연락처를 가리지 않기로 해서 `messages.body` 하나만 둔다. 나중에 가리기로 하면 아래 방식으로 한다.
 - **문제**: `messages` 한 행에 `body`(원문)와 `body_masked` 가 같이 있다. RLS 는 행 단위라 참여자가 원문 컬럼을 그대로 읽을 수 있고, Realtime `postgres_changes` 도 행 전체를 보낸다 (공식 문서로 재확인 필요).
 - **수정**
   - [ ] `messages` 에는 `body_masked` 만 저장
@@ -57,23 +59,22 @@
   - [ ] ARCHITECTURE 6장 권한표의 해당 칸을 "RPC 전용"으로 수정
   - [ ] ADR 추가: "다중 테이블 쓰기는 RPC 전용"
 
-### 1-4. 샘플 영상 Storage 경로 수정 🟠
+### 1-4. 샘플 영상 Storage 경로 수정 ⏸ 보류
 
+- **보류 (2026-12-05)**: MVP 는 샘플을 구글 드라이브 링크로 받아 `application-samples` 버킷을 쓰지 않는다 (ADR-0011). 샘플 직접 업로드를 다시 열 때 아래대로 한다.
 - **문제**: `application-samples/{job_id}/{application_id}/…` 인데, 업로드는 지원서 제출 **전**에 일어나서 `application_id` 가 아직 없다. 경로 규칙도 ARCHITECTURE 7장 / SECURITY 4장 / API 5장이 서로 다르다.
-- **수정**
-  - [ ] 경로를 `application-samples/{job_id}/{creator_id}/{uuid}.{ext}` 로 통일
-  - [ ] Storage RLS: 읽기 = `creator_id = auth.uid()` 또는 `job_id` 의 org 멤버(`active`) / 쓰기 = 본인 경로만
-  - [ ] 세 문서의 경로 표기 통일
+- **수정 (나중)**
+  - 경로를 `application-samples/{job_id}/{creator_id}/{uuid}.{ext}` 로 통일
+  - Storage RLS: 읽기 = `creator_id = auth.uid()` 또는 `job_id` 의 org 멤버(`active`) / 쓰기 = 본인 경로만
 
 ### 1-5. 역할 판단을 `account_type` 에 묶지 않기 🟠
 
-- **결정 (2026-12-05)**: 한 사람이 크리에이터와 회사·매니저를 함께 하는 것을 **허용**. 그래서 이 항목은 선택이 아니라 필수다. 권한을 `account_type` 단일 컬럼으로 판단하면 RLS·화면이 한 역할만 가정하게 된다.
+- **결정 (2026-12-05 캔버스와 맞춤)**: 한 계정 여러 역할·역할 전환은 **MVP 제외, 나중에 확장**. MVP 는 한 계정 한 역할이고 바꿀 수 없다. 다만 권한을 `account_type` 단일 컬럼으로 판단하면 나중에 넓히기 어려우므로 판단 방식만 지금 맞춰 둔다.
 - **수정**
   - [ ] 권한은 **`creator_profiles` / `manager_profiles` / `org_members` 행이 있는지**로 판단
   - [ ] `account_type` 은 "가입 시 고른 유형" 기록과 화면 분기 기본값으로만 사용
   - [ ] 관리자는 `account_type` 대신 별도 `admins` 테이블 또는 JWT custom claim 검토
-  - [ ] `addRole` Server Action 추가 (API 3-1), 상단 메뉴 역할 전환 (3단계)
-  - [ ] `apply_to_job`·`send_offer` 에서 자기가 `active` 멤버인 org 의 공고면 차단 (자기 공고 지원·자기 자신과 채팅 방지)
+  - (나중에 확장) `addRole` Server Action, 상단 메뉴 역할 전환, 자기 org 공고 지원 차단
 
 ### 1-6. 통화가 섞인 정렬 · 필터 🟠
 
@@ -97,25 +98,25 @@ API 8장 목록에 아래를 추가한다.
 
 - [ ] `manager_profiles` (profile_id, agency_name, manager_type, countries[], specialties[]) — API 에 `updateManagerProfile` 은 있는데 테이블이 없음
 - [ ] `organizations`: `cover_path`, `description`, `industry` (03 화면)
-- [ ] `portfolio_items`: `view_count` (02 화면 "조회수 12.4K")
 - [ ] `applications.portfolio_item_ids uuid[]` → **연결 테이블 `application_portfolio_items`** 로 변경 (배열은 FK 가 안 걸려 포트폴리오 삭제 시 깨짐). 지원 시점 스냅샷이 필요하면 제목·썸네일도 복사
 - [ ] `offers`: `unique(job_id, creator_id)`, 제안 후 지원하면 **기존 채팅방 재사용** ("공고당 채팅방 1개")
 - [ ] `conversations`: `unique(job_id, creator_id)` 성격의 제약
-- [ ] `applications` 의 `unique(job_id, creator_id)`: 지원 취소 후 재지원 허용 여부 결정 → 허용하면 `withdrawn` 제외 부분 유니크 인덱스 (6장)
+- [ ] `applications`: 부분 유니크 인덱스 `(job_id, creator_id) where status not in ('withdrawn','expired')`. 취소·만료는 재지원 가능, 불합격은 `apply_to_job` 에서 차단, 재지원 시 기존 채팅방 재사용 (2026-12-05 확정)
 - [ ] `jobs.usage_rights`: enum 4종(`organic | ads_30d | ads_90d | unlimited`) + 상세용 nullable jsonb
 - [ ] `profiles.status` (`active | suspended`) — SECURITY 7장에서 참조
-- [ ] `jobs.application_questions jsonb` — 캔버스 UGC 자동 질문을 공고에 저장 (지원서 질문이 공고마다 늘어날 대비)
-- [ ] `applications.status` 에 `expired` 추가 (상시모집 90일 무응답), `application_videos.delete_after` (샘플 보관 규칙, API 5장)
+- [ ] 지원서 질문: `job_questions` · `application_answers` · `question_presets` (API 반영 완료). 캔버스 UGC 자동 질문도 여기로
+- [ ] `jobs.is_rolling` (상시모집, deadline null), 플랫폼 enum 5개 (`tiktok | instagram | youtube | facebook | naver_clip`)
+- [ ] `social_accounts.label`·`description`, `experiences` + `experience_social_accounts` (경험에 SNS 계정 연결)
+- [ ] 조회수 컬럼은 **두지 않는다** (2026-12-05, 조회수 전부 삭제)
+- [ ] `applications.status` 에 `expired` 추가 (상시모집 90일 무응답), `application_samples` (드라이브 링크 `url`, `delete_after`. 샘플 보관 규칙, API 5장), `push_subscriptions` (웹 푸시, NOTIFICATIONS 1-1장)
 - [ ] `verification_requests`: `approved_via` (admin | domain_auto), `post_reviewed_at` (도메인 자동 승인 사후 확인)
+- [ ] 피드백·후기 (2026-12-05): `reviews`, `application_notes`, `service_feedback`, `applications.completed_at`·`review_opens_at`·`rejection_reason_code`, `messages.kind` 에 `brand_feedback`, 버킷 `feedback-attachments` (ARCHITECTURE 5장, API 3-9장)
 
-### 1-9. 일반인 게시 확장 대비 🟡
+### 1-9. 일반인 게시 확장 대비 ⏸ 보류
 
-- **배경**: MVP 이후 일반인(개인 앱 개발자, 1인 셀러 등)도 공고를 올릴 수 있게 열 계획 (mvp-spec 5장).
-- **수정** (지금은 컬럼과 원칙만, 화면·가입 유형은 나중)
-  - [ ] `organizations.kind` enum(`brand | individual`, 기본 `brand`)
-  - [ ] `jobs.org_id` 는 NOT NULL 유지. 개인은 나중에 개인용 org 를 자동 생성해 붙인다 → 공고·지원·채팅 RLS 를 바꿀 필요 없음
-  - [ ] 권한은 1-5 원칙대로 `org_members` 로 판단 (`account_type in ('company','manager')` 같은 조건을 RLS·RPC 에 쓰지 않기)
-  - [ ] 화면 문구에서 "브랜드"를 컴포넌트 안에 하드코딩하지 말고 `org.kind` 로 표시명 분기할 수 있게
+- **결정 (2026-12-05)**: 일반인(개인 앱 개발자, 1인 셀러 등)이 올리는 것은 **공고가 아니라 게시물**이다 (spec/README "MVP 이후"). 게시물은 공고·지원·선정 흐름과 별개 기능이라 나중에 별도 테이블로 추가한다.
+- 그래서 이전 안(개인용 org 를 자동으로 만들어 공고에 붙이기, `organizations.kind`)은 **하지 않는다**. MVP 스키마에서 미리 할 것은 없다.
+- 남는 원칙: 권한은 1-5 대로 역할 행으로 판단하고, `account_type in ('company','manager')` 같은 조건을 RLS·RPC 에 쓰지 않는다 (나중에 "개인" 유형을 더하기 쉽게).
 
 ---
 
@@ -123,14 +124,14 @@ API 8장 목록에 아래를 추가한다.
 
 | 항목 | 현재 | 맞출 값 (추천) | 고칠 문서 |
 |---|---|---|---|
-| 비밀번호 최소 길이 | 스펙 8자 / API·SECURITY 10자 | **10자** | mvp-spec, 와이어프레임 01 |
+| 비밀번호 최소 길이 | 스펙 8자 / API·SECURITY 10자 | **10자** (반영 완료 2026-12-05) | - |
 | 로그인 후 라우트 | ARCHITECTURE `/company/…`, `/creator/…` / API `/studio/…`, `/me/…` | **API 쪽** (`/me`, `/studio`) | ARCHITECTURE 4장, CONVENTIONS 5장 예시 |
-| 역할 선택 시점 | 와이어프레임: 가입 화면 / ARCHITECTURE: `/onboarding` | **가입 화면**. 카카오는 OAuth 전에 역할을 쿠키에 저장 → 콜백에서 반영, 없으면 `/onboarding` | ARCHITECTURE 9장 |
+| 가입 순서 | 와이어프레임 초안: 가입 화면에서 역할 선택 / ARCHITECTURE: `/onboarding` | **계정 만들기(이메일·카카오) → `/onboarding` 역할 선택 → 정보 입력(회사·매니저도) → 회사 인증 단계(건너뛰기 가능), 매니저는 인증 선택 안내** (2026-12-05 확정, 반영 완료) | - |
 | `offers` 범위 | ERD "나중" / API "MVP 포함" | **MVP 포함** | ARCHITECTURE 5장 |
 | `usage_rights` 타입 | ARCHITECTURE jsonb / API enum | enum + nullable jsonb (1-8) | 둘 다 |
 | `ActionResult.error` 타입 | CONVENTIONS `string` / API `ErrorCode` | **`ErrorCode`** | CONVENTIONS 6장 |
 | 도메인 메일 인증 | ARCHITECTURE "자동 승인 가능" / 스펙 "수동" | **자동 승인 + 관리자 사후 확인** (2026-12-05 확정, 반영 완료) | - |
-| 샘플 영상 경로 | 세 문서가 다름 | 1-4 참고 | ARCHITECTURE 7장, SECURITY 4장, API 5장 |
+| 샘플 영상 경로 | 세 문서가 다름 | MVP 는 드라이브 링크라 해당 없음 (1-4 보류) | - |
 | `face_visible` | ARCHITECTURE bool / API 3단계 | **3단계** (`yes | no | any`) | ARCHITECTURE 5장 |
 
 ---
@@ -153,8 +154,9 @@ API 8장 목록에 아래를 추가한다.
 
 - [ ] **Next.js 버전**: 16 부터 `middleware.ts` → `proxy.ts` 로 이름이 바뀐 것으로 알고 있음. 쓸 버전 문서로 확인 후 ARCHITECTURE·API 표기 수정
 - [ ] **Vercel Cron**: Hobby 플랜은 하루 1회 제한으로 알고 있음. 마감 판정을 크론에만 맡기지 않고, `apply_to_job` 과 목록 쿼리에서 항상 `deadline > now()` 확인
-- [ ] **Supabase Storage**: 서버가 경로를 정하는 업로드 토큰(`createSignedUploadUrl`)과 TUS 이어올리기를 함께 쓸 수 있는지
-- [ ] **Supabase 플랜**: 파일 1개 200MB 허용 여부
+- [x] **Vercel 요금제** (2026-12-05 공식 문서·약관 확인): Hobby 는 약관 4조 "personal or non-commercial use" 전용인데 "commercial" 의 정의는 약관·요금 문서에 없다. 블로그(roundfigure.tistory.com/177, 2026-11-15)에 따르면 Vercel 도움말 "Why has my account or deployment been paused?" 가 "any deployment used for financial gain" 으로 정의하고 예시로 결제 수령·광고 게재·유료 제작/호스팅·제휴 링크가 주목적인 사이트를 든다 (원문 미확인). 기준은 사업자 등록 여부가 아니라 사용 목적이다. **결정 (2026-12-05)**: 수익이 없는 동안은 공개 운영도 **Hobby** 로 하고, 아래 중 하나가 생기면 **Pro($20/월, 개발자 1명 기준, $20 사용 크레딧 포함)** 로 올린다. ① 구글 애드센스 등 광고를 붙일 때 ② 수수료·결제 등 수익이 생길 때 ③ 사용자가 늘어 Hobby 한도(월 CDN 요청 100만, 데이터 전송 100GB, 함수 호출 100만)의 70% 에 가까워질 때 (Hobby 는 한도를 넘으면 추가 구매 없이 사이트가 멈춤). 공개 출시 전에 Vercel 지원팀에 무료 중개 서비스의 Hobby 사용 가능 여부를 한 번 확인한다. 기본 봇 차단(Bot Protection·AI Bots 규칙, BotID Basic)은 모든 요금제 포함. 사용자 방화벽 규칙은 Hobby 3개 / Pro 40개, 정밀 탐지(BotID Deep Analysis)는 Pro 에서 1,000회당 $1. Pro 포함량: CDN 요청 1,000만/월, 데이터 전송 1TB/월
+- [ ] **Supabase Storage**: 서버가 경로를 정하는 업로드 토큰(`createSignedUploadUrl`) 사용 방법. TUS 이어올리기는 영상 직접 업로드를 다시 열 때 확인 (MVP 는 이미지·PDF 만)
+- [x] **Supabase 플랜** (2026-12-05 공식 문서 확인): Free 는 파일 1개 50MB 상한·저장 1GB·전송 5GB·1주 미사용 시 일시정지, Pro($25/월~)는 저장 100GB·전송 250GB·MAU 10만·일시정지 없음. **MVP 는 영상을 업로드받지 않아(ADR-0011) Free 로 시작 가능**(이미지·PDF 는 50MB·1GB 로 충분). 다만 Free 는 자동 백업이 없는 것으로 알고 있어(확인 필요) 실제 사용자 데이터가 쌓이면 Pro 로 올린다
 - [ ] **Realtime**: `postgres_changes` 가 RLS 를 적용하는지, 행 전체를 보내는지 (1-2 와 관련)
 - [ ] **카카오**: `account_email` 필수 동의에 비즈 앱 전환이 필요한지
 
@@ -163,28 +165,28 @@ API 8장 목록에 아래를 추가한다.
 ## 5. 개발 순서
 
 ARCHITECTURE 13장의 순서(공고 → 지원 → 지원자 → 채팅 → 인증)를 따른다.
-이유: 인증은 선택 배지라 공고 게시의 선행 조건이 아니고(ADR-0008), **지원을 만들면 채팅방이 함께 생성**되므로 지원 → 채팅 순이 자연스럽다.
+이유: 인증은 선택 배지라 공고 게시의 선행 조건이 아니고(ADR-0009), **지원을 만들면 채팅방이 함께 생성**되므로 지원 → 채팅 순이 자연스럽다.
 
 1인 개발 기준으로 화면 하나를 DB부터 UI까지 끝내고 다음으로 넘어간다.
 
 | 단계 | 화면 | 내용 | 완료 기준 |
 |---|---|---|---|
-| **0. 문서 정리** | - | 1~3장 반영, ADR 추가 (다중 테이블 쓰기 RPC 전용), 6장 결정. 회사 인증 선택화는 ADR-0008 로 반영 완료 | 문서끼리 충돌 없음 |
+| **0. 문서 정리** | - | 1~3장 반영, ADR 추가 (다중 테이블 쓰기 RPC 전용), 6장 결정. 회사 인증 선택화는 ADR-0009 로 반영 완료 | 문서끼리 충돌 없음 |
 | **1. 기반** | - | Next.js 생성, TS strict, eslint boundaries, Prettier, Tailwind + shadcn, Pretendard 폰트, Supabase 로컬(CLI), Supabase 클라이언트 3종(서버 세션용 / 쿠키 안 읽는 공개용 / `server-only` admin), `ActionResult`·`ErrorCode`, 보안 헤더, CI (lint · typecheck · RLS 꺼진 테이블 검출) | 빈 앱이 CI 통과 |
-| **2. 스키마 · RLS** | - | MVP 전체 테이블 + RLS + RPC 마이그레이션, Storage 버킷·정책, `supabase gen types`, pgTAP 테스트, 시드(인증·미인증 브랜드, 매니저, 공고, 크리에이터) | "남의 샘플 영상 조회 → 0건", "미인증 브랜드 4번째 공고 open → 실패", "연결 요청 중(`requested`) 매니저가 그 브랜드로 공고 작성 → 실패" 테스트 통과 |
-| **3. 가입 · 로그인** | 01 | 이메일 가입·로그인, 카카오 OAuth + 콜백, 역할 저장, 이메일 인증 안내, `getViewer`, 보호 경로, 역할별 헤더 + 역할 전환·역할 추가(`addRole`) | 세 역할로 가입해 각자 첫 화면 진입 |
-| **4. 크리에이터 프로필 + 업로드** | 02 | 프로필 편집, SNS 계정 다중 등록, **업로드 파이프라인** (`/api/uploads/sign`·`complete`, 매직바이트·90초 검사), 포트폴리오, 공개 프로필(ISR) | 포트폴리오 영상 업로드 → 공개 프로필에서 재생 |
+| **2. 스키마 · RLS** | - | MVP 전체 테이블 + RLS + RPC 마이그레이션, Storage 버킷·정책, `supabase gen types`, pgTAP 테스트, 시드(인증·미인증 브랜드, 매니저, 공고, 크리에이터) | "남의 샘플 영상 조회 → 0건", "미인증 브랜드 4번째 공고 open → 실패", "연결 요청 중(`requested`) 매니저가 그 브랜드로 공고 작성 → 실패", "크리에이터가 팀 내부 메모 조회 → 0건", "공개 전 상대 후기 조회 → 0건" 테스트 통과 |
+| **3. 가입 · 로그인** | 01, 01-1~3 | 이메일 가입·로그인, 카카오 OAuth + 콜백, 역할 저장, 이메일 인증 안내, `getViewer`, 보호 경로, 온보딩(역할 선택 → 정보 입력 → 회사 인증 단계 건너뛰기), 역할별 헤더, 우측 상단 프로필 메뉴 | 세 역할로 가입해 각자 첫 화면 진입 |
+| **4. 크리에이터 프로필 + 업로드** | 02 | 프로필 편집, SNS 계정 다중 등록, **업로드 파이프라인** (이미지·PDF용 `/api/uploads/sign`·`complete`, 매직바이트 검사, 저장소 코드는 `shared/api/storage` 한 곳에 S3 방식으로), 포트폴리오 **링크** 추가(SNS·드라이브, 플랫폼 플레이어 임베드, CSP `frame-src`), 공개 프로필(기본 정보만 ISR·색인, 검색 노출 끄기 설정, 전체는 본인·인증된 회사·관리자만, 열람 기록) | 포트폴리오 링크 추가 → 공개 프로필에서 재생, 다른 크리에이터 계정으로는 기본 정보만 보임 |
 | **5. 브랜드 · 공고** | 03, 04, 07, 09, 08 | org 생성·편집(같은 이름의 인증 org 차단), 매니저 프로필·대행 브랜드 등록, 연결 요청·수락, 앱 내 매니저 초대, 공고 임시저장·게시·수정·마감(미인증 동시 게시 제한, "미인증 브랜드" 표시·주의 안내), 공고 상세(ISR + `revalidateTag`, JSON-LD), 목록·필터·검색·정렬, 관심 공고 | 미인증 브랜드로 게시 → 목록에 "미인증 브랜드"로 노출, 수정하면 상세 즉시 갱신 |
 | **6. 지원** | 10, 12 | `apply_to_job` RPC (지원 + 샘플 + 채팅방·참여자·시스템 메시지 행 생성), 지원서 폼, 지원 취소, 내 지원 현황, 공고 상세의 "이미 지원함" | 지원 → 내 지원 현황에 표시 |
-| **7. 지원자 관리** | 13 | 보드·목록 보기, 필터, `change_application_status` RPC, 상태 이력, 지원서 상세 패널, 인앱 알림, 모집 인원 도달 시 마감 안내 | 상태 변경이 크리에이터 화면에 반영 |
-| **8. 채팅 · 제안** | 11, 12, 13 | 대화 목록·방, Realtime 구독, `send_message` RPC + 연락처 마스킹, 미인증 브랜드 주의 안내 고정, 파일 첨부, 읽음 처리, 차단·신고, 제안 보내기·수락·거절 | 지원자와 대화, 전화번호가 ●●●로 표시 |
-| **9. 인증 배지 · 관리자 승인** | 05, 06 | 도메인 메일 코드 인증 + 자동 승인, 사업자등록증·기타 증빙 업로드, 신청·재신청, 관리자 목록·상세·승인·반려·추가자료, "자동 승인 · 확인 필요" 탭과 배지 취소, 감사 로그, 관리자 MFA | 신청 → 승인 → 배지 표시, 게시 제한 해제, "인증된 브랜드만" 필터에 노출 |
-| **10. 출시 준비** | - | 메일 알림(Resend), 초대 메일, 크론(마감·정리·샘플 삭제·상시모집 만료), 관리자 공고·회원·신고·숨김, 레이트리밋, Turnstile, 랜딩·sitemap·robots, 약관·개인정보처리방침, Sentry | SECURITY 12장 체크리스트 전부 통과 |
+| **7. 지원자 관리** | 13 | 보드·목록 보기, 필터, `change_application_status` RPC, 상태 이력, 지원서 상세 패널, 인앱 알림, 모집 인원 도달 시 마감 안내, 불합격 사유 선택, 팀 내부 메모, "협업 완료"·후기 쓰기(서로 모르게 작성 → 동시 공개, `/api/cron/reviews`), 브랜드 페이지·크리에이터 프로필의 후기 표시 | 상태 변경이 크리에이터 화면에 반영 |
+| **8. 채팅 · 제안** | 11, 12, 13 | 대화 목록·방, Realtime 구독, `send_message` RPC (연락처 가림 없음), 미인증 브랜드 주의 안내 고정, 프로필 채팅 요청(수락·거절·14일 만료, 받은 요청 메일), 파일 첨부(이미지·PDF), **새 메시지 웹 푸시**(Service Worker, `push_subscriptions`, 첫 대화 때 권한 요청, **iPhone 홈 화면 추가 안내·추가 방법 시트**, 웹 앱 매니페스트), 읽음 처리, 차단·신고, 제안 보내기·수락·거절, 지원자에게 주는 "브랜드 의견" 카드, 모바일 목록 → 대화 2단계 | 지원자와 대화, 모바일에서 대화 상단 "공고 보기"로 이동 |
+| **9. 인증 배지 · 관리자 승인 · 의견함** | 05, 06, A7 | 도메인 메일 코드 인증 + 자동 승인, 사업자등록증·기타 증빙 업로드, 신청·재신청, 관리자 목록·상세·승인·반려·추가자료, "자동 승인 · 확인 필요" 탭과 배지 취소, 감사 로그, 관리자 MFA, **의견 보내기**(PC 오른쪽 아래 플로팅 버튼·모바일 프로필 메뉴·오류 화면, 스크린샷)와 관리자 A7 의견함·답변 | 신청 → 승인 → 배지 표시, 게시 제한 해제, "인증된 브랜드만" 필터에 노출, 의견 보내기 → 관리자 답변 → 사용자 알림 |
+| **10. 출시 준비** | - | 메일 알림(Resend), 초대 메일, 크론(마감·정리·샘플 삭제·상시모집 만료), 관리자 공고·회원·신고·숨김, 레이트리밋(공개 페이지 IP 제한 포함), Turnstile, 랜딩·sitemap(공고·브랜드만)·robots(AI·수집 크롤러 차단)·방화벽 봇 차단 (policy/crawling.md), 약관(크롤링 금지 조항 포함)·개인정보처리방침, Sentry | SECURITY 12장 체크리스트 전부 통과 |
 
 메모
 - 인증 배지(9)는 없어도 서비스가 돌아가므로 뒤로 뺐다. 처음엔 관리자 수동 승인과 도메인 메일 자동 승인을 함께 만든다. 미인증 공고 신고·숨김은 출시 전에 반드시 있어야 하므로 10단계에서 빠뜨리지 않는다.
 - 6단계에서 채팅 **UI 없이** 채팅 행만 만들어 두면 8단계는 UI 작업만 남는다.
-- 4단계 업로드 파이프라인은 샘플 영상(6) · 채팅 첨부(8) · 증빙(9)에서 그대로 재사용한다.
+- 4단계 업로드 파이프라인(이미지·PDF)은 채팅 첨부(8) · 증빙(9)에서 그대로 재사용한다. 영상은 MVP 에서 링크로만 받는다 (ADR-0011).
 
 ---
 
@@ -193,21 +195,58 @@ ARCHITECTURE 13장의 순서(공고 → 지원 → 지원자 → 채팅 → 인�
 착수 전에 정할 것 (스키마에 영향)
 
 - [x] **소유자 없는 org 처리** → MVP 이후, 스키마만 대비 (2026-12-05, 1-1)
-- [x] **복수 역할 허용 여부** → 허용 (2026-12-05, 1-5)
-- [ ] **지원 취소 후 재지원 허용 여부** (1-8)
-- [ ] **채팅 연락처 가림 여부 — 문서 충돌**: ARCHITECTURE 13장·API `sendMessage` 는 "가리지 않음"(2026-12-04), mvp-spec 11·와이어프레임 11 은 "●●● 자동 가림". 가리지 않으면 1-2 와 8단계의 마스킹 작업은 빠진다
-- [ ] **선정 후 계약·정산 MVP 포함 여부** (영상당 $20 → 크리에이터 $12 / 플랫폼 $8). 제외하면 금액·통화 컬럼만 지금처럼 두면 된다
+- [x] **복수 역할 허용 여부** → MVP 제외, 나중에 확장 (2026-12-05, 1-5)
+- [x] **지원 취소 후 재지원** → 취소·만료는 가능, 불합격은 불가 (2026-12-05, 1-8)
+- [x] **채팅 연락처 가림** → MVP 는 가리지 않음 (2026-12-05). 수수료 도입 시 다시 정함 (policy/chat.md). 1-2 보류
+- [x] **선정 후 계약·정산** → MVP 제외 (2026-12-05). 금액·통화 컬럼만 지금처럼 둔다
 
-개발 중에 정해도 되는 것 (mvp-spec 4장, ARCHITECTURE 13장에서 가져옴)
+개발 중에 정해도 되는 것 (ARCHITECTURE 13장 등에서 가져옴. 제품·운영 결정의 기준 목록은 [policy/README 결정 기록](./policy/README.md#결정-기록))
 
-- [ ] 프로필에서 회사가 건 채팅을 크리에이터가 수락해야 열리게 할지 (현재 기본값: 수락 필요, 7일 무응답 시 만료. ARCHITECTURE 13장)
-- [ ] 모바일 웹 대응 규칙: 와이어프레임에 반응형이 없음. 필터 → 바텀시트, 상단 메뉴 → 하단 탭, 채팅 3단 → 목록/대화/정보 화면 이동 (화면 작업 전)
-- [ ] 디자인 색상: 브랜드 색과 상태 색(대기·검토 중·선정·불합격·미인증). 와이어프레임은 흑백, 폰트는 Pretendard 확정 (화면 작업 전)
-- [ ] 07 공고 등록의 영상 길이: 구간 선택(15초 이하/15~30/30~60) vs 초 단위 숫자. 업로드 상한은 90초인데 선택지는 60초까지
+- [x] 프로필에서 회사가 건 채팅 → 크리에이터 수락 필요, 14일 무응답 시 만료 (2026-12-05)
+- [x] 모바일 웹 규칙 → 필터 바텀시트, 하단 탭, 채팅 목록 → 대화(상단에 "공고 보기") (2026-12-05, spec/mobile.md)
+- [x] 디자인 색상 → `docs/DESIGN.md` 로 결정 (메인 #3563EB, 중립색, 상태색. 2026-12-05). 남은 디자인 결정(다크 모드, 로고, 화면별 톤, 대비 검증)은 DESIGN.md 7장
+- [x] 07 영상 길이 → 초 단위 직접 입력 (1~90초, 15·30·60초 빠른 선택) (2026-12-05)
 - [x] 샘플 영상 보관 → 지원 단위 삭제 (2026-12-05, API 5장)
-- [x] 연습 계정 조회수 → MVP 는 직접 입력 (2026-12-05)
+- [x] 조회수 → 전부 삭제, 입력·표시 없음 (2026-12-05)
 - [x] 도메인 메일 인증 → 자동 승인 + 관리자 사후 확인 (2026-12-05)
 - [x] 미인증 브랜드 동시 게시 공고 수 → 3개 (2026-12-05)
 - [x] 공고 검색 기본 정렬에서 인증 브랜드 우선 → 하지 않음 (2026-12-05)
 - [ ] `.com` 도메인 확보
-- [ ] ADR 번호 중복 정리: `0008-notification-channels`, `0008-optional-company-verification` 두 개가 0008. 회사 인증 쪽을 0009로
+- [x] ADR 번호 중복 정리: 회사 인증 ADR 을 `0009-optional-company-verification` 으로 변경 (2026-12-05)
+
+---
+
+## 7. 배포 후 할 일 (대시보드 설정)
+
+코드가 아니라 각 서비스 대시보드에서 하는 일. 처음 운영 환경에 배포한 뒤, 출시 전에 끝낸다.
+
+### 7-1. Vercel 방화벽 (Firewall 탭)
+
+기준: [policy/crawling.md](./policy/crawling.md). 새 규칙은 **기록만(log) → 미리보기 환경에서 차단 → 운영 환경에서 차단** 순서로 켠다. 실제 사용자나 검색엔진이 막히지 않는지 Firewall 트래픽 화면에서 확인하고 다음 단계로 넘어간다.
+
+- [ ] **AI Bots 규칙** 켜기: 기록 → 차단(deny)
+- [ ] **Bot Protection 규칙** 켜기: 기록 → 확인 화면(challenge). 검증된 검색엔진 봇은 자동 통과하는지 확인
+- [ ] 사용자 규칙 ① **공개 페이지 IP 한도**: 로그인 안 한 요청, IP 당 1분 60페이지(초안) 초과 시 확인 화면. 몇 주 기록 후 숫자 조정
+- [ ] 사용자 규칙 ② **로그인·가입·비밀번호 찾기 한도**: IP 당 1분 5회
+- [ ] 사용자 규칙 ③ **업로드 요청 한도** (`/api/uploads/sign`)
+- [ ] BotID 를 크리에이터 찾기·프로필 열람에 연결 (기본 무료, 정밀 탐지는 1,000회당 $1 이라 필요할 때만)
+- [ ] 비상시 Attack Mode 켜는 방법 익혀 두기 (대시보드에서 직접 켬)
+
+### 7-2. 검색엔진 등록
+
+- [ ] Google Search Console, 네이버 서치어드바이저에 사이트 등록, `sitemap.xml` 제출
+- [ ] `robots.txt` 에서 AI 크롤러 차단이 적용됐는지 확인
+
+### 7-3. 요금제 · 외부 서비스
+
+- [ ] Vercel 은 Hobby 로 운영하다 광고(애드센스)·수익이 생기거나 사용량이 Hobby 한도의 70% 에 가까워지면 Pro 로 올리기 (4장). 공개 전에 Vercel 지원팀 확인. Supabase 는 Free 로 시작하고 사용자 데이터가 쌓이면 Pro
+- [ ] Vercel 사용량 화면(Usage)을 주 1회 확인하거나 사용량 알림 설정 (Hobby 한도 초과 시 사이트가 멈추므로)
+- [ ] (애드센스를 붙일 때) Vercel Pro 전환, CSP 에 애드센스 도메인 추가 (SECURITY 9장), 개인정보처리방침에 광고 쿠키 고지
+- [ ] Supabase 버킷별 파일 크기·형식 제한 설정 (이미지·PDF, 영상 MIME 없음)
+- [ ] Supabase Auth 메일 발송을 Resend SMTP 로 연결 (기본 발송기는 개발용으로 알고 있음)
+- [ ] 웹 푸시 VAPID 키 생성·환경변수 등록
+- [ ] 웹 앱 매니페스트(`display: standalone`)·앱 아이콘(180×180 포함) 준비, iPhone 홈 화면 추가 안내 그림 4장 제작 (NOTIFICATIONS 1-2장)
+- [ ] iPhone 실기기로 확인: 홈 화면 추가 → 로그인 → 푸시 허용 → 알림 수신, Safari 가 아닌 브라우저에서의 동작
+- [ ] 카카오 디벨로퍼스·Supabase Auth 에 운영 도메인 리다이렉트 주소 등록
+- [ ] Resend 발송 도메인 인증 (SPF·DKIM). 무료는 하루 100통·월 3,000통이라 출시 전 사용량 보고 Pro($20/월, 5만 통) 결정
+- [ ] 비용 알림 설정 (Vercel 사용량 알림, Supabase 지출 한도)
