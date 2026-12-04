@@ -134,7 +134,7 @@ app → pages → widgets → features → entities → shared
 | 타입 / interface | PascalCase, `I` 접두사 X | `Job`, `ApplicationStatus` |
 | 상수 | UPPER_SNAKE_CASE | `MAX_SAMPLE_VIDEO_MB` |
 | enum 값 | 문자열 유니온 (TS `enum` 지양) | `type JobStatus = 'draft' \| 'open'` |
-| 라우트 (URL) | kebab-case, 복수형 | `/jobs/[id]`, `/company/jobs/[id]/applicants` |
+| 라우트 (URL) | kebab-case, 복수형 | `/jobs/[id]`, `/studio/jobs/[id]/applicants` |
 | DB 테이블 / 컬럼 | snake_case, 테이블 복수형 | `applications.creator_id` |
 | 환경변수 | UPPER_SNAKE, 클라이언트용만 `NEXT_PUBLIC_` | `SUPABASE_SERVICE_ROLE_KEY` |
 

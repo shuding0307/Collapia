@@ -109,22 +109,24 @@ Next.js 의 `app/`(라우팅) 과 FSD 의 `app`·`pages` 레이어 이름이 겹
 
 ```
 COLLAPIA/
-├─ app/                          # Next.js 라우팅 전용 (얇게)
+├─ app/                          # Next.js 라우팅 전용 (얇게). 주소 목록은 API 2장이 기준
 │  ├─ layout.tsx                 # src/app 의 Provider 연결
 │  ├─ (public)/
 │  │  ├─ page.tsx                #   → src/pages/landing
 │  │  ├─ jobs/page.tsx           #   → src/pages/job-list
 │  │  ├─ jobs/[id]/page.tsx      #   → src/pages/job-detail
-│  │  ├─ creators/page.tsx          # 크리에이터 찾기 (인증 회사·매니저만)
-│  │  └─ creators/[handle]/page.tsx
-│  ├─ (auth)/login · signup · onboarding
+│  │  ├─ creators/page.tsx       # 크리에이터 찾기 (인증 회사·매니저만)
+│  │  ├─ creators/[handle]/page.tsx
+│  │  ├─ brands/[slug]/page.tsx
+│  │  └─ managers/[id]/page.tsx
+│  ├─ (auth)/login · signup · onboarding · verify-email
 │  ├─ (app)/                     # 로그인 필요 (middleware 보호)
-│  │  ├─ creator/profile/edit · creator/applications
-│  │  ├─ company/jobs/new · jobs/[id]/edit · jobs/[id]/applicants · verify · team
+│  │  ├─ me/profile · me/applications · me/saved · me/verify · me/feedback · me/settings/notifications
+│  │  ├─ studio/jobs · studio/jobs/new · studio/jobs/[id]/edit · studio/jobs/[id]/applicants · studio/brands/[orgId]/settings
 │  │  ├─ messages · messages/[conversationId]
 │  │  └─ notifications
-│  ├─ admin/
-│  ├─ api/webhooks/              # 나중: 결제, 이메일
+│  ├─ admin/                     # verifications · jobs · users · reports · feedback · stats
+│  ├─ api/                       # auth/callback · uploads/* · webhooks/* (예약 작업은 pg_cron, ADR-0014)
 │  ├─ sitemap.ts · robots.ts     # SEO
 ├─ pages/README.md               # 빈 폴더 (Next 가 src/pages 를 Pages Router 로 오인하지 않게)
 ├─ src/
@@ -133,10 +135,10 @@ COLLAPIA/
 │  ├─ widgets/
 │  ├─ features/
 │  ├─ entities/
-│  └─ shared/     (ui/, api/supabase/, lib/, config/, types/)
-├─ middleware.ts                 # 세션 갱신 + 보호 경로
+│  └─ shared/     (ui/, api/supabase/, api/storage/, lib/, config/, types/)
+├─ middleware.ts                 # 세션 갱신 + 보호 경로 (Next 16 이상이면 proxy.ts, dev-plan 4장)
 ├─ supabase/migrations/ · seed.sql
-└─ docs/ (architecture/, adr/, CONVENTIONS.md)
+└─ docs/ (spec/, policy/, architecture/, adr/, CONVENTIONS.md, DESIGN.md)
 ```
 
 ### 슬라이스 내부 (segment)
