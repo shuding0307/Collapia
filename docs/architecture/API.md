@@ -54,7 +54,8 @@ type ActionResult<T> =
 | `EMAIL_NOT_VERIFIED` | 이메일 인증 필요 | 403 |
 | `FORBIDDEN` | 권한 없음 (역할·소속 불일치) | 403 |
 | `ONBOARDING_REQUIRED` | 온보딩(역할·정보·동의) 미완료 | 403 |
-| `ORG_NOT_VERIFIED` | 미인증 브랜드라 게시·지원자 관리 불가 | 403 |
+| `ORG_NOT_VERIFIED` | 인증된 브랜드만 쓰는 기능 (크리에이터 찾기, 프로필 채팅 요청) | 403 |
+| `ORG_POST_LIMIT` | 미인증 브랜드의 동시 게시 한도(3개) 초과 | 409 |
 | `NOT_FOUND` | 없거나 볼 권한 없음 (존재 여부를 숨김) | 404 |
 | `CONFLICT` | 중복 (이미 지원함 등) | 409 |
 | `INVALID_TRANSITION` | 허용되지 않은 상태 변경 | 409 |
@@ -70,8 +71,8 @@ type ActionResult<T> =
 | 🌐 공개 | 로그인 없이 가능 |
 | 👤 로그인 | 로그인 + 이메일 인증 + 온보딩 완료 |
 | 🎨 크리에이터 | `creator_profiles` 가 있는 사용자 (MVP 는 한 계정 한 역할. 권한은 `account_type` 이 아니라 역할 행 존재로 판단해 나중에 복수 역할로 넓히기 쉽게) |
-| 🏢 브랜드 멤버 | 해당 org 의 owner/admin/manager (인증 전이면 초안만) |
-| 🏢✅ 인증 브랜드 멤버 | 위 + org 인증 완료 (매니저는 그 브랜드에 대한 인증) |
+| 🏢 브랜드 멤버 | 해당 org 의 `active` owner/admin/manager. 인증 여부와 상관없이 공고 게시·지원자 관리·채팅 가능 (ADR-0009, 미인증은 동시 게시 3개 제한) |
+| 🏢✅ 인증 브랜드 멤버 | 위 + org 인증 완료. 크리에이터 찾기, 크리에이터 프로필 전체 보기, 먼저 제안하기, 프로필 채팅 요청에만 필요 |
 | 👑 owner | 해당 org 의 owner/admin |
 | 🛡 관리자 | `admins` 테이블에 있는 계정 + MFA |
 
@@ -111,7 +112,7 @@ type ActionResult<T> =
 | `/me/verify` | 05 인증 신청 | 🏢 | SSR | `listMyVerificationRequests` |
 | `/studio/jobs` | 내/브랜드 공고 목록 | 🏢 | SSR | `listMyJobs` |
 | `/studio/jobs/new` · `/studio/jobs/[id]/edit` | 07 공고 등록·수정 | 🏢 | SSR | `listMyOrgsForPosting`, `getJobForEdit` |
-| `/studio/jobs/[id]/applicants` | 13 지원자 관리 | 🏢✅ | SSR | `listApplicants`, `getJobStats` |
+| `/studio/jobs/[id]/applicants` | 13 지원자 관리 | 🏢 | SSR | `listApplicants`, `getJobStats` |
 | `/studio/brands/[orgId]/settings` | 브랜드 정보·매니저 관리 | 👑 | SSR | `getOrganization`, `listOrgMembers` |
 | `/messages` · `/messages/[conversationId]` | 11 채팅 | 👤 (참여자) | SSR + Realtime | `listConversations`, `getConversation`, `listMessages` |
 | `/notifications` | 알림 | 👤 | SSR + Realtime | `listNotifications` |
@@ -202,7 +203,7 @@ type ActionResult<T> =
 | ② | `listMyJobs` | 🏢 | status? | 내가 멤버인 모든 브랜드 공고 |
 | ② | `listMyOrgsForPosting` | 🏢 | — | 공고 브랜드 선택 목록 (인증 여부 표시) |
 | ③ | `saveJobDraft` | 🏢 | jobId?, orgId, title, jobType(canvas_ugc\|single_ugc\|review_unboxing), headcount, payType(per_video\|fixed), payAmount(정수, 최소단위), currency, videosPerCreator, videoLengthSec(최대 길이, 1~90초 정수), isRolling(상시모집), deadline(isRolling=false 일 때 필수, 오늘 이후), faceRequirement(required\|not_allowed\|any), platforms[](tiktok\|instagram\|youtube\|facebook\|naver_clip), languages[], countries[], productShipping, sampleRequired, usageRights(organic\|ads_30d\|ads_90d\|unlimited), brief, referenceVideoUrls[], attachmentPaths[], questions[](아래 지원서 질문) | 인증 전에도 가능. 부분 저장 허용 |
-| ③ | `publishJob` | 🏢✅ | jobId | 전체 필드 검증 후 `open`. ④ `publish_job` |
+| ③ | `publishJob` | 🏢 | jobId | 전체 필드 검증 후 `open`. ④ `publish_job` |
 | ② | `listQuestionPresets` | 🏢 | jobType? | 질문 템플릿 목록 (예: canvas_ugc → "전용 계정 운영 가능?", "하루 업로드 가능 개수") |
 | ③ | `saveJobQuestions` | 🏢 | jobId, questions[]: { id?, kind, label, helpText?, options?[], required, knockout?, sortOrder } (최대 10개) | 공고 등록 화면의 "지원서 질문" 편집. 지원자가 1명이라도 생기면 기존 질문 수정·삭제 불가, 선택 질문 추가만 가능 |
 | ② | `getJobQuestionsForApplicant` | 👤 | jobId | 지원 화면용. **자동 불합격 조건(knockout)은 빼고** 질문만 반환 |
@@ -221,9 +222,9 @@ type ActionResult<T> =
 | ③ | `withdrawApplication` | 🎨 | applicationId | `withdrawn` (선정 전만) |
 | ② | `listMyApplications` | 🎨 | tab(all\|active\|selected\|closed) | 진행 바용 상태 포함 |
 | ② | `getMyApplicationForJob` | 🎨 | jobId | 공고 상세의 "이미 지원함" 표시 (클라이언트에서 호출) |
-| ② | `listApplicants` | 🏢✅ | jobId, view(board\|list), faceVisibility?, language?, hasSample?, meetsRequirements?, answerFilters?[] | 연락처 제외, 샘플은 드라이브 링크(이 공고 브랜드 멤버에게만 반환), 질문 답변과 조건 충족 여부 포함 |
-| ② | `getJobStats` | 🏢✅ | jobId | 선정 n / 모집 m, 상태별 수 |
-| ③ | `changeApplicationStatus` | 🏢✅ | applicationId, toStatus(reviewing\|selected\|rejected), rejectionReasonCode?(not_matching\|sample_mismatch\|headcount_filled\|chose_other\|other), rejectionReason?(≤300자) | ④ `change_application_status`. 시스템 메시지 + 알림. 선정 = 모집 인원이면 마감 안내. 불합격 사유는 선택 (policy/feedback-and-reviews) |
+| ② | `listApplicants` | 🏢 | jobId, view(board\|list), faceVisibility?, language?, hasSample?, meetsRequirements?, answerFilters?[] | 연락처 제외, 샘플은 드라이브 링크(이 공고 브랜드 멤버에게만 반환), 질문 답변과 조건 충족 여부 포함 |
+| ② | `getJobStats` | 🏢 | jobId | 선정 n / 모집 m, 상태별 수 |
+| ③ | `changeApplicationStatus` | 🏢 | applicationId, toStatus(reviewing\|selected\|rejected), rejectionReasonCode?(not_matching\|sample_mismatch\|headcount_filled\|chose_other\|other), rejectionReason?(≤300자) | ④ `change_application_status`. 시스템 메시지 + 알림. 선정 = 모집 인원이면 마감 안내. 불합격 사유는 선택 (policy/feedback-and-reviews) |
 | ③ | `sendOffer` | 🏢✅ | jobId, creatorId, message | 제안 + 채팅방 생성. 하루 30건 제한 |
 | ③ | `respondToOffer` | 🎨 | offerId, action(accept_and_apply\|decline) | 수락 시 지원서 작성 화면으로 → `applyToJob` 에 offerId 연결 |
 | ② | `listMyOffers` | 🎨 | — | "받은 제안" 탭 |
@@ -304,13 +305,13 @@ type ActionResult<T> =
 | ② | `listMyServiceFeedback` | 👤 | — | "내가 보낸 의견": 상태, 답변 |
 | ② | `adminListServiceFeedback` | 🛡 | status(new\|reviewing\|planned\|done\|closed\|all), category?, page | A7 의견함 |
 | ③ | `adminUpdateServiceFeedback` | 🛡 | id, status, internalNote?, reply? | reply 가 있으면 `feedback.replied` 서비스 안 알림 |
-| ③ | `markCollaborationComplete` | 🏢✅ | applicationId | `selected` 지원만. `applications.completed_at` 기록 → 후기 쓰기 열림 (`review_opens_at = now()`) |
+| ③ | `markCollaborationComplete` | 🏢 | applicationId | `selected` 지원만. `applications.completed_at` 기록 → 후기 쓰기 열림 (`review_opens_at = now()`) |
 | ② | `listMyPendingReviews` | 👤 | — | 내가 쓸 수 있는 후기 (12·13 "후기 쓰기" 버튼용) |
 | ③ | `submitReview` | 👤 (그 협업의 크리에이터 또는 브랜드 멤버) | applicationId, rating(1~5), body(≤500자), paymentReceived?(received\|not_yet\|not_received, 크리에이터만) | ④ `submit_review`: 열린 기간 안에서만, 방향별 1개, 공개 전까지 덮어쓰기. 양쪽 다 쓰면 즉시 공개 |
 | ② | `listOrgReviews` | 🌐 | orgId, page | 브랜드 페이지용, 공개된 크리에이터→브랜드 후기. 평균 별점은 3개 이상일 때만 반환 |
 | ② | `listCreatorReviews` | 본인·🏢✅·🛡 | creatorId, page | 크리에이터 프로필용, 공개된 브랜드→크리에이터 후기. 열람 한도 대상 아님 (프로필 열람에 포함) |
 | ③ | `adminHideReview` | 🛡 | reviewId, reason | 숨김 + 평균에서 제외 + 감사 로그 |
-| ③ | `sendApplicationFeedback` | 🏢✅ | applicationId, body(≤1000자) | 지원 완료·검토 중일 때만. 그 공고 채팅방에 `kind = brand_feedback` 메시지로 넣음 (새 메시지 웹 푸시 규칙 그대로) |
+| ③ | `sendApplicationFeedback` | 🏢 | applicationId, body(≤1000자) | 지원 완료·검토 중일 때만. 그 공고 채팅방에 `kind = brand_feedback` 메시지로 넣음 (새 메시지 웹 푸시 규칙 그대로) |
 | ③ | `addApplicationNote` / `deleteApplicationNote` | 🏢 (그 org 멤버) | applicationId, body(≤1000자) / noteId(본인 것만) | 팀 내부 메모. 크리에이터에게 어떤 API 로도 반환하지 않음 |
 | ② | `listApplicationNotes` | 🏢 (그 org 멤버) | applicationId | 지원서 상세 패널 |
 | ⑤ 크론 | 후기 열기·공개 | | | 매일: 선정 후 30일 지난 협업의 후기 쓰기 열기(`review.requested`), 작성 기간(14일) 끝난 후기 공개(`review.published`) — `/api/cron/reviews` |
