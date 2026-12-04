@@ -9,7 +9,7 @@
 ## 결정
 - 아래 테이블에는 **insert/update 정책을 두지 않는다**. 쓰기는 `security definer` DB 함수(RPC)로만 하고, 함수 안에서 `auth.uid()` 로 권한과 규칙을 다시 확인한다.
   - `applications`, `application_samples`, `application_answers`, `application_portfolio_items`, `application_status_history`
-  - `conversations`, `conversation_participants`, `messages`
+  - `conversations`, `messages` (채팅방은 브랜드 ↔ 크리에이터 단위, ADR-0015)
   - `offers`, `reviews`
   - `org_members` 의 `active` 전환, `jobs` 의 `open` 전환
 - RPC 목록: `apply_to_job`, `withdraw_application`, `change_application_status`, `send_offer`, `respond_to_offer`, `send_chat_request`, `respond_to_chat_request`, `send_message`, `submit_review`, `accept_member`, `publish_job` (세부는 API 3장)
@@ -17,7 +17,7 @@
 - 모든 RPC 는 `set search_path = ''`, `anon` 실행 권한 회수 (SECURITY 3장).
 
 ## 검토한 대안
-- 모든 쓰기를 RLS 정책으로: 테이블마다 정책은 단순하지만 테이블끼리 맞아야 하는 규칙(지원 = 채팅방 생성, 상태 전이 순서, 공고당 채팅방 1개)을 강제할 수 없다.
+- 모든 쓰기를 RLS 정책으로: 테이블마다 정책은 단순하지만 테이블끼리 맞아야 하는 규칙(지원 = 채팅방 열기, 상태 전이 순서, 브랜드 ↔ 크리에이터 채팅방 1개)을 강제할 수 없다.
 - Server Action 에서만 규칙 확인: 브라우저나 나중의 모바일 앱이 Supabase 를 직접 부르면 우회된다 (ADR-0006 원칙 위반).
 
 ## 결과

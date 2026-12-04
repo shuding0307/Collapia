@@ -56,7 +56,7 @@
 
 - **문제**: ARCHITECTURE 6장의 `applications` insert 정책은 크리에이터가 직접 insert 하는 것을 허용한다. 그러면 채팅방 없는 지원, 상태를 건너뛴 변경이 가능해진다.
 - **수정**
-  - [x] `applications`, `conversations`, `conversation_participants`, `application_status_history`, `offers` 에는 **insert/update 정책을 두지 않는다**
+  - [x] `applications`, `conversations`, `messages`, `application_status_history`, `offers` 에는 **insert/update 정책을 두지 않는다**
   - [x] 쓰기는 `apply_to_job`, `change_application_status`, `withdraw_application`, `send_offer`, `respond_to_offer` RPC (security definer, 내부에서 `auth.uid()` 확인) 로만
   - [x] ARCHITECTURE 6장 권한표의 해당 칸을 "RPC 전용"으로 수정
   - [x] ADR 추가: "다중 테이블 쓰기는 RPC 전용"
@@ -101,8 +101,8 @@ API 8장 목록에 아래를 추가한다.
 - [x] `manager_profiles` (profile_id, agency_name, manager_type, countries[], specialties[]) — API 에 `updateManagerProfile` 은 있는데 테이블이 없음
 - [x] `organizations`: `cover_path`, `description`, `industry` (03 화면)
 - [x] `applications.portfolio_item_ids uuid[]` → **연결 테이블 `application_portfolio_items`** 로 변경 (배열은 FK 가 안 걸려 포트폴리오 삭제 시 깨짐). 지원 시점 스냅샷이 필요하면 제목·썸네일도 복사
-- [x] `offers`: `unique(job_id, creator_id)`, 제안 후 지원하면 **기존 채팅방 재사용** ("공고당 채팅방 1개")
-- [x] `conversations`: `unique(job_id, creator_id)` 성격의 제약
+- [x] `offers`: `unique(job_id, creator_id)`, 제안 후 지원하면 **기존 채팅방 재사용** (채팅방은 브랜드 ↔ 크리에이터 단위, ADR-0015)
+- [x] `conversations`: `unique(org_id, creator_id)` (브랜드 ↔ 크리에이터 방 하나, ADR-0015. 처음엔 공고 단위였다가 2026-12-05 변경), 방 단위 차단 `blocked_by`
 - [x] `applications`: 부분 유니크 인덱스 `(job_id, creator_id) where status not in ('withdrawn','expired')`. 취소·만료는 재지원 가능, 불합격은 `apply_to_job` 에서 차단, 재지원 시 기존 채팅방 재사용 (2026-12-05 확정)
 - [x] `jobs.usage_rights`: enum 4종(`organic | ads_30d | ads_90d | unlimited`) + 상세용 nullable jsonb
 - [x] `profiles.status` (`active | suspended`) — SECURITY 7장에서 참조
