@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>지원 · 샘플 업로드</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#f5f5f5}
+a{color:#1a1a1a}a:hover{color:#000}
+.wf{font-family:'Noto Sans KR',system-ui,sans-serif;color:#1a1a1a;background:#f5f5f5;min-height:100vh}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:14px 32px;border-bottom:1px solid #d4d4d4;background:#fff}
+.nav a{text-decoration:none;font-size:14px;color:#3a3a3a}
+.box{border:1px solid #d4d4d4;background:#fff;border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:1px solid #1a1a1a;border-radius:6px;background:#fff;color:#1a1a1a;font-size:14px;font-weight:500;text-decoration:none;font-family:inherit;box-sizing:border-box}
+.btn.pri{background:#1a1a1a;color:#fff}
+.chip{display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border:1px solid #bdbdbd;border-radius:999px;font-size:12px;color:#333;background:#fff}
+.chip.on{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+.lbl{font-size:13px;font-weight:500;color:#333;display:block;margin-bottom:6px}
+.inp{width:100%;box-sizing:border-box;min-height:44px;border:1px solid #bdbdbd;border-radius:6px;padding:0 12px;font-size:14px;background:#fff;font-family:inherit;color:#1a1a1a}
+.muted{color:#5f5f5f;font-size:13px}
+.ph{background:#e3e3e3;border:1px dashed #8f8f8f;display:flex;align-items:center;justify-content:center;color:#4a4a4a;font-size:12px;text-align:center}
+.anno{border:1px dashed #8f8f8f;background:#fff;border-radius:6px;padding:12px 14px;font-size:12px;color:#4a4a4a;line-height:1.6}
+.pick{display:flex;flex-direction:column;gap:6px;position:relative}
+.pick.on .ph{outline:3px solid #1a1a1a;outline-offset:2px}
+.ck{display:flex;gap:8px;align-items:center;font-size:14px;min-height:30px}
+h2{margin:0;font-size:17px}
+</style>
+</head>
+<body>
+<a href="index.html" style="position:fixed;right:12px;bottom:12px;z-index:9;background:#1a1a1a;color:#fff;padding:10px 14px;border-radius:6px;font:13px sans-serif;text-decoration:none">← 화면 목록</a>
+
+
+<div class="wf">
+<nav class="nav" aria-label="주 메뉴">
+<strong style="font-size: 17px; margin-right: 12px">COLLAPIA</strong>
+<a href="08-job-list.html" style="font-weight: 700; color: #1a1a1a">공고 찾기</a>
+<a href="12-my-applications.html">내 지원</a>
+<a href="11-chat.html">채팅</a>
+<a href="02-creator-profile.html">내 프로필</a>
+</nav>
+<main style="max-width: 880px; margin: 0 auto; padding: 32px 24px; display: flex; flex-direction: column; gap: 20px">
+<div><a href="09-job-detail.html" class="muted">← 공고로 돌아가기</a><h1 style="margin: 8px 0 4px; font-size: 26px">지원하기</h1><p class="muted" style="margin: 0">앱 리뷰 캔버스 UGC · 영상 30개 — 핏플랜 · 담당 매니저 박지훈</p></div>
+<section class="box">
+<h2>1. 프로필 첨부</h2>
+<div style="display: flex; gap: 12px; align-items: center; border: 1px solid #d4d4d4; border-radius: 8px; padding: 14px; flex-wrap: wrap">
+<div class="ph" style="width: 44px; height: 44px; border-radius: 50%">사진</div>
+<div style="flex: 1 1 200px"><strong style="font-size: 15px">김수아</strong><div class="muted">대한민국 · 한국어, 영어 · 얼굴 노출 가능 · 영상당 $20~</div></div>
+<span class="chip on">✓ 자동 첨부</span>
+</div>
+<span class="muted">연락처는 첨부되지 않아요.</span>
+</section>
+<section class="box">
+<h2>2. 포트폴리오에서 영상 선택 <span class="muted" style="font-weight: 400">(최대 3개)</span></h2>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<div class="pick on"><div class="ph" style="aspect-ratio: 9 / 16; border-radius: 6px">✓ 선택됨</div><span style="font-size: 13px">앱 리뷰 템플릿 A</span></div>
+<div class="pick on"><div class="ph" style="aspect-ratio: 9 / 16; border-radius: 6px">✓ 선택됨</div><span style="font-size: 13px">캔버스형 반복 영상</span></div>
+<div class="pick"><div class="ph" style="aspect-ratio: 9 / 16; border-radius: 6px">썸네일</div><span style="font-size: 13px">스킨케어 언박싱</span></div>
+<div class="pick"><div class="ph" style="aspect-ratio: 9 / 16; border-radius: 6px">썸네일</div><span style="font-size: 13px">얼굴 노출 후기</span></div>
+</div>
+<label class="ck"><input type="checkbox" /> 연습 계정 링크 · 조회수 요약도 함께 보여주기</label>
+</section>
+<section class="box">
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><h2>3. 이 공고 전용 샘플 영상</h2><span class="chip on">필수</span><span class="chip">비공개</span></div>
+<p class="muted" style="margin: 0">브리프 템플릿대로 1개를 찍어 올려 주세요. 이 공고의 브랜드 · 담당 매니저만 볼 수 있고, 프로필에는 노출되지 않아요.</p>
+<div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: stretch">
+<div class="ph" style="flex: 0 0 160px; aspect-ratio: 9 / 16; border-radius: 8px">업로드한 영상<br />미리보기</div>
+<div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 12px">
+<div class="ph" style="height: 120px; border-radius: 8px">MP4 · MOV 끌어다 놓기<br />세로 9:16 · 최대 200MB</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 13px"><span>sample_fitplan.mp4</span><span class="muted">업로드 72%</span></div><div style="height: 6px; background: #e0e0e0; border-radius: 3px"><div style="width: 72%; height: 6px; background: #1a1a1a; border-radius: 3px"></div></div></div>
+<span class="muted">샘플 사용 범위: 선정 판단용으로만 사용, 광고 사용 불가 (선정 · 계약 전).</span>
+</div>
+</div>
+</section>
+<section class="box">
+<h2>4. 추가 질문</h2>
+<div><span class="lbl">이 앱 전용 계정을 새로 만들어 운영할 수 있나요?</span><div style="display: flex; gap: 8px"><span class="chip on">예</span><span class="chip">아니오</span></div></div>
+<div><label class="lbl" for="q2">하루 업로드 가능 개수</label><input class="inp" id="q2" placeholder="예: 하루 2~3개" /></div>
+<div><label class="lbl" for="q3">회사에 남길 말 (선택)</label><textarea class="inp" id="q3" style="min-height: 96px; padding: 12px" placeholder="경험, 가능한 일정 등"></textarea></div>
+</section>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-end">
+<a class="btn" href="09-job-detail.html">취소</a>
+<a class="btn pri" href="12-my-applications.html">지원서 제출</a>
+</div>
+<div class="anno">제출하면 이 공고 기준으로 회사와의 채팅방이 열려요. 상태는 "지원 완료"로 시작해요.</div>
+</main>
+</div>
+
+</body>
+</html>

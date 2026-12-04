@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>공고 등록</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#f5f5f5}
+a{color:#1a1a1a}a:hover{color:#000}
+.wf{font-family:'Noto Sans KR',system-ui,sans-serif;color:#1a1a1a;background:#f5f5f5;min-height:100vh}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:14px 32px;border-bottom:1px solid #d4d4d4;background:#fff}
+.nav a{text-decoration:none;font-size:14px;color:#3a3a3a}
+.box{border:1px solid #d4d4d4;background:#fff;border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:1px solid #1a1a1a;border-radius:6px;background:#fff;color:#1a1a1a;font-size:14px;font-weight:500;text-decoration:none;font-family:inherit;box-sizing:border-box}
+.btn.pri{background:#1a1a1a;color:#fff}
+.chip{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border:1px solid #bdbdbd;border-radius:999px;font-size:13px;color:#333;background:#fff}
+.chip.on{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+.lbl{font-size:13px;font-weight:500;color:#333;display:block;margin-bottom:6px}
+.inp{width:100%;box-sizing:border-box;min-height:44px;border:1px solid #bdbdbd;border-radius:6px;padding:0 12px;font-size:14px;background:#fff;font-family:inherit;color:#1a1a1a}
+.muted{color:#5f5f5f;font-size:13px}
+.ph{background:#e3e3e3;border:1px dashed #8f8f8f;display:flex;align-items:center;justify-content:center;color:#4a4a4a;font-size:12px;text-align:center}
+.anno{border:1px dashed #8f8f8f;background:#fff;border-radius:6px;padding:12px 14px;font-size:12px;color:#4a4a4a;line-height:1.6}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+h2{margin:0;font-size:17px}
+</style>
+</head>
+<body>
+<a href="index.html" style="position:fixed;right:12px;bottom:12px;z-index:9;background:#1a1a1a;color:#fff;padding:10px 14px;border-radius:6px;font:13px sans-serif;text-decoration:none">← 화면 목록</a>
+
+
+<div class="wf">
+<nav class="nav" aria-label="주 메뉴">
+<strong style="font-size: 17px; margin-right: 12px">COLLAPIA</strong>
+<a href="07-job-create.html" style="font-weight: 700; color: #1a1a1a">공고 등록</a>
+<a href="13-applicants.html">지원자 관리</a>
+<a href="11-chat.html">채팅</a>
+<a href="04-manager-profile.html">내 프로필</a>
+</nav>
+<main style="max-width: 1120px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<h1 style="margin: 0; font-size: 26px">새 공고 등록</h1>
+<section class="box">
+<h2>1. 브랜드 · 기본 정보</h2>
+<div class="g2">
+<div><label class="lbl" for="j1">브랜드</label><select class="inp" id="j1"><option>핏플랜 (인증된 연결)</option><option>글로우랩</option></select></div>
+<div><label class="lbl" for="j2">공고 제목</label><input class="inp" id="j2" placeholder="앱 리뷰 캔버스 UGC · 영상 30개" /></div>
+</div>
+<div class="muted">게시 시 표시: <strong style="color: #1a1a1a">핏플랜 · 담당 매니저 박지훈</strong></div>
+<div><span class="lbl">공고 유형</span><div style="display: flex; flex-wrap: wrap; gap: 8px"><span class="chip on">캔버스 UGC (전용 계정 · 반복 템플릿)</span><span class="chip">단건 UGC</span><span class="chip">리뷰 · 언박싱</span></div></div>
+</section>
+<section class="box">
+<h2>2. 모집 · 보수</h2>
+<div class="g3">
+<div><label class="lbl" for="p1">모집 인원</label><input class="inp" id="p1" placeholder="5명" /></div>
+<div><span class="lbl">보수 방식</span><div style="display: flex; gap: 8px"><span class="chip on">영상당</span><span class="chip">고정</span></div></div>
+<div><label class="lbl" for="p2">금액 · 통화</label><div style="display: flex; gap: 8px"><input class="inp" id="p2" placeholder="20" /><select class="inp" style="width: 100px" aria-label="통화"><option>USD</option><option>KRW</option><option>EUR</option></select></div></div>
+</div>
+<div class="g3">
+<div><label class="lbl" for="p3">1인당 영상 수</label><input class="inp" id="p3" placeholder="30개" /></div>
+<div><label class="lbl" for="p4">영상 길이</label><select class="inp" id="p4"><option>15초 이하</option><option>15~30초</option><option>30~60초</option></select></div>
+<div><label class="lbl" for="p5">지원 마감일</label><input class="inp" id="p5" type="date" /></div>
+</div>
+</section>
+<section class="box">
+<h2>3. 크리에이터 조건</h2>
+<div class="g2">
+<div><span class="lbl">얼굴 노출</span><div style="display: flex; flex-wrap: wrap; gap: 8px"><span class="chip">필수</span><span class="chip">불가</span><span class="chip on">무관</span></div></div>
+<div><span class="lbl">플랫폼</span><div style="display: flex; flex-wrap: wrap; gap: 8px"><span class="chip on">TikTok</span><span class="chip">Instagram Reels</span><span class="chip">YouTube Shorts</span></div></div>
+<div><label class="lbl" for="c1">언어</label><input class="inp" id="c1" placeholder="영어" /></div>
+<div><label class="lbl" for="c2">국가</label><input class="inp" id="c2" placeholder="미국, 무관" /></div>
+</div>
+</section>
+<section class="box">
+<h2>4. 제작 · 권리</h2>
+<div class="g2">
+<div><span class="lbl">제품 배송</span><div style="display: flex; flex-wrap: wrap; gap: 8px"><span class="chip">배송 있음</span><span class="chip on">없음 (앱 · 디지털)</span></div></div>
+<div><span class="lbl">샘플 영상 필수</span><div style="display: flex; flex-wrap: wrap; gap: 8px"><span class="chip on">예 (지원 시 업로드)</span><span class="chip">아니오</span></div></div>
+</div>
+<div><label class="lbl" for="r1">사용 권한</label><select class="inp" id="r1"><option>오가닉 게시만</option><option>광고 사용 30일</option><option>광고 사용 90일</option><option>무제한</option></select></div>
+<div><label class="lbl" for="r2">브리프</label><textarea class="inp" id="r2" style="min-height: 140px; padding: 12px" placeholder="제품 설명, 템플릿 구조(후킹 → 화면 녹화 → CTA), 금지 사항, 레퍼런스 링크"></textarea></div>
+<div class="ph" style="height: 72px; border-radius: 6px">브리프 파일 · 레퍼런스 영상 첨부</div>
+</section>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-end">
+<a class="btn" href="#draft">임시저장</a>
+<a class="btn pri" href="09-job-detail.html">공고 게시</a>
+</div>
+</div>
+<aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div class="box" style="gap: 10px">
+<span class="muted">미리보기 카드</span>
+<strong>앱 리뷰 캔버스 UGC · 영상 30개</strong>
+<span class="muted">핏플랜 · 담당 매니저 박지훈</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><span class="chip">영상당 $20</span><span class="chip">TikTok</span><span class="chip">얼굴 무관</span><span class="chip">영어</span></div>
+<span class="muted">모집 5명 · 마감 12/20</span>
+</div>
+<div class="anno">미인증 계정이면 "공고 게시" 버튼이 비활성 → 임시저장만. 인증 완료 후 게시 가능.</div>
+<div class="anno">캔버스 UGC: 크리에이터가 앱별 전용 계정을 만들어 템플릿 영상을 대량 게시하는 방식. 유형 선택 시 "전용 계정 운영 가능 여부" 질문을 지원서에 자동 추가.</div>
+</aside>
+</main>
+</div>
+
+</body>
+</html>

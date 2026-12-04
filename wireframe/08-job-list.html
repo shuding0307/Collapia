@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>공고 검색</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#f5f5f5}
+a{color:#1a1a1a}a:hover{color:#000}
+.wf{font-family:'Noto Sans KR',system-ui,sans-serif;color:#1a1a1a;background:#f5f5f5;min-height:100vh}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:14px 32px;border-bottom:1px solid #d4d4d4;background:#fff}
+.nav a{text-decoration:none;font-size:14px;color:#3a3a3a}
+.box{border:1px solid #d4d4d4;background:#fff;border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:1px solid #1a1a1a;border-radius:6px;background:#fff;color:#1a1a1a;font-size:14px;font-weight:500;text-decoration:none;font-family:inherit;box-sizing:border-box}
+.btn.pri{background:#1a1a1a;color:#fff}
+.chip{display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border:1px solid #bdbdbd;border-radius:999px;font-size:12px;color:#333;background:#fff}
+.chip.on{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+.lbl{font-size:13px;font-weight:500;color:#333;display:block;margin-bottom:8px}
+.inp{width:100%;box-sizing:border-box;min-height:44px;border:1px solid #bdbdbd;border-radius:6px;padding:0 12px;font-size:14px;background:#fff;font-family:inherit;color:#1a1a1a}
+.muted{color:#5f5f5f;font-size:13px}
+.ph{background:#e3e3e3;border:1px dashed #8f8f8f;display:flex;align-items:center;justify-content:center;color:#4a4a4a;font-size:12px;text-align:center}
+.card{display:flex;gap:16px;padding:20px;border:1px solid #d4d4d4;border-radius:10px;background:#fff;text-decoration:none;color:#1a1a1a;flex-wrap:wrap}
+.ck{display:flex;gap:8px;align-items:center;font-size:14px;min-height:30px}
+</style>
+</head>
+<body>
+<a href="index.html" style="position:fixed;right:12px;bottom:12px;z-index:9;background:#1a1a1a;color:#fff;padding:10px 14px;border-radius:6px;font:13px sans-serif;text-decoration:none">← 화면 목록</a>
+
+
+<div class="wf">
+<nav class="nav" aria-label="주 메뉴">
+<strong style="font-size: 17px; margin-right: 12px">COLLAPIA</strong>
+<a href="08-job-list.html" style="font-weight: 700; color: #1a1a1a">공고 찾기</a>
+<a href="12-my-applications.html">내 지원</a>
+<a href="11-chat.html">채팅</a>
+<a href="02-creator-profile.html">내 프로필</a>
+</nav>
+<main style="max-width: 1200px; margin: 0 auto; padding: 32px 24px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<input class="inp" style="flex: 1 1 400px" placeholder="브랜드, 앱 이름, 키워드로 검색" aria-label="검색" />
+<select class="inp" style="flex: 0 1 180px" aria-label="정렬"><option>최신순</option><option>단가 높은순</option><option>마감 임박순</option></select>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<aside class="box" style="flex: 1 1 240px; min-width: 0">
+<div style="display: flex; justify-content: space-between; align-items: center"><strong>필터</strong><a href="#reset" class="muted">초기화</a></div>
+<div><span class="lbl">공고 유형</span><label class="ck"><input type="checkbox" /> 캔버스 UGC</label><label class="ck"><input type="checkbox" /> 단건 UGC</label><label class="ck"><input type="checkbox" /> 리뷰 · 언박싱</label></div>
+<div><span class="lbl">플랫폼</span><div style="display: flex; flex-wrap: wrap; gap: 6px"><span class="chip on">TikTok</span><span class="chip">Reels</span><span class="chip">Shorts</span></div></div>
+<div><span class="lbl">얼굴 노출</span><div style="display: flex; flex-wrap: wrap; gap: 6px"><span class="chip">필수</span><span class="chip on">무관</span><span class="chip">불가</span></div></div>
+<div><label class="lbl" for="f1">언어</label><select class="inp" id="f1"><option>전체</option><option>한국어</option><option>영어</option></select></div>
+<div><label class="lbl" for="f2">국가</label><select class="inp" id="f2"><option>전체</option><option>대한민국</option><option>미국</option></select></div>
+<div><span class="lbl">보수</span><div style="display: flex; gap: 6px; flex-wrap: wrap"><span class="chip">영상당</span><span class="chip">고정</span></div><div style="display: flex; gap: 8px; margin-top: 8px"><input class="inp" placeholder="최소" aria-label="최소 금액" /><input class="inp" placeholder="최대" aria-label="최대 금액" /></div></div>
+<div><span class="lbl">기타</span><label class="ck"><input type="checkbox" /> 제품 배송 있음</label><label class="ck"><input type="checkbox" /> 샘플 영상 없이 지원 가능</label><label class="ck"><input type="checkbox" /> 인증된 브랜드만</label></div>
+</aside>
+<section style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<span class="muted">공고 24개</span>
+<a class="card" href="09-job-detail.html">
+<div class="ph" style="width: 56px; height: 56px; border-radius: 10px">로고</div>
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap"><strong style="font-size: 16px">앱 리뷰 캔버스 UGC · 영상 30개</strong><span style="font-weight: 700">영상당 $20</span></div>
+<span class="muted">핏플랜 · 담당 매니저 박지훈 · ✓ 인증</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><span class="chip">캔버스 UGC</span><span class="chip">TikTok</span><span class="chip">얼굴 무관</span><span class="chip">영어</span><span class="chip">샘플 필수</span></div>
+<span class="muted">모집 5명 · 지원 14 · 마감 D-17</span>
+</div>
+</a>
+<a class="card" href="09-job-detail.html">
+<div class="ph" style="width: 56px; height: 56px; border-radius: 10px">로고</div>
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap"><strong style="font-size: 16px">선크림 언박싱 후기</strong><span style="font-weight: 700">고정 $150</span></div>
+<span class="muted">글로우랩 · ✓ 인증</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><span class="chip">리뷰 · 언박싱</span><span class="chip">Reels</span><span class="chip">얼굴 필수</span><span class="chip">한국어</span><span class="chip">제품 배송</span></div>
+<span class="muted">모집 5명 · 지원 8 · 마감 D-12</span>
+</div>
+</a>
+<a class="card" href="09-job-detail.html">
+<div class="ph" style="width: 56px; height: 56px; border-radius: 10px">로고</div>
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap"><strong style="font-size: 16px">간식 구독 서비스 숏폼</strong><span style="font-weight: 700">영상당 ₩30,000</span></div>
+<span class="muted">Snacko · 담당 매니저 Mark Lee · ✓ 인증</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><span class="chip">단건 UGC</span><span class="chip">TikTok</span><span class="chip">Shorts</span><span class="chip">얼굴 불가</span></div>
+<span class="muted">모집 10명 · 지원 31 · 마감 D-5</span>
+</div>
+</a>
+<div style="display: flex; justify-content: center; gap: 6px; padding: 12px"><span class="chip on">1</span><span class="chip">2</span><span class="chip">3</span><span class="chip">다음</span></div>
+</section>
+</div>
+</main>
+</div>
+
+</body>
+</html>

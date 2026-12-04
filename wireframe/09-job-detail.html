@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>공고 상세</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#f5f5f5}
+a{color:#1a1a1a}a:hover{color:#000}
+.wf{font-family:'Noto Sans KR',system-ui,sans-serif;color:#1a1a1a;background:#f5f5f5;min-height:100vh}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:14px 32px;border-bottom:1px solid #d4d4d4;background:#fff}
+.nav a{text-decoration:none;font-size:14px;color:#3a3a3a}
+.box{border:1px solid #d4d4d4;background:#fff;border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:1px solid #1a1a1a;border-radius:6px;background:#fff;color:#1a1a1a;font-size:14px;font-weight:500;text-decoration:none;font-family:inherit;box-sizing:border-box}
+.btn.pri{background:#1a1a1a;color:#fff}
+.chip{display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border:1px solid #bdbdbd;border-radius:999px;font-size:12px;color:#333;background:#fff}
+.muted{color:#5f5f5f;font-size:13px}
+.ph{background:#e3e3e3;border:1px dashed #8f8f8f;display:flex;align-items:center;justify-content:center;color:#4a4a4a;font-size:12px;text-align:center}
+.anno{border:1px dashed #8f8f8f;background:#fff;border-radius:6px;padding:12px 14px;font-size:12px;color:#4a4a4a;line-height:1.6}
+.spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#e0e0e0;border:1px solid #e0e0e0;border-radius:8px;overflow:hidden}
+.spec div{background:#fff;padding:14px;display:flex;flex-direction:column;gap:4px;font-size:14px}
+h2{margin:0;font-size:17px}
+</style>
+</head>
+<body>
+<a href="index.html" style="position:fixed;right:12px;bottom:12px;z-index:9;background:#1a1a1a;color:#fff;padding:10px 14px;border-radius:6px;font:13px sans-serif;text-decoration:none">← 화면 목록</a>
+
+
+<div class="wf">
+<nav class="nav" aria-label="주 메뉴">
+<strong style="font-size: 17px; margin-right: 12px">COLLAPIA</strong>
+<a href="08-job-list.html" style="font-weight: 700; color: #1a1a1a">공고 찾기</a>
+<a href="12-my-applications.html">내 지원</a>
+<a href="11-chat.html">채팅</a>
+<a href="02-creator-profile.html">내 프로필</a>
+</nav>
+<main style="max-width: 1120px; margin: 0 auto; padding: 24px 24px 40px; display: flex; flex-direction: column; gap: 16px">
+<a href="08-job-list.html" class="muted">← 공고 목록</a>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<section class="box">
+<div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap">
+<div class="ph" style="width: 64px; height: 64px; border-radius: 12px">로고</div>
+<div style="flex: 1 1 260px"><h1 style="margin: 0; font-size: 24px">앱 리뷰 캔버스 UGC · 영상 30개</h1><div class="muted" style="margin-top: 4px"><a href="03-brand-page.html">핏플랜</a> · 담당 매니저 <a href="04-manager-profile.html">박지훈</a> · ✓ 인증</div></div>
+</div>
+<div class="spec">
+<div><span class="muted">보수</span><strong>영상당 $20 (USD)</strong></div>
+<div><span class="muted">모집 인원</span><strong>5명</strong></div>
+<div><span class="muted">마감</span><strong>2026.12.20</strong></div>
+<div><span class="muted">플랫폼</span><strong>TikTok</strong></div>
+<div><span class="muted">영상</span><strong>15초 이하 · 1인 30개</strong></div>
+<div><span class="muted">얼굴 노출</span><strong>무관</strong></div>
+<div><span class="muted">언어 · 국가</span><strong>영어 · 미국 타깃</strong></div>
+<div><span class="muted">제품 배송</span><strong>없음 (앱)</strong></div>
+<div><span class="muted">사용 권한</span><strong>광고 사용 90일</strong></div>
+</div>
+</section>
+<section class="box">
+<h2>브리프</h2>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.7"><div class="ph" style="height: 14px; width: 92%; border-radius: 3px"></div><div class="ph" style="height: 14px; width: 86%; border-radius: 3px"></div><div class="ph" style="height: 14px; width: 74%; border-radius: 3px"></div></div>
+<strong style="font-size: 14px">템플릿 구조</strong>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<div class="ph" style="height: 90px; border-radius: 6px">① 후킹 문구<br />0~3초</div>
+<div class="ph" style="height: 90px; border-radius: 6px">② 앱 화면 녹화<br />3~12초</div>
+<div class="ph" style="height: 90px; border-radius: 6px">③ CTA<br />12~15초</div>
+</div>
+<strong style="font-size: 14px">레퍼런스 영상</strong>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px"><div class="ph" style="aspect-ratio: 9 / 16; border-radius: 6px">레퍼런스 1</div><div class="ph" style="aspect-ratio: 9 / 16; border-radius: 6px">레퍼런스 2</div></div>
+</section>
+</div>
+<aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div class="box">
+<div style="display: flex; justify-content: space-between"><span class="muted">지원자</span><strong>14명</strong></div>
+<div style="display: flex; justify-content: space-between"><span class="muted">마감까지</span><strong>D-17</strong></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><span class="chip">캔버스 UGC</span><span class="chip">샘플 영상 필수</span></div>
+<a class="btn pri" href="10-apply.html">지원하기</a>
+<a class="btn" href="#save">관심 공고 저장</a>
+</div>
+<div class="anno">이 공고는 지원 시 "이 공고 전용 비공개 샘플 영상" 업로드가 필요해요. 샘플은 이 브랜드만 볼 수 있어요.</div>
+<div class="anno">회사 측 화면에서는 "지원하기" 대신 "수정 · 마감 · 지원자 보기" 버튼이 보여요.</div>
+</aside>
+</div>
+</main>
+</div>
+
+</body>
+</html>
