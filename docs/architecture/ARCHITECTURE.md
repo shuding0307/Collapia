@@ -51,7 +51,7 @@ MongoDB 같은 NoSQL 은 이 서비스의 관계형 구조·권한 모델과 안
 │ Supabase                                      │
 │  Auth      : 이메일·카카오 로그인              │
 │  Postgres  : 모든 데이터 + RLS 권한            │
-│  Storage   : 프로필 이미지, 포트폴리오·샘플 영상 │
+│  Storage   : 이미지, 인증 증빙, 채팅 첨부 (영상 X) │
 │  Realtime  : 채팅 메시지, 알림                  │
 │  Edge Fn / pg_cron : 마감 처리, 알림 메일 (선택)│
 └──────────────────────────────────────────────┘
@@ -164,7 +164,9 @@ SEO 와 첫 로딩 속도를 위해 **"공개 화면은 HTML 을 미리 만들�
 |---|---|---|---|
 | 랜딩, 소개, UGC 가이드/블로그 | **SSG** (빌드 시 생성) | 배포 시 | 메타태그 + OG 이미지 |
 | 공고 상세 `/jobs/[id]` | **ISR** (처음 요청 때 생성 후 캐시) | 공고 수정·마감 시 `revalidateTag('job:{id}')` 로 즉시 갱신 | 메타태그, JobPosting 구조화 데이터(JSON-LD), sitemap |
-| 크리에이터 공개 프로필 | **ISR** | 프로필 수정 시 revalidate | 메타태그, sitemap |
+| 크리에이터 공개 프로필 | 기본 정보만 **ISR**, 계정 링크·경험·포트폴리오는 본인·인증된 회사·매니저·관리자에게만 요청 시 채움 | 프로필 수정 시 revalidate | 기본 정보만 메타태그·sitemap 노출, 크리에이터가 검색 노출을 끄면 `noindex`·sitemap 제외 ([ADR-0010](../adr/0010-crawling-scope.md)) |
+| 브랜드 페이지 | **ISR** | 브랜드 수정·인증 시 revalidate | 메타태그, sitemap |
+| 매니저 프로필 | **ISR** | 프로필 수정 시 revalidate | `noindex`, sitemap 제외 |
 | 공고 목록 `/jobs` | 필터 없는 1페이지는 **ISR**(짧은 주기, 예: 60초), 필터 조합·2페이지 이후(`?page=`)는 **SSR**. 페이지 번호 방식(API 1-4) | — | 기본 1페이지만 색인, 필터 URL 은 canonical 처리, 2페이지 이후는 `noindex, follow` (공고 상세는 sitemap 으로 색인) |
 | 로그인 후 화면 (대시보드, 지원자 관리, 내 지원) | **SSR (dynamic)** | 매 요청 | `noindex` |
 | 채팅, 알림 | SSR 로 첫 화면 + 클라이언트 Realtime 구독 | 실시간 | `noindex` |
@@ -175,7 +177,7 @@ SEO 와 첫 로딩 속도를 위해 **"공개 화면은 HTML 을 미리 만들�
 - 기본은 Server Component, `'use client'` 는 상호작용이 필요한 말단 컴포넌트에만.
 - 이미지 `next/image`, 영상은 클릭 전까지 썸네일만 (lazy).
 - 폰트는 **Pretendard** (CONVENTIONS 7장). npm `pretendard` 패키지의 dynamic subset CSS 를 전역 스타일에서 import 해 우리 도메인에서 제공 → 화면에 쓰인 글자 묶음만 내려받고, 외부 CDN 이 없어 CSP 수정도 필요 없다.
-- `generateMetadata` 로 페이지별 title/description/OG, `app/sitemap.ts`·`robots.ts` 자동 생성.
+- `generateMetadata` 로 페이지별 title/description/OG, `app/sitemap.ts`·`robots.ts` 자동 생성. sitemap 에는 공고 상세·브랜드 페이지·검색 노출을 켠 크리에이터 프로필만 넣고, `robots.ts` 에서 AI 학습·수집 크롤러를 차단한다 ([policy/crawling](../policy/crawling.md)).
 
 ---
 
@@ -187,13 +189,14 @@ auth.users 1─1 profiles ─┬─ 1─1 creator_profiles ─ 1─N portfolio_i
                          └─ N─M organizations (via org_members: role=owner|admin|manager)
                                   │
                                   ├─ 1─N verification_requests
-                                  └─ 1─N jobs ─ 1─N applications ─ 1─N application_videos
+                                  └─ 1─N jobs ─ 1─N applications ─ 1─N application_samples
                                                         │
                                                         └─ status_history
 
 conversations ─ N─M profiles (via conversation_participants)
 conversations 1─N messages
-(나중) offers · contracts · payments · deliverables · reviews · reports
+(나중) offers · contracts · payments · deliverables · reports
+(MVP, 2026-12-05) reviews · service_feedback · application_notes
 ```
 
 ### 주요 테이블
@@ -207,7 +210,7 @@ conversations 1─N messages
 `profile_id`, `handle` (unique), `bio`, `platforms platform[]`, `niches text[]`, `face_visible bool`, `rate_min`, `currency`, `is_public bool`
 
 **portfolio_items**
-`id`, `creator_id`, `kind` (upload | link), `video_path` (upload 일 때), `external_url` (link 일 때, 허용 도메인만), `thumbnail_path`, `title`, `platform`, `duration_sec`, `visibility` (public | private), `sort_order`
+`id`, `creator_id`, `kind` (upload | link, **MVP 는 link 만**, ADR-0011), `video_path` (upload 일 때, 나중), `external_url` (link 일 때, 허용 도메인만: SNS + `drive.google.com`), `thumbnail_path`, `title`, `platform` (SNS 일 때, 드라이브면 null), `duration_sec`, `visibility` (public | private), `sort_order`
 
 **creator_experiences** — 프로필 "경험"
 `id`, `creator_id`, `company_name`, `project_name`, `start_month date`, `end_month date` (null = 진행 중), `is_current bool`, `description`, `sort_order`
@@ -245,15 +248,22 @@ conversations 1─N messages
 **question_presets** — 질문 템플릿 (예: 캔버스 UGC "전용 계정 운영 가능?", "하루 업로드 가능 개수")
 
 **applications** — 지원
-`id`, `job_id`, `creator_id`, `cover_note`, `status` enum(applied | reviewing | selected | rejected | withdrawn | expired), `meets_requirements bool` (질문 조건 충족 여부), `created_at`, unique(job_id, creator_id)
+`id`, `job_id`, `creator_id`, `cover_note`, `status` enum(applied | reviewing | selected | rejected | withdrawn | expired), `meets_requirements bool` (질문 조건 충족 여부), `created_at`, 부분 유니크 인덱스 `(job_id, creator_id) where status not in ('withdrawn','expired')` (취소·만료 후 재지원 허용, 불합격 후 재지원 차단은 `apply_to_job` 에서 확인)
 
-**application_videos** — 공고 전용 샘플 영상 (그 브랜드만 열람)
-`id`, `application_id`, `video_path`, `duration_sec`
+**application_samples** — 공고 전용 샘플 (MVP 는 구글 드라이브 링크, ADR-0011)
+`id`, `application_id`, `url` (`https://drive.google.com/` 만), `delete_after` (보관 규칙, API 5장). 나중에 직접 업로드를 열면 `video_path`, `duration_sec` 추가
 
 **application_status_history** — 상태 변경 기록 (누가, 언제)
 
+**피드백·후기** (2026-12-05, [policy/feedback-and-reviews](../policy/feedback-and-reviews.md))
+- `applications` 에 추가: `completed_at` (회사가 "협업 완료"), `review_opens_at` (협업 완료 시각 또는 선정 + 30일), `rejection_reason_code` enum(not_matching | sample_mismatch | headcount_filled | chose_other | other), `rejection_reason` (≤300자)
+- **reviews**: `id`, `application_id`, `direction` (creator_to_brand | brand_to_creator), `reviewer_id`, `rating` (1~5), `body` (≤500자), `payment_received` (received | not_yet | not_received, creator_to_brand 만, 비공개), `status` (submitted | published | hidden), `submitted_at`, `published_at`, unique(`application_id`, `direction`)
+- **application_notes**: `id`, `application_id`, `author_id`, `body` (≤1000자), `created_at` — 팀 내부 메모
+- **service_feedback**: `id`, `user_id`, `category` (bug | inconvenience | suggestion | other), `body`, `page_url`, `user_agent`, `screenshot_paths[]`, `status` (new | reviewing | planned | done | closed), `internal_note`, `reply`, `replied_at`, `created_at`
+- `messages.kind` 에 `brand_feedback` (지원자에게 주는 브랜드 의견 카드) 추가
+
 **conversations / conversation_participants / messages**
-`conversations`: `id`, `job_id` (null 가능: 프로필에서 건 채팅), `application_id` (null 가능), `origin` (application | offer | direct_request), `status` (pending | active | declined | expired | closed), `requested_by`, `expires_at` (pending 일 때 7일 뒤), `created_by`
+`conversations`: `id`, `job_id` (null 가능: 프로필에서 건 채팅), `application_id` (null 가능), `origin` (application | offer | direct_request), `status` (pending | active | declined | expired | closed), `requested_by`, `expires_at` (pending 일 때 14일 뒤), `created_by`
 `messages`: `id`, `conversation_id`, `sender_id`, `body`, `attachments`, `created_at`, `read_at`
 
 **notifications** 외 알림·동의 테이블 (`notification_outbox`, `notification_deliveries`, `notification_preferences`, `consent_records`, `legal_documents`) → [NOTIFICATIONS.md](./NOTIFICATIONS.md) 4장
@@ -281,11 +291,14 @@ conversations 1─N messages
 | verification_requests | 해당 org 멤버, 관리자 | 생성: org 멤버 / 승인: 관리자만 (service role) |
 | jobs | `status='open'` 이면 누구나, draft 는 org 멤버만 | org 멤버. **`open` 으로 바꾸기는 `is_org_verified` 일 때만** (미인증은 초안만) |
 | applications | 지원한 크리에이터 본인 + 해당 공고 org 멤버 | 생성: 크리에이터 본인(공고 open일 때) / 상태 변경: org 멤버 / 철회: 본인 |
-| application_videos | 지원자 본인 + 해당 공고 org 멤버 **만** | 지원자 본인 |
+| application_samples | 지원자 본인 + 해당 공고 org 멤버 **만** (링크 자체를 남에게 보여주지 않음) | 지원자 본인 |
 | job_questions | 공고를 볼 수 있는 사람 (단 `knockout` 컬럼은 org 멤버만, 크리에이터용은 knockout 뺀 뷰 사용) | org 멤버, 지원자가 생기면 기존 질문 수정·삭제 불가 |
 | application_answers | 지원자 본인 + 해당 공고 org 멤버 | 지원 시 `apply_to_job` 함수로만 (수정 불가) |
 | conversations / messages | 참여자만 | 참여자만, 대화 생성은 서버(Server Action)에서 조건 확인 후 |
 | notifications | 본인 | 시스템(트리거/서버) |
+| reviews | `published` 만: creator_to_brand 는 누구나, brand_to_creator 는 크리에이터 본인·인증된 회사·매니저·관리자. `payment_received` 컬럼은 관리자만 (뷰로 분리). 공개 전에는 작성자 본인만 | `submit_review` RPC 로만 (기간·방향·1개 확인) / 숨김: 관리자 |
+| application_notes | 그 공고 org 의 `active` 멤버**만** (크리에이터 절대 불가) | 그 org 멤버, 삭제는 작성자만 |
+| service_feedback | 작성자 본인(답변 포함, `internal_note` 제외), 관리자 | 생성: 로그인 사용자 / 상태·답변: 관리자 |
 
 상태 변경 규칙(applied→reviewing→selected/rejected, 최종 후보 단계 없음)은 DB 함수 `change_application_status` 에서 허용된 전이만 통과시킨다.
 
@@ -293,24 +306,28 @@ conversations 1─N messages
 
 ## 7. 영상 · 파일 처리 (Supabase Storage)
 
-버킷 구성
+**MVP 는 영상을 업로드받지 않는다** (2026-12-05, [ADR-0011](../adr/0011-mvp-video-links.md)). 포트폴리오는 SNS·구글 드라이브 링크, 샘플은 구글 드라이브 링크, 채팅에서 영상은 드라이브 링크로 주고받는다. 링크 영상은 각 플랫폼 플레이어(iframe)로 재생하고, 서버는 링크를 가져오지 않는다.
+
+저장소 교체 대비: 파일 업로드·주소 발급 코드는 `src/shared/api/storage` 한 곳에 S3 방식 인터페이스로 모은다. 나중에 영상 직접 업로드를 열 때 Supabase Storage · Cloudflare R2(전송료 0) · AWS S3 중에서 설정과 파일 복사만으로 고를 수 있게 한다.
+
+버킷 구성 (MVP)
 | 버킷 | 공개 여부 | 내용 |
 |---|---|---|
-| `avatars` | public | 프로필·회사 로고 |
-| `portfolio` | private (공개 항목은 서명 URL) | 포트폴리오 영상 |
-| `application-samples` | private | 공고 전용 샘플 영상 — RLS 로 해당 브랜드만 |
+| `avatars` | public | 프로필·회사 로고·커버 이미지 |
 | `verification` | private | 사업자등록증 등 증빙 — 관리자만 |
+| `chat-attachments` | private | 채팅 첨부 (이미지·PDF) — 대화 참여자만 |
+| `feedback-attachments` | private | 서비스 의견 스크린샷 — 관리자만 읽기, 작성자는 쓰기만 |
+| (나중) `portfolio` | private (공개 항목은 서명 URL) | 포트폴리오 영상 직접 업로드 |
+| (나중) `application-samples` | private | 공고 전용 샘플 영상 직접 업로드 — 해당 브랜드만 |
 
-경로 규칙: `application-samples/{job_id}/{application_id}/{file}` → Storage RLS 에서 경로의 job_id 로 org 멤버 여부 검사.
+샘플 보관: 지원 단위로 우리 쪽 링크 기록을 삭제 (불합격·취소·만료 30일 뒤, 공고 종료 시 미선정 30일·선정 90일 뒤). 드라이브 파일은 우리가 지울 수 없으므로 크리에이터에게 알린다. 상세는 API 5장.
 
-샘플 영상 보관: 지원 단위로 삭제 (불합격·취소·만료 30일 뒤, 공고 종료 시 미선정 30일·선정 90일 뒤). 상세는 API 5장.
+업로드 흐름 (이미지·증빙·채팅 첨부)
+1. 브라우저에서 Supabase Storage 로 **직접 업로드** (서버를 거치지 않음)
+2. 업로드 완료 → DB 에 메타데이터 저장
+3. 비공개 파일은 볼 때 짧은 만료의 **서명 URL** 발급
 
-업로드 흐름
-1. 브라우저에서 Supabase Storage 로 **직접 업로드** (서버를 거치지 않음, 큰 파일은 resumable/TUS 업로드)
-2. 업로드 완료 → DB 에 메타데이터(`video_path`, 길이) 저장
-3. 재생 시 짧은 만료의 **서명 URL** 발급
-
-MVP 제한 (2026-12-04 확정): 형식 mp4/mov, 세로 9:16, **영상 길이 최대 1분 30초(90초)**, 용량 최대 200MB. 길이는 업로드 전 클라이언트에서 1차 확인, 업로드 완료 후 서버에서 다시 확인해 초과 시 삭제. Supabase 요금제별 파일 크기 상한이 다르니 200MB가 허용되는 플랜인지 확인 필요 (무료 플랜은 상한이 낮음).
+영상 제한 (2026-12-04 확정, 직접 업로드를 다시 열 때 적용): 형식 mp4/mov, 세로 9:16, **영상 길이 최대 1분 30초(90초)**, 용량 최대 200MB. Supabase Free 는 파일 1개 50MB 상한이라 이때는 Pro 이상 필요.
 나중: 썸네일 자동 추출·압축·스트리밍이 필요해지면 Mux / Cloudflare Stream 같은 영상 서비스로 교체 (워터마크도 여기서).
 
 ---
@@ -320,7 +337,7 @@ MVP 제한 (2026-12-04 확정): 형식 mp4/mov, 세로 9:16, **영상 길이 최
 - 대화방은 세 경우에만 서버(DB 함수)에서 생성 → 그 외 연락 불가를 DB 로 강제.
   1. 크리에이터가 **지원**할 때 → 바로 `active`
   2. 회사가 공고로 **제안**할 때 → 바로 `active`
-  3. 인증된 회사·매니저가 **프로필에서 채팅 걸기** → `pending`, 회사의 첫 메시지 1개만 보임. 크리에이터가 수락해야 `active`, 거절하면 `declined`, 7일 무응답이면 `expired` (와이어프레임 제안 규칙, 확정 대기)
+  3. 인증된 회사·매니저가 **프로필에서 채팅 걸기** → `pending`, 회사의 첫 메시지 1개만 보임. 크리에이터가 수락해야 `active`, 거절하면 `declined`, **14일** 무응답이면 `expired` (수락 필요·14일 만료 2026-12-05 확정)
 - `pending` 상태에서는 회사가 추가 메시지를 보낼 수 없다 (RLS `with check`).
 - 채팅 메시지의 연락처(전화번호·메신저 아이디 등)는 **자동으로 가리지 않는다** (2026-12-04 수현 결정). 프로필·지원서에는 연락처 필드 자체를 두지 않는다.
 - 클라이언트는 `messages` 테이블의 자기 대화방 INSERT 를 Realtime 으로 구독. RLS 가 적용되므로 남의 대화는 안 옴.
@@ -332,16 +349,15 @@ MVP 제한 (2026-12-04 확정): 형식 mp4/mov, 세로 9:16, **영상 길이 최
 
 - Supabase Auth: 이메일(매직링크/비밀번호) + **카카오 로그인** (2026-12-04 확정). Google 은 보류 (해외 사용자 늘면 추가)
   - 카카오: Supabase 기본 제공 Kakao provider 사용. 카카오 디벨로퍼스 앱 등록, 동의 항목에 `account_email` 필요 (이메일을 필수 동의로 받으려면 비즈 앱 전환 필요할 수 있음). 이메일을 못 받으면 가입 후 이메일 입력·인증 단계 추가
-- **가입 순서 (2026-12-04 수현 확정)**: ① 로그인/가입 먼저 (이메일+비밀번호 또는 카카오) → ② `/onboarding` 에서 역할 선택 → ③ 정보 입력·동의 → 완료
+- **가입 순서 (2026-12-05 수현 확정)**: ① 계정 생성 (이메일+비밀번호 10자 이상, 또는 카카오) → ② `/onboarding` 역할 선택 → ③ 정보 입력·동의 (크리에이터·회사·매니저 모두 역할별 정보 입력 있음) → ④ 회사는 **인증 단계** (건너뛸 수 있음, 미인증이면 동시 게시 3개 제한) / 매니저는 대행 브랜드 등록 후 인증은 선택 안내
   - 이메일은 로그인한 계정의 이메일이 자동으로 들어감 (카카오가 이메일을 안 준 경우에만 온보딩에서 이메일 입력·인증)
   - Auth 가입 시 트리거가 `profiles` 를 `account_type = null`, `onboarded_at = null` 로 만든다
   - `middleware.ts`: 로그인했지만 `onboarded_at` 이 없으면 `/onboarding` 외 모든 로그인 화면에서 `/onboarding` 으로 보냄. 공개 화면은 볼 수 있음
   - RLS: 지원·공고 작성·채팅 등 쓰기 정책에 `is_onboarded()` 조건 추가
-- 온보딩 완료 시 `profiles.account_type` 저장. **첫 역할(첫 화면 기준)일 뿐 권한 판단에 쓰지 않는다.** 한 계정이 크리에이터와 회사·매니저를 함께 할 수 있고(2026-12-05 확정), 다른 역할은 `addRole` 로 추가한다. 권한은 `creator_profiles` / `manager_profiles` / `org_members(active)` 행이 있는지로 판단
-  - 자기가 `active` 멤버인 org 의 공고에는 지원·제안 받기 불가 (`apply_to_job`, `send_offer` 에서 차단)
+- 온보딩 완료 시 `profiles.account_type` 저장, **MVP 는 한 계정 한 역할이고 변경 불가** (2026-12-05). 다만 권한은 `account_type` 이 아니라 `creator_profiles` / `manager_profiles` / `org_members(active)` 행이 있는지로 판단한다 → 나중에 "한 계정 여러 역할 + 역할 전환"을 열 때(나중에 확장) 화면과 `addRole` 만 추가하면 된다
   - 크리에이터 → creator_profiles 생성
   - 회사 → organizations 생성 + 본인을 owner 로 org_members 등록
-  - 매니저/대행사 → 기존 브랜드 초대 수락 또는 브랜드를 대신 등록(인증 필요)
+  - 매니저/대행사 → 기존 브랜드 초대 수락·연결 요청 또는 브랜드를 대신 등록 (인증은 선택, ADR-0009)
 - 역할 체크는 두 겹: 화면/Server Action 에서 1차 (UX), RLS 에서 최종.
 - 관리자 = `account_type='admin'` (운영자 계정 몇 개만).
 
@@ -350,21 +366,26 @@ MVP 제한 (2026-12-04 확정): 형식 mp4/mov, 세로 9:16, **영상 길이 최
 ## 10. 회사 인증 흐름
 
 ```
-회사 가입 → [unverified] 공고 초안만 작성 가능
-   │ 인증 신청 (방법 택1)
-   ├─ 회사 도메인 이메일 : 인증코드 메일 → 확인되면 자동 승인 가능(무료 메일 도메인 제외)
-   ├─ 사업자등록증 업로드 : 관리자 수동 검토
-   ├─ 브랜드 초대 : 이미 인증된 org 의 owner 가 초대 → 자동으로 멤버 + 인증 상태 상속
-   └─ 기타 증빙 : 관리자 수동 검토
-   ▼
-[pending] → 관리자 페이지에서 승인/반려 (사유 입력, 메일 알림)
-   ▼
-[verified] → 공고 게시(open) 가능, 인증 배지 표시
+회사 가입 → 온보딩 정보 입력 → 인증 단계 (건너뛰기 가능)
+   │
+   ├─ 건너뜀 → [unverified] 바로 공고 게시 가능, "미인증 브랜드" 표시, 동시 게시 3개 제한
+   │
+   └─ 인증 신청 (방법 택1, 언제든 다시 가능)
+        ├─ 회사 도메인 이메일 : 코드 확인 → 조건 통과 시 자동 승인 (관리자 사후 확인)
+        ├─ 사업자등록증 업로드 : 관리자 검토
+        ├─ 브랜드 초대 : 이미 인증된 org 의 owner 가 초대 → 수락하면 배지 상속
+        └─ 기타 증빙 : 관리자 검토
+             ▼
+        [pending] → 관리자 승인/반려 (사유, 메일 알림)
+             ▼
+        [verified] → 인증 배지, 게시 제한 해제, "인증된 브랜드만" 필터에 노출
+
+매니저: 온보딩 → 대행 브랜드 등록(연결 요청·초대 수락) → 인증은 선택 안내
 ```
 
 MVP 부터 도메인 이메일은 **자동 승인 + 관리자 사후 확인** (2026-12-05 확정). 조건: 코드 확인, 웹사이트와 같은 도메인, 무료 메일 아님, 같은 도메인·같은 이름의 인증 org 없음. 하나라도 걸리면 `pending` 으로 관리자 검토. 웹사이트 주소는 신청자가 입력하므로 배지에 확인된 도메인을 함께 표시한다. 관리자가 취소하면 `unverified` 로 돌아가고 미인증 게시 제한이 다시 걸린다.
 
-**owner 없는 org** (2026-12-05): 매니저가 브랜드를 먼저 등록하면 owner 없이 생긴다. `organizations.created_by` 를 기록하고, owner 가 없는 동안은 만든 매니저가 브랜드 페이지를 편집한다. 실제 회사가 넘겨받는 소유권 신청 흐름은 MVP 이후 (mvp-spec 4장).
+**owner 없는 org** (2026-12-05): 매니저가 브랜드를 먼저 등록하면 owner 없이 생긴다. `organizations.created_by` 를 기록하고, owner 가 없는 동안은 만든 매니저가 브랜드 페이지를 편집한다. 실제 회사가 넘겨받는 소유권 신청 흐름은 MVP 이후 ([policy/brand-verification](../policy/brand-verification.md#브랜드-넘겨받기)).
 
 ---
 
@@ -375,7 +396,7 @@ MVP 부터 도메인 이메일은 **자동 승인 + 관리자 사후 확인** (2
 | 에스크로 결제 | 금액·통화를 공고/지원에 정확히 저장 (정수, 최소단위) | `offers`, `contracts`, `payments`, `payouts` 테이블 + Stripe Connect 또는 국내 PG 웹훅 (`/api/webhooks`) |
 | 계약서 | 공고에 `usage_rights` 구조화 저장 | 계약 템플릿 + 전자서명 |
 | 협업 관리 | 지원 상태에 `selected` 까지 | `deliverables` (초안 제출 → 수정요청 → 승인), 상품 배송 추적 |
-| 리뷰·평판 | — | `reviews` (양방향) |
+| 리뷰·평판 | **MVP 에 포함** (2026-12-05): 선정 협업 양방향 후기, 동시 공개 | 후기 답글, 항목별 평가, 평판 점수 |
 | 수익 모델 (영상당 $20, 크리에이터 12 / 플랫폼 8) | 통화·금액 컬럼 | `platform_fee` 계산을 payments 에 기록 |
 | 다국어 | 텍스트 하드코딩 피하기 | next-intl |
 | 검색 고도화 | Postgres 전문검색 | 필요 시 Meilisearch/Algolia |
@@ -395,8 +416,9 @@ MVP 부터 도메인 이메일은 **자동 승인 + 관리자 사후 확인** (2
 
 1. ~~별도 Node 백엔드~~ → **Next.js 단독으로 확정** (ADR-0002, 2026-12-04)
 2. ~~영상 용량·길이 상한~~ → **길이 최대 1분 30초, 용량 200MB로 확정** (2026-12-04)
-3. ~~채팅에서 선정 이후 연락처 공개~~ → **채팅 연락처는 처음부터 가리지 않음** (2026-12-04)
+3. ~~채팅에서 선정 이후 연락처 공개~~ → **채팅 연락처는 처음부터 가리지 않음** (2026-12-04). 수수료를 받기 시작하면 직거래 방지 방법을 다시 정함 (2026-12-05, [policy/chat](../policy/chat.md#연락처))
 4. ~~초기 로그인 방식~~ → **이메일 + 카카오로 확정, Google 보류** (2026-12-04)
-5. **[미정] 프로필에서 회사가 건 채팅을 크리에이터가 수락해야 열리게 할지** — 지금은 기본값으로 "수락해야 열림, 7일 무응답 시 만료"로 설계 (스팸 방지, 나중에 완화하기 쉬움). 바로 열리게 바꾸려면 `sendChatRequest` 가 대화방을 `active` 로 만들도록 한 줄만 바꾸면 됨
+5. ~~프로필에서 회사가 건 채팅을 크리에이터가 수락해야 열리게 할지~~ → **수락 필요, 14일 무응답 시 만료로 확정** (2026-12-05, [policy/chat](../policy/chat.md#채팅-요청))
+6. ~~한 계정 여러 역할·역할 전환~~ → **MVP 제외, 나중에 확장** (2026-12-05). 권한은 역할 행 존재로 판단해 두어 나중에 열기 쉬움
 
 위 확정 후 → 스캐폴딩 순서: 프로젝트 생성 → Supabase 연결·Auth → 스키마/RLS 마이그레이션 → 공고 목록/상세 → 지원 → 지원자 관리 → 채팅 → 인증·관리자.
