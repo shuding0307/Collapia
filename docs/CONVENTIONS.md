@@ -166,9 +166,72 @@ DB snake_case ↔ 코드 camelCase 변환은 `entities/*/api` 에서 한 번만 
 
 ## 8. Git
 
-- 브랜치: `feat/…`, `fix/…`, `chore/…`, `docs/…`
-- 커밋 메시지: Conventional Commits — `feat(apply-to-job): 샘플 영상 업로드 추가`
-- DB 변경은 반드시 `supabase/migrations/*.sql` 로 (대시보드 직접 수정 금지)
+### 8-1. 브랜치 전략 (GitHub Flow)
+
+- `main` 은 항상 배포 가능한 상태. 직접 push 하지 않고 **PR 로만** 합친다 (GitHub 브랜치 보호 규칙으로 막는다).
+- 작업은 `main` 에서 브랜치를 따서 시작하고, 끝나면 PR → 리뷰 → **Squash merge** → 브랜치 삭제. 장기 브랜치(`develop` 등)는 두지 않는다.
+- 브랜치는 가능한 한 짧게(며칠 이내) 유지한다. 길어지면 기능을 쪼갠다.
+
+### 8-2. 브랜치 이름
+
+`<type>/<scope>-<짧은-설명>` — 영문 소문자 · 숫자 · 하이픈(kebab-case).
+
+| type | 용도 | 예 |
+|---|---|---|
+| `feat` | 새 기능 | `feat/apply-to-job-sample-upload` |
+| `fix` | 버그 수정 | `fix/job-list-filter-reset` |
+| `docs` | 문서만 변경 | `docs/initial-planning` |
+| `refactor` | 동작 변화 없는 구조 개선 | `refactor/shared-ui-button` |
+| `chore` | 설정 · 의존성 · 빌드 | `chore/eslint-fsd-rules` |
+| `db` | 마이그레이션 · RLS | `db/applications-rls` |
+
+- 이슈 번호가 있으면 뒤에 붙인다: `feat/apply-to-job-sample-upload-12`
+- 한 브랜치 = 한 목적. 서로 다른 일을 한 브랜치에 섞지 않는다.
+
+### 8-3. 커밋 메시지 (Conventional Commits)
+
+```
+<type>(<scope>): <한국어 요약>
+
+<본문: 왜 바꿨는지, 선택적>
+```
+
+- **type**: `feat` `fix` `docs` `refactor` `style` `test` `chore` `perf` `db` `ci`
+  - `style` 은 포맷만 바뀐 경우(로직 변화 없음). 화면 스타일 변경은 `feat` 또는 `fix`.
+- **scope**: 바뀐 곳 하나. 프론트는 FSD 슬라이스 이름(`apply-to-job`, `job-list`, `shared-ui`), 그 외는 `adr` `architecture` `wireframe` `rls` `deps` 등. 여러 곳이면 생략 가능.
+- **요약**: 한국어, 명사형 종결("추가", "수정", "제거"), 마침표 없음, 한 줄 50자 안팎. "무엇"이 아니라 결과가 드러나게.
+- **본문**: 이유가 자명하지 않을 때만. 한 줄 72자 단위로 줄바꿈.
+- **Breaking change**: type 뒤에 `!` — `feat(api)!: 지원 상태 값 변경`, 본문에 `BREAKING CHANGE:` 로 영향 설명.
+- 이슈 연결은 본문 마지막 줄에 `Refs #12` 또는 `Closes #12`.
+
+예:
+```
+feat(apply-to-job): 샘플 영상 업로드 추가
+fix(job-list): 필터 초기화 시 페이지 번호가 남는 문제 수정
+db(rls): applications 조회를 지원자·공고 작성자로 제한
+docs(adr): 0009 파일 업로드 저장소 결정
+chore(deps): next 15.x 로 업데이트
+```
+
+### 8-4. 커밋 단위 (원자적 커밋)
+
+- **커밋 하나 = 되돌려도 앞뒤가 멀쩡한 변경 하나.** 빌드·린트·타입 검사가 각 커밋에서 통과해야 한다.
+- 기능 + 포맷 정리 + 리팩터링을 한 커밋에 섞지 않는다. 따로 나눈다.
+- `console.log`, 주석 처리된 코드, 비밀 값(`.env`)은 커밋하지 않는다.
+- 커밋 전 `git diff --staged` 로 무엇이 들어가는지 확인한다.
+- 이미 공유한(push 한) 커밋은 `rebase`/`amend` 로 고치지 않는다. 새 커밋으로 고친다. PR 브랜치 정리는 merge 전 본인 브랜치에 한해 허용.
+
+### 8-5. PR · 머지
+
+- PR 제목은 커밋 형식과 같게 쓴다 (`feat(apply-to-job): 샘플 영상 업로드 추가`). Squash merge 시 이 제목이 `main` 의 커밋 메시지가 된다.
+- PR 본문: 무엇을 · 왜 · 확인 방법(화면이면 스크린샷). 크기는 리뷰 가능한 수준(변경 400줄 안팎)으로.
+- 머지 조건: CI(lint · typecheck · test) 통과 + 리뷰 1명 이상 승인.
+
+### 8-6. DB 변경
+
+- 반드시 `supabase/migrations/*.sql` 로 (대시보드 직접 수정 금지).
+- 마이그레이션 파일은 한 번 `main` 에 들어가면 수정하지 않고, 바꿀 일이 있으면 새 마이그레이션을 추가한다.
+- 스키마 변경과 그에 맞춘 `database.ts` 타입 재생성은 같은 PR 에 담는다.
 
 ---
 
