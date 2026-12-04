@@ -100,6 +100,7 @@ type ActionResult<T> =
 | `/` | 랜딩 | 🌐 | SSG | — |
 | `/signup` · `/login` | 01 가입·로그인 (이메일 또는 카카오만) | 🌐 | SSG | — |
 | `/onboarding` | 가입 후 역할 선택 → 정보 입력·동의 (2단계) | 로그인 + 온보딩 미완료 | SSR | `getViewer` |
+| `/verify-email` | 이메일 인증 안내 · 재발송 | 로그인 + 이메일 미인증 | SSR | — (`resendVerificationEmail`) |
 | `/jobs` | 08 공고 검색 (페이지 번호 1, 2, 3…) | 🌐 | 필터 없는 1페이지 ISR(60초) / 필터·2페이지 이후 SSR | `listJobs` |
 | `/jobs/[id]` | 09 공고 상세 | 🌐 (초안은 멤버만) | ISR + 태그 갱신 | `getJobById`, (클라) `getMyApplicationForJob` |
 | `/creators?page=2&…` | 크리에이터 찾기 (페이지 번호 1, 2, 3…) | 🏢✅ (인증 회사·매니저만) | SSR, `noindex` | `searchCreators` |
@@ -120,6 +121,8 @@ type ActionResult<T> =
 | `/me/feedback` | 의견 보내기 · 내가 보낸 의견 | 👤 | SSR | `listMyServiceFeedback` |
 | `/admin` | A1 관리자 대시보드 | 🛡 | SSR | `adminGetDashboardSummary` |
 | `/admin/verifications` | 06 관리자 인증 승인 | 🛡 | SSR | `adminListVerifications`, `adminGetVerification` |
+| `/admin/jobs` | A3 공고 관리 | 🛡 | SSR | `adminListJobs` |
+| `/admin/users` | A4 회원 관리 | 🛡 | SSR | `adminListUsers`, `adminGetCreatorModeration` |
 | `/admin/stats` | A6 통계 | 🛡 | SSR (+ 기간 변경은 클라이언트) | `adminGetStats` |
 | `/admin/reports` | 신고 처리 | 🛡 | SSR | `adminListReports` |
 | `/admin/feedback` | A7 의견함 | 🛡 | SSR | `adminListServiceFeedback` |
@@ -141,6 +144,7 @@ type ActionResult<T> =
 | (나중) | `addRole` | 👤 | role + 역할별 최소 정보 | **MVP 제외, 나중에 확장** (2026-12-05 수현): 한 계정 여러 역할 + 상단 메뉴 역할 전환. 권한을 역할 행 존재로 판단해 두었으므로 이 액션과 화면만 추가하면 됨 |
 | (보류) | `signInWithGoogle` | 🌐 | — | 해외 사용자 늘면 추가 (2026-12-04 보류) |
 | ③ | `signOut` | 👤 | — | |
+| ③ | `resendVerificationEmail` | 로그인 + 이메일 미인증 | — | 가입 인증 메일 다시 보내기. 1분에 1번, 하루 5번 (메일 발송량 절약, ADR-0012) |
 | ③ | `requestPasswordReset` / `updatePassword` | 🌐 / 👤 | email / newPassword | 변경 시 다른 세션 로그아웃 |
 | ③ | `deleteAccount` | 👤 | confirmText | 탈퇴: 프로필·영상 삭제 예약 (SECURITY 8장) |
 | ③ | `enrollMfa` / `verifyMfa` | 👤 | factorId, code | 관리자·owner 필수 |
@@ -200,7 +204,7 @@ type ActionResult<T> =
 |---|---|---|---|---|
 | ② | `listJobs` | 🌐 | q, sort, jobType[], platforms[], faceRequirement, languages[], countries[], payType, payMin, payMax, currency, productShipping, noSampleRequired, verifiedOnly, rollingOnly?, page, pageSize | `status=open` 만. 카드에 지원자 수·D-day (상시모집은 "상시모집" 표시). 마감 임박순 정렬에서 상시모집은 맨 뒤 |
 | ② | `getJobById` | 🌐 | id | open 은 공개, draft/closed 는 멤버만. 캐시 태그 `job:{id}` |
-| ② | `listMyJobs` | 🏢 | status? | 내가 멤버인 모든 브랜드 공고 |
+| ② | `listMyJobs` | 🏢 | status? | 내가 멤버인 모든 브랜드 공고. 13 지원자 관리의 공고 선택 드롭다운에도 씀 |
 | ② | `listMyOrgsForPosting` | 🏢 | — | 공고 브랜드 선택 목록 (인증 여부 표시) |
 | ③ | `saveJobDraft` | 🏢 | jobId?, orgId, title, jobType(canvas_ugc\|single_ugc\|review_unboxing), headcount, payType(per_video\|fixed), payAmount(정수, 최소단위), currency, videosPerCreator, videoLengthSec(최대 길이, 1~90초 정수), isRolling(상시모집), deadline(isRolling=false 일 때 필수, 오늘 이후), faceRequirement(required\|not_allowed\|any), platforms[](tiktok\|instagram\|youtube\|facebook\|naver_clip), languages[], countries[], productShipping, sampleRequired, usageRights(organic\|ads_30d\|ads_90d\|unlimited), brief, referenceVideoUrls[], attachmentPaths[], questions[](아래 지원서 질문) | 인증 전에도 가능. 부분 저장 허용 |
 | ③ | `publishJob` | 🏢 | jobId | 전체 필드 검증 후 `open`. ④ `publish_job` |
@@ -222,6 +226,8 @@ type ActionResult<T> =
 | ③ | `withdrawApplication` | 🎨 | applicationId | `withdrawn` (선정 전만) |
 | ② | `listMyApplications` | 🎨 | tab(all\|active\|selected\|closed) | 진행 바용 상태 포함 |
 | ② | `getMyApplicationForJob` | 🎨 | jobId | 공고 상세의 "이미 지원함" 표시 (클라이언트에서 호출) |
+| ② | `getMyApplication` | 🎨 (본인 지원만) | applicationId | 12 "내 지원서": 제출한 포트폴리오·샘플 링크·질문 답변, 상태 이력, 불합격 사유(있으면) |
+| ② | `getApplicationDetail` | 🏢 (그 공고 org 멤버) | applicationId | 13 지원서 상세 패널: 프로필(연락처 제외), 첨부 포트폴리오, 샘플 링크, 질문 답변과 조건 충족 여부, 상태 이력, 팀 메모 수. 열람 한도에 세지 않음 (지원자이므로) |
 | ② | `listApplicants` | 🏢 | jobId, view(board\|list), faceVisibility?, language?, hasSample?, meetsRequirements?, answerFilters?[] | 연락처 제외, 샘플은 드라이브 링크(이 공고 브랜드 멤버에게만 반환), 질문 답변과 조건 충족 여부 포함 |
 | ② | `getJobStats` | 🏢 | jobId | 선정 n / 모집 m, 상태별 수 |
 | ③ | `changeApplicationStatus` | 🏢 | applicationId, toStatus(reviewing\|selected\|rejected), rejectionReasonCode?(not_matching\|sample_mismatch\|headcount_filled\|chose_other\|other), rejectionReason?(≤300자) | ④ `change_application_status`. 시스템 메시지 + 알림. 선정 = 모집 인원이면 마감 안내. 불합격 사유는 선택 (policy/feedback-and-reviews) |
@@ -290,6 +296,8 @@ type ActionResult<T> =
 | ② | `adminListReports` | 🛡 | status | 신고된 메시지는 원문 열람 (감사 로그) |
 | ③ | `adminResolveReport` | 🛡 | reportId, action(dismiss\|warn\|suspend\|hide_job\|hide_review), note | |
 | ③ | `adminHideJob` | 🛡 | id, reason | |
+| ② | `adminListJobs` | 🛡 | status?, reported?(신고된 것만), q?, page | A3 공고 관리: 브랜드, 인증 여부, 게시일, 지원자 수, 신고 수 |
+| ② | `adminListUsers` | 🛡 | q?, accountType?, status?(active\|suspended), page | A4 회원 관리: 가입일, 역할, 경고 수, 신고 수. 연락처는 `adminRevealContact` 로만 |
 | ③ | `adminWarnUser` | 🛡 | profileId, reason, relatedReportId? | 경고 기록 + 사용자에게 알림. 경고 3회면 정지 검토 표시 |
 | ③ | `adminSuspendUser` / `adminUnsuspendUser` | 🛡 | profileId, reason, until?(기간 정지) | `profiles.status = suspended` → RLS 로 쓰기 차단, 공개 프로필·공고 숨김 |
 | ② | `adminGetCreatorModeration` | 🛡 | profileId | 프로필 화면 관리자 패널: 인증 상태, 신고 기록, 경고·정지 이력 |
