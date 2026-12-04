@@ -1,6 +1,6 @@
 # COLLAPIA 개발 계획 · 착수 전 수정 사항
 
-> 작성일 2026-12-04 · 상태: 초안 · 변경: 2026-12-05 회사 인증 선택화([ADR-0008](./adr/0008-optional-company-verification.md)) 반영
+> 작성일 2026-12-04 · 상태: 초안 · 변경: 2026-12-05 회사 인증 선택화([ADR-0009](./adr/0009-optional-company-verification.md)) 반영
 > 기준: [mvp-spec.md](./mvp-spec.md) · [ARCHITECTURE](./architecture/ARCHITECTURE.md) · [API](./architecture/API.md) · [SECURITY](./architecture/SECURITY.md) · [CONVENTIONS](./CONVENTIONS.md) · [ADR](./adr/README.md) · `wireframe/` 13개 화면
 
 이 문서는 세 가지를 다룬다.
@@ -26,7 +26,7 @@
 
 ## 1. 착수 전 수정 (스키마 · 권한) — 중요도 순
 
-### 1-1. 브랜드 연결 · 인증 배지 스키마 (ADR-0008) 🔴
+### 1-1. 브랜드 연결 · 인증 배지 스키마 (ADR-0009) 🔴
 
 - **배경**: 회사 인증은 게시 조건이 아니라 선택 배지가 됐다. 이전 안(매니저 멤버십별 인증 → 인증 멤버만 게시)은 폐기한다. 대신 "남의 org 이름으로 게시"는 **멤버 연결 수락**으로 막는다.
 - **수정**
@@ -163,13 +163,13 @@ API 8장 목록에 아래를 추가한다.
 ## 5. 개발 순서
 
 ARCHITECTURE 13장의 순서(공고 → 지원 → 지원자 → 채팅 → 인증)를 따른다.
-이유: 인증은 선택 배지라 공고 게시의 선행 조건이 아니고(ADR-0008), **지원을 만들면 채팅방이 함께 생성**되므로 지원 → 채팅 순이 자연스럽다.
+이유: 인증은 선택 배지라 공고 게시의 선행 조건이 아니고(ADR-0009), **지원을 만들면 채팅방이 함께 생성**되므로 지원 → 채팅 순이 자연스럽다.
 
 1인 개발 기준으로 화면 하나를 DB부터 UI까지 끝내고 다음으로 넘어간다.
 
 | 단계 | 화면 | 내용 | 완료 기준 |
 |---|---|---|---|
-| **0. 문서 정리** | - | 1~3장 반영, ADR 추가 (다중 테이블 쓰기 RPC 전용), 6장 결정. 회사 인증 선택화는 ADR-0008 로 반영 완료 | 문서끼리 충돌 없음 |
+| **0. 문서 정리** | - | 1~3장 반영, ADR 추가 (다중 테이블 쓰기 RPC 전용), 6장 결정. 회사 인증 선택화는 ADR-0009 로 반영 완료 | 문서끼리 충돌 없음 |
 | **1. 기반** | - | Next.js 생성, TS strict, eslint boundaries, Prettier, Tailwind + shadcn, Pretendard 폰트, Supabase 로컬(CLI), Supabase 클라이언트 3종(서버 세션용 / 쿠키 안 읽는 공개용 / `server-only` admin), `ActionResult`·`ErrorCode`, 보안 헤더, CI (lint · typecheck · RLS 꺼진 테이블 검출) | 빈 앱이 CI 통과 |
 | **2. 스키마 · RLS** | - | MVP 전체 테이블 + RLS + RPC 마이그레이션, Storage 버킷·정책, `supabase gen types`, pgTAP 테스트, 시드(인증·미인증 브랜드, 매니저, 공고, 크리에이터) | "남의 샘플 영상 조회 → 0건", "미인증 브랜드 4번째 공고 open → 실패", "연결 요청 중(`requested`) 매니저가 그 브랜드로 공고 작성 → 실패" 테스트 통과 |
 | **3. 가입 · 로그인** | 01 | 이메일 가입·로그인, 카카오 OAuth + 콜백, 역할 저장, 이메일 인증 안내, `getViewer`, 보호 경로, 역할별 헤더 + 역할 전환·역할 추가(`addRole`) | 세 역할로 가입해 각자 첫 화면 진입 |
@@ -210,4 +210,4 @@ ARCHITECTURE 13장의 순서(공고 → 지원 → 지원자 → 채팅 → 인�
 - [x] 미인증 브랜드 동시 게시 공고 수 → 3개 (2026-12-05)
 - [x] 공고 검색 기본 정렬에서 인증 브랜드 우선 → 하지 않음 (2026-12-05)
 - [ ] `.com` 도메인 확보
-- [ ] ADR 번호 중복 정리: `0008-notification-channels`, `0008-optional-company-verification` 두 개가 0008. 회사 인증 쪽을 0009로
+- [x] ADR 번호 중복 정리: 회사 인증 ADR 을 `0009-optional-company-verification` 으로 변경 (2026-12-05)

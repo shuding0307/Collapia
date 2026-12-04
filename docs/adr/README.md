@@ -10,5 +10,6 @@
 | [0006](./0006-authorization-with-rls.md) | 권한의 최종 책임은 DB(RLS) | 승인 |
 | [0007](./0007-security-baseline.md) | 보안 기본 원칙 (SECURITY.md) | 승인 |
 | [0008](./0008-notification-channels.md) | 알림 채널과 발송 구조 (NOTIFICATIONS.md), 광고성 수신 동의 | 승인 |
+| [0009](./0009-optional-company-verification.md) | 회사 인증은 필수가 아니라 선택(인증 배지) | 승인 |
 
 새 ADR 은 [0000-template.md](./0000-template.md) 복사해서 다음 번호로.
