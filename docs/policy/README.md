@@ -1,0 +1,63 @@
+# COLLAPIA 정책
+
+> 2026-12-05 에 [mvp-spec](../archive/mvp-spec-2026-12-05.md) 의 규칙과 결정 기록을 옮겨 만듦. 화면 설명은 [spec/](../spec/README.md).
+
+## 이 폴더에 넣는 것
+
+- 화면과 상관없이 지켜야 하는 **규칙과 숫자**: 한도, 기간, 허용 여부, 누가 무엇을 할 수 있는지.
+- 규칙마다 **언제 정했는지** 날짜를 붙인다. 바꾸면 날짜를 고치고 이유를 한 줄 남긴다.
+- 숫자는 여기에만 적고 명세·설계 문서는 링크한다.
+- 구현 방법(테이블, RLS, 크론)은 [architecture/](../architecture/ARCHITECTURE.md) 에 둔다. 되돌리기 어려운 기술 결정은 [ADR](../adr/README.md).
+
+## 정책 목록
+
+| 문서 | 내용 |
+|---|---|
+| [accounts.md](./accounts.md) | 가입, 역할, 연락처 공개 범위, 조회수, 탈퇴 |
+| [brand-verification.md](./brand-verification.md) | 브랜드 연결, 인증 배지, 도메인 자동 승인, 미인증 안전장치, 브랜드 넘겨받기 |
+| [jobs-and-applications.md](./jobs-and-applications.md) | 공고 입력 규칙, 상시모집, 지원 상태, 재지원, 샘플 사용 범위 |
+| [chat.md](./chat.md) | 채팅방 개설 조건, 채팅 요청, 연락처, 차단 |
+| [content-and-retention.md](./content-and-retention.md) | 영상 링크 규칙, 업로드 제한, 보관 기간과 삭제 |
+| [reports-and-sanctions.md](./reports-and-sanctions.md) | 신고, 경고·정지, 관리자 열람, 이용 한도 |
+| [crawling.md](./crawling.md) | 검색엔진 색인 범위, AI·수집 크롤러 차단, 수집 방지 장치 |
+| [feedback-and-reviews.md](./feedback-and-reviews.md) | 서비스 의견, 브랜드↔크리에이터 후기, 지원자에게 주는 브랜드 의견 |
+| [NOTIFICATIONS 1-1·2-1장](../architecture/NOTIFICATIONS.md) | MVP 발송 범위, 알림 분류, 수신 동의, 광고성 정보 규칙 (설계 문서 안에 있음) |
+
+## 결정 기록
+
+### 열린 결정
+
+- [ ] **채팅 연락처를 가릴지**: MVP 는 가리지 않음. 수수료를 받기 시작하면 플랫폼 밖 직거래를 막을 방법(연락처 가림, 선정 후 공개 등)을 다시 정한다 ([chat.md](./chat.md#연락처))
+- [ ] **크리에이터 열람 한도 숫자**: 초안 프로필 전체 열람 하루 100명, 검색 결과 하루 50페이지, 1분 20명 초과 시 확인. 출시 전 확정 ([crawling.md](./crawling.md#크리에이터-열람-한도))
+- [ ] **공개 페이지 IP 한도 숫자**: 초안 IP 당 1분 60페이지, 넘으면 확인 화면. 처음 몇 주는 기록만 하고 조정 ([crawling.md](./crawling.md#공개-페이지-ip-한도))
+- [ ] **후기 숫자**: 초안 선정 후 30일 지나면 후기 쓰기 자동 열림, 열린 뒤 14일 안에 작성, 평균 별점은 후기 3개 이상부터 ([feedback-and-reviews.md](./feedback-and-reviews.md#후기))
+- [ ] **서비스 의견 보관 기간**: 초안 처리 후 1년 ([feedback-and-reviews.md](./feedback-and-reviews.md#서비스-의견))
+- [ ] **.com 도메인 확보** (서비스명은 COLLAPIA 로 확정)
+
+### 정한 것
+
+| 날짜 | 결정 | 문서 |
+|---|---|---|
+| 2026-12-04 | 회사 인증은 필수가 아니라 선택 (인증 배지) | [brand-verification](./brand-verification.md), [ADR-0009](../adr/0009-optional-company-verification.md) |
+| 2026-12-04 | "최종 후보" 단계 없음 | [jobs-and-applications](./jobs-and-applications.md#지원-상태) |
+| 2026-12-05 | 한 계정 한 역할 (여러 역할은 MVP 이후) | [accounts](./accounts.md#역할) |
+| 2026-12-05 | 도메인 이메일 인증은 자동 승인 + 관리자 사후 확인 | [brand-verification](./brand-verification.md#도메인-이메일-자동-승인) |
+| 2026-12-05 | 미인증 브랜드 동시 게시 3개 | [brand-verification](./brand-verification.md#미인증-브랜드-안전장치) |
+| 2026-12-05 | 검색 기본 정렬에서 인증 브랜드를 위로 올리지 않음 | [brand-verification](./brand-verification.md#미인증-브랜드-안전장치) |
+| 2026-12-05 | 매니저가 만든 브랜드를 실제 회사가 넘겨받는 기능은 MVP 이후 | [brand-verification](./brand-verification.md#브랜드-넘겨받기) |
+| 2026-12-05 | 선정 뒤 계약·정산은 MVP 제외 | [jobs-and-applications](./jobs-and-applications.md#계약정산) |
+| 2026-12-05 | 채팅 연락처는 MVP 에서 가리지 않음 | [chat](./chat.md#연락처) |
+| 2026-12-05 | 채팅 요청 자동 만료 14일 | [chat](./chat.md#채팅-요청) |
+| 2026-12-05 | 취소·만료는 재지원 가능, 불합격은 불가 | [jobs-and-applications](./jobs-and-applications.md#재지원) |
+| 2026-12-05 | 샘플 영상은 지원 단위로 삭제 | [content-and-retention](./content-and-retention.md#샘플-영상) |
+| 2026-12-05 | 조회수는 입력·표시하지 않음 | [accounts](./accounts.md#조회수) |
+| 2026-12-05 | 영상 최대 길이는 초 단위 직접 입력 | [jobs-and-applications](./jobs-and-applications.md#공고) |
+| 2026-12-05 | 프로필 채팅 요청은 크리에이터가 수락해야 열림, 14일 무응답이면 만료 (만료 후 다시 요청 가능) | [chat](./chat.md#채팅-요청) |
+| 2026-12-05 | 일반인이 올리는 것은 공고가 아니라 게시물 (MVP 이후) | [spec/README](../spec/README.md#일반인-게시물) |
+| 2026-12-05 | 검색엔진 색인은 공고·브랜드·크리에이터 기본 정보만 (크리에이터는 검색 노출 끄기 가능), 매니저 프로필 제외, AI·수집 크롤러 차단 | [crawling](./crawling.md), [ADR-0010](../adr/0010-crawling-scope.md) |
+| 2026-12-05 | 크리에이터 프로필 전체는 본인·인증된 회사·매니저·관리자만 (로그인만으로는 기본 정보) | [crawling](./crawling.md#크리에이터-정보를-누가-보나) |
+| 2026-12-05 | MVP 영상은 링크로: 포트폴리오는 SNS·구글 드라이브, 샘플은 구글 드라이브, 직접 업로드 없음 | [content-and-retention](./content-and-retention.md#영상은-링크로-받아요-mvp), [ADR-0011](../adr/0011-mvp-video-links.md) |
+| 2026-12-05 | MVP 메일은 가입 인증·비밀번호·받은 채팅 요청만, 새 메시지는 웹 푸시, 광고 메일 없음 | [NOTIFICATIONS 1-1장](../architecture/NOTIFICATIONS.md), [ADR-0012](../adr/0012-mvp-notifications-minimal.md) |
+| 2026-12-05 | iPhone 은 홈 화면에 추가해야 푸시를 받으므로, 안내와 추가 방법 화면을 MVP 에 넣음 | [NOTIFICATIONS 1-2장](../architecture/NOTIFICATIONS.md#1-2-iphone-홈-화면-추가-안내-2026-12-05-mvp-필수), [모바일](../spec/mobile.md#iphone-푸시-알림-안내) |
+| 2026-12-05 | 파일 저장소는 Supabase, 코드는 R2·AWS S3 로 바꿀 수 있게 한 곳에 모음 | [ADR-0011](../adr/0011-mvp-video-links.md) |
+| 2026-12-05 | 피드백 3종(서비스 의견, 선정 협업 후기, 지원자에게 주는 브랜드 의견) 모두 MVP. 후기는 서로 모르게 쓰고 동시 공개 | [feedback-and-reviews](./feedback-and-reviews.md) |
