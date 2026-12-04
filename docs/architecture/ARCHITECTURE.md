@@ -218,7 +218,7 @@ conversations (org ↔ creator 하나, ADR-0015) 1─N messages, conversation_re
 공통 enum `platform` = `tiktok | instagram | youtube | facebook | naver_clip` (화면 표기: TikTok, Instagram Reels, YouTube Shorts, Facebook Reels, 네이버 클립). 공고 플랫폼, 크리에이터 플랫폼·SNS 계정, 포트폴리오 링크, 검색 필터가 모두 이 하나를 쓴다. 플랫폼 추가는 enum 값 + 링크 허용 도메인만 늘리면 된다.
 
 **profiles** — 모든 사용자 공통
-`id (=auth.users.id)`, `account_type` enum(creator | company | manager, 가입 유형 기록용), `display_name`, `avatar_path`, `country`, `languages text[]`, `status` (active | suspended), `locale` (ko | en, 화면·알림 언어, ADR-0016), `onboarded_at`, `created_at`
+`id (=auth.users.id)`, `account_type` enum(creator | company | manager, 가입 유형 기록용), `display_name`, `avatar_path`, `country` (거주 국가, 필수. 활동 국가는 MVP 이후), `languages text[]`, `status` (active | suspended), `locale` (ko | en, 화면·알림 언어, ADR-0016), `onboarded_at`, `created_at`
 
 **admins** — 관리자 (운영자 계정 몇 개). `profile_id`, `created_at`. `is_admin()` 은 이 테이블을 본다 (`account_type='admin'` 은 쓰지 않음)
 
