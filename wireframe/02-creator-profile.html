@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>크리에이터 프로필</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#f5f5f5}
+a{color:#1a1a1a}a:hover{color:#000}
+.wf{font-family:'Noto Sans KR',system-ui,sans-serif;color:#1a1a1a;background:#f5f5f5;min-height:100vh}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:14px 32px;border-bottom:1px solid #d4d4d4;background:#fff}
+.nav a{text-decoration:none;font-size:14px;color:#3a3a3a}
+.box{border:1px solid #d4d4d4;background:#fff;border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:1px solid #1a1a1a;border-radius:6px;background:#fff;color:#1a1a1a;font-size:14px;font-weight:500;text-decoration:none;font-family:inherit;box-sizing:border-box}
+.btn.pri{background:#1a1a1a;color:#fff}
+.chip{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border:1px solid #bdbdbd;border-radius:999px;font-size:13px;color:#333;background:#fff}
+.chip.on{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+.lbl{font-size:13px;font-weight:500;color:#333;display:block;margin-bottom:6px}
+.inp{width:100%;box-sizing:border-box;min-height:44px;border:1px solid #bdbdbd;border-radius:6px;padding:0 12px;font-size:14px;background:#fff;font-family:inherit;color:#1a1a1a}
+.muted{color:#5f5f5f;font-size:13px}
+.ph{background:#e3e3e3;border:1px dashed #8f8f8f;display:flex;align-items:center;justify-content:center;color:#4a4a4a;font-size:12px;text-align:center}
+.anno{border:1px dashed #8f8f8f;background:#fff;border-radius:6px;padding:12px 14px;font-size:12px;color:#4a4a4a;line-height:1.6}
+.kv{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:10px 0;border-bottom:1px solid #ececec}
+h2{margin:0;font-size:17px}
+</style>
+</head>
+<body>
+<a href="index.html" style="position:fixed;right:12px;bottom:12px;z-index:9;background:#1a1a1a;color:#fff;padding:10px 14px;border-radius:6px;font:13px sans-serif;text-decoration:none">← 화면 목록</a>
+
+
+<div class="wf">
+<nav class="nav" aria-label="주 메뉴">
+<strong style="font-size: 17px; margin-right: 12px">COLLAPIA</strong>
+<a href="08-job-list.html">공고 찾기</a>
+<a href="12-my-applications.html">내 지원</a>
+<a href="11-chat.html">채팅</a>
+<a href="02-creator-profile.html" style="font-weight: 700; color: #1a1a1a">내 프로필</a>
+</nav>
+<main style="max-width: 1120px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<aside class="box" style="flex: 1 1 300px; min-width: 0">
+<div class="ph" style="width: 96px; height: 96px; border-radius: 50%">프로필 사진</div>
+<div><h1 style="margin: 0; font-size: 22px">김수아</h1><p class="muted" style="margin: 4px 0 0">뷰티 · 앱 리뷰 UGC 크리에이터</p></div>
+<div style="display: flex; flex-direction: column">
+<div class="kv"><span class="muted">국가</span><span>대한민국</span></div>
+<div class="kv"><span class="muted">언어</span><span>한국어, 영어</span></div>
+<div class="kv"><span class="muted">얼굴 노출</span><span>가능</span></div>
+<div class="kv"><span class="muted">희망 단가</span><span>영상당 $20~</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="lbl" style="margin: 0">카테고리</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><span class="chip">뷰티</span><span class="chip">앱 · 서비스</span><span class="chip">푸드</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="lbl" style="margin: 0">SNS (선택)</span>
+<div style="display: flex; flex-direction: column; gap: 4px; font-size: 14px"><span>TikTok · @suah.ugc</span><span>TikTok · @fitplan_review</span><span class="muted">Instagram · 미연결</span></div>
+</div>
+<a class="btn pri" href="#edit">프로필 편집</a>
+
+</aside>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<section class="box">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap"><h2>포트폴리오 영상</h2><a class="btn" href="#upload">+ 영상 추가</a></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px"><div class="ph" style="aspect-ratio: 9 / 16; border-radius: 6px">세로 영상<br>썸네일</div><span style="font-size: 13px">앱 리뷰 템플릿 A</span><span class="muted">조회수 12.4K</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div class="ph" style="aspect-ratio: 9 / 16; border-radius: 6px">세로 영상<br>썸네일</div><span style="font-size: 13px">스킨케어 언박싱</span><span class="muted">조회수 3.1K</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div class="ph" style="aspect-ratio: 9 / 16; border-radius: 6px">세로 영상<br>썸네일</div><span style="font-size: 13px">캔버스형 반복 영상</span><span class="muted">조회수 48.0K</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div class="ph" style="aspect-ratio: 9 / 16; border-radius: 6px">세로 영상<br>썸네일</div><span style="font-size: 13px">얼굴 노출 후기</span><span class="muted">조회수 900</span></div>
+</div>
+</section>
+
+<section class="box">
+<h2>프로필 정보 입력</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<div><label class="lbl" for="c1">국가</label><select class="inp" id="c1"><option>대한민국</option></select></div>
+<div><label class="lbl" for="c2">사용 언어 (복수)</label><input class="inp" id="c2" placeholder="한국어, 영어"></div>
+<div><label class="lbl" for="c3">희망 단가</label><div style="display: flex; gap: 8px"><input class="inp" id="c3" placeholder="20"><select class="inp" style="width: 110px" aria-label="통화"><option>USD</option><option>KRW</option><option>EUR</option></select></div></div>
+<div><span class="lbl">얼굴 노출</span><div style="display: flex; gap: 8px"><span class="chip on">가능</span><span class="chip">불가</span><span class="chip">상관없음</span></div></div>
+</div>
+<div><span class="lbl">카테고리</span><div style="display: flex; flex-wrap: wrap; gap: 6px"><span class="chip on">뷰티</span><span class="chip on">앱 · 서비스</span><span class="chip on">푸드</span><span class="chip">패션</span><span class="chip">게임</span><span class="chip">교육</span><span class="chip">헬스</span><span class="chip">여행</span></div></div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span class="lbl" style="margin: 0">SNS 채널 (선택 · 채널마다 계정 여러 개 등록 가능)</span>
+<div style="display: flex; flex-direction: column; gap: 8px; border: 1px solid #e0e0e0; border-radius: 8px; padding: 14px">
+<span style="font-size: 14px; font-weight: 500">TikTok</span>
+<div style="display: flex; gap: 8px; align-items: center"><input class="inp" aria-label="TikTok 계정 1" placeholder="@suah.ugc"><a class="btn" href="#remove" aria-label="TikTok 계정 1 삭제" style="padding: 0 14px">삭제</a></div>
+<div style="display: flex; gap: 8px; align-items: center"><input class="inp" aria-label="TikTok 계정 2" placeholder="@fitplan_review (앱 전용 계정)"><a class="btn" href="#remove" aria-label="TikTok 계정 2 삭제" style="padding: 0 14px">삭제</a></div>
+<a class="btn" href="#add" style="align-self: flex-start">+ TikTok 계정 추가</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; border: 1px solid #e0e0e0; border-radius: 8px; padding: 14px">
+<span style="font-size: 14px; font-weight: 500">Instagram</span>
+<div style="display: flex; gap: 8px; align-items: center"><input class="inp" aria-label="Instagram 계정 1" placeholder="@handle"><a class="btn" href="#remove" aria-label="Instagram 계정 1 삭제" style="padding: 0 14px">삭제</a></div>
+<a class="btn" href="#add" style="align-self: flex-start">+ Instagram 계정 추가</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; border: 1px solid #e0e0e0; border-radius: 8px; padding: 14px">
+<span style="font-size: 14px; font-weight: 500">YouTube</span>
+<div style="display: flex; gap: 8px; align-items: center"><input class="inp" aria-label="YouTube 채널 1" placeholder="채널 링크"><a class="btn" href="#remove" aria-label="YouTube 채널 1 삭제" style="padding: 0 14px">삭제</a></div>
+<a class="btn" href="#add" style="align-self: flex-start">+ YouTube 채널 추가</a>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>회사 · 브랜드 페이지</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#f5f5f5}
+a{color:#1a1a1a}a:hover{color:#000}
+.wf{font-family:'Noto Sans KR',system-ui,sans-serif;color:#1a1a1a;background:#f5f5f5;min-height:100vh}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:14px 32px;border-bottom:1px solid #d4d4d4;background:#fff}
+.nav a{text-decoration:none;font-size:14px;color:#3a3a3a}
+.box{border:1px solid #d4d4d4;background:#fff;border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:1px solid #1a1a1a;border-radius:6px;background:#fff;color:#1a1a1a;font-size:14px;font-weight:500;text-decoration:none;font-family:inherit;box-sizing:border-box}
+.btn.pri{background:#1a1a1a;color:#fff}
+.chip{display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border:1px solid #bdbdbd;border-radius:999px;font-size:12px;color:#333;background:#fff}
+.chip.on{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+.muted{color:#5f5f5f;font-size:13px}
+.ph{background:#e3e3e3;border:1px dashed #8f8f8f;display:flex;align-items:center;justify-content:center;color:#4a4a4a;font-size:12px;text-align:center}
+.anno{border:1px dashed #8f8f8f;background:#fff;border-radius:6px;padding:12px 14px;font-size:12px;color:#4a4a4a;line-height:1.6}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #ececec;text-decoration:none;color:#1a1a1a}
+h2{margin:0;font-size:17px}
+</style>
+</head>
+<body>
+<a href="index.html" style="position:fixed;right:12px;bottom:12px;z-index:9;background:#1a1a1a;color:#fff;padding:10px 14px;border-radius:6px;font:13px sans-serif;text-decoration:none">← 화면 목록</a>
+
+
+<div class="wf">
+<nav class="nav" aria-label="주 메뉴">
+<strong style="font-size: 17px; margin-right: 12px">COLLAPIA</strong>
+<a href="07-job-create.html">공고 등록</a>
+<a href="13-applicants.html">지원자 관리</a>
+<a href="11-chat.html">채팅</a>
+<a href="03-brand-page.html" style="font-weight: 700; color: #1a1a1a">회사 페이지</a>
+</nav>
+<div class="ph" style="height: 160px">커버 이미지</div>
+<main style="max-width: 1120px; margin: 0 auto; padding: 0 24px 40px; display: flex; flex-direction: column; gap: 24px">
+<section class="box" style="margin-top: -48px">
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-end">
+<div class="ph" style="width: 96px; height: 96px; border-radius: 12px; background: #d6d6d6">로고</div>
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h1 style="margin: 0; font-size: 24px">글로우랩</h1><span class="chip on">✓ 인증된 회사</span></div>
+<span class="muted">스킨케어 · 대한민국 · glowlab.co.kr</span>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><a class="btn" href="#edit">페이지 편집</a><a class="btn pri" href="07-job-create.html">+ 공고 등록</a></div>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.7">브랜드 소개 2~3줄. 어떤 제품을 만들고, 어떤 톤의 UGC를 원하는지 적는 자리.</p>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<div style="border: 1px solid #d4d4d4; border-radius: 8px; padding: 14px"><div class="muted">진행 중 공고</div><div style="font-size: 22px; font-weight: 700">3</div></div>
+<div style="border: 1px solid #d4d4d4; border-radius: 8px; padding: 14px"><div class="muted">누적 선정</div><div style="font-size: 22px; font-weight: 700">27명</div></div>
+<div style="border: 1px solid #d4d4d4; border-radius: 8px; padding: 14px"><div class="muted">평균 응답</div><div style="font-size: 22px; font-weight: 700">1일</div></div>
+<div style="border: 1px solid #d4d4d4; border-radius: 8px; padding: 14px"><div class="muted">가입</div><div style="font-size: 22px; font-weight: 700">2026.11</div></div>
+</div>
+</section>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<section class="box" style="flex: 999 1 560px; min-width: 0">
+<h2>진행 중인 공고</h2>
+<div style="display: flex; flex-direction: column">
+<a class="row" href="09-job-detail.html"><div><strong style="font-size: 15px">앱 리뷰 캔버스 UGC · 영상 30개</strong><div class="muted">영상당 $20 · TikTok · 얼굴 노출 무관 · 마감 12/20</div></div><span class="chip">지원 14</span></a>
+<a class="row" href="09-job-detail.html"><div><strong style="font-size: 15px">선크림 언박싱 후기 · 5명</strong><div class="muted">고정 $150 · Reels · 얼굴 노출 필수 · 마감 12/15</div></div><span class="chip">지원 8</span></a>
+<a class="row" href="09-job-detail.html"><div><strong style="font-size: 15px">미국 타깃 영어 리뷰 · 3명</strong><div class="muted">영상당 $35 · TikTok · 영어 · 마감 12/31</div><div class="muted" style="margin-top: 2px">글로우랩 · 담당 매니저 박지훈</div></div><span class="chip">지원 3</span></a>
+</div>
+</section>
+<aside class="box" style="flex: 1 1 300px; min-width: 0">
+<h2>공고 담당 매니저</h2>
+<div style="display: flex; gap: 12px; align-items: center"><div class="ph" style="width: 40px; height: 40px; border-radius: 50%">사진</div><div><div style="font-size: 14px; font-weight: 500">박지훈 · 링크에이전시</div><div class="muted">브랜드 초대로 인증됨</div></div></div>
+<a class="btn" href="#invite">+ 매니저 초대</a>
+<div class="anno">브랜드가 매니저를 초대하면 매니저 인증이 바로 끝나요. 매니저가 올린 공고에는 "글로우랩 · 담당 매니저 박지훈"처럼 함께 표시돼요.</div>
+</aside>
+</div>
+</main>
+</div>
+
+</body>
+</html>
