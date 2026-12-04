@@ -16,7 +16,7 @@
 | **② 조회 쿼리 (Query)** | `src/entities/*/api/*.query.ts` | 서버 컴포넌트에서 Supabase 로 읽기 (RLS 적용) | `getJobById(id)` |
 | **③ Server Action (변경)** | `src/features/*/api/*.action.ts` | 폼 제출·버튼 클릭 등 모든 쓰기 | `applyToJob(input)` |
 | **④ DB 함수 (RPC)** | `supabase/migrations` 의 Postgres 함수 | 여러 테이블을 한 번에 바꾸거나 규칙을 DB 가 강제해야 할 때. Server Action 이 호출 | `rpc('change_application_status')` |
-| **⑤ Route Handler** | `app/api/**/route.ts` | 외부가 HTTP 로 불러야 하는 것만: OAuth 콜백, 웹훅, 크론, 파일 서명 | `POST /api/webhooks/...` |
+| **⑤ Route Handler** | `app/api/**/route.ts` | 외부가 HTTP 로 불러야 하는 것만: OAuth 콜백, 웹훅, 파일 서명 (예약 작업은 pg_cron, 4-1장) | `POST /api/webhooks/...` |
 | (+) **Realtime 채널** | 클라이언트 구독 | 채팅·알림 실시간 수신 | `conversation:{id}` |
 
 원칙
@@ -276,7 +276,7 @@ type ActionResult<T> =
 | ③ | `blockUser` / `unblockUser` | 👤 | profileId | |
 | ③ | `sendChatRequest` | 🏢✅ | creatorId, message(≤1000자), jobId? | **크리에이터 프로필 페이지에서만** "채팅 걸기" (목록 카드에는 버튼 없음). 크리에이터 수락 필요 (2026-12-05 확정). 대화방을 `pending` 으로 만들고 첫 메시지 1개만 전달. 같은 크리에이터에게 열린 요청이 있으면 `CONFLICT`. 브랜드당 하루 20건 |
 | ③ | `respondToChatRequest` | 🎨 | conversationId, accept | 수락 → `active`, 거절 → `declined` (회사에는 "응답하지 않았어요"처럼 부드럽게) |
-| ⑤ 크론 | 채팅 요청 만료 | | | **14일** 동안 응답 없으면 `expired` 로 닫힘 (`/api/cron/expire-chat-requests`, 매시간) |
+| 예약 작업 | 채팅 요청 만료 | | | **14일** 동안 응답 없으면 `expired` 로 닫힘 (pg_cron `expire_chat_requests()`, 매시간, 4-1장) |
 | 대화방 생성 | (직접 생성 API 없음) | | | `apply_to_job`, `sendOffer`, `sendChatRequest` 에서만 생성 |
 
 ### 3-8. 알림 · 신고
@@ -322,7 +322,7 @@ type ActionResult<T> =
 | ③ | `sendApplicationFeedback` | 🏢 | applicationId, body(≤1000자) | 지원 완료·검토 중일 때만. 그 공고 채팅방에 `kind = brand_feedback` 메시지로 넣음 (새 메시지 웹 푸시 규칙 그대로) |
 | ③ | `addApplicationNote` / `deleteApplicationNote` | 🏢 (그 org 멤버) | applicationId, body(≤1000자) / noteId(본인 것만) | 팀 내부 메모. 크리에이터에게 어떤 API 로도 반환하지 않음 |
 | ② | `listApplicationNotes` | 🏢 (그 org 멤버) | applicationId | 지원서 상세 패널 |
-| ⑤ 크론 | 후기 열기·공개 | | | 매일: 선정 후 30일 지난 협업의 후기 쓰기 열기(`review.requested`), 작성 기간(14일) 끝난 후기 공개(`review.published`) — `/api/cron/reviews` |
+| 예약 작업 | 후기 열기·공개 | | | 매일: 선정 후 30일 지난 협업의 후기 쓰기 열기(`review.requested`), 작성 기간(14일) 끝난 후기 공개(`review.published`) — pg_cron `process_reviews()`, 4-1장 |
 
 ---
 
@@ -333,16 +333,27 @@ type ActionResult<T> =
 | `GET /api/auth/callback` | 카카오 OAuth·이메일 인증 링크 콜백 → 세션 쿠키 설정 → 온보딩 미완료면 `/onboarding`, 아니면 `next` 로 이동 | `next` 는 내부 경로만 허용 |
 | `POST /api/uploads/sign` | 이미지·증빙·채팅 첨부 업로드용 서명 토큰 발급 (경로를 서버가 결정). MVP 는 영상 없음 | 로그인 + 레이트리밋 + 크기·MIME 사전검사 |
 | `POST /api/uploads/complete` | 업로드 완료 후 매직바이트 확인, 불일치 시 삭제 | 로그인, 본인 경로만 |
-| `POST /api/cron/close-expired-jobs` | 마감일 지난 공고 `closed` (Vercel Cron 매시간). 상시모집(`is_rolling`)은 대상 아님. 상시모집은 브랜드가 직접 마감하거나 선정 인원이 차면 마감 안내 | `CRON_SECRET` 헤더 |
-| `POST /api/cron/expire-chat-requests` | 14일 지난 채팅 요청 `expired` 처리 (매시간) | `CRON_SECRET` |
-| `POST /api/cron/reviews` | 후기 쓰기 열기(선정 후 30일)·작성 기간 끝난 후기 공개 (매일) | `CRON_SECRET` |
-| `POST /api/cron/cleanup` | 90일 지난 증빙·탈퇴 회원 파일 삭제, 샘플 영상 보관 규칙에 따른 삭제, 상시모집 90일 무응답 지원 `expired` 처리 (매일) | `CRON_SECRET` |
 | `GET·POST /api/notifications/unsubscribe?token=` | 메일의 원클릭 수신 거부 (`List-Unsubscribe-Post`). 서명된 토큰으로 사용자·항목 식별, 로그인 불필요 | 토큰 서명·만료 검증 |
-| `POST /api/cron/consent-reconfirm` | 광고 수신 동의 2년 경과자에게 재확인 메일 (매일) | `CRON_SECRET` |
 | `POST /api/webhooks/email` | 메일 반송·스팸신고 처리 (Resend 등) | 서명 검증 |
 | `POST /api/webhooks/db` | Supabase DB 웹훅 → 오프라인 사용자 메일 알림 | 공유 시크릿 |
 | `GET /sitemap.xml` · `/robots.txt` | `app/sitemap.ts`, `app/robots.ts` | 공개 |
 | (나중) `POST /api/webhooks/payments` | 에스크로·결제 | 서명 + 멱등키 |
+
+### 4-1. 예약 작업 (Supabase pg_cron, [ADR-0014](../adr/0014-scheduled-jobs-pg-cron.md))
+
+`/api/cron/*` 는 만들지 않는다. DB 만 바꾸는 작업은 pg_cron 이 SQL 함수를 직접 실행하고, 파일 삭제·메일이 필요한 작업은 pg_cron 이 Edge Function 을 부른다.
+
+| 작업 | 주기 | 실행 | 내용 |
+|---|---|---|---|
+| `close_expired_jobs()` | 매시간 | SQL | 마감일 지난 공고 `closed`. 상시모집(`is_rolling`)은 대상 아님 (브랜드가 직접 마감하거나 선정 인원이 차면 마감 안내). 지원·목록은 이와 별개로 항상 `deadline > now()` 확인 |
+| `expire_chat_requests()` | 매시간 | SQL | 14일 지난 채팅 요청 `expired`, 하루 남은 요청에 `chat_request.expiring` |
+| `expire_rolling_applications()` | 매일 | SQL | 상시모집 90일 무응답 지원 `expired` + 알림 |
+| `process_reviews()` | 매일 | SQL | 선정 후 30일 지난 협업의 후기 쓰기 열기(`review.requested`), 작성 기간(14일) 끝난 후기 공개(`review.published`) |
+| `purge_sample_links()` | 매일 | SQL | `application_samples.delete_after` 지난 링크 기록 삭제 + 크리에이터 알림 |
+| `cleanup-files` | 매일 | Edge Function | 90일 지난 증빙, 24시간 넘게 연결 안 된 업로드, 탈퇴 회원 파일 삭제 (Storage API 사용) |
+| `refresh_admin_daily_stats()` | 매시간 | SQL | 관리자 통계 뷰 갱신 |
+| 알림 outbox 재처리 · 매일 요약 메일 | 1분마다 · 매일 09:00 KST | Edge Function | [NOTIFICATIONS 3장](./NOTIFICATIONS.md) |
+| (광고 메일 시작 후) `consent-reconfirm` | 매일 | Edge Function | 광고 수신 동의 2년 경과자 재확인 메일 (MVP 는 광고 메일이 없어 해당 없음) |
 
 ---
 
@@ -360,7 +371,7 @@ MVP 는 영상을 업로드받지 않는다 (ADR-0011). 아래 흐름은 이미�
 6. 볼 때: 쿼리가 비공개 파일의 서명 URL(증빙 5분)을 만들어 반환
 ```
 
-업로드 후 일정 시간(24시간) 안에 어떤 레코드에도 연결되지 않은 파일은 cleanup 크론이 삭제한다.
+업로드 후 일정 시간(24시간) 안에 어떤 레코드에도 연결되지 않은 파일은 예약 작업 `cleanup-files` 가 삭제한다 (4-1장).
 
 공고 전용 샘플 보관 (2026-12-05 확정, 지원 단위). MVP 는 드라이브 링크라 **우리 쪽 링크 기록**을 지운다:
 - `rejected` · `withdrawn` · `expired` 확정 후 30일 뒤 삭제
