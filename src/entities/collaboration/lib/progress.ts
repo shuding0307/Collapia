@@ -8,6 +8,7 @@ export function approvedCount(collaboration: Collaboration) {
 export function canStartActivity(collaboration: Collaboration) {
   return (
     collaboration.form === 'long' &&
+    collaboration.agreement.status === 'accepted' &&
     collaboration.stage !== 'active' &&
     collaboration.stage !== 'ended' &&
     collaboration.steps.length > 0 &&
@@ -36,4 +37,38 @@ export function canWriteReview(collaboration: Collaboration) {
       Date.parse(`${collaboration.endedOn}T00:00:00Z`)) /
     86_400_000;
   return elapsed <= REVIEW_WINDOW_DAYS;
+}
+
+// 크리에이터가 해야 할 일: 조건 동의, 활동 계정 등록·웜업 제출, 보완 요청 (16 "해야 할 일")
+export interface CreatorTodo {
+  collaborationId: string;
+  kind: 'agreement' | 'step';
+  stepId: string | null;
+  title: string;
+  status: 'pending' | 'todo' | 'revision';
+}
+
+export function creatorTodos(collaboration: Collaboration): CreatorTodo[] {
+  if (collaboration.stage === 'ended') return [];
+  if (collaboration.agreement.status === 'pending') {
+    return [
+      {
+        collaborationId: collaboration.id,
+        kind: 'agreement',
+        stepId: null,
+        title: collaboration.jobTitle,
+        status: 'pending',
+      },
+    ];
+  }
+  if (collaboration.form !== 'long' || collaboration.stage === 'active') return [];
+  return collaboration.steps
+    .filter((step) => step.status === 'todo' || step.status === 'revision')
+    .map((step) => ({
+      collaborationId: collaboration.id,
+      kind: 'step' as const,
+      stepId: step.id,
+      title: step.title,
+      status: step.status === 'revision' ? ('revision' as const) : ('todo' as const),
+    }));
 }
