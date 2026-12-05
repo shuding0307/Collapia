@@ -3,9 +3,9 @@ import {
   PROFILE_COUNTRY_OPTIONS,
   PROFILE_LANGUAGE_OPTIONS,
 } from '@/entities/creator';
+import { INDUSTRY_KEYS } from '@/entities/org';
 
 import {
-  INDUSTRY_KEYS,
   ONBOARDING_LIMITS,
   type CompanyInfoInput,
   type CreatorInfoInput,

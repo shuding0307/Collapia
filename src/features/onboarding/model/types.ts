@@ -5,19 +5,6 @@ export function isOnboardingRole(value: string | undefined): value is Onboarding
   return ONBOARDING_ROLES.some((role) => role === value);
 }
 
-export const INDUSTRY_KEYS = [
-  'beauty',
-  'app',
-  'food',
-  'fashion',
-  'game',
-  'education',
-  'health',
-  'travel',
-  'other',
-] as const;
-export type IndustryKey = (typeof INDUSTRY_KEYS)[number];
-
 export interface CreatorInfoInput {
   displayName: string;
   country: string;
