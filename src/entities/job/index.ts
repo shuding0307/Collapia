@@ -1,5 +1,6 @@
 export { getJobById, listMockJobIds } from './api/getJobById.query';
 export { getJobs, type JobListResult } from './api/getJobs.query';
+export { listOrgJobs } from './api/listOrgJobs.query';
 export {
   countActiveFilters,
   DEFAULT_JOB_FILTERS,
@@ -29,5 +30,6 @@ export {
 } from './model/types';
 export { formatDeadlineDate } from './lib/jobFacts';
 export { JobCard } from './ui/JobCard';
+export { JobListRow } from './ui/JobListRow';
 export { JobConditionGrid, JobSummaryList } from './ui/JobConditions';
 export { ReferenceVideos } from './ui/ReferenceVideos';
