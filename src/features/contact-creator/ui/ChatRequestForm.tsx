@@ -10,21 +10,34 @@ import { Button, buttonStyles, Card, Field, Notice, Select, Textarea } from '@/s
 import { sendChatRequest } from '../api/contactCreator.action';
 import { CONTACT_MESSAGE_MAX } from '../model/limits';
 
+export interface BrandOption {
+  id: string;
+  name: string;
+  isVerified: boolean;
+}
+
 export interface JobOption {
   id: string;
   title: string;
+  orgId: string;
 }
 
 interface Props {
   handle: string;
+  brands: BrandOption[];
   jobs: JobOption[];
-  initialState: CreatorContactState;
+  /** 브랜드마다 이 크리에이터와의 채팅 관계 (방은 브랜드 ↔ 크리에이터 단위) */
+  initialStates: Record<string, CreatorContactState>;
 }
 
 // 06-1 채팅 걸기: 관련 공고(선택) + 첫 메시지 1개. 크리에이터가 수락하면 채팅방이 열리고, 14일 동안 답이 없으면 닫힌다.
-export function ChatRequestForm({ handle, jobs, initialState }: Props) {
+export function ChatRequestForm({ handle, brands, jobs, initialStates }: Props) {
   const t = useTranslations('creatorPublic.chat');
-  const [state, setState] = useState(initialState);
+  const firstVerified = brands.find((brand) => brand.isVerified);
+  const [orgId, setOrgId] = useState(firstVerified?.id ?? '');
+  const [states, setStates] = useState(initialStates);
+  const state = states[orgId] ?? 'none';
+  const brandJobs = jobs.filter((job) => job.orgId === orgId);
   const [jobId, setJobId] = useState('');
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
@@ -34,9 +47,9 @@ export function ChatRequestForm({ handle, jobs, initialState }: Props) {
   function submit(event: React.FormEvent) {
     event.preventDefault();
     startTransition(async () => {
-      const result = await sendChatRequest(handle, jobId || null, message);
+      const result = await sendChatRequest(handle, orgId, jobId || null, message);
       if (result.ok) {
-        setState(result.data.state);
+        setStates((current) => ({ ...current, [orgId]: result.data.state }));
         setError('');
         setNotice('');
       } else {
@@ -51,6 +64,30 @@ export function ChatRequestForm({ handle, jobs, initialState }: Props) {
       <h2 id="chat-request-title" className="text-lg font-semibold text-neutral-900">
         {t('title')}
       </h2>
+      {brands.length > 1 ? (
+        <Field label={t('brand')} htmlFor="chat-brand">
+          <Select
+            id="chat-brand"
+            value={orgId}
+            onChange={(event) => {
+              setOrgId(event.target.value);
+              setJobId('');
+              setError('');
+              setNotice('');
+            }}
+          >
+            {brands.map((brand) => (
+              <option key={brand.id} value={brand.id} disabled={!brand.isVerified}>
+                {brand.isVerified ? brand.name : t('brandUnverified', { name: brand.name })}
+              </option>
+            ))}
+          </Select>
+        </Field>
+      ) : (
+        <p className="text-sm text-neutral-600">
+          {t('brandFixed', { name: brands[0]?.name ?? '' })}
+        </p>
+      )}
       {state === 'room' && (
         <>
           <p className="text-sm text-neutral-600">{t('roomBody')}</p>
@@ -69,7 +106,7 @@ export function ChatRequestForm({ handle, jobs, initialState }: Props) {
           <Field label={t('job')} htmlFor="chat-job">
             <Select id="chat-job" value={jobId} onChange={(event) => setJobId(event.target.value)}>
               <option value="">{t('noJob')}</option>
-              {jobs.map((job) => (
+              {brandJobs.map((job) => (
                 <option key={job.id} value={job.id}>
                   {job.title}
                 </option>

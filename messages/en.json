@@ -641,6 +641,9 @@
     },
     "chat": {
       "title": "Request a chat",
+      "brand": "Send as",
+      "brandUnverified": "{name} (unverified, unavailable)",
+      "brandFixed": "Sent as {name}.",
       "job": "Related job (optional)",
       "noJob": "Chat without a job",
       "message": "First message",

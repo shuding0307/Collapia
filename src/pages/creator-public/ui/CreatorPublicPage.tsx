@@ -42,13 +42,26 @@ export async function CreatorPublicPage({ params }: Props) {
   const isAdmin = viewer?.role === 'admin';
   const canSeeAll = isSelf || isVerifiedBrand || isAdmin;
 
-  const [t, reviews, contactState, jobLists] = await Promise.all([
+  // 채팅 요청·제안은 브랜드 이름으로 보낸다. 매니저는 대행하는 브랜드 중에서 고르고, 인증된 브랜드만 쓸 수 있다.
+  const brands = orgs.flatMap((org) =>
+    org ? [{ id: org.id, name: org.name, isVerified: org.verification.isVerified }] : [],
+  );
+  const verifiedBrands = brands.filter((brand) => brand.isVerified);
+
+  const [t, reviews, contactStates, jobLists] = await Promise.all([
     getTranslations('creatorPublic'),
     canSeeAll ? listCreatorReviews(profile.handle) : null,
-    isVerifiedBrand ? getCreatorContactState(profile.handle) : null,
-    isVerifiedBrand ? Promise.all(orgs.map((org) => (org ? listOrgJobs(org.id) : []))) : [],
+    isVerifiedBrand
+      ? Promise.all(
+          verifiedBrands.map(
+            async (brand) =>
+              [brand.id, await getCreatorContactState(profile.handle, brand.id)] as const,
+          ),
+        )
+      : [],
+    isVerifiedBrand ? Promise.all(verifiedBrands.map((brand) => listOrgJobs(brand.id))) : [],
   ]);
-  const jobs = jobLists.flat().map((job) => ({ id: job.id, title: job.title }));
+  const jobs = jobLists.flat().map((job) => ({ id: job.id, title: job.title, orgId: job.org.id }));
 
   return (
     <PageContainer className="flex flex-col gap-6">
@@ -91,10 +104,15 @@ export async function CreatorPublicPage({ params }: Props) {
         </div>
 
         <aside className="flex flex-col gap-4">
-          {isVerifiedBrand && contactState && (
+          {isVerifiedBrand && (
             <>
-              <ChatRequestForm handle={profile.handle} jobs={jobs} initialState={contactState} />
-              <OfferForm handle={profile.handle} jobs={jobs} />
+              <ChatRequestForm
+                handle={profile.handle}
+                brands={brands}
+                jobs={jobs}
+                initialStates={Object.fromEntries(contactStates)}
+              />
+              <OfferForm handle={profile.handle} brands={verifiedBrands} jobs={jobs} />
               <Link href="/report" className={buttonStyles({ isFullWidth: true })}>
                 {t('report')}
               </Link>

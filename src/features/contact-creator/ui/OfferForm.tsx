@@ -9,15 +9,16 @@ import { Button, buttonStyles, Card, Field, Notice, Select, Textarea } from '@/s
 import { sendOffer } from '../api/contactCreator.action';
 import { CONTACT_MESSAGE_MAX } from '../model/limits';
 
-import type { JobOption } from './ChatRequestForm';
+import type { BrandOption, JobOption } from './ChatRequestForm';
 
 interface Props {
   handle: string;
+  brands: BrandOption[];
   jobs: JobOption[];
 }
 
 // 06-1 공고 제안하기: 내 공고에 지원해 달라고 제안한다. 크리에이터의 "받은 제안"에 보이고, 채팅과는 별개다.
-export function OfferForm({ handle, jobs }: Props) {
+export function OfferForm({ handle, brands, jobs }: Props) {
   const t = useTranslations('creatorPublic.offer');
   const [isOpen, setIsOpen] = useState(false);
   const [jobId, setJobId] = useState('');
@@ -79,7 +80,9 @@ export function OfferForm({ handle, jobs }: Props) {
               <option value="">{t('jobPlaceholder')}</option>
               {jobs.map((job) => (
                 <option key={job.id} value={job.id}>
-                  {job.title}
+                  {brands.length > 1
+                    ? `${brands.find((brand) => brand.id === job.orgId)?.name ?? ''} · ${job.title}`
+                    : job.title}
                 </option>
               ))}
             </Select>

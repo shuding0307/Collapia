@@ -641,6 +641,9 @@
     },
     "chat": {
       "title": "채팅 걸기",
+      "brand": "보낼 브랜드",
+      "brandUnverified": "{name} (미인증, 선택할 수 없어요)",
+      "brandFixed": "{name} 이름으로 요청해요.",
       "job": "관련 공고 (선택)",
       "noJob": "공고 없이 대화하기",
       "message": "첫 메시지",

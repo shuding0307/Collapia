@@ -184,12 +184,17 @@ export async function listCreatorReviews(handle: string): Promise<CreatorReviewS
   return { count: items.length, average, items };
 }
 
-// 목업: 내 브랜드와 이 크리에이터의 채팅 관계. 5단계에서 conversations · chat_requests 조회로 바꾼다.
+// 목업: 브랜드와 이 크리에이터의 채팅 관계 ("크리에이터 handle:브랜드 id"). 채팅방은 브랜드 ↔ 크리에이터 단위다 (ADR-0015).
+// 5단계에서 conversations · chat_requests 조회로 바꾼다.
 const MOCK_CONTACT: Record<string, CreatorContactState> = {
-  doyun: 'room',
-  'emily-k': 'requested',
+  'doyun:org-fitplan': 'room',
+  'emily-k:org-fitplan': 'requested',
+  'suah:org-glowlab': 'room',
 };
 
-export async function getCreatorContactState(handle: string): Promise<CreatorContactState> {
-  return MOCK_CONTACT[handle] ?? 'none';
+export async function getCreatorContactState(
+  handle: string,
+  orgId: string,
+): Promise<CreatorContactState> {
+  return MOCK_CONTACT[`${handle}:${orgId}`] ?? 'none';
 }
