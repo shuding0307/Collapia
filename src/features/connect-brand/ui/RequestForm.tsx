@@ -3,14 +3,9 @@
 import { useTranslations } from 'next-intl';
 import { useEffect, useState, useTransition } from 'react';
 
-import {
-  OrgVerifiedBadge,
-  REQUEST_MESSAGE_MAX,
-  type BrandSearchResult,
-  type SentRequest,
-} from '@/entities/org';
+import { OrgVerifiedBadge, type BrandSearchResult, type SentRequest } from '@/entities/org';
 import { Link } from '@/shared/i18n';
-import { Avatar, Badge, Button, Card, Field, Input, Notice, Textarea } from '@/shared/ui';
+import { Avatar, Badge, Button, Card, Field, Input, Notice } from '@/shared/ui';
 
 import { searchBrands, sendConnectionRequest } from '../api/connectBrand.action';
 
@@ -19,13 +14,12 @@ interface Props {
   onSent: (request: SentRequest) => void;
 }
 
-// 브랜드에 연결 요청 보내기: 이름으로 검색 → 하나 고르기 → 남길 말(선택) → 요청. 없는 브랜드는 새로 등록한다.
+// 브랜드에 연결 요청 보내기: 이름으로 검색 → 하나 고르기 → 요청. 없는 브랜드는 새로 등록한다.
 export function RequestForm({ requests, onSent }: Props) {
   const t = useTranslations('brandLinks.request');
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<BrandSearchResult[] | null>(null);
   const [selectedId, setSelectedId] = useState('');
-  const [message, setMessage] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [notice, setNotice] = useState('');
   const [sentName, setSentName] = useState('');
@@ -60,12 +54,11 @@ export function RequestForm({ requests, onSent }: Props) {
       return;
     }
     startTransition(async () => {
-      const result = await sendConnectionRequest(selectedId, message);
+      const result = await sendConnectionRequest(selectedId);
       if (result.ok) {
         onSent(result.data);
         setSentName(result.data.orgName);
         setSelectedId('');
-        setMessage('');
         setQuery('');
         setErrors({});
         setNotice('');
@@ -149,25 +142,6 @@ export function RequestForm({ requests, onSent }: Props) {
             )}
           </div>
         )}
-
-        <Field
-          label={t('messageLabel')}
-          htmlFor="brand-message"
-          error={errors.message}
-          hint={t('messageCount', { count: message.length, max: REQUEST_MESSAGE_MAX })}
-        >
-          <Textarea
-            id="brand-message"
-            rows={3}
-            value={message}
-            maxLength={REQUEST_MESSAGE_MAX}
-            placeholder={t('messagePlaceholder')}
-            onChange={(event) => {
-              setMessage(event.target.value);
-              setErrors({});
-            }}
-          />
-        </Field>
 
         {sentName && (
           <p role="status" className="text-sm text-success">

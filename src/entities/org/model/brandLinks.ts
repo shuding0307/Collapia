@@ -39,4 +39,3 @@ export interface BrandLinks {
 
 // 거절된 브랜드에는 이 기간이 지나야 다시 요청할 수 있다 (와이어프레임 05-2, 정책 문서에는 아직 없음).
 export const REREQUEST_WAIT_DAYS = 7;
-export const REQUEST_MESSAGE_MAX = 300;

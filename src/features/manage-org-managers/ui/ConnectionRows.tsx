@@ -71,14 +71,7 @@ export function RequestRow({ orgId, request, onResolved }: RequestProps) {
     <Row
       avatar={request.name}
       name={kind}
-      meta={
-        request.message
-          ? t('metaWithMessage', {
-              date: monthDay(request.requestedOn, locale),
-              message: request.message,
-            })
-          : t('metaNoMessage', { date: monthDay(request.requestedOn, locale) })
-      }
+      meta={t('meta', { date: monthDay(request.requestedOn, locale) })}
     >
       <Link href={`/managers/${request.managerId}`} className={buttonStyles({ size: 'sm' })}>
         {t('viewProfile')}

@@ -17,7 +17,7 @@ const MOCK_LINKS: BrandLinks = {
       isVerified: true,
       invitedBy: '이은지',
       receivedOn: '2026-12-04',
-      expiresOn: '2026-12-11',
+      expiresOn: '2026-12-18',
     },
   ],
   requests: [

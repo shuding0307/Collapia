@@ -7,7 +7,6 @@ import {
   getMyBrandLinks,
   getOrganizationById,
   MOCK_TODAY,
-  REQUEST_MESSAGE_MAX,
   REREQUEST_WAIT_DAYS,
   searchBrandsByName,
   type BrandSearchResult,
@@ -34,10 +33,7 @@ export async function searchBrands(query: string): Promise<ActionResult<BrandSea
   return ok(await searchBrandsByName(query.trim().slice(0, 80), connectedSlugs));
 }
 
-export async function sendConnectionRequest(
-  orgId: string,
-  message: string,
-): Promise<ActionResult<SentRequest>> {
+export async function sendConnectionRequest(orgId: string): Promise<ActionResult<SentRequest>> {
   const auth = await requireManager();
   if (auth.error) return auth.error;
 
@@ -50,11 +46,6 @@ export async function sendConnectionRequest(
   if (!org) return fail('NOT_FOUND', tErrors('NOT_FOUND'));
   if (auth.viewer.orgs.some((item) => item.slug === org.slug)) {
     return fail('CONFLICT', t('alreadyConnected'));
-  }
-  if (message.trim().length > REQUEST_MESSAGE_MAX) {
-    return fail('VALIDATION_FAILED', tErrors('VALIDATION_FAILED'), {
-      message: t('tooLong', { max: REQUEST_MESSAGE_MAX }),
-    });
   }
 
   const existing = links.requests.find((item) => item.orgId === orgId);

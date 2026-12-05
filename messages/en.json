@@ -441,8 +441,7 @@
         "individual": "Individual manager",
         "agency": "Agency"
       },
-      "metaWithMessage": "Requested {date} · \"{message}\"",
-      "metaNoMessage": "Requested {date} · no message",
+      "meta": "Requested {date}",
       "viewProfile": "View profile",
       "decline": "Decline",
       "declineTitle": "Decline {name}'s request?",
@@ -496,9 +495,6 @@
         "pending": "Requested",
         "connected": "Connected"
       },
-      "messageLabel": "Message to the brand (optional)",
-      "messagePlaceholder": "Tell them which jobs you'd like to handle and whether you've worked together.",
-      "messageCount": "{count} / {max}",
       "submit": "Send request",
       "sending": "Sending…",
       "sent": "Request sent to {brand}.",
@@ -524,7 +520,6 @@
     },
     "afterNote": "When a brand accepts you get a notification (in-app and email) and you're connected right away. If declined you'll see \"not connected this time\" without a reason. You can ask the same brand again after 7 days.",
     "errors": {
-      "tooLong": "Up to {max} characters.",
       "alreadyPending": "You've already sent a request. Please wait for the brand to respond.",
       "alreadyConnected": "You're already connected to this brand.",
       "waitToRetry": "You can ask a brand that declined again in {days} days."

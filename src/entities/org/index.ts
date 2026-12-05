@@ -6,7 +6,6 @@ export { listOrgConnections } from './api/listOrgConnections.query';
 export { getOrganizationBySlug, listMockOrgSlugs } from './api/getOrganizationBySlug.query';
 export { listOrgReviews } from './api/listOrgReviews.query';
 export {
-  REQUEST_MESSAGE_MAX,
   REREQUEST_WAIT_DAYS,
   type BrandLinks,
   type BrandSearchResult,
