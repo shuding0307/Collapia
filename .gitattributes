@@ -1,0 +1,2 @@
+# 작업 기록은 줄 추가만 하므로, 두 브랜치가 각각 줄을 더해도 충돌 없이 둘 다 남긴다 (docs/CONVENTIONS.md 8-7).
+docs/worklog.md merge=union
