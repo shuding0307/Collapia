@@ -22,6 +22,7 @@ export { Pagination } from './Pagination';
 export { Radio } from './Radio';
 export { SectionHeading } from './SectionHeading';
 export { Select } from './Select';
+export { SidePanel } from './SidePanel';
 export { StarRating } from './StarRating';
 export { StepIndicator } from './StepIndicator';
 export { Tag } from './Tag';
