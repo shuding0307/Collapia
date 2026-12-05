@@ -1,0 +1,93 @@
+import { FileText } from 'lucide-react';
+import { useTranslations } from 'next-intl';
+
+import { Link } from '@/shared/i18n';
+import { cn } from '@/shared/lib';
+
+import { formatClock } from '../lib/formatChatTime';
+import type { ApplicationStatus, ChatMessage, UserMessage } from '../model/types';
+
+function formatSize(bytes: number) {
+  return bytes >= 1024 * 1024
+    ? `${(bytes / 1024 / 1024).toFixed(1)}MB`
+    : `${Math.max(1, Math.round(bytes / 1024))}KB`;
+}
+
+interface Props {
+  message: ChatMessage;
+  /** 내가 보낸 메시지인지 */
+  isMine: boolean;
+  /** 번역 보기 버튼과 번역문 (상대 메시지 아래) */
+  footer?: React.ReactNode;
+}
+
+function StatusText({ status }: { status: ApplicationStatus }) {
+  const t = useTranslations('application.status');
+  return <>{t(status)}</>;
+}
+
+// 대화 안의 메시지 한 줄. 사람이 쓴 건 말풍선(내 건 오른쪽·진하게), 시스템 메시지는 가운데 알약이다.
+// 메시지는 텍스트로만 보여주고 (HTML·마크다운 없음), 시스템 메시지의 공고 이름을 누르면 그 공고로 간다.
+export function MessageItem({ message, isMine, footer }: Props) {
+  const t = useTranslations('chat.message');
+
+  if (message.kind === 'system') {
+    return (
+      <li className="flex justify-center">
+        <p className="max-w-full rounded-full bg-neutral-100 px-4 py-1.5 text-center text-xs text-neutral-600">
+          {message.event === 'status_changed' && message.from && message.to ? (
+            <>
+              {t('statusChanged')} · <StatusText status={message.from} /> →{' '}
+              <StatusText status={message.to} />
+            </>
+          ) : (
+            t(`events.${message.event}`, { name: message.actorName ?? '' })
+          )}
+          {' · '}
+          <Link
+            href={`/jobs/${message.jobId}`}
+            className="text-neutral-900 underline underline-offset-2"
+          >
+            {message.jobTitle}
+          </Link>
+        </p>
+      </li>
+    );
+  }
+
+  const user: UserMessage = message;
+  return (
+    <li className={cn('flex flex-col gap-1', isMine ? 'items-end' : 'items-start')}>
+      {!isMine && user.side === 'brand' && (
+        <span className="px-1 text-xs text-neutral-500">{user.senderName}</span>
+      )}
+      <div
+        className={cn(
+          'flex max-w-[85%] flex-col gap-2 rounded-card px-4 py-2.5 text-sm leading-relaxed whitespace-pre-wrap',
+          isMine
+            ? 'bg-neutral-900 text-neutral-0'
+            : 'border border-neutral-200 bg-neutral-0 text-neutral-900',
+        )}
+      >
+        <span lang={user.lang}>{user.body}</span>
+        {user.attachments.map((file) => (
+          <span
+            key={file.name}
+            className={cn(
+              'inline-flex items-center gap-2 rounded-control border px-3 py-2 text-xs',
+              isMine ? 'border-neutral-600' : 'border-neutral-200 bg-neutral-50',
+            )}
+          >
+            <FileText aria-hidden size={16} strokeWidth={1.5} />
+            <span className="break-all">{file.name}</span>
+            <span className="shrink-0 opacity-70">{formatSize(file.size)}</span>
+          </span>
+        ))}
+      </div>
+      <div className="flex items-center gap-2 px-1 text-xs text-neutral-500">
+        <span className="tabular-nums">{formatClock(user.at)}</span>
+        {footer}
+      </div>
+    </li>
+  );
+}

@@ -680,6 +680,131 @@
       }
     }
   },
+  "chat": {
+    "list": {
+      "label": "Conversations",
+      "title": "Chat",
+      "tabs": {
+        "label": "Conversation filter",
+        "all": "All",
+        "unread": "Unread",
+        "requests": "Requests"
+      },
+      "empty": {
+        "all": "No conversations yet.",
+        "unread": "No unread conversations.",
+        "requests": "No chat requests."
+      },
+      "yesterday": "Yesterday",
+      "noMessages": "No messages yet.",
+      "request": "Chat request",
+      "requestDays": "Request · closes in {days} days",
+      "openJobs": "{count} open jobs",
+      "unread": "{count} unread messages"
+    },
+    "message": {
+      "statusChanged": "Status changed",
+      "events": {
+        "applied": "{name} applied",
+        "reapplied": "{name} applied again",
+        "offered": "Job offered to {name}",
+        "status_changed": "Application status changed"
+      }
+    },
+    "room": {
+      "label": "Conversation with {name}",
+      "back": "Back to conversations",
+      "openJobs": "{count} open jobs",
+      "menu": "Conversation menu",
+      "close": "Close",
+      "menuHint": "The other person isn't told when you report or block.",
+      "unverifiedNotice": "This brand is unverified. If you're asked to pay or move to an outside messenger before selection, please report it.",
+      "safetyHint": "If you're asked to pay or contact outside the service before selection, please report it.",
+      "select": "Choose a conversation."
+    },
+    "locked": {
+      "blockedByMe": "You blocked this conversation. Unblock it to send messages.",
+      "blockedByThem": "The other side blocked this conversation, so you can't send messages.",
+      "requested": "You can't send messages until the request is accepted."
+    },
+    "composer": {
+      "label": "Message",
+      "placeholder": "Type a message",
+      "attach": "Attach a file",
+      "attachHint": "Attach images or PDFs. Send videos as Google Drive links.",
+      "send": "Send",
+      "removeFile": "Remove {name}"
+    },
+    "translate": {
+      "show": "Translate",
+      "translating": "Translating…",
+      "translatedShowOriginal": "Translated · show original",
+      "translated": "Translated"
+    },
+    "request": {
+      "waiting": "The chat opens when the creator accepts. It closes automatically if there's no reply in {days} days.",
+      "incoming": "{brand} asked to chat. Accept to open the chat; it closes automatically in {days} days if you don't reply.",
+      "decline": "Decline",
+      "accept": "Accept",
+      "close": "Close",
+      "declineTitle": "Decline the chat request from {brand}?",
+      "declineBody": "They won't see a reason.",
+      "declined": "You declined the chat request.",
+      "backToList": "Back to conversations"
+    },
+    "safety": {
+      "report": "Report",
+      "block": "Block",
+      "unblock": "Unblock",
+      "blockTitle": "Block this conversation?",
+      "blockBody": "You won't be able to exchange messages here or send new offers or chat requests. Only the side that blocked can unblock.",
+      "close": "Close"
+    },
+    "panel": {
+      "jobsTitle": "Open jobs with this person",
+      "noJobs": "No open jobs.",
+      "offeredByBrand": "Offered",
+      "offeredToMe": "Offer received",
+      "viewJob": "View job",
+      "changeStatus": "Change status",
+      "toBrand": "Brand page",
+      "toCreator": "Creator profile"
+    },
+    "status": {
+      "title": "Change {name}'s status",
+      "hint": "It shows right away in the creator's applications and in this chat.",
+      "legend": "New status",
+      "cancel": "Cancel",
+      "changing": "Changing…",
+      "submit": "Change",
+      "reason": {
+        "label": "Reason (optional)",
+        "none": "No reason",
+        "not_matching": "Doesn't match the requirements",
+        "sample_mismatch": "Sample differs from the brief",
+        "headcount_filled": "Headcount is filled",
+        "other": "Other"
+      },
+      "note": {
+        "label": "Note (optional)",
+        "count": "{count} / {max}"
+      },
+      "rejectedNotice": "If you mark it as rejected, the creator is told they can't apply to this job again.",
+      "errors": {
+        "unknownReason": "Choose a reason from the list.",
+        "noteTooLong": "Up to {max} characters."
+      }
+    },
+    "errors": {
+      "blocked": "This conversation is blocked.",
+      "notAccepted": "You can't send messages before the request is accepted.",
+      "empty": "Enter a message.",
+      "tooLong": "Up to {max} characters.",
+      "tooManyFiles": "Up to {max} files.",
+      "fileType": "Only images (PNG, JPG, WebP) and PDFs.",
+      "fileTooLarge": "Files can be up to {mb}MB."
+    }
+  },
   "errors": {
     "VALIDATION_FAILED": "Please check what you entered.",
     "UNAUTHENTICATED": "Please log in.",
