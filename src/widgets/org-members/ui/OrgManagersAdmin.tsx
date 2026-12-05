@@ -16,18 +16,18 @@ export async function OrgManagersAdmin({ org }: Props) {
   const role = viewer?.orgs.find((item) => item.slug === org.slug)?.role;
   if (role !== 'owner' && role !== 'admin') return null;
 
-  const settingsHref = `/studio/brands/${org.id}/settings`;
+  const managersHref = `/studio/brands/${org.id}/managers`;
   return (
     <div className="flex flex-col gap-3 border-t border-neutral-200 pt-4">
       {org.pendingRequestCount > 0 && (
         <p className="flex items-center justify-between gap-3 text-sm text-neutral-600">
           {t('pendingRequests', { count: org.pendingRequestCount })}
-          <Link href={settingsHref} className="text-neutral-900 underline underline-offset-2">
+          <Link href={managersHref} className="text-neutral-900 underline underline-offset-2">
             {t('viewRequests')}
           </Link>
         </p>
       )}
-      <Link href={settingsHref} className={buttonStyles({ isFullWidth: true })}>
+      <Link href={managersHref} className={buttonStyles({ isFullWidth: true })}>
         {t('invite')}
       </Link>
     </div>
