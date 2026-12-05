@@ -18,7 +18,6 @@
     "myCollaborations": "내 협업",
     "messages": "채팅",
     "postJob": "공고 등록",
-    "applicants": "지원자 관리",
     "creatorManagement": "크리에이터 관리",
     "creatorSearch": "크리에이터 찾기",
     "adminDashboard": "대시보드",
@@ -34,7 +33,8 @@
     "home": "COLLAPIA 홈",
     "tabLabel": "하단 메뉴",
     "myProfile": "내 프로필",
-    "companyPage": "회사 페이지"
+    "companyPage": "회사 페이지",
+    "myJobs": "내 공고"
   },
   "profileMenu": {
     "open": "프로필 메뉴 열기",
@@ -805,6 +805,176 @@
       "fileTooLarge": "파일은 {mb}MB 까지 보낼 수 있어요."
     }
   },
+  "applicants": {
+    "jobSelect": "공고 선택",
+    "jobOption": "{title} ({count})",
+    "suggest": "크리에이터 찾아 제안하기",
+    "orgWithManager": "{org} · 담당 매니저 {name}",
+    "summary": "모집 {headcount}명 · 선정 {selected} / {headcount}",
+    "deadline": "마감 {date}",
+    "rolling": "상시 모집",
+    "fullNotice": "선정 인원({count}명)이 다 찼어요. 더 받지 않으려면 공고를 마감해 주세요.",
+    "viewJob": "공고 보기",
+    "empty": {
+      "title": "아직 지원자가 없어요",
+      "description": "크리에이터가 지원하면 여기에 나타나요."
+    },
+    "noMatch": {
+      "title": "조건에 맞는 지원자가 없어요",
+      "reset": "필터 초기화"
+    },
+    "columnEmpty": "해당하는 지원자가 없어요",
+    "noJobs": {
+      "title": "올린 공고가 없어요",
+      "description": "공고를 등록하면 지원자를 여기서 관리할 수 있어요.",
+      "post": "공고 등록하기"
+    },
+    "toolbar": {
+      "view": {
+        "label": "보기 방식",
+        "board": "보드",
+        "list": "목록"
+      },
+      "filter": "필터",
+      "filterWithCount": "필터 · {count}",
+      "filterTitle": "필터",
+      "close": "닫기",
+      "reset": "초기화",
+      "apply": "지원자 {count}명 보기",
+      "status": {
+        "label": "상태",
+        "all": "전체"
+      }
+    },
+    "filter": {
+      "face": "얼굴 노출",
+      "faceOptions": {
+        "yes": "가능",
+        "no": "불가"
+      },
+      "language": "언어",
+      "all": "전체",
+      "sample": "샘플 영상",
+      "sampleOptions": {
+        "submitted": "제출",
+        "missing": "미제출"
+      }
+    },
+    "card": {
+      "startReview": "검토 시작",
+      "reapplied": "재지원",
+      "selectedOn": "선정 {date}",
+      "failed": "조건 불일치 ({items})",
+      "failedItem": {
+        "language": "언어",
+        "country": "국가",
+        "face": "얼굴 노출",
+        "question": "질문 답변"
+      },
+      "rejectedPlain": "불합격 처리했어요",
+      "requirementsMet": "필수 조건 충족",
+      "samplePlay": "샘플 영상 보기",
+      "sampleMissing": "샘플 미제출",
+      "sampleSubmitted": "샘플 있음",
+      "toManagement": "크리에이터 관리에서 보기",
+      "reopen": "검토 중으로 되돌리기",
+      "fullHint": "선정 인원이 다 찼어요"
+    },
+    "detail": {
+      "close": "닫기",
+      "viewProfile": "프로필 보기",
+      "requirements": {
+        "title": "필수 조건",
+        "met": "모두 충족",
+        "failed": {
+          "language": "언어 불일치",
+          "country": "국가 불일치",
+          "face": "얼굴 노출 불일치",
+          "question": "질문 답변 불일치"
+        }
+      },
+      "samples": {
+        "title": "비공개 샘플 영상",
+        "none": "샘플을 내지 않았어요.",
+        "afterFeedback": "의견 뒤에 보낸 샘플",
+        "player": "샘플 영상 미리보기",
+        "open": "드라이브에서 열기",
+        "note": "이 링크는 이 브랜드와 담당 매니저에게만 보이고 프로필에는 나오지 않아요."
+      },
+      "portfolio": "포트폴리오 영상",
+      "answers": "추가 질문 답변",
+      "status": {
+        "title": "상태",
+        "reopen": "검토 중으로 되돌리기",
+        "cannotReopen": "불합격은 24시간 안에만 되돌릴 수 있어요.",
+        "toManagement": "크리에이터 관리에서 보기",
+        "full": "선정 인원이 다 차서 더 선정할 수 없어요."
+      },
+      "feedback": "의견 보내기",
+      "notes": "팀 메모",
+      "readOnly": "관리자 보기에서는 상태를 바꾸거나 의견을 보낼 수 없어요."
+    },
+    "feedback": {
+      "intro": "샘플이나 지원서에 대한 의견을 한 번에 전달해요. 크리에이터는 답하는 대신 새 샘플 링크를 보낼 수 있어요. 의견을 받은 지원은 취소할 수 없어요.",
+      "label": "의견",
+      "placeholder": "예: 후킹 문구를 3초 안으로 줄여 줄 수 있나요?",
+      "count": "{count} / {max}자",
+      "send": "의견 보내기",
+      "sending": "보내는 중…",
+      "readOn": "{date} 읽음",
+      "unread": "아직 안 읽음",
+      "closed": "지원 완료·검토 중일 때만 의견을 보낼 수 있어요.",
+      "errors": {
+        "closed": "지원 완료·검토 중일 때만 의견을 보낼 수 있어요.",
+        "required": "의견을 입력해 주세요.",
+        "tooLong": "{max}자까지 쓸 수 있어요."
+      }
+    },
+    "notes": {
+      "intro": "같은 브랜드의 회사·매니저끼리만 보고, 크리에이터에게는 절대 보이지 않아요.",
+      "label": "메모",
+      "count": "{count} / {max}자",
+      "add": "메모 남기기",
+      "delete": "지우기",
+      "deleteTitle": "이 메모를 지울까요?",
+      "close": "닫기",
+      "errors": {
+        "required": "메모를 입력해 주세요.",
+        "tooLong": "{max}자까지 쓸 수 있어요."
+      }
+    },
+    "backToJobs": "공고 페이지",
+    "readOnlyNotice": "관리자는 보기만 할 수 있어요. 비공개 샘플 영상과 팀 메모는 보이지 않아요."
+  },
+  "studioJobs": {
+    "title": "내 공고",
+    "intro": "연결된 브랜드의 공고예요. 공고를 누르면 공고 페이지에서 지원자를 관리할 수 있어요.",
+    "post": "공고 등록",
+    "tabs": {
+      "label": "공고 구분",
+      "all": "전체",
+      "open": "게시 중",
+      "draft": "임시저장"
+    },
+    "empty": {
+      "all": "올린 공고가 없어요. 공고를 등록하면 지원자를 여기서 관리할 수 있어요.",
+      "open": "게시 중인 공고가 없어요.",
+      "draft": "임시저장한 공고가 없어요."
+    },
+    "row": {
+      "status": {
+        "open": "게시 중",
+        "draft": "임시저장"
+      },
+      "orgWithManager": "{org} · 담당 매니저 {name}",
+      "applicants": "지원자 {count}명",
+      "selected": "선정 {selected} / {headcount}",
+      "deadline": "마감 {date}",
+      "rolling": "상시 모집",
+      "view": "공고 보기",
+      "continue": "이어서 작성"
+    }
+  },
   "errors": {
     "VALIDATION_FAILED": "입력한 내용을 다시 확인해 주세요.",
     "UNAUTHENTICATED": "로그인이 필요해요.",
@@ -960,7 +1130,7 @@
       "closed": "마감된 공고예요",
       "edit": "수정",
       "close": "마감",
-      "viewApplicants": "지원자 보기",
+      "viewApplicants": "지원자 관리",
       "adminOpen": "공고 관리에서 열기"
     },
     "conditions": {

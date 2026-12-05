@@ -48,7 +48,6 @@ export function RoomSidePanel({
       <Card className="flex flex-col gap-3 p-4">
         <h2 className="text-sm font-semibold text-neutral-900">{t('jobsTitle')}</h2>
         <JobThreadList
-          conversationId={conversation.id}
           jobs={jobs}
           viewerSide={viewerSide}
           creatorName={conversation.creator.name}

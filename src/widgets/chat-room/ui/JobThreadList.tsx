@@ -10,7 +10,6 @@ import { Link } from '@/shared/i18n';
 import { Badge, Button, EmptyState } from '@/shared/ui';
 
 interface Props {
-  conversationId: string;
   jobs: JobThread[];
   viewerSide: ChatSide;
   creatorName: string;
@@ -18,13 +17,7 @@ interface Props {
 }
 
 // 이 상대와 진행 중인 공고 (지원·제안과 상태, 공고 보기). 브랜드 쪽에서는 지원 상태를 여기서 바꿀 수 있다 (spec/chat.md 오른쪽 패널·모바일 시트).
-export function JobThreadList({
-  conversationId,
-  jobs,
-  viewerSide,
-  creatorName,
-  onStatusChanged,
-}: Props) {
+export function JobThreadList({ jobs, viewerSide, creatorName, onStatusChanged }: Props) {
   const t = useTranslations('chat.panel');
   const [openId, setOpenId] = useState<string | null>(null);
 
@@ -61,7 +54,6 @@ export function JobThreadList({
             </div>
             {canChange && current && openId === thread.id && (
               <StatusChangeForm
-                conversationId={conversationId}
                 applicationId={thread.id}
                 creatorName={creatorName}
                 current={current}

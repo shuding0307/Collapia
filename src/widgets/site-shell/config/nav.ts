@@ -6,7 +6,7 @@ export type NavLabelKey =
   | 'myCollaborations'
   | 'messages'
   | 'postJob'
-  | 'applicants'
+  | 'myJobs'
   | 'creatorManagement'
   | 'creatorSearch'
   | 'adminDashboard'
@@ -41,7 +41,7 @@ export interface NavItem {
 
 const STUDIO_NAV: NavItem[] = [
   { href: '/studio/jobs/new', labelKey: 'postJob' },
-  { href: '/studio/jobs', labelKey: 'applicants' },
+  { href: '/studio/jobs', labelKey: 'myJobs' },
   { href: '/studio/creators', labelKey: 'creatorManagement' },
   { href: '/creators', labelKey: 'creatorSearch' },
   { href: '/messages', labelKey: 'messages' },
@@ -79,14 +79,14 @@ export const TABS_BY_ROLE: Partial<Record<ViewerRole, TabItem[]>> = {
   ],
   company: [
     { href: '/studio/jobs/new', labelKey: 'postJob', icon: 'postJob' },
-    { href: '/studio/jobs', labelKey: 'applicants', icon: 'applicants' },
+    { href: '/studio/jobs', labelKey: 'myJobs', icon: 'applicants' },
     { href: '/studio/creators', labelKey: 'creatorManagement', icon: 'collaborations' },
     { href: '/messages', labelKey: 'messages', icon: 'messages' },
     { href: 'profile', labelKey: 'companyPage', icon: 'company' },
   ],
   manager: [
     { href: '/studio/jobs/new', labelKey: 'postJob', icon: 'postJob' },
-    { href: '/studio/jobs', labelKey: 'applicants', icon: 'applicants' },
+    { href: '/studio/jobs', labelKey: 'myJobs', icon: 'applicants' },
     { href: '/studio/creators', labelKey: 'creatorManagement', icon: 'collaborations' },
     { href: '/messages', labelKey: 'messages', icon: 'messages' },
     { href: 'profile', labelKey: 'myProfile', icon: 'profile' },
