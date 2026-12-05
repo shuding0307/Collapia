@@ -301,7 +301,7 @@ conversations (org ↔ creator 하나, ADR-0015) 1─N messages, conversation_re
 - **reviews**: `id`, `application_id`, `direction` (creator_to_brand | brand_to_creator), `reviewer_id`, `rating` (1~5), `body` (≤500자), `payment_received` (received | not_yet | not_received, creator_to_brand 만, 비공개), `status` (submitted | published | hidden), `submitted_at`, `published_at`, unique(`application_id`, `direction`)
 - **application_notes**: `id`, `application_id`, `author_id`, `body` (≤1000자), `created_at` — 팀 내부 메모
 - **service_feedback**: `id`, `user_id`, `category` (bug | inconvenience | suggestion | other), `body`, `page_url`, `user_agent`, `screenshot_paths[]`, `status` (new | reviewing | planned | done | closed), `internal_note`, `reply`, `replied_at`, `created_at`
-- 지원자에게 주는 브랜드 의견은 채팅 메시지가 아니라 지원에 붙는 별도 기록으로 옮긴다 (2026-12-05 일방 전달 결정). 지금 마이그레이션의 `messages.kind = brand_feedback` 은 6단계 전에 새 테이블로 바꾸고 정리해야 한다
+- **application_feedback**: `id`, `application_id`, `author_id`, `body` (≤1000자), `created_at`, `read_at` (크리에이터가 처음 연 시각, null 이면 안 읽음) — 지원자에게 주는 브랜드 의견. 일방 전달이라 채팅 메시지가 아니다 (2026-12-05). 지금 마이그레이션의 `messages.kind = brand_feedback` 값은 enum 에서 지울 수 없어 **안 쓰는 값으로 남긴다**. 새 샘플은 기존 `application_samples` 에 행을 더하고, "의견 뒤에 낸 샘플"은 `created_at` 으로 구분한다 (연결 컬럼 없음)
 
 **conversations / messages / conversation_reads** (브랜드 ↔ 크리에이터 단위, [ADR-0015](../adr/0015-chat-room-per-brand-creator.md))
 `conversations`: `id`, `org_id`, `creator_id`, `origin` (처음 열린 이유: application | offer | direct_request), `status` (pending | active | declined | expired), `requested_by`, `expires_at` (pending 일 때 14일 뒤), `blocked_by` (null | creator | brand), `blocked_by_profile_id`, `blocked_at`, `created_at`, `last_message_at`, **unique(`org_id`, `creator_id`)**

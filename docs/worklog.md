@@ -66,7 +66,8 @@
 - 열린 결정 1개 남음: 선정 전 지원자에게 주는 "브랜드 의견" 카드는 방이 없어서 전달 방법을 정해야 함(13 의 "의견 보내기").
 - **01 가입 · 01-1 역할 선택 · 01-2/01-3 정보 입력 목업** (`/signup`, `/onboarding`, `/onboarding/info?role=`): 가입은 카카오 버튼 + 이메일(비밀번호 10자 이상·확인, 필수 동의 4개·선택 동의 2개·전체 동의). 역할 카드 3개(한 번 고르면 바꿀 수 없다는 안내) → 역할별 기본 정보. 단계 표시는 3단계, 회사만 "브랜드 인증"이 붙어 4단계. [spec/onboarding](./spec/onboarding.md) 대로 크리에이터는 활동명·거주 국가·사용 언어·카테고리(프로필 주소는 활동명으로 자동 생성), 회사는 회사명·웹사이트(https)·업종·국가 뒤에 "인증 신청하러 가기"(`/me/verify`)나 "인증은 나중에 하고 바로 시작하기"(`/studio/jobs/new`), 매니저는 이름·유형·소속 에이전시 뒤 `/me/brands`. 서버 액션이 칸별로 다시 검증하고, 회사명이 이미 인증된 브랜드와 같으면(공백·대소문자 무시) 막는다. 계정·세션 저장은 3단계.
 - **브랜드 의견은 일방 전달로 결정 (수현, 12-05)**: 회사가 보내면 끝이고 크리에이터 답장·채팅은 없다. 알림은 서비스 안 알림 + **이메일 1통**이라 MVP 이메일이 3종 → 4종(`application.feedback_received`, 같은 지원에 하루 1통은 초안)이 됐다 ([ADR-0012](./adr/0012-mvp-notifications-minimal.md) 변경 메모). 카드 형식은 열린 결정으로 남김.
-  - **DB 는 아직 안 바뀜**: 브랜드 의견이 `messages.kind = brand_feedback`(채팅 메시지)로 구현돼 있다(`send_application_feedback` RPC, 방이 없으면 FORBIDDEN). 6단계 전에 지원에 붙는 별도 테이블로 옮기고 `message_kind` 값·pgTAP 도 정리.
+- **브랜드 의견 후속 결정 (수현, 12-05)**: 의견을 받은 지원은 크리에이터가 취소할 수 없고, 대신 의견 카드에서 새 샘플 링크를 보낸다(마지막 의견 뒤 1개, 링크만 → 채팅 아님). 크리에이터가 의견을 처음 연 날짜를 저장해 회사에 보여 준다. DB 변경을 최소로 하라는 요청에 따라 새 테이블은 `application_feedback` 하나(`read_at` 포함)이고, 샘플은 기존 `application_samples` 를 그대로 쓴다.
+  - **DB 는 아직 안 바뀜** (6단계 전): ① `application_feedback` 테이블 + RLS ② `send_application_feedback` 를 새 테이블에 쓰도록 교체(방 없어도 가능, 지금은 방이 없으면 FORBIDDEN) ③ `withdraw_application` 에 "의견 있으면 불가" 검사 ④ 새 함수 `mark_application_feedback_read`, `add_application_sample` ⑤ enum `brand_feedback` 값은 지울 수 없어 안 쓰는 값으로 둠 + pgTAP 갱신.
 
 ### 논의 · 확인 필요
 

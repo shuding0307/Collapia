@@ -122,6 +122,7 @@ iPhone(iOS 16.4 이상)의 Safari 는 일반 탭에서는 웹 푸시를 받을 �
 | `offer.accepted` / `offer.declined` | 필수 서비스 | 제안한 브랜드 멤버 | 크리에이터가 제안을 수락했어요. | ✅ | ✅ | — |
 | `deliverable.submitted` | 필수 서비스 | 브랜드 멤버 | 크리에이터가 영상을 제출했어요. | ✅ | ✅ | ✅ |
 | `application.feedback_received` | 필수 서비스 | 지원한 크리에이터 | 브랜드가 지원서에 의견을 보냈어요. | ✅ | ✅ 즉시 (초안: 같은 지원에는 하루 1통, 나머지는 앱 알림만) | — |
+| `application.sample_added` | 필수 서비스 | 그 공고 브랜드 멤버 | 지원자가 의견 뒤에 새 샘플을 보냈어요. | ✅ | — (MVP) | — |
 | `chat_request.received` | 공고·지원 정보 | 크리에이터 | ○○ 브랜드가 채팅을 요청했어요. | ✅ | 동의 시 즉시 | ✅ |
 | `chat_request.accepted` | 필수 서비스 | 요청한 브랜드 멤버 | 크리에이터가 채팅을 수락했어요. | ✅ | ✅ | — |
 | `chat_request.expiring` | 공고·지원 정보 | 크리에이터 | 채팅 요청이 내일 만료돼요. (14일째 하루 전) | ✅ | 동의 시 | — |
