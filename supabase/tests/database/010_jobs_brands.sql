@@ -1,6 +1,6 @@
 -- 공고 · 브랜드 권한
 begin;
-select plan(14);
+select plan(17);
 select tests.create_fixtures();
 
 -- 미인증 브랜드: 동시 open 3개까지. org_u 는 job_canvas 1개가 이미 open
@@ -32,6 +32,19 @@ select tests.as_postgres();
 insert into public.jobs (id, org_id, posted_by, title) values (tests.uid('empty_v'), tests.uid('org_v'), tests.uid('owner_v'), 'Only title');
 select tests.authenticate_as('owner_v');
 select throws_ok($$ select public.publish_job(tests.uid('empty_v')) $$, 'P0001', 'VALIDATION_FAILED', '필수 항목 없는 초안 게시 → 실패');
+
+-- 플랫폼은 TikTok · Instagram · YouTube 만. 그 밖의 플랫폼은 기타 입력으로
+select tests.as_postgres();
+select throws_ok($$ update public.jobs set platforms = array['facebook']::public.platform[] where id = tests.uid('job_single') $$,
+  '22P02', null, '없앤 플랫폼(facebook)은 넣을 수 없다');
+insert into public.jobs (id, org_id, posted_by, title, job_type, brief, headcount, pay_type, pay_amount, currency,
+                         other_platforms, video_length_sec, video_count, is_rolling, usage_rights)
+values (tests.uid('other_only_v'), tests.uid('org_v'), tests.uid('owner_v'), 'Other platform job', 'single_ugc', 'Brief', 1,
+        'fixed', 1000, 'USD', array['Facebook Reels'], 30, 1, true, 'organic');
+select tests.authenticate_as('owner_v');
+select lives_ok($$ select public.publish_job(tests.uid('other_only_v')) $$, '기타 플랫폼만 적어도 게시 가능');
+select throws_ok($$ insert into public.portfolio_items (creator_id, external_url) values (tests.uid('owner_v'), 'https://www.facebook.com/x') $$,
+  '23514', null, 'Facebook 링크는 포트폴리오로 받지 않는다');
 
 -- 연결 요청 중(requested) 매니저는 그 브랜드로 공고 작성 불가
 select tests.authenticate_as('manager_req');
