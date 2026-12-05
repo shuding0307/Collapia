@@ -27,6 +27,10 @@
   - [0018](./adr/0018-collaboration-warmup-stage.md) 선정 이후 협업·웜업 단계
   - [0019](./adr/0019-static-csp-without-nonce.md) nonce 없는 정적 CSP
 - **운영**: 서버 위치 서울(Supabase `ap-northeast-2`, Vercel `icn1`). 관리자 계정은 환경변수 `ADMIN_EMAILS` 로 지정. 사업자 등록은 당분간 하지 않음 (알림톡·결제·애드센스는 등록 뒤).
+- **환경**: `dev` = 개발(Supabase `collapia-dev`, Vercel Preview), `main` = 운영(`collapia-prod`, Vercel Production). 첫 클라우드 프로젝트가 시드니로 만들어져 서울에 다시 만듦.
+- **개발 순서 변경**: 2단계 뒤에 화면 목업(가짜 데이터)을 먼저 만들고, 3단계(가입·로그인)부터 실제 DB 를 붙인다 ([dev-plan 5장](./dev-plan.md#5-개발-순서)).
+- **DB 권한 방식**: 새 테이블·함수는 권한 없이 시작해 필요한 것만 grant, 바꾸면 안 되는 값·숨길 값은 컬럼 권한으로 막음, DB 함수 오류는 ErrorCode 문자열로 ([ARCHITECTURE 6장 구현 메모](./architecture/ARCHITECTURE.md#구현-메모-2026-12-05-2단계-마이그레이션)).
+- **로컬 Supabase 포트**: 5532x (다른 로컬 프로젝트와 동시 실행).
 
 ### 한 것
 
@@ -35,13 +39,18 @@
 - **1단계 프로젝트 기본 구성**: Next.js 16.5 + TypeScript strict + Prettier, FSD 레이어 lint 규칙, 한국어·영어 라우팅과 첫 화면, 정적 CSP·보안 헤더, Supabase 클라이언트·환경변수 검증, 로컬 Supabase 설정, CI(lint·typecheck·format·메시지 키·RLS·build·audit), Vercel 함수 서울 리전. Supabase 키 환경변수 이름을 publishable·secret 으로 변경.
 - `CLAUDE.md` 작성 (문서 위치, 디자인·Git 작업 규칙).
 - 사이드 비즈니스 메모를 [business/side-business.md](./business/side-business.md) 로 정리.
+- **2단계 스키마·RLS**: 마이그레이션 11개(테이블 49개, DB 함수 24개, Storage 버킷 5개), pgTAP 권한 테스트 94개, 로컬 시드, DB 타입 생성, CI 에 DB 테스트 작업 추가. 클라우드 `collapia-dev` 에 적용하고 API 로 권한 확인.
+- 화면 목업 시작: 공용 UI 컴포넌트, 역할별 헤더·푸터 (PR #14, 다른 세션).
 
 ### 논의 · 확인 필요
 
 - 메인 컬러 후보 비교(파랑 `#3563EB` / 보라 `#7655E8` / 주황 `#F47738` / 분홍): 보라는 AI 느낌의 대표 색이라 제외하고, 주황은 흰 배경 대비가 약 2.8:1 이라 흰 글자 버튼에 못 쓰는 점을 확인한 뒤 파랑으로 확정.
 - 사업자 등록 없이 무료로 모으는 단계: 애드센스(수익), 카카오 로그인 이메일 동의항목의 비즈 앱 요건, Vercel Hobby 의 비상업 조건을 출시 전에 확인.
 - 웹 푸시: iPhone 은 홈 화면 앱에서만 받음. Safari 가 아닌 브라우저와 최신 iOS 동작은 실기기로 확인 ([NOTIFICATIONS 1-2장](./architecture/NOTIFICATIONS.md)).
-- 테스트 형식(pgTAP · Vitest · Testing Library · Playwright) 안은 제안만 했고 문서에는 아직 없음.
+- 테스트 형식(pgTAP · Vitest · Testing Library · Playwright) 안은 제안만 했고 문서에는 아직 없음. (같은 날 pgTAP 은 2단계에서 도입, `npm run test:db`)
+- 아직 안 만든 DB 함수: 크리에이터 찾기, 인증 승인·도메인 자동 승인·연락처 열람(9단계), 예약 작업·관리자 통계(10단계), 번역(5단계).
+- `collapia-dev` DB 비밀번호가 대화에 한 번 노출됨 → 대시보드에서 재설정 필요.
+- 클라우드 DB 적용은 지금 수동(`supabase db push`). 운영 배포 전에 자동화 여부를 다시 정한다.
 
 ---
 
