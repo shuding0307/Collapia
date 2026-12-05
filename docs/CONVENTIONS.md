@@ -256,7 +256,10 @@ chore(deps): next 15.x 로 업데이트
 
 - 반드시 `supabase/migrations/*.sql` 로 (대시보드 직접 수정 금지).
 - 마이그레이션 파일은 한 번 `dev` 에 들어가면 수정하지 않고, 바꿀 일이 있으면 새 마이그레이션을 추가한다.
-- 스키마 변경과 그에 맞춘 `database.ts` 타입 재생성은 같은 PR 에 담는다.
+- 스키마 변경과 그에 맞춘 `database.ts` 타입 재생성(`npm run db:types`)은 같은 PR 에 담는다. CI 가 다르면 실패시킨다.
+- 새 테이블은 `enable row level security` + 필요한 grant 만 (기본 권한 없음). 정책은 select·insert·update·delete 를 따로 쓴다.
+- RPC 는 `security definer` + `set search_path = ''`, 첫 줄에서 `private.require_active_user()` 로 사용자를 확인하고, 오류는 `private.raise_app_error('ERROR_CODE')` 로 낸다. 실행 권한은 `authenticated` 에만 grant.
+- 권한 규칙을 추가·변경하면 `supabase/tests/database/` 에 pgTAP 테스트를 같이 넣는다 (`npm run test:db`).
 
 ---
 

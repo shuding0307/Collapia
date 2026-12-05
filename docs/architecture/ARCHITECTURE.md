@@ -338,7 +338,8 @@ conversations (org ↔ creator 하나, ADR-0015) 1─N messages, conversation_re
 |---|---|---|
 | profiles | 누구나 기본 정보 | 본인만 (`account_type`·`status` 는 컬럼 권한으로 막음) |
 | admins | 관리자 | service role 만 |
-| creator_profiles / portfolio_items | `is_public` / `visibility=public` 이면 누구나 기본 정보, 전체는 본인·인증된 회사·관리자 (policy/crawling) | 본인만 |
+| creator_profiles | `is_public` 이면 누구나 (기본 정보), 아니면 전체를 볼 수 있는 사람만. 정지 계정은 숨김 | 본인만 (생성은 `complete_onboarding`) |
+| portfolio_items | 전체를 볼 수 있는 사람 (본인·관리자·인증된 회사·매니저·그 크리에이터가 지원한 공고의 브랜드) + `visibility=public` 항목만. 비공개는 본인·관리자 (policy/crawling) | 본인만 |
 | manager_profiles | 누구나 | 본인만 |
 | creator_experiences / social_accounts / experience_social_accounts | 크리에이터 프로필 전체를 볼 수 있는 사람 | 본인만 |
 | profile_contacts | 아무도 직접 조회 불가 (`reveal_contact()` 관리자 함수로만, 열람 기록 남김) | 본인 |
@@ -350,8 +351,8 @@ conversations (org ↔ creator 하나, ADR-0015) 1─N messages, conversation_re
 | org_invites | 그 org owner·admin, 초대받은 본인 | owner·admin |
 | verification_requests | 해당 org 멤버, 관리자 | 생성: org 멤버 / 승인: 관리자만 (service role) |
 | jobs | `status='open'` 이면 누구나, draft·closed 는 org 멤버 | org 멤버가 초안 작성·수정. **`open` 전환은 `publish_job` RPC 로만** (미인증 org 동시 3개 제한) |
-| job_questions | 공고를 볼 수 있는 사람 (단 `knockout` 컬럼은 org 멤버만, 크리에이터용은 knockout 뺀 뷰 사용) | org 멤버, 지원자가 생기면 기존 질문 수정·삭제 불가 |
-| offers | 받은 크리에이터, 보낸 org 멤버 | **RPC 전용** (`send_offer`, `respond_to_offer`) |
+| job_questions | 공고를 볼 수 있는 사람. 단 `knockout` 컬럼은 조회 권한이 없고, 브랜드 멤버는 `get_job_questions_for_brand()` 로 읽는다 | org 멤버, 지원자가 생기면 기존 질문 수정·삭제 불가 (선택 질문 추가만) |
+| offers | 받은 크리에이터, 보낸 org 멤버 | **RPC 전용** (`send_offer`, `decline_offer`. 수락은 `apply_to_job` 에 제안 id 를 넘겨 지원) |
 | applications | 지원한 크리에이터 본인 + 해당 공고 org 멤버 | **RPC 전용** (`apply_to_job`, `withdraw_application`, `change_application_status`) |
 | application_samples · application_answers · application_portfolio_items | 지원자 본인 + 해당 공고 org 멤버 **만** (샘플 링크를 남에게 보여주지 않음) | **RPC 전용** (`apply_to_job`, 수정 불가) |
 | application_status_history | 지원자 본인 + 해당 공고 org 멤버 | **RPC 전용** (상태 변경 함수가 기록) |
@@ -371,6 +372,18 @@ conversations (org ↔ creator 하나, ADR-0015) 1─N messages, conversation_re
 | service_feedback | 작성자 본인(답변 포함, `internal_note` 제외), 관리자 | 생성: 로그인 사용자 / 상태·답변: 관리자 |
 
 상태 변경 규칙(applied→reviewing→selected/rejected, 최종 후보 단계 없음)은 DB 함수 `change_application_status` 에서 허용된 전이만 통과시킨다.
+
+### 구현 메모 (2026-12-05, 2단계 마이그레이션)
+
+`supabase/migrations/` 에 위 설계를 옮기면서 정한 것. 테스트는 `supabase/tests/database/` (`npm run test:db`).
+
+- **기본 권한**: 새 테이블·함수는 아무 권한 없이 시작하고 테이블마다 필요한 것만 grant 한다 (Supabase 기본값은 anon·authenticated 에 전부 허용). anon 은 어떤 테이블에도 쓰기 권한이 없고 RPC 를 실행할 수 없다.
+- **컬럼 권한으로 막는 것**: `profiles.account_type·status·onboarded_at`, `organizations.verification_*`, `org_members.role·status`, `jobs.status·published_at·hidden_at` (수정 불가), `job_questions.knockout`, `reviews.payment_received`, `service_feedback.internal_note` (조회 불가). 조회를 막은 컬럼은 관리자 화면에서 서버의 service role 로 읽는다.
+- **헬퍼 위치**: RLS 헬퍼(`is_org_member` 등)는 API 로 노출되지 않는 `private` 스키마, 화면에서 부르는 RPC 는 `public`.
+- **RPC 오류**: `message` 에 ErrorCode(`NOT_FOUND`, `ORG_POST_LIMIT` …)를 담아 raise 한다. 서비스 코드는 이 값을 그대로 `ActionResult.error` 로 쓴다.
+- **채팅 요청 대기(pending)**: 수락 전에는 크리에이터도 메시지를 보낼 수 없다 (수락하면 대화 시작).
+- **이름·컬럼 보완**: `currency_rates.usd_cents_per_minor_unit` (최소 단위 1 = USD 센트 몇), `messages.meta` (시스템·제안 카드 내용), `conversations.requested_at` (채팅 요청 하루 한도), `jobs.closed_at·hidden_at`, `collaborations.photos_delete_after`, `reviews.collaboration_id·org_id·creator_id·hidden_at`, `organizations.verified_domain`, `profiles.suspended_until`, 프로필 열람 기록 `creator_profile_views`.
+- **해당 단계에서 만들 것**: `search_creators` (크리에이터 찾기), 인증 승인·도메인 자동 승인·`reveal_contact` (9단계), 예약 작업 함수와 pg_cron 등록·`admin_daily_stats` (10단계), 번역 서버 함수 (5단계).
 
 ---
 
@@ -490,7 +503,8 @@ MVP 부터 도메인 이메일은 **자동 승인 + 관리자 사후 확인** (2
 
   - 무료 요금제는 활성 프로젝트 2개까지라 개발·운영 두 개만 둔다. 개발용은 1주일 미사용 시 일시정지될 수 있다
   - 환경변수(`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`)는 Vercel 에서 Production(=main) 과 Preview·`dev` 브랜치에 각각 그 환경의 값을 넣는다
-- DB 변경 흐름: 로컬 DB 에서 마이그레이션 작성·pgTAP 테스트 → `dev` 로 PR (CI 가 로컬 DB 로 테스트) → 머지 후 `collapia-dev` 에 적용 → `dev` → `main` PR → `collapia-prod` 에 적용. 클라우드 적용은 `supabase db push` (2단계에서 GitHub Actions 로 자동화 검토)
+- 로컬 포트: API `127.0.0.1:55321`, DB `55322`, Studio `55323`, 메일함 `55324` (다른 로컬 Supabase 프로젝트의 기본 포트 5432x 와 겹치지 않게, 2026-12-05). 시드 계정은 `supabase/seed.sql` 위쪽 주석
+- DB 변경 흐름: 로컬 DB 에서 마이그레이션 작성·pgTAP 테스트 → `dev` 로 PR (CI 가 빈 DB 에 마이그레이션 적용 + pgTAP + 타입 일치 확인) → 머지 후 `collapia-dev` 에 적용 → `dev` → `main` PR → `collapia-prod` 에 적용. 클라우드 적용은 지금은 수동 `supabase db push` (자동화는 운영 배포 전에 다시 검토)
 - 서버 위치: **서울** — Supabase `ap-northeast-2`, Vercel 함수 `icn1` (`vercel.json`). 사용자는 한국인이 대부분이고 회사는 외국 기업이 많아, 글로벌 확장 때 리전을 다시 검토한다 (2026-12-05)
 - 배포: Next.js → Vercel, DB 변경은 `supabase/migrations` SQL 로만 (대시보드에서 직접 수정 금지)
 - 비밀값: `.env.local` (git 제외). `SUPABASE_SECRET_KEY` 는 절대 클라이언트 번들에 넣지 않음.
