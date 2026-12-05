@@ -1,4 +1,4 @@
-import type { JobDetail, JobSummary, ReferenceVideo } from '../model/types';
+import type { JobDetail, JobQuestion, JobSummary, ReferenceVideo } from '../model/types';
 
 // 화면 목업용 상세 데이터. 5단계에서 Supabase 조회로 바꾸고 지운다.
 
@@ -13,8 +13,35 @@ interface Extra {
   selectedCount?: number;
   managerId?: string;
   status?: JobDetail['status'];
-  questions?: string[];
+  questions?: JobQuestion[];
 }
+
+const DEVICE_QUESTION: JobQuestion = {
+  id: 'q-device',
+  kind: 'multi_choice',
+  label: '촬영 가능한 기기를 골라 주세요',
+  required: false,
+  options: ['아이폰', '갤럭시'],
+};
+
+const DOMESTIC_QUESTION: JobQuestion = {
+  id: 'q-domestic',
+  kind: 'yes_no',
+  label: '제품을 받을 수 있는 주소가 국내인가요?',
+  required: true,
+};
+
+// 캔버스 UGC 는 전용 계정 운영 가능 여부가 자동으로 들어간다 (spec/jobs.md 07).
+const CANVAS_QUESTIONS: JobQuestion[] = [
+  {
+    id: 'q-account',
+    kind: 'yes_no',
+    label: '이 앱 전용 계정을 새로 만들어 운영할 수 있나요?',
+    required: true,
+  },
+  { id: 'q-daily', kind: 'number', label: '하루에 몇 개까지 업로드할 수 있나요?', required: true },
+  DEVICE_QUESTION,
+];
 
 const EXTRAS: Record<string, Extra> = {
   'job-001': {
@@ -29,7 +56,7 @@ const EXTRAS: Record<string, Extra> = {
     videosPerCreator: 30,
     selectedCount: 1,
     managerId: 'm-1',
-    questions: ['전용 계정을 운영할 수 있나요?', '하루에 올릴 수 있는 영상 수', '촬영 기기'],
+    questions: CANVAS_QUESTIONS,
   },
   'job-002': {
     brief:
@@ -40,7 +67,16 @@ const EXTRAS: Record<string, Extra> = {
         'Try the three sunscreens yourself and give an honest take on texture, white cast and pilling.\nFilm the unboxing so the packaging is visible, and include a scene of you wearing it on camera. We ship the products after selection.',
     },
     usageRights: 'ads_30d',
-    questions: ['피부 타입', '제품 수령 가능 주소가 국내인가요?'],
+    questions: [
+      {
+        id: 'q-skin',
+        kind: 'single_choice',
+        label: '피부 타입을 골라 주세요',
+        required: true,
+        options: ['건성', '지성', '복합성'],
+      },
+      DOMESTIC_QUESTION,
+    ],
   },
   'job-003': {
     brief:
@@ -51,14 +87,14 @@ const EXTRAS: Record<string, Extra> = {
         'A short-form video of up to 60 seconds that introduces a snack subscription service. Hands and product only, with no face, is fine.\nShow one flow from opening the first box to tasting and how to subscribe. This job is open-ended, so you can apply any time.',
     },
     usageRights: 'organic',
-    questions: ['촬영 기기'],
+    questions: [DEVICE_QUESTION],
   },
 };
 
-const DEFAULT_QUESTIONS: Record<JobSummary['jobType'], string[]> = {
-  canvas_ugc: ['전용 계정을 운영할 수 있나요?', '하루에 올릴 수 있는 영상 수', '촬영 기기'],
-  single_ugc: ['촬영 기기'],
-  review_unboxing: ['제품을 받을 수 있는 주소가 국내인가요?'],
+const DEFAULT_QUESTIONS: Record<JobSummary['jobType'], JobQuestion[]> = {
+  canvas_ugc: CANVAS_QUESTIONS,
+  single_ugc: [DEVICE_QUESTION],
+  review_unboxing: [DOMESTIC_QUESTION],
 };
 
 function buildDefaultBrief(job: JobSummary) {

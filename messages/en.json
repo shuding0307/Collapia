@@ -358,5 +358,88 @@
       "no": "No",
       "usageRights": "Usage rights"
     }
+  },
+  "creator": {
+    "face": {
+      "yes": "Can show face",
+      "no": "No face on camera",
+      "any": "Face optional"
+    },
+    "rate": "Rate from {amount}"
+  },
+  "apply": {
+    "title": "Apply",
+    "backToJob": "Back to the job",
+    "manager": "Manager {name}",
+    "stepLabel": "{current} / {total}",
+    "profile": {
+      "title": "Attach your profile",
+      "auto": "Attached automatically",
+      "hint": "Your contact details are not attached."
+    },
+    "portfolio": {
+      "title": "Choose videos from your portfolio",
+      "max": "(up to {max})",
+      "selected": "Selected",
+      "thumbnail": "Thumbnail",
+      "limitReached": "You can choose up to {max}.",
+      "empty": "Your portfolio has no videos yet. Add a video link and you can choose it here.",
+      "emptyAction": "Add to portfolio"
+    },
+    "sample": {
+      "title": "Sample video for this job",
+      "required": "Required",
+      "intro": "Make one video for this job following the brief, and paste its Google Drive link.",
+      "guide1": "Set sharing to “Anyone with the link”.",
+      "guide2": "Make a separate file just for this job.",
+      "guide3": "Don’t share the link anywhere else.",
+      "guide4": "Don’t change or delete the file after you submit.",
+      "label": "Google Drive link",
+      "previewTitle": "Sample video preview",
+      "previewFail": "If it doesn’t play, check that sharing is set to “Anyone with the link”.",
+      "previewUnavailable": "We can’t show a preview. Check that this is a link to a Drive file.",
+      "usage": "Usage: used only to decide who to select, never in ads.",
+      "visibleOnly": "Only this brand and its manager can see it.",
+      "retention": "Retention",
+      "retentionTitle": "When is a sample deleted?",
+      "retentionItems": {
+        "rejected": "Not selected or withdrawn: 30 days after it is final",
+        "closed": "When the job ends: 30 days for samples not selected, 90 days for selected ones",
+        "rolling": "Open-ended jobs: the application expires after 90 days without a status change, and the link is deleted 30 days later"
+      }
+    },
+    "questions": {
+      "title": "Questions from {org}",
+      "hint": "Questions the brand added to this job",
+      "required": "Required",
+      "optional": "Optional",
+      "numberHint": "number",
+      "multiHint": "choose any",
+      "yes": "Yes",
+      "no": "No",
+      "numberPlaceholder": "e.g. 3"
+    },
+    "message": {
+      "title": "Message to the brand",
+      "label": "Message to the brand",
+      "optional": "Optional",
+      "placeholder": "Your experience, when you’re available, and so on"
+    },
+    "actions": {
+      "cancel": "Cancel",
+      "submit": "Submit application",
+      "submitting": "Submitting",
+      "next": "Next · questions",
+      "previous": "Back"
+    },
+    "notice": "Submitting opens a chat room with the brand for this job. Your status starts as “Applied”.",
+    "errors": {
+      "sampleRequired": "Paste a link to your sample video.",
+      "sampleInvalid": "Only Google Drive (drive.google.com) links are accepted.",
+      "portfolioLimit": "You can choose up to 3 portfolio videos.",
+      "answerRequired": "This question is required. Please answer it.",
+      "answerInvalid": "Check the format of your answer.",
+      "messageTooLong": "Keep it to 1,000 characters or fewer."
+    }
   }
 }

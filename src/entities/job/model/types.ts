@@ -44,6 +44,18 @@ export interface JobSummary {
   createdAt: string;
 }
 
+export type JobQuestionKind =
+  'yes_no' | 'single_choice' | 'multi_choice' | 'number' | 'short_text' | 'long_text' | 'url';
+
+// 크리에이터에게 보이는 지원서 질문. 자동 불합격 조건(knockout)은 담지 않는다 (API 3-5).
+export interface JobQuestion {
+  id: string;
+  kind: JobQuestionKind;
+  label: string;
+  required: boolean;
+  options?: string[];
+}
+
 export interface ReferenceVideo {
   platform: JobPlatform;
   url: string;
@@ -64,6 +76,5 @@ export interface JobDetail extends JobSummary {
   deadline: string | null;
   selectedCount: number;
   managerId: string | null;
-  /** 지원서 질문 제목 (자동 불합격 조건은 크리에이터에게 보이지 않는다) */
-  questions: string[];
+  questions: JobQuestion[];
 }

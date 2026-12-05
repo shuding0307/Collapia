@@ -13,11 +13,18 @@ export async function JobQuestionsCard({ job }: Props) {
   if (job.questions.length === 0) return null;
 
   return (
-    <Card as="section" className="flex flex-col gap-2 p-5 md:p-8">
+    <Card as="section" className="flex flex-col gap-3 p-5 md:p-8">
       <h2 className="text-lg font-semibold text-neutral-900">
         {t('questions', { count: job.questions.length })}
       </h2>
-      <p className="text-neutral-600">{job.questions.join(' · ')}</p>
+      <ul className="flex flex-col gap-1.5 text-neutral-600">
+        {job.questions.map((question) => (
+          <li key={question.id} className="flex gap-2.5">
+            <span aria-hidden className="mt-2.5 size-1 shrink-0 rounded-full bg-neutral-400" />
+            {question.label}
+          </li>
+        ))}
+      </ul>
     </Card>
   );
 }

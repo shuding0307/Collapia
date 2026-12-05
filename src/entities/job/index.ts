@@ -19,6 +19,8 @@ export {
   PAY_TYPES,
   type FaceRequirement,
   type JobDetail,
+  type JobQuestion,
+  type JobQuestionKind,
   type JobPlatform,
   type JobStatus,
   type JobSummary,
