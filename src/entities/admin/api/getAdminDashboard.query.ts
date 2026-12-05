@@ -1,0 +1,124 @@
+import type {
+  AdminActionLog,
+  AdminDashboard,
+  AdminTodo,
+  DashboardFlow,
+  DashboardRange,
+} from '../model/dashboard';
+
+// TODO(6단계): 인증·신고·공고 테이블 집계와 admin_audit_logs 로 바꾼다. 지금은 화면 퍼블리싱용 목업이다.
+const TODOS: AdminTodo[] = [
+  {
+    id: 't-1',
+    kind: 'verification',
+    name: '박지훈',
+    brand: '핏플랜',
+    href: '/admin/verifications',
+    waitingDays: 2,
+  },
+  {
+    id: 't-2',
+    kind: 'verification',
+    name: '이서연',
+    brand: '모아',
+    href: '/admin/verifications',
+    waitingDays: 1,
+  },
+  {
+    id: 't-3',
+    kind: 'autoApproval',
+    brand: '노드패드',
+    href: '/admin/verifications?tab=auto',
+  },
+  {
+    id: 't-4',
+    kind: 'report',
+    reason: 'externalContact',
+    target: 'Mark Lee',
+    href: '/admin/reports',
+    isNewToday: true,
+  },
+  {
+    id: 't-5',
+    kind: 'report',
+    reason: 'spam',
+    target: 'spam_user02',
+    href: '/admin/reports',
+  },
+  { id: 't-6', kind: 'hideRequest', target: '글로우랩', href: '/admin/reports' },
+  { id: 't-7', kind: 'unpaid', brand: '스트라이드웨어', creator: 'Emma', href: '/admin/reports' },
+  { id: 't-8', kind: 'job', title: '무료 체험단 모집', href: '/admin/jobs' },
+  { id: 't-9', kind: 'job', title: '리뷰만 올려주세요', href: '/admin/jobs' },
+  { id: 't-10', kind: 'feedback', count: 3, href: '/admin/feedback' },
+  { id: 't-11', kind: 'member', count: 1, href: '/admin/users' },
+];
+
+const FLOWS: Record<DashboardRange, DashboardFlow> = {
+  today: {
+    signups: { total: 6, creator: 5, company: 1, manager: 0 },
+    newJobs: 2,
+    newApplications: 19,
+    selections: 3,
+    openChatRooms: 88,
+  },
+  '7d': {
+    signups: { total: 37, creator: 31, company: 4, manager: 2 },
+    newJobs: 9,
+    newApplications: 126,
+    selections: 14,
+    openChatRooms: 88,
+  },
+  '30d': {
+    signups: { total: 142, creator: 118, company: 16, manager: 8 },
+    newJobs: 41,
+    newApplications: 603,
+    selections: 57,
+    openChatRooms: 88,
+  },
+};
+
+const ACTIONS: AdminActionLog[] = [
+  {
+    id: 'l-1',
+    at: '2026-12-04T14:10:00+09:00',
+    kind: 'warn',
+    target: 'Mark Lee',
+    reason: 'externalContact',
+  },
+  {
+    id: 'l-2',
+    at: '2026-12-04T11:02:00+09:00',
+    kind: 'suspend',
+    target: 'spam_user01',
+    reason: 'spam',
+  },
+  {
+    id: 'l-3',
+    at: '2026-12-03T18:45:00+09:00',
+    kind: 'approveVerification',
+    target: '글로우랩',
+    method: 'businessLicense',
+  },
+];
+
+export async function getAdminDashboard(range: DashboardRange): Promise<AdminDashboard> {
+  const verifications = TODOS.filter((todo) => todo.kind === 'verification');
+  const reports = TODOS.filter((todo) => todo.kind === 'report');
+  return {
+    range,
+    summary: {
+      pendingVerifications: verifications.length,
+      oldestVerificationDays: verifications.length
+        ? Math.max(...verifications.map((todo) => todo.waitingDays ?? 0))
+        : null,
+      unhandledReports: reports.length,
+      newReportsToday: reports.filter((todo) => todo.isNewToday).length,
+      jobsToReview: TODOS.filter((todo) => todo.kind === 'job').length,
+      openJobs: 18,
+      draftJobs: 5,
+    },
+    todos: TODOS,
+    flow: FLOWS[range],
+    actions: ACTIONS,
+  };
+}
