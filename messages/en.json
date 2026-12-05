@@ -441,5 +441,102 @@
       "answerInvalid": "Check the format of your answer.",
       "messageTooLong": "Keep it to 1,000 characters or fewer."
     }
+  },
+  "application": {
+    "status": {
+      "applied": "Applied",
+      "reviewing": "Reviewing",
+      "selected": "Selected",
+      "rejected": "Not selected",
+      "withdrawn": "Withdrawn",
+      "expired": "Expired",
+      "offer": "Offer received"
+    },
+    "progress": {
+      "applied": "Applied",
+      "reviewing": "Reviewing",
+      "result": "Selected / not selected",
+      "selected": "Selected"
+    }
+  },
+  "myApplications": {
+    "title": "My applications",
+    "manager": "Manager {name}",
+    "tabs": {
+      "label": "Application status",
+      "all": "All",
+      "active": "In progress",
+      "selected": "Selected",
+      "closed": "Ended",
+      "offers": "Offers"
+    },
+    "rules": {
+      "label": "Sample retention and expiry",
+      "title": "When are samples deleted, and can I apply again?",
+      "items": {
+        "sampleRejected": "Not selected or withdrawn: the sample record is deleted 30 days after it is final.",
+        "sampleClosed": "When a job ends: samples not selected are deleted after 30 days, selected ones after 90 days.",
+        "rolling": "Open-ended jobs: an application expires after 90 days without a status change.",
+        "reapply": "Applying again: you can after withdrawing or expiry, but not after a job rejected you. You start a new application, sample included, and the existing chat room continues."
+      }
+    },
+    "meta": {
+      "applied": "Applied {applied}",
+      "withdrawn": "Applied {applied} · withdrawn {ended}",
+      "expired": "Applied {applied} · expired {ended} (no reply in 90 days)",
+      "rejected": "Applied {applied} · result {ended}",
+      "offer": "Sent you an offer · {date}"
+    },
+    "notes": {
+      "selected": "A collaboration starts once you’re selected. See what to do next on the collaboration page.",
+      "withdrawn": "You withdrew this application. You can apply to the same job again.",
+      "expired": "This job is open-ended, so you can apply again.",
+      "expiredWithSample": "This job is open-ended, so you can apply again. Your sample is deleted on {date}.",
+      "rejected": "We couldn’t work together this time. You can’t apply to this job again."
+    },
+    "rejectionReason": {
+      "label": "Reason from the brand:",
+      "not_matching": "Your profile didn’t match this job’s requirements.",
+      "sample_mismatch": "The sample was a bit different from the brief.",
+      "headcount_filled": "All spots have been filled.",
+      "chose_other": "They chose to move forward with other applicants.",
+      "other": "Other"
+    },
+    "actions": {
+      "openChat": "Open chat",
+      "openChatShort": "Chat",
+      "viewJob": "View job",
+      "viewJobShort": "Job",
+      "myApplication": "My application",
+      "collaboration": "Collaboration · warm-up",
+      "reapply": "Apply again",
+      "chatHistory": "View chat history",
+      "cannotReapply": "You can’t apply again",
+      "acceptOffer": "Accept offer and apply",
+      "acceptOfferShort": "Accept and apply",
+      "askByChat": "Ask in chat"
+    },
+    "withdraw": {
+      "button": "Withdraw",
+      "title": "Withdraw this application?",
+      "description": "Withdrawing ends this application. You can apply to the same job again.",
+      "confirm": "Withdraw",
+      "keep": "Keep applying"
+    },
+    "decline": {
+      "button": "Decline",
+      "title": "Decline this offer?",
+      "description": "Declining removes this offer from your list.",
+      "confirm": "Decline",
+      "keep": "Close"
+    },
+    "empty": {
+      "all": "You haven’t applied to or received any offers yet.",
+      "active": "No applications in progress.",
+      "selected": "You haven’t been selected yet.",
+      "closed": "No ended applications.",
+      "offers": "No offers received.",
+      "browse": "Browse jobs"
+    }
   }
 }

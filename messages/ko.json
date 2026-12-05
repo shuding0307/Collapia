@@ -441,5 +441,102 @@
       "answerInvalid": "답변 형식을 확인해 주세요.",
       "messageTooLong": "1,000자 이하로 적어 주세요."
     }
+  },
+  "application": {
+    "status": {
+      "applied": "지원 완료",
+      "reviewing": "검토 중",
+      "selected": "선정",
+      "rejected": "불합격",
+      "withdrawn": "지원 취소",
+      "expired": "만료",
+      "offer": "받은 제안"
+    },
+    "progress": {
+      "applied": "지원 완료",
+      "reviewing": "검토 중",
+      "result": "선정 / 불합격",
+      "selected": "선정"
+    }
+  },
+  "myApplications": {
+    "title": "내 지원 현황",
+    "manager": "담당 매니저 {name}",
+    "tabs": {
+      "label": "지원 상태",
+      "all": "전체",
+      "active": "진행 중",
+      "selected": "선정",
+      "closed": "종료",
+      "offers": "받은 제안"
+    },
+    "rules": {
+      "label": "샘플 보관 · 만료 규칙",
+      "title": "샘플은 언제 지워지고, 다시 지원할 수 있나요?",
+      "items": {
+        "sampleRejected": "불합격·지원 취소: 확정되고 30일 뒤 샘플 기록이 삭제돼요.",
+        "sampleClosed": "공고가 끝나면: 선정되지 않은 샘플은 30일 뒤, 선정된 샘플은 90일 뒤 삭제돼요.",
+        "rolling": "상시 모집: 90일 동안 상태가 바뀌지 않으면 지원이 만료돼요.",
+        "reapply": "다시 지원: 지원 취소·만료는 가능하고, 불합격이면 같은 공고에 다시 지원할 수 없어요. 처음부터 새 지원서(샘플 포함)를 내고, 기존 채팅방을 이어 써요."
+      }
+    },
+    "meta": {
+      "applied": "지원 {applied}",
+      "withdrawn": "지원 {applied} · {ended} 지원 취소",
+      "expired": "지원 {applied} · {ended} 만료 (90일 응답 없음)",
+      "rejected": "지원 {applied} · {ended} 결과 안내",
+      "offer": "먼저 제안을 보냈어요 · {date}"
+    },
+    "notes": {
+      "selected": "선정되면 협업이 시작돼요. 해야 할 단계는 협업 상세에서 확인하세요.",
+      "withdrawn": "내가 지원을 취소했어요. 같은 공고에 다시 지원할 수 있어요.",
+      "expired": "상시 모집 공고라 다시 지원할 수 있어요.",
+      "expiredWithSample": "상시 모집 공고라 다시 지원할 수 있어요. 샘플 영상은 {date}에 삭제돼요.",
+      "rejected": "이번에는 함께하지 못하게 됐어요. 이 공고에는 다시 지원할 수 없어요."
+    },
+    "rejectionReason": {
+      "label": "회사가 남긴 사유:",
+      "not_matching": "이번 공고의 조건과 맞지 않았어요.",
+      "sample_mismatch": "샘플이 브리프와 조금 달랐어요.",
+      "headcount_filled": "모집 인원이 마감됐어요.",
+      "chose_other": "다른 지원자와 진행하기로 했어요.",
+      "other": "기타"
+    },
+    "actions": {
+      "openChat": "채팅 열기",
+      "openChatShort": "채팅",
+      "viewJob": "공고 보기",
+      "viewJobShort": "공고",
+      "myApplication": "내 지원서",
+      "collaboration": "협업 상세 · 웜업 진행",
+      "reapply": "다시 지원하기",
+      "chatHistory": "채팅 기록 보기",
+      "cannotReapply": "다시 지원할 수 없어요",
+      "acceptOffer": "제안 수락하고 지원",
+      "acceptOfferShort": "수락하고 지원",
+      "askByChat": "채팅으로 문의"
+    },
+    "withdraw": {
+      "button": "지원 취소",
+      "title": "지원을 취소할까요?",
+      "description": "취소하면 이 지원이 끝나요. 같은 공고에 다시 지원할 수 있어요.",
+      "confirm": "지원 취소",
+      "keep": "계속 지원"
+    },
+    "decline": {
+      "button": "거절",
+      "title": "제안을 거절할까요?",
+      "description": "거절하면 이 제안이 목록에서 사라져요.",
+      "confirm": "거절",
+      "keep": "닫기"
+    },
+    "empty": {
+      "all": "아직 지원하거나 받은 제안이 없어요.",
+      "active": "진행 중인 지원이 없어요.",
+      "selected": "아직 선정된 공고가 없어요.",
+      "closed": "끝난 지원이 없어요.",
+      "offers": "받은 제안이 없어요.",
+      "browse": "공고 둘러보기"
+    }
   }
 }
