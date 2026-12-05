@@ -1,0 +1,35 @@
+@import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+@import 'tailwindcss';
+
+/* 색·타입 토큰은 docs/DESIGN.md 가 기준. 컴포넌트에서는 토큰 이름만 쓴다. 다크 모드는 MVP 제외. */
+@theme {
+  --font-sans:
+    'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+
+  --color-accent: #3563eb;
+  --color-accent-hover: #2a52cc;
+  --color-accent-subtle: #eef3fe;
+
+  --color-neutral-0: #ffffff;
+  --color-neutral-50: #f7f8fa;
+  --color-neutral-100: #f0f2f5;
+  --color-neutral-200: #e3e6eb;
+  --color-neutral-300: #cdd2da;
+  --color-neutral-400: #9ba3b0;
+  --color-neutral-500: #6b7482;
+  --color-neutral-600: #4b5360;
+  --color-neutral-900: #12161d;
+
+  --color-success: #1f7a4d;
+  --color-warning: #a15c07;
+  --color-danger: #c2332d;
+
+  --radius-control: 8px;
+  --radius-card: 12px;
+}
+
+body {
+  background: var(--color-neutral-50);
+  color: var(--color-neutral-900);
+  font-family: var(--font-sans);
+}

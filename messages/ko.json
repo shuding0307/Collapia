@@ -1,0 +1,28 @@
+{
+  "metadata": {
+    "title": "COLLAPIA",
+    "description": "브랜드와 UGC 크리에이터를 연결하는 공고·지원 플랫폼"
+  },
+  "landing": {
+    "title": "브랜드와 UGC 크리에이터를 잇는 곳",
+    "description": "공고를 올리고, 지원을 받고, 채팅으로 조율해 선정하세요.",
+    "switchLanguage": "English"
+  },
+  "errors": {
+    "VALIDATION_FAILED": "입력한 내용을 다시 확인해 주세요.",
+    "UNAUTHENTICATED": "로그인이 필요해요.",
+    "EMAIL_NOT_VERIFIED": "이메일 인증이 필요해요.",
+    "FORBIDDEN": "이 작업을 할 권한이 없어요.",
+    "ONBOARDING_REQUIRED": "가입 정보를 먼저 입력해 주세요.",
+    "ORG_NOT_VERIFIED": "인증된 브랜드만 쓸 수 있는 기능이에요.",
+    "ORG_POST_LIMIT": "미인증 브랜드는 동시에 3개까지 게시할 수 있어요.",
+    "NOT_FOUND": "찾을 수 없어요.",
+    "CONFLICT": "이미 처리된 요청이에요.",
+    "INVALID_TRANSITION": "지금 상태에서는 바꿀 수 없어요.",
+    "JOB_CLOSED": "마감된 공고예요.",
+    "CONSENT_REQUIRED": "수신 동의가 필요해요.",
+    "RATE_LIMITED": "요청이 너무 많아요. 잠시 뒤에 다시 시도해 주세요.",
+    "TRANSLATION_UNAVAILABLE": "지금은 번역을 쓸 수 없어요. 브라우저의 번역 기능을 써 주세요.",
+    "INTERNAL": "문제가 생겼어요. 잠시 뒤에 다시 시도해 주세요."
+  }
+}

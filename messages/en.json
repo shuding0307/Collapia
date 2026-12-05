@@ -1,0 +1,28 @@
+{
+  "metadata": {
+    "title": "COLLAPIA",
+    "description": "Where brands post UGC jobs and creators apply"
+  },
+  "landing": {
+    "title": "Connecting brands with UGC creators",
+    "description": "Post a job, receive applications, and pick creators through chat.",
+    "switchLanguage": "한국어"
+  },
+  "errors": {
+    "VALIDATION_FAILED": "Please check what you entered.",
+    "UNAUTHENTICATED": "Please log in.",
+    "EMAIL_NOT_VERIFIED": "Please verify your email.",
+    "FORBIDDEN": "You don't have permission to do this.",
+    "ONBOARDING_REQUIRED": "Please finish setting up your account first.",
+    "ORG_NOT_VERIFIED": "Only verified brands can use this.",
+    "ORG_POST_LIMIT": "Unverified brands can have up to 3 open jobs at a time.",
+    "NOT_FOUND": "Not found.",
+    "CONFLICT": "This request was already handled.",
+    "INVALID_TRANSITION": "This can't be changed in the current state.",
+    "JOB_CLOSED": "This job is closed.",
+    "CONSENT_REQUIRED": "Your consent is required.",
+    "RATE_LIMITED": "Too many requests. Please try again shortly.",
+    "TRANSLATION_UNAVAILABLE": "Translation isn't available right now. Please use your browser's translate feature.",
+    "INTERNAL": "Something went wrong. Please try again shortly."
+  }
+}
