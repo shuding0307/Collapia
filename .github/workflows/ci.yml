@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       # 빌드용 더미 값 (실제 키 아님)
-      NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+      NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:55321
       NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ci-dummy-publishable-key
       SUPABASE_SECRET_KEY: ci-dummy-secret-key
     steps:
