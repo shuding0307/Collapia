@@ -432,7 +432,7 @@
       "next": "Next · questions",
       "previous": "Back"
     },
-    "notice": "Submitting opens a chat room with the brand for this job. Your status starts as “Applied”.",
+    "notice": "Your status starts as “Applied”. If the brand reviews your application and starts a chat, you can talk with them.",
     "errors": {
       "sampleRequired": "Paste a link to your sample video.",
       "sampleInvalid": "Only Google Drive (drive.google.com) links are accepted.",
@@ -477,7 +477,7 @@
         "sampleRejected": "Not selected or withdrawn: the sample record is deleted 30 days after it is final.",
         "sampleClosed": "When a job ends: samples not selected are deleted after 30 days, selected ones after 90 days.",
         "rolling": "Open-ended jobs: an application expires after 90 days without a status change.",
-        "reapply": "Applying again: you can after withdrawing or expiry, but not after a job rejected you. You start a new application, sample included, and the existing chat room continues."
+        "reapply": "Applying again: you can after withdrawing or expiry, but not after a job rejected you. You start a new application, sample included. An existing chat room stays as it is."
       }
     },
     "meta": {
@@ -523,7 +523,7 @@
     "decline": {
       "button": "Decline",
       "title": "Decline this offer?",
-      "description": "Declining removes this offer from your list.",
+      "description": "Declining removes this offer from your list. Any chat that is already open stays.",
       "confirm": "Decline",
       "keep": "Close"
     },

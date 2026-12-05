@@ -21,7 +21,8 @@ interface CardBase {
   jobTitle: string;
   orgName: string;
   managerName: string | null;
-  conversationId: string;
+  /** 회사가 직접 채팅을 걸어 방이 열린 경우에만 있다 (ADR-0020). 지원·제안만으로는 null */
+  conversationId: string | null;
 }
 
 // 내가 낸 지원 (12). 날짜는 "YYYY-MM-DD".
@@ -41,6 +42,8 @@ export interface MyApplicationItem extends CardBase {
 export interface MyOfferItem extends CardBase {
   kind: 'offer';
   offeredOn: string;
+  /** 제안에 붙인 회사 메시지 (채팅 메시지가 아니라 제안 카드의 글) */
+  message: string | null;
 }
 
 export type MyApplicationCard = MyApplicationItem | MyOfferItem;

@@ -94,7 +94,7 @@ function ApplicationActions({
   onWithdrawn: Props['onWithdrawn'];
 }) {
   const t = useTranslations('myApplications.actions');
-  const chat = `/messages/${card.conversationId}`;
+  const chat = card.conversationId ? `/messages/${card.conversationId}` : null;
   const job = `/jobs/${card.jobId}`;
   const primary = buttonStyles({ variant: 'primary', className: 'flex-1 md:flex-none' });
   const secondary = buttonStyles({ className: 'flex-1 md:flex-none' });
@@ -102,10 +102,12 @@ function ApplicationActions({
   if (card.status === 'applied' || card.status === 'reviewing') {
     return (
       <div className="flex flex-wrap gap-2">
-        <Link href={chat} className={primary}>
-          <Label long={t('openChat')} short={t('openChatShort')} />
-        </Link>
-        <Link href={job} className={secondary}>
+        {chat && (
+          <Link href={chat} className={primary}>
+            <Label long={t('openChat')} short={t('openChatShort')} />
+          </Link>
+        )}
+        <Link href={job} className={chat ? secondary : primary}>
           <Label long={t('viewJob')} short={t('viewJobShort')} />
         </Link>
         <WithdrawApplicationButton
@@ -122,9 +124,11 @@ function ApplicationActions({
         <Link href={`/me/collaborations/${card.collaborationId}`} className={primary}>
           {t('collaboration')}
         </Link>
-        <Link href={chat} className={secondary}>
-          <Label long={t('openChat')} short={t('openChatShort')} />
-        </Link>
+        {chat && (
+          <Link href={chat} className={secondary}>
+            <Label long={t('openChat')} short={t('openChatShort')} />
+          </Link>
+        )}
       </div>
     );
   }
@@ -134,8 +138,8 @@ function ApplicationActions({
         <Link href={`${job}/apply`} className={primary}>
           {t('reapply')}
         </Link>
-        <Link href={card.status === 'expired' ? chat : job} className={secondary}>
-          {card.status === 'expired' ? t('chatHistory') : t('viewJob')}
+        <Link href={card.status === 'expired' && chat ? chat : job} className={secondary}>
+          {card.status === 'expired' && chat ? t('chatHistory') : t('viewJob')}
         </Link>
       </div>
     );
@@ -190,7 +194,10 @@ export function ApplicationCard({ card, onWithdrawn, onDeclined }: Props) {
           <ApplicationActions card={card} onWithdrawn={onWithdrawn} />
         </>
       ) : (
-        <OfferActions card={card} onDeclined={onDeclined} />
+        <>
+          {card.message && <p className="text-sm text-neutral-600">“{card.message}”</p>}
+          <OfferActions card={card} onDeclined={onDeclined} />
+        </>
       )}
     </Card>
   );
@@ -212,12 +219,14 @@ function OfferActions({
       >
         <Label long={t('acceptOffer')} short={t('acceptOfferShort')} />
       </Link>
-      <Link
-        href={`/messages/${card.conversationId}`}
-        className={buttonStyles({ className: 'hidden md:inline-flex' })}
-      >
-        {t('askByChat')}
-      </Link>
+      {card.conversationId && (
+        <Link
+          href={`/messages/${card.conversationId}`}
+          className={buttonStyles({ className: 'hidden md:inline-flex' })}
+        >
+          {t('askByChat')}
+        </Link>
+      )}
       <DeclineOfferButton offerId={card.id} onDeclined={onDeclined} />
     </div>
   );

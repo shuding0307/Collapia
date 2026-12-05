@@ -1,6 +1,6 @@
 import type { MyApplicationCard } from '../model/types';
 
-// 화면 목업용 (미리보기 크리에이터 김하늘). 공고 상세·지원 화면의 상태와 같은 데이터를 쓴다.
+// 화면 목업용 (미리보기 크리에이터 김하늘). 채팅방(conversationId)은 회사가 직접 채팅을 건 브랜드(글로우랩·핏플랜)에만 있다. 공고 상세·지원 화면의 상태와 같은 데이터를 쓴다.
 // 6단계에서 listMyApplications / listMyOffers (Supabase) 로 바꾸고 지운다.
 export const MOCK_MY_APPLICATIONS: MyApplicationCard[] = [
   {
@@ -31,7 +31,7 @@ export const MOCK_MY_APPLICATIONS: MyApplicationCard[] = [
     sampleDeleteOn: null,
     rejection: null,
     collaborationId: null,
-    conversationId: 'conv-nodepad',
+    conversationId: null,
   },
   {
     kind: 'application',
@@ -56,6 +56,7 @@ export const MOCK_MY_APPLICATIONS: MyApplicationCard[] = [
     orgName: '핏플랜',
     managerName: '박지훈',
     offeredOn: '2026-12-02',
+    message: '캔버스 UGC 공고예요. 프로필 보고 연락드려요. 관심 있으면 지원해 주세요.',
     conversationId: 'conv-fitplan',
   },
   {
@@ -71,7 +72,7 @@ export const MOCK_MY_APPLICATIONS: MyApplicationCard[] = [
     sampleDeleteOn: '2026-12-31',
     rejection: null,
     collaborationId: null,
-    conversationId: 'conv-snacko',
+    conversationId: null,
   },
   {
     kind: 'application',
@@ -86,7 +87,7 @@ export const MOCK_MY_APPLICATIONS: MyApplicationCard[] = [
     sampleDeleteOn: '2026-12-26',
     rejection: null,
     collaborationId: null,
-    conversationId: 'conv-tinyfarm',
+    conversationId: null,
   },
   {
     kind: 'application',
