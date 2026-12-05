@@ -805,6 +805,149 @@
       "fileTooLarge": "Files can be up to {mb}MB."
     }
   },
+  "applicants": {
+    "jobSelect": "Choose a job",
+    "jobOption": "{title} ({count})",
+    "suggest": "Find creators to offer",
+    "orgWithManager": "{org} · manager {name}",
+    "summary": "{headcount} wanted · {selected} / {headcount} selected",
+    "deadline": "Closes {date}",
+    "rolling": "Rolling",
+    "fullNotice": "The {count} spots are filled. Close the job if you don't want more.",
+    "viewJob": "View job",
+    "empty": {
+      "title": "No applicants yet",
+      "description": "Applicants appear here when creators apply."
+    },
+    "noMatch": {
+      "title": "No applicants match",
+      "reset": "Reset filters"
+    },
+    "columnEmpty": "None",
+    "noJobs": {
+      "title": "You have no jobs yet",
+      "description": "Post a job to manage its applicants here.",
+      "post": "Post a job"
+    },
+    "toolbar": {
+      "view": {
+        "label": "View",
+        "board": "Board",
+        "list": "List"
+      },
+      "filter": "Filters",
+      "filterWithCount": "Filters · {count}",
+      "filterTitle": "Filters",
+      "close": "Close",
+      "reset": "Reset",
+      "apply": "View {count} applicants",
+      "status": {
+        "label": "Status",
+        "all": "All"
+      }
+    },
+    "filter": {
+      "face": "Face on camera",
+      "faceOptions": {
+        "yes": "Yes",
+        "no": "No"
+      },
+      "language": "Language",
+      "all": "All",
+      "sample": "Sample video",
+      "sampleOptions": {
+        "submitted": "Submitted",
+        "missing": "Not submitted"
+      }
+    },
+    "card": {
+      "startReview": "Start review",
+      "reapplied": "Reapplied",
+      "previous": "{count} earlier · {date} {ended} →",
+      "ended": {
+        "withdrawn": "withdrawn",
+        "expired": "expired"
+      },
+      "selectedOn": "Selected {date}",
+      "failed": "Not met ({items})",
+      "failedItem": {
+        "language": "Language",
+        "country": "Country",
+        "face": "Face",
+        "question": "Answers"
+      },
+      "rejectedPlain": "Rejected",
+      "requirementsMet": "Requirements met",
+      "samplePlay": "Watch sample",
+      "sampleMissing": "No sample",
+      "sampleSubmitted": "Sample submitted",
+      "toManagement": "View in creator management",
+      "reopen": "Move back to review",
+      "fullHint": "All spots are filled"
+    },
+    "detail": {
+      "close": "Close",
+      "viewProfile": "View profile",
+      "requirements": {
+        "title": "Requirements",
+        "met": "All met",
+        "failed": {
+          "language": "Language mismatch",
+          "country": "Country mismatch",
+          "face": "Face mismatch",
+          "question": "Answer mismatch"
+        }
+      },
+      "samples": {
+        "title": "Private sample videos",
+        "none": "No sample submitted.",
+        "afterFeedback": "Sent after your feedback",
+        "player": "Sample preview",
+        "open": "Open in Drive",
+        "note": "Only this brand and its managers see this link; it never appears on the profile."
+      },
+      "portfolio": "Portfolio videos",
+      "answers": "Answers",
+      "status": {
+        "title": "Status",
+        "reopen": "Move back to review",
+        "cannotReopen": "A rejection can only be undone within 24 hours.",
+        "toManagement": "View in creator management",
+        "full": "All spots are filled, so you can't select more."
+      },
+      "feedback": "Send feedback",
+      "notes": "Team notes"
+    },
+    "feedback": {
+      "intro": "Send your feedback in one go. The creator can't reply but can send a new sample link. An application with feedback can't be withdrawn.",
+      "label": "Feedback",
+      "placeholder": "e.g. Could you shorten the hook to under 3 seconds?",
+      "count": "{count} / {max}",
+      "send": "Send feedback",
+      "sending": "Sending…",
+      "readOn": "Read {date}",
+      "unread": "Not read yet",
+      "closed": "You can only send feedback while the application is submitted or in review.",
+      "errors": {
+        "closed": "You can only send feedback while the application is submitted or in review.",
+        "required": "Enter your feedback.",
+        "tooLong": "Up to {max} characters."
+      }
+    },
+    "notes": {
+      "intro": "Only people on this brand see these. Creators never do.",
+      "label": "Note",
+      "count": "{count} / {max}",
+      "add": "Add note",
+      "delete": "Delete",
+      "deleteTitle": "Delete this note?",
+      "close": "Close",
+      "errors": {
+        "required": "Enter a note.",
+        "tooLong": "Up to {max} characters."
+      }
+    }
+  },
   "errors": {
     "VALIDATION_FAILED": "Please check what you entered.",
     "UNAUTHENTICATED": "Please log in.",
