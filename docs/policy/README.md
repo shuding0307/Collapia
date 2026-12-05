@@ -22,6 +22,7 @@
 | [crawling.md](./crawling.md) | 검색엔진 색인 범위, AI·수집 크롤러 차단, 수집 방지 장치 |
 | [feedback-and-reviews.md](./feedback-and-reviews.md) | 서비스 의견, 브랜드↔크리에이터 후기, 지원자에게 주는 브랜드 의견 |
 | [language-and-translation.md](./language-and-translation.md) | UI 언어(한국어·영어), 사용자 글 번역 대상·한도·개인정보 |
+| [collaboration.md](./collaboration.md) | 선정 이후 협업 단계, 웜업 요구사항·제출·확인, 활동 시작 임명 |
 | [NOTIFICATIONS 1-1·2-1장](../architecture/NOTIFICATIONS.md) | MVP 발송 범위, 알림 분류, 수신 동의, 광고성 정보 규칙 (설계 문서 안에 있음) |
 
 ## 결정 기록
@@ -31,7 +32,8 @@
 - [ ] **채팅 연락처를 가릴지**: MVP 는 가리지 않음. 수수료를 받기 시작하면 플랫폼 밖 직거래를 막을 방법(연락처 가림, 선정 후 공개 등)을 다시 정한다 ([chat.md](./chat.md#연락처))
 - [ ] **크리에이터 열람 한도 숫자**: 초안 프로필 전체 열람 하루 100명, 검색 결과 하루 50페이지, 1분 20명 초과 시 확인. 출시 전 확정 ([crawling.md](./crawling.md#크리에이터-열람-한도))
 - [ ] **공개 페이지 IP 한도 숫자**: 초안 IP 당 1분 60페이지, 넘으면 확인 화면. 처음 몇 주는 기록만 하고 조정 ([crawling.md](./crawling.md#공개-페이지-ip-한도))
-- [ ] **후기 숫자**: 초안 선정 후 30일 지나면 후기 쓰기 자동 열림, 열린 뒤 14일 안에 작성, 평균 별점은 후기 3개 이상부터 ([feedback-and-reviews.md](./feedback-and-reviews.md#후기))
+- [ ] **웜업 숫자**: 초안 공고당 웜업 단계 최대 10개, 인증 사진 단계당 3장, 설명 500자, 인증 사진은 협업 종료 후 90일 삭제 ([collaboration.md](./collaboration.md))
+- [ ] **후기 숫자**: 초안 활동 시작 후 30일 지나면 후기 쓰기 자동 열림, 열린 뒤 14일 안에 작성, 평균 별점은 후기 3개 이상부터 ([feedback-and-reviews.md](./feedback-and-reviews.md#후기))
 - [ ] **서비스 의견 보관 기간**: 초안 처리 후 1년 ([feedback-and-reviews.md](./feedback-and-reviews.md#서비스-의견))
 - [ ] **번역 사용자당 하루 한도**: 초안 100회 ([language-and-translation.md](./language-and-translation.md#번역-보기))
 - [ ] **.com 도메인 확보** (서비스명은 COLLAPIA 로 확정)
@@ -67,3 +69,4 @@
 | 2026-12-05 | 크리에이터 국가는 거주 국가 하나(필수). 활동 국가(여러 개)는 MVP 이후, 국적은 받지 않음 | [accounts](./accounts.md#국가) |
 | 2026-12-05 | UI 는 한국어·영어 두 언어, 영어는 `/en` 주소 | [language-and-translation](./language-and-translation.md), [ADR-0016](../adr/0016-ui-ko-en-locale-prefix.md) |
 | 2026-12-05 | 채팅·공고 본문만 "번역 보기" (Chrome 내장 번역 + Azure 무료 구간, 월 한도 90% 에서 서버 번역 중단) | [language-and-translation](./language-and-translation.md#번역-보기), [ADR-0017](../adr/0017-user-content-translation.md) |
+| 2026-12-05 | 선정 이후 협업 단계(웜업 → 회사 확인 → 활동 중 → 종료). 웜업 요구사항은 브랜드 기본 템플릿 + 공고별 수정, 활동 시작은 회사가 임명. 회사용 크리에이터 관리 화면 | [collaboration](./collaboration.md), [ADR-0018](../adr/0018-collaboration-warmup-stage.md) |
