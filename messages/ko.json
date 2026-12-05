@@ -401,6 +401,75 @@
       "tooManyFiles": "파일은 {max}개까지 올릴 수 있어요."
     }
   },
+  "orgManagers": {
+    "back": "{brand} 회사 페이지",
+    "title": "담당 매니저 관리",
+    "introVerified": "회사 페이지 owner · admin이 매니저를 초대하거나 매니저의 연결 요청을 수락해요. 연결된 매니저는 인증 없이 바로 {brand} 이름으로 공고를 올릴 수 있어요. 이 브랜드는 인증돼 있어서 매니저가 올리는 공고에도 ✓ 배지가 붙어요.",
+    "introUnverified": "회사 페이지 owner · admin이 매니저를 초대하거나 매니저의 연결 요청을 수락해요. 연결된 매니저는 인증 없이 바로 {brand} 이름으로 공고를 올릴 수 있어요.",
+    "tabs": {
+      "label": "매니저 목록 구분",
+      "requests": "받은 요청",
+      "invites": "보낸 초대",
+      "managers": "담당 매니저"
+    },
+    "tabIntro": {
+      "requests": "매니저가 \"{brand} 담당으로 연결해 주세요\"라고 보낸 요청이에요.",
+      "invites": "초대받은 사람이 수락하면 바로 담당 매니저가 돼요.",
+      "managers": "{brand} 이름으로 공고를 올릴 수 있는 매니저예요."
+    },
+    "empty": {
+      "requests": "받은 연결 요청이 없어요.",
+      "invites": "보낸 초대가 없어요.",
+      "managers": "연결된 담당 매니저가 없어요."
+    },
+    "afterNote": "수락하면 바로 연결되고, 그 매니저가 올리는 공고에 \"{brand} · 담당 매니저 이름\"이 표시돼요. 담당을 해제하면 매니저는 {brand} 공고를 새로 올리거나 고칠 수 없지만, 이미 게시된 공고와 채팅 기록은 회사 쪽에 남아요.",
+    "errors": {
+      "required": "매니저 이메일이나 COLLAPIA 아이디를 입력해 주세요.",
+      "invalid": "이메일 형식이거나 영문·숫자·밑줄 3~30자 아이디여야 해요.",
+      "alreadyInvited": "이미 초대를 보냈어요. 보낸 초대에서 다시 보낼 수 있어요."
+    },
+    "invite": {
+      "title": "매니저 초대하기",
+      "label": "매니저 이메일 또는 COLLAPIA 아이디",
+      "submit": "초대 보내기",
+      "sending": "보내는 중…",
+      "sent": "{to} 에 초대를 보냈어요.",
+      "note": "아직 가입하지 않은 사람이면 가입 링크가 담긴 초대 메일이 가요. 초대는 {days}일 동안 유효해요."
+    },
+    "requests": {
+      "kind": {
+        "individual": "개인 매니저",
+        "agency": "에이전시"
+      },
+      "metaWithMessage": "{date} 요청 · \"{message}\"",
+      "metaNoMessage": "{date} 요청 · 메시지 없음",
+      "viewProfile": "프로필 보기",
+      "decline": "거절",
+      "declineTitle": "{name} 님의 연결 요청을 거절할까요?",
+      "declineBody": "거절하면 사유 없이 \"이번에는 연결되지 않았어요\"로 안내돼요. 7일 뒤에 다시 요청할 수 있어요.",
+      "cancel": "닫기",
+      "accept": "수락"
+    },
+    "invites": {
+      "metaPending": "보낸 초대 · {date} · {days}일 남음",
+      "metaExpired": "보낸 초대 · {date} · 기간이 지났어요",
+      "pending": "대기 중",
+      "expired": "만료",
+      "resend": "다시 보내기",
+      "cancel": "취소",
+      "cancelTitle": "{to} 에게 보낸 초대를 취소할까요?",
+      "keep": "닫기"
+    },
+    "managers": {
+      "meta": "담당 매니저 · 공고 {count} · {date}부터",
+      "connected": "연결됨",
+      "viewProfile": "프로필 보기",
+      "remove": "담당 해제",
+      "removeTitle": "{name} 님의 담당을 해제할까요?",
+      "removeBody": "해제하면 {brand} 공고를 새로 올리거나 고칠 수 없어요. 이미 게시된 공고와 채팅 기록은 회사 쪽에 남아요.",
+      "keep": "닫기"
+    }
+  },
   "errors": {
     "VALIDATION_FAILED": "입력한 내용을 다시 확인해 주세요.",
     "UNAUTHENTICATED": "로그인이 필요해요.",

@@ -401,6 +401,75 @@
       "tooManyFiles": "Up to {max} files."
     }
   },
+  "orgManagers": {
+    "back": "{brand} page",
+    "title": "Manage managers",
+    "introVerified": "Owners and admins of the page invite managers or accept their connection requests. A connected manager can post jobs under {brand} right away, without verifying. This brand is verified, so jobs posted by its managers carry the ✓ badge too.",
+    "introUnverified": "Owners and admins of the page invite managers or accept their connection requests. A connected manager can post jobs under {brand} right away, without verifying.",
+    "tabs": {
+      "label": "Manager lists",
+      "requests": "Requests",
+      "invites": "Invites sent",
+      "managers": "Managers"
+    },
+    "tabIntro": {
+      "requests": "Managers asking to be connected as the manager for {brand}.",
+      "invites": "Invited people become managers as soon as they accept.",
+      "managers": "Managers who can post jobs under {brand}."
+    },
+    "empty": {
+      "requests": "No connection requests.",
+      "invites": "No invites sent.",
+      "managers": "No connected managers."
+    },
+    "afterNote": "Once accepted, the manager is connected right away and their jobs show \"{brand} · manager name\". If you remove a manager they can no longer post or edit {brand} jobs, but jobs already posted and chat history stay with the company.",
+    "errors": {
+      "required": "Enter the manager's email or COLLAPIA ID.",
+      "invalid": "Use an email address or an ID of 3–30 letters, digits or underscores.",
+      "alreadyInvited": "You've already sent this invite. You can resend it under Invites sent."
+    },
+    "invite": {
+      "title": "Invite a manager",
+      "label": "Manager's email or COLLAPIA ID",
+      "submit": "Send invite",
+      "sending": "Sending…",
+      "sent": "Invite sent to {to}.",
+      "note": "If they haven't signed up yet, they get an invite email with a sign-up link. Invites are valid for {days} days."
+    },
+    "requests": {
+      "kind": {
+        "individual": "Individual manager",
+        "agency": "Agency"
+      },
+      "metaWithMessage": "Requested {date} · \"{message}\"",
+      "metaNoMessage": "Requested {date} · no message",
+      "viewProfile": "View profile",
+      "decline": "Decline",
+      "declineTitle": "Decline {name}'s request?",
+      "declineBody": "They'll be told \"not connected this time\" without a reason, and can ask again after 7 days.",
+      "cancel": "Close",
+      "accept": "Accept"
+    },
+    "invites": {
+      "metaPending": "Invite sent · {date} · {days} days left",
+      "metaExpired": "Invite sent · {date} · expired",
+      "pending": "Pending",
+      "expired": "Expired",
+      "resend": "Resend",
+      "cancel": "Cancel",
+      "cancelTitle": "Cancel the invite sent to {to}?",
+      "keep": "Close"
+    },
+    "managers": {
+      "meta": "Manager · {count} jobs · since {date}",
+      "connected": "Connected",
+      "viewProfile": "View profile",
+      "remove": "Remove",
+      "removeTitle": "Remove {name} as manager?",
+      "removeBody": "They won't be able to post or edit {brand} jobs. Jobs already posted and chat history stay with the company.",
+      "keep": "Close"
+    }
+  },
   "errors": {
     "VALIDATION_FAILED": "Please check what you entered.",
     "UNAUTHENTICATED": "Please log in.",
