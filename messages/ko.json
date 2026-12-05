@@ -946,6 +946,155 @@
     "backToJobs": "공고 페이지",
     "readOnlyNotice": "관리자는 보기만 할 수 있어요. 비공개 샘플 영상과 팀 메모는 보이지 않아요."
   },
+  "collabs": {
+    "title": "크리에이터 관리",
+    "intro": "선정한 크리에이터를 한곳에서 관리해요",
+    "note": "협업 형태는 공고 유형으로 정해져요. 캔버스 UGC 는 장기(활동 계정 등록 + 웜업 + 활동 시작 임명), 단건 UGC·리뷰는 선정 즉시 \"활동 중\"이라 활동 중·종료 탭에만 나와요. 보완 요청은 사유를 꼭 적고, 활동 시작·협업 종료는 그 브랜드에 연결된 회사·매니저 누구나 할 수 있어요.",
+    "tabs": {
+      "label": "협업 단계",
+      "all": "전체",
+      "warmup": "웜업 중",
+      "review": "확인 대기",
+      "active": "활동 중",
+      "ended": "종료"
+    },
+    "filter": {
+      "brand": "브랜드",
+      "allBrands": "브랜드 전체",
+      "job": "공고",
+      "allJobs": "공고 전체",
+      "form": "형태",
+      "allForms": "형태 전체"
+    },
+    "empty": {
+      "all": "아직 선정한 크리에이터가 없어요.",
+      "warmup": "웜업 중인 협업이 없어요.",
+      "review": "확인을 기다리는 협업이 없어요.",
+      "active": "활동 중인 협업이 없어요.",
+      "ended": "종료된 협업이 없어요."
+    },
+    "table": {
+      "creator": "크리에이터",
+      "job": "공고",
+      "form": "형태",
+      "stage": "단계",
+      "progress": "진행",
+      "account": "활동 계정",
+      "start": "활동 시작",
+      "actions": "동작",
+      "detail": "상세",
+      "noAccount": "등록 전",
+      "progressValue": "{approved}/{total} 승인",
+      "startedOn": "{date} 시작"
+    },
+    "form": {
+      "long": "장기",
+      "single": "단건"
+    },
+    "stage": {
+      "warmup": "웜업 중",
+      "review": "확인 대기",
+      "active": "활동 중",
+      "ended": "종료",
+      "start": "활동 시작",
+      "startTitle": "정식 활동을 시작할까요?",
+      "startBody": "활동 시작을 누르면 크리에이터에게 알림이 가고 정식 활동이 시작돼요. 누가 눌렀는지 기록돼요.",
+      "end": "협업 종료",
+      "endTitle": "협업을 종료할까요?",
+      "endBody": "종료한 협업은 다시 열 수 없어요. 다시 함께하려면 새 공고로 진행해요. 종료 후 14일 안에는 후기를 쓸 수 있어요.",
+      "close": "닫기"
+    },
+    "detail": {
+      "close": "닫기",
+      "profile": "프로필",
+      "selectedOn": "선정 {date}",
+      "progress": {
+        "warmup": "웜업",
+        "review": "회사 확인",
+        "active": "활동 중",
+        "ended": "종료"
+      },
+      "checklist": "체크리스트",
+      "approvedCount": "{approved} / {total} 승인",
+      "startHint": "모든 단계가 승인되면 켜져요. 누르면 \"정식 활동을 시작할까요?\" 확인 후 임명돼요.",
+      "reviewDisabled": "후기 쓰기",
+      "notes": "팀 메모",
+      "requires": "제출물",
+      "submittedOn": "{date} 제출",
+      "photos": "인증 사진 {count}장",
+      "photo": "사진",
+      "revisionReason": "보완 요청: {reason}",
+      "reviewed": "후기를 남겼어요"
+    },
+    "step": {
+      "status": {
+        "todo": "제출 전",
+        "submitted": "확인 대기",
+        "approved": "승인",
+        "revision": "보완 요청"
+      },
+      "requires": {
+        "link": "계정 링크",
+        "photo": "인증 사진",
+        "note": "설명"
+      }
+    },
+    "review": {
+      "approve": "승인",
+      "revision": "보완 요청",
+      "reasonLabel": "보완 요청 사유 (필수)",
+      "reasonPlaceholder": "무엇을 어떻게 고쳐야 하는지 적어 주세요.",
+      "reasonCount": "{count} / {max}자",
+      "sendRevision": "보완 요청 보내기",
+      "cancel": "취소"
+    },
+    "chat": {
+      "button": "채팅",
+      "open": "채팅 열기",
+      "title": "{name} 님에게 채팅 걸기",
+      "intro": "선정한 크리에이터라 수락 없이 바로 열려요. 첫 메시지를 보내면 방이 만들어져요.",
+      "message": "첫 메시지",
+      "count": "{count} / {max}자",
+      "send": "보내고 채팅 열기",
+      "sending": "보내는 중…",
+      "close": "닫기",
+      "errors": {
+        "required": "첫 메시지를 입력해 주세요.",
+        "tooLong": "{max}자까지 보낼 수 있어요."
+      }
+    },
+    "reviewForm": {
+      "button": "후기 쓰기",
+      "title": "{name} 후기 쓰기",
+      "intro": "서로 모르게 쓰고 동시에 공개돼요. 공개되기 전에는 고칠 수 있어요.",
+      "rating": "별점",
+      "ratingOption": "{value}점",
+      "body": "후기 (선택)",
+      "placeholder": "함께 일한 경험을 적어 주세요. 연락처·개인정보는 쓰지 마세요.",
+      "count": "{count} / {max}자",
+      "payment": {
+        "label": "약속한 보수를 받았나요?",
+        "hint": "공개되지 않고 운영팀만 봐요.",
+        "received": "받았어요",
+        "pending": "아직이에요",
+        "not_received": "못 받았어요"
+      },
+      "submit": "후기 남기기",
+      "submitting": "남기는 중…",
+      "close": "닫기",
+      "done": "후기를 남겼어요. 공개되기 전까지는 고칠 수 있어요.",
+      "errors": {
+        "closed": "후기는 활동 중이거나 종료 후 14일 안에만 쓸 수 있어요.",
+        "ratingRequired": "별점을 골라 주세요.",
+        "tooLong": "{max}자까지 쓸 수 있어요.",
+        "paymentRequired": "보수를 받았는지 골라 주세요."
+      }
+    },
+    "errors": {
+      "reasonRequired": "보완 요청 사유를 적어 주세요.",
+      "reasonTooLong": "{max}자까지 쓸 수 있어요."
+    }
+  },
   "studioJobs": {
     "title": "내 공고",
     "intro": "연결된 브랜드의 공고예요. 공고를 누르면 공고 페이지에서 지원자를 관리할 수 있어요.",
