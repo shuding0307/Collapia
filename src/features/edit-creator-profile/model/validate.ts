@@ -13,6 +13,7 @@ import { classifyPortfolioUrl, isSocialAccountUrl } from './links';
 export const LIMITS = {
   displayName: 30,
   headline: 80,
+  bio: 300,
   handleMin: 3,
   handleMax: 30,
   handleLockDays: 30,
@@ -47,6 +48,7 @@ export type Issues = Record<string, Issue>;
 export interface BasicInfoInput {
   displayName: string;
   headline: string;
+  bio: string;
   country: string;
   languages: string[];
   faceVisibility: FaceVisibility;
@@ -99,6 +101,8 @@ export function validateBasicInfo(
   }
   const headlineIssue = tooLong(input.headline.trim(), LIMITS.headline);
   if (headlineIssue) issues.headline = headlineIssue;
+  const bioIssue = tooLong(input.bio.trim(), LIMITS.bio);
+  if (bioIssue) issues.bio = bioIssue;
   if (!(PROFILE_COUNTRY_OPTIONS as readonly string[]).includes(input.country))
     issues.country = { code: 'required' };
   if (input.languages.length === 0) issues.languages = { code: 'required' };

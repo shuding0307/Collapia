@@ -6,6 +6,7 @@ const MOCK_PROFILE: CreatorProfile = {
   handleChangedAt: null,
   displayName: '김하늘',
   headline: '뷰티 · 앱 리뷰 UGC 크리에이터',
+  bio: '뷰티와 앱 리뷰 영상을 만들어요. 첫 3초 안에 핵심을 보여 주는 숏폼과, 한 달 동안 이어지는 챌린지 영상을 좋아해요.',
   country: 'KR',
   languages: ['ko', 'en'],
   faceVisibility: 'yes',

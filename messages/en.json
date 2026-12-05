@@ -631,7 +631,10 @@
       "currency": "Currency",
       "categories": "Categories (choose any)",
       "handle": "Profile address",
-      "handleHint": "Lowercase letters, numbers, _ and . only, {min} to {max} characters. You can change it once every {days} days."
+      "handleHint": "Lowercase letters, numbers, _ and . only, {min} to {max} characters. You can change it once every {days} days.",
+      "bio": "Intro",
+      "bioCount": "{count}/{max}",
+      "bioPlaceholder": "What kind of videos you make and which brands you’d like to work with"
     },
     "sns": {
       "title": "Social accounts",
