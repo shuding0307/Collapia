@@ -166,7 +166,7 @@ DB 함수(④)는 오류를 낼 때 `message` 에 위 코드를 담는다 (예: 
 |---|---|---|---|---|
 | ② | `getCreatorByHandle` | 🌐 | handle → 공개 프로필 | 연락처 필드는 절대 포함 X |
 | ② | `getMyProfile` | 👤 | → 내 프로필 전체 | |
-| ③ | `updateCreatorProfile` | 🎨 | avatar, displayName, headline, country, languages[], faceVisibility(yes\|no\|any), rateAmount, currency(USD\|KRW\|EUR), categories[] | handle 변경은 30일 1회 |
+| ③ | `updateCreatorProfile` | 🎨 | avatar, displayName, headline, bio(≤300자), country, languages[], faceVisibility(yes\|no\|any), rateAmount, currency(USD\|KRW\|EUR), categories[] | handle 변경은 30일 1회 |
 | ③ | `addSocialAccount` / `updateSocialAccount` / `removeSocialAccount` | 🎨 | platform(tiktok\|instagram\|youtube), url, label(계정 이름, 예: "앱 전용 계정", ≤30자), description?(≤300자), isDedicatedAppAccount / id, … / id | 프로필 설정에서 크리에이터가 직접 입력. 플랫폼마다 여러 개 |
 | (나중) | `addPortfolioVideo` | 🎨 | videoPath(업로드 완료 경로), title, platform | 직접 업로드한 영상. **MVP 제외** (ADR-0011) |
 | ③ | `addPortfolioLink` | 🎨 | url, platform?(tiktok\|instagram\|youtube, 드라이브면 생략), title? | **MVP 의 유일한 포트폴리오 추가 방법.** 계정·영상 링크. **허용 도메인만**(tiktok.com, instagram.com, youtube.com, youtu.be, `drive.google.com`), https 만. 서버가 그 URL 을 가져오지 않음. 화면에서는 각 플랫폼 플레이어(iframe)로 재생하고, 플레이어가 없는 플랫폼은 링크 버튼으로 |
