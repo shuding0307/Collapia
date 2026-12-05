@@ -525,6 +525,34 @@
       "waitToRetry": "You can ask a brand that declined again in {days} days."
     }
   },
+  "newBrand": {
+    "back": "Connect brands",
+    "title": "Register a new brand",
+    "intro": "If the brand you represent doesn't have a page yet, you can create it. You can post jobs under that brand right away.",
+    "notice": "Search first to check the brand doesn't already exist. A new brand page is shown as unverified and the real company can take it over later. You can get it verified through the badge application.",
+    "name": "Brand / company name",
+    "nameHint": "You can't use the name of an already verified brand.",
+    "website": "Brand website",
+    "websiteHint": "Enter an address that starts with https.",
+    "industry": "Industry",
+    "industryPlaceholder": "Choose an industry",
+    "country": "Country",
+    "cancel": "Cancel",
+    "submit": "Create brand page",
+    "submitting": "Creating…",
+    "created": {
+      "title": "The {name} brand page is ready",
+      "body": "It starts as an unverified brand. You can post jobs now, and verifying adds the badge and lifts the open-job limit.",
+      "postJob": "Post a job",
+      "verify": "Apply for a verified badge"
+    },
+    "errors": {
+      "required": "This field is required.",
+      "tooLong": "Up to {max} characters.",
+      "invalidUrl": "Enter an address that starts with https.",
+      "brandNameTaken": "This matches an already verified brand. Search for it and send a connection request instead."
+    }
+  },
   "errors": {
     "VALIDATION_FAILED": "Please check what you entered.",
     "UNAUTHENTICATED": "Please log in.",
