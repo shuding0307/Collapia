@@ -16,12 +16,20 @@ interface Props {
   onOpen: (applicant: Applicant, intent?: 'reject') => void;
   onStatusChanged: (applicant: Applicant, status: ApplicantStatus) => void;
   isFull: boolean;
+  readOnly: boolean;
   /** 목록 보기의 한 줄 모양 */
   variant: 'card' | 'row';
 }
 
 // 지원자 카드: 사진·이름·재지원, 국가·언어·얼굴 노출, 필수 조건, 샘플, 다음 단계 버튼. 선정 전에는 채팅 버튼이 없다 (선정하면 14 크리에이터 관리에서 채팅).
-export function ApplicantCard({ applicant, onOpen, onStatusChanged, isFull, variant }: Props) {
+export function ApplicantCard({
+  applicant,
+  onOpen,
+  onStatusChanged,
+  isFull,
+  readOnly,
+  variant,
+}: Props) {
   const t = useTranslations('applicants.card');
   const tStatus = useTranslations('application.status');
   const tFace = useTranslations('creator.face');
@@ -53,7 +61,7 @@ export function ApplicantCard({ applicant, onOpen, onStatusChanged, isFull, vari
     applicant.rejection !== null &&
     isRejectionUndoable(applicant.rejection.at);
 
-  const actions = (
+  const actions = readOnly ? null : (
     <div className="flex flex-wrap gap-2">
       {applicant.status === 'applied' && (
         <Button size="sm" disabled={isPending} onClick={() => change('reviewing')}>
@@ -157,13 +165,13 @@ export function ApplicantCard({ applicant, onOpen, onStatusChanged, isFull, vari
           </span>
         )}
         {applicant.status !== 'rejected' &&
-          (applicant.samples.length > 0 ? (
+          (applicant.samples.length > 0 && !readOnly ? (
             <span className="flex h-16 items-center justify-center gap-1.5 rounded-control border border-dashed border-neutral-300 bg-neutral-50 text-sm text-neutral-600">
               <Play aria-hidden size={16} strokeWidth={1.5} />
               {t('samplePlay')}
             </span>
           ) : (
-            <Tag>{t('sampleMissing')}</Tag>
+            <Tag>{applicant.samples.length > 0 ? t('sampleSubmitted') : t('sampleMissing')}</Tag>
           ))}
       </button>
       {actions}

@@ -30,6 +30,7 @@ interface Props {
   rejectIntent: boolean;
   /** 선정 인원이 다 찼으면 선정을 막는다 */
   isFull: boolean;
+  readOnly: boolean;
   onStatusChanged: (applicant: Applicant, status: ApplicantStatus) => void;
   onFeedbackSent: (applicant: Applicant, feedback: SentFeedback) => void;
   onNoteAdded: (applicant: Applicant, note: TeamNote) => void;
@@ -50,6 +51,7 @@ export function ApplicantDetail({
   applicant,
   rejectIntent,
   isFull,
+  readOnly,
   onStatusChanged,
   onFeedbackSent,
   onNoteAdded,
@@ -107,45 +109,47 @@ export function ApplicantDetail({
         )}
       </Section>
 
-      <Section title={t('samples.title')}>
-        {applicant.samples.length === 0 ? (
-          <p className="text-sm text-neutral-600">{t('samples.none')}</p>
-        ) : (
-          <ul className="flex flex-col gap-3">
-            {applicant.samples.map((sample) => {
-              const fileId = getDriveFileId(sample.url);
-              return (
-                <li key={sample.url} className="flex flex-col gap-2">
-                  {sample.afterFeedback && (
-                    <Badge tone="accent" className="w-fit">
-                      {t('samples.afterFeedback')}
-                    </Badge>
-                  )}
-                  {fileId && (
-                    <iframe
-                      title={t('samples.player')}
-                      src={`https://drive.google.com/file/d/${fileId}/preview`}
-                      loading="lazy"
-                      allow="autoplay"
-                      className="aspect-video w-full rounded-control border border-neutral-200"
-                    />
-                  )}
-                  <a
-                    href={sample.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-sm text-neutral-600 underline underline-offset-2 hover:text-neutral-900"
-                  >
-                    {t('samples.open')}
-                    <ExternalLink aria-hidden size={14} strokeWidth={1.5} />
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-        <p className="text-xs text-neutral-500">{t('samples.note')}</p>
-      </Section>
+      {!readOnly && (
+        <Section title={t('samples.title')}>
+          {applicant.samples.length === 0 ? (
+            <p className="text-sm text-neutral-600">{t('samples.none')}</p>
+          ) : (
+            <ul className="flex flex-col gap-3">
+              {applicant.samples.map((sample) => {
+                const fileId = getDriveFileId(sample.url);
+                return (
+                  <li key={sample.url} className="flex flex-col gap-2">
+                    {sample.afterFeedback && (
+                      <Badge tone="accent" className="w-fit">
+                        {t('samples.afterFeedback')}
+                      </Badge>
+                    )}
+                    {fileId && (
+                      <iframe
+                        title={t('samples.player')}
+                        src={`https://drive.google.com/file/d/${fileId}/preview`}
+                        loading="lazy"
+                        allow="autoplay"
+                        className="aspect-video w-full rounded-control border border-neutral-200"
+                      />
+                    )}
+                    <a
+                      href={sample.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-sm text-neutral-600 underline underline-offset-2 hover:text-neutral-900"
+                    >
+                      {t('samples.open')}
+                      <ExternalLink aria-hidden size={14} strokeWidth={1.5} />
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          <p className="text-xs text-neutral-500">{t('samples.note')}</p>
+        </Section>
+      )}
 
       {applicant.portfolio.length > 0 && (
         <Section title={t('portfolio')}>
@@ -187,7 +191,8 @@ export function ApplicantDetail({
             {applicant.rejection.note ? ` · ${applicant.rejection.note}` : ''}
           </p>
         )}
-        {canChangeStatus(applicant.status) && applicant.status !== 'rejected' && (
+        {readOnly && <p className="text-sm text-neutral-600">{t('readOnly')}</p>}
+        {!readOnly && canChangeStatus(applicant.status) && applicant.status !== 'rejected' && (
           <StatusChangeForm
             key={`${applicant.id}-${applicant.status}-${rejectIntent}`}
             applicationId={applicant.id}
@@ -201,7 +206,8 @@ export function ApplicantDetail({
             }}
           />
         )}
-        {applicant.status === 'rejected' &&
+        {!readOnly &&
+          applicant.status === 'rejected' &&
           (canReopen ? (
             <Button
               size="sm"
@@ -232,28 +238,35 @@ export function ApplicantDetail({
             {t('status.toManagement')}
           </Link>
         )}
-        {isFull && applicant.status !== 'selected' && applicant.status !== 'rejected' && (
-          <p className="text-xs text-neutral-500">{t('status.full')}</p>
-        )}
+        {!readOnly &&
+          isFull &&
+          applicant.status !== 'selected' &&
+          applicant.status !== 'rejected' && (
+            <p className="text-xs text-neutral-500">{t('status.full')}</p>
+          )}
       </Section>
 
-      <Section title={t('feedback')}>
-        <FeedbackForm
-          applicationId={applicant.id}
-          feedbacks={applicant.feedbacks}
-          canSend={canFeedback}
-          onSent={(feedback) => onFeedbackSent(applicant, feedback)}
-        />
-      </Section>
+      {!readOnly && (
+        <>
+          <Section title={t('feedback')}>
+            <FeedbackForm
+              applicationId={applicant.id}
+              feedbacks={applicant.feedbacks}
+              canSend={canFeedback}
+              onSent={(feedback) => onFeedbackSent(applicant, feedback)}
+            />
+          </Section>
 
-      <Section title={t('notes')}>
-        <TeamNotes
-          applicationId={applicant.id}
-          notes={applicant.notes}
-          onAdded={(note) => onNoteAdded(applicant, note)}
-          onDeleted={(noteId) => onNoteDeleted(applicant, noteId)}
-        />
-      </Section>
+          <Section title={t('notes')}>
+            <TeamNotes
+              applicationId={applicant.id}
+              notes={applicant.notes}
+              onAdded={(note) => onNoteAdded(applicant, note)}
+              onDeleted={(noteId) => onNoteDeleted(applicant, noteId)}
+            />
+          </Section>
+        </>
+      )}
     </div>
   );
 }

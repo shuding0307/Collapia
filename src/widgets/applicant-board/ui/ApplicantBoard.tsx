@@ -25,10 +25,18 @@ interface Props {
   /** 마감일 ("YYYY-MM-DD"), 상시모집은 null */
   deadline: string | null;
   initialApplicants: Applicant[];
+  /** 관리자 보기: 상태·의견·메모를 바꿀 수 없다 */
+  readOnly?: boolean;
 }
 
 // 13 지원자 보드: 4열 보드(PC 기본)와 목록(모바일 기본), 필터, 카드 → 상세 패널. 상태를 바꾸면 크리에이터의 지원 현황과 채팅에 바로 반영돼요 (목업: 새로고침하면 처음으로).
-export function ApplicantBoard({ jobId, headcount, deadline, initialApplicants }: Props) {
+export function ApplicantBoard({
+  jobId,
+  headcount,
+  deadline,
+  initialApplicants,
+  readOnly = false,
+}: Props) {
   const t = useTranslations('applicants');
   const locale = useLocale();
   const tStatus = useTranslations('application.status');
@@ -96,7 +104,8 @@ export function ApplicantBoard({ jobId, headcount, deadline, initialApplicants }
             })
           : t('rolling')}
       </p>
-      {isFull && (
+      {readOnly && <Notice>{t('readOnlyNotice')}</Notice>}
+      {isFull && !readOnly && (
         <Notice>
           {t('fullNotice', { count: headcount })}{' '}
           <Link href={`/jobs/${jobId}`} className="underline underline-offset-2">
@@ -135,6 +144,7 @@ export function ApplicantBoard({ jobId, headcount, deadline, initialApplicants }
                       applicant={applicant}
                       variant="card"
                       isFull={isFull}
+                      readOnly={readOnly}
                       onOpen={handleOpen}
                       onStatusChanged={handleStatusChanged}
                     />
@@ -155,6 +165,7 @@ export function ApplicantBoard({ jobId, headcount, deadline, initialApplicants }
                   applicant={applicant}
                   variant="row"
                   isFull={isFull}
+                  readOnly={readOnly}
                   onOpen={handleOpen}
                   onStatusChanged={handleStatusChanged}
                 />
@@ -187,6 +198,7 @@ export function ApplicantBoard({ jobId, headcount, deadline, initialApplicants }
             applicant={open}
             rejectIntent={rejectIntent}
             isFull={isFull}
+            readOnly={readOnly}
             onStatusChanged={handleStatusChanged}
             onFeedbackSent={(applicant: Applicant, feedback: SentFeedback) =>
               update(applicant.id, (item) => ({

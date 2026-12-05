@@ -911,7 +911,8 @@
         "full": "All spots are filled, so you can't select more."
       },
       "feedback": "Send feedback",
-      "notes": "Team notes"
+      "notes": "Team notes",
+      "readOnly": "In the admin view you can't change status or send feedback."
     },
     "feedback": {
       "intro": "Send your feedback in one go. The creator can't reply but can send a new sample link. An application with feedback can't be withdrawn.",
@@ -942,37 +943,8 @@
         "tooLong": "Up to {max} characters."
       }
     },
-    "backToJobs": "My jobs"
-  },
-  "studioJobs": {
-    "title": "My jobs",
-    "intro": "Jobs of the brands you're connected to. Pick one to manage its applicants.",
-    "post": "Post a job",
-    "tabs": {
-      "label": "Job filter",
-      "all": "All",
-      "open": "Open",
-      "draft": "Drafts"
-    },
-    "empty": {
-      "all": "You have no jobs. Post one to manage applicants here.",
-      "open": "No open jobs.",
-      "draft": "No drafts."
-    },
-    "row": {
-      "status": {
-        "open": "Open",
-        "draft": "Draft"
-      },
-      "orgWithManager": "{org} · manager {name}",
-      "applicants": "{count} applicants",
-      "selected": "{selected} / {headcount} selected",
-      "deadline": "Closes {date}",
-      "rolling": "Rolling",
-      "view": "View job",
-      "manage": "Manage applicants",
-      "continue": "Continue editing"
-    }
+    "backToJobs": "Job page",
+    "readOnlyNotice": "Admins can view only. Private sample videos and team notes aren't shown."
   },
   "errors": {
     "VALIDATION_FAILED": "Please check what you entered.",
@@ -1129,7 +1101,7 @@
       "closed": "This job is closed",
       "edit": "Edit",
       "close": "Close",
-      "viewApplicants": "View applicants",
+      "viewApplicants": "Manage applicants",
       "adminOpen": "Open in job management"
     },
     "conditions": {

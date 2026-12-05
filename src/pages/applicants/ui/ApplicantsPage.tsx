@@ -23,14 +23,16 @@ export async function ApplicantsPage({ params }: Props) {
 
   const viewer = await getViewer();
   if (!viewer) redirect({ href: '/login', locale: typedLocale });
-  if (viewer?.role !== 'company' && viewer?.role !== 'manager') {
+  // 회사·매니저(그 공고 브랜드 멤버)는 관리하고, 관리자는 보기만 한다. 크리에이터는 들어올 수 없다.
+  const isAdmin = viewer?.role === 'admin';
+  if (viewer?.role !== 'company' && viewer?.role !== 'manager' && !isAdmin) {
     redirect({ href: '/', locale: typedLocale });
   }
   if (!viewer) return null;
 
   const job = await getJobById(id);
   if (!job) notFound();
-  if (!viewer.orgs.some((org) => org.slug === job.org.slug)) {
+  if (!isAdmin && !viewer.orgs.some((org) => org.slug === job.org.slug)) {
     redirect({ href: '/studio/jobs', locale: typedLocale });
   }
 
@@ -40,16 +42,19 @@ export async function ApplicantsPage({ params }: Props) {
     listApplicants(job.id),
     Promise.all(orgs.map((org) => (org ? listOrgJobs(org.id) : []))),
   ]);
-  const jobOptions = jobLists.flat().map((item) => ({
-    id: item.id,
-    title: item.title,
-    applicantCount: item.applicantCount,
-  }));
+  // 관리자는 브랜드에 속하지 않아서 지금 보는 공고만 고를 수 있다.
+  const jobOptions = isAdmin
+    ? [{ id: job.id, title: job.title, applicantCount: job.applicantCount }]
+    : jobLists.flat().map((item) => ({
+        id: item.id,
+        title: item.title,
+        applicantCount: item.applicantCount,
+      }));
 
   return (
     <PageContainer className="flex flex-col gap-6">
       <Link
-        href="/studio/jobs"
+        href={`/jobs/${job.id}`}
         className="inline-flex w-fit items-center gap-1 text-sm text-neutral-600 underline underline-offset-4 hover:text-neutral-900"
       >
         <ArrowLeft aria-hidden size={14} strokeWidth={1.5} />
@@ -66,9 +71,11 @@ export async function ApplicantsPage({ params }: Props) {
         </div>
         <div className="flex flex-col gap-2 md:flex-row">
           <ApplicantJobSelect currentJobId={job.id} jobs={jobOptions} />
-          <Link href="/creators" className={buttonStyles()}>
-            {t('suggest')}
-          </Link>
+          {!isAdmin && (
+            <Link href="/creators" className={buttonStyles()}>
+              {t('suggest')}
+            </Link>
+          )}
         </div>
       </div>
       <ApplicantBoard
@@ -77,6 +84,7 @@ export async function ApplicantsPage({ params }: Props) {
         headcount={job.headcount}
         deadline={job.deadline}
         initialApplicants={applicants}
+        readOnly={isAdmin}
       />
     </PageContainer>
   );
