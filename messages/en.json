@@ -358,5 +358,13 @@
       "no": "No",
       "usageRights": "Usage rights"
     }
+  },
+  "creator": {
+    "face": {
+      "yes": "Can show face",
+      "no": "No face on camera",
+      "any": "Face optional"
+    },
+    "rate": "Rate from {amount}"
   }
 }
