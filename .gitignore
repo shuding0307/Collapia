@@ -48,3 +48,6 @@ supabase/snippets/
 
 # env example is committed
 !.env.example
+
+# 와이어프레임 PNG 내보내기 (로컬 전용, 목업 완료 후 삭제 예정)
+/wireframe/*-png/
