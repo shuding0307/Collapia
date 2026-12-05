@@ -2,8 +2,10 @@
 
 import { ExternalLink } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
+import { useState } from 'react';
 
 import {
+  AgreementTermsView,
   approvedCount,
   canStartActivity,
   canWriteReview,
@@ -21,7 +23,7 @@ import { StartChatButton } from '@/features/start-chat-with-creator';
 import { WriteReviewButton } from '@/features/write-review';
 import { Link } from '@/shared/i18n';
 import { cn } from '@/shared/lib';
-import { Avatar, Badge, buttonStyles } from '@/shared/ui';
+import { Avatar, Badge, Button, buttonStyles, Dialog } from '@/shared/ui';
 
 import { StageBadge } from './StageBadge';
 
@@ -36,10 +38,11 @@ interface Props {
 }
 
 const STAGE_SEGMENTS: Record<Collaboration['stage'], number> = {
-  warmup: 1,
-  review: 2,
-  active: 3,
-  ended: 3,
+  agreement: 1,
+  warmup: 2,
+  review: 3,
+  active: 4,
+  ended: 4,
 };
 
 function StepCard({
@@ -155,18 +158,22 @@ export function CollaborationDetail({
   const regionNames = new Intl.DisplayNames(locale, { type: 'region' });
   const isLong = collaboration.form === 'long';
   const segments = isLong
-    ? (['warmup', 'review', 'active'] as const)
-    : (['active', 'ended'] as const);
+    ? (['agreement', 'warmup', 'review', 'active'] as const)
+    : (['agreement', 'active', 'ended'] as const);
   const reached = isLong
     ? STAGE_SEGMENTS[collaboration.stage]
-    : collaboration.stage === 'ended'
-      ? 2
-      : 1;
+    : collaboration.stage === 'agreement'
+      ? 1
+      : collaboration.stage === 'ended'
+        ? 3
+        : 2;
+  const isPendingAgreement = collaboration.agreement.status === 'pending';
   const formatDay = (date: string) =>
     new Intl.DateTimeFormat(locale, { month: 'numeric', day: 'numeric', timeZone: 'UTC' }).format(
       new Date(`${date}T00:00:00Z`),
     );
   const { creator } = collaboration;
+  const [isTermsOpen, setIsTermsOpen] = useState(false);
 
   return (
     <div className="flex flex-col gap-5">
@@ -216,7 +223,35 @@ export function CollaborationDetail({
         ))}
       </ol>
 
-      {isLong && (
+      <section className="flex flex-col gap-3 rounded-card border border-neutral-200 p-4">
+        <div className="flex items-center justify-between gap-3">
+          <h3 className="text-sm font-semibold text-neutral-900">{t('agreement.title')}</h3>
+          <Badge tone={collaboration.agreement.status === 'accepted' ? 'success' : 'neutral'}>
+            {t(`agreement.status.${collaboration.agreement.status}`)}
+          </Badge>
+        </div>
+        <p className="text-sm text-neutral-600">
+          {collaboration.agreement.status === 'pending' && collaboration.agreement.expiresOn
+            ? t('agreement.waiting', { date: formatDay(collaboration.agreement.expiresOn) })
+            : collaboration.agreement.respondedOn
+              ? t('agreement.respondedOn', { date: formatDay(collaboration.agreement.respondedOn) })
+              : null}
+          {collaboration.endedReason ? ` ${t(`endedReason.${collaboration.endedReason}`)}` : ''}
+        </p>
+        <Dialog
+          isOpen={isTermsOpen}
+          onClose={() => setIsTermsOpen(false)}
+          title={t('agreement.dialogTitle')}
+          closeLabel={t('close')}
+        >
+          <AgreementTermsView agreement={collaboration.agreement} />
+        </Dialog>
+        <Button size="sm" className="self-start" onClick={() => setIsTermsOpen(true)}>
+          {t('agreement.view')}
+        </Button>
+      </section>
+
+      {isLong && !isPendingAgreement && (
         <section className="flex flex-col gap-3">
           <h3 className="text-sm font-semibold text-neutral-900">
             {t('checklist')}{' '}
@@ -271,6 +306,12 @@ export function CollaborationDetail({
             {t('reviewDisabled')}
           </button>
         )}
+        <Link
+          href={`/report?collaboration=${collaboration.id}`}
+          className={buttonStyles({ variant: 'ghost' })}
+        >
+          {t('report')}
+        </Link>
         <EndCollaborationButton
           collaborationId={collaboration.id}
           enabled={collaboration.stage === 'active'}
