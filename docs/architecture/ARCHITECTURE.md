@@ -201,6 +201,7 @@ auth.users 1─1 profiles ─┬─ 0..1 creator_profiles ─┬─ 1─N portfo
                                                                      ├─ N─M portfolio_items (application_portfolio_items)
                                                                      ├─ 1─N application_answers
                                                                      ├─ 1─N application_notes
+                                                                     ├─ 0..1 collaborations (선정되면, ADR-0018) ─ 1─N collaboration_steps
                                                                      ├─ 0..2 reviews (방향별 1개)
                                                                      └─ 1─N application_status_history
 
@@ -286,8 +287,14 @@ conversations (org ↔ creator 하나, ADR-0015) 1─N messages, conversation_re
 
 **application_status_history** — 상태 변경 기록 (누가, 언제)
 
+**협업 · 웜업** (2026-12-05, [ADR-0018](../adr/0018-collaboration-warmup-stage.md), [policy/collaboration](../policy/collaboration.md))
+- **warmup_templates**: `org_id`, `steps jsonb` (브랜드 기본 웜업 템플릿, 단계 배열), `updated_by`, `updated_at`
+- **job_warmup_steps**: `id`, `job_id`, `sort_order`, `title`, `description`, `platform` (null 가능), `require_account_link bool`, `require_photo bool`, `require_note bool` — 공고별 웜업 단계 (최대 10개)
+- **collaborations**: `id`, `application_id` (unique), `job_id`, `org_id`, `creator_id`, `stage` enum(warmup | review | active | ended), `activated_at`, `activated_by`, `ended_at`, `ended_by`, `review_opens_at` (종료 시각 또는 활동 시작 + 30일), `created_at` — 선정되면 `change_application_status` 가 만든다
+- **collaboration_steps**: `id`, `collaboration_id`, `sort_order`, `title`, `description`, `platform`, `require_*` (공고 단계에서 복사), `status` (todo | submitted | approved | needs_revision), `account_url`, `photo_paths text[]` (≤3), `note` (≤500자), `submitted_at`, `reviewed_by`, `review_note`, `reviewed_at`
+
 **피드백·후기** (2026-12-05, [policy/feedback-and-reviews](../policy/feedback-and-reviews.md))
-- `applications` 에 추가: `completed_at` (회사가 "협업 완료"), `review_opens_at` (협업 완료 시각 또는 선정 + 30일), `rejection_reason_code` enum(not_matching | sample_mismatch | headcount_filled | chose_other | other), `rejection_reason` (≤300자)
+- `applications` 에 추가: `rejection_reason_code` enum(not_matching | sample_mismatch | headcount_filled | chose_other | other), `rejection_reason` (≤300자)
 - **reviews**: `id`, `application_id`, `direction` (creator_to_brand | brand_to_creator), `reviewer_id`, `rating` (1~5), `body` (≤500자), `payment_received` (received | not_yet | not_received, creator_to_brand 만, 비공개), `status` (submitted | published | hidden), `submitted_at`, `published_at`, unique(`application_id`, `direction`)
 - **application_notes**: `id`, `application_id`, `author_id`, `body` (≤1000자), `created_at` — 팀 내부 메모
 - **service_feedback**: `id`, `user_id`, `category` (bug | inconvenience | suggestion | other), `body`, `page_url`, `user_agent`, `screenshot_paths[]`, `status` (new | reviewing | planned | done | closed), `internal_note`, `reply`, `replied_at`, `created_at`
@@ -346,6 +353,8 @@ conversations (org ↔ creator 하나, ADR-0015) 1─N messages, conversation_re
 | application_samples · application_answers · application_portfolio_items | 지원자 본인 + 해당 공고 org 멤버 **만** (샘플 링크를 남에게 보여주지 않음) | **RPC 전용** (`apply_to_job`, 수정 불가) |
 | application_status_history | 지원자 본인 + 해당 공고 org 멤버 | **RPC 전용** (상태 변경 함수가 기록) |
 | application_notes | 그 공고 org 의 `active` 멤버**만** (크리에이터 절대 불가) | 그 org 멤버, 삭제는 작성자만 |
+| warmup_templates · job_warmup_steps | 그 org 멤버 (job_warmup_steps 는 공고를 볼 수 있는 사람도 읽기) | 그 org 멤버 |
+| collaborations · collaboration_steps | 그 크리에이터 본인 + 그 org 의 `active` 멤버 | **RPC 전용** (`submit_warmup_step` 크리에이터, `review_warmup_step`·`activate_collaboration`·`end_collaboration` 브랜드 멤버) |
 | conversations / messages | 참여자만 (크리에이터 본인 + 그 org 의 `active` 멤버) | **RPC 전용** (`apply_to_job`, `send_offer`, `send_chat_request`, `send_message`, `block_conversation`). 차단된 방이면 거절 |
 | conversation_reads | 본인 | 본인 (`mark_conversation_read`) |
 | saved_jobs · push_subscriptions | 본인 | 본인 |
@@ -375,6 +384,7 @@ conversations (org ↔ creator 하나, ADR-0015) 1─N messages, conversation_re
 | `verification` | private | 사업자등록증 등 증빙 — 관리자만 |
 | `chat-attachments` | private | 채팅 첨부 (이미지·PDF) — 대화 참여자만 |
 | `feedback-attachments` | private | 서비스 의견 스크린샷 — 관리자만 읽기, 작성자는 쓰기만 |
+| `warmup-proofs` | private | 웜업 인증 사진 — 그 크리에이터와 그 브랜드 멤버만. 경로 `warmup-proofs/{collaboration_id}/{uuid}`. 협업 종료 90일 뒤 삭제 |
 | (나중) `portfolio` | private (공개 항목은 서명 URL) | 포트폴리오 영상 직접 업로드 |
 | (나중) `application-samples` | private | 공고 전용 샘플 영상 직접 업로드 — 해당 브랜드만 |
 

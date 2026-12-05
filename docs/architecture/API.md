@@ -110,12 +110,14 @@ type ActionResult<T> =
 | `/managers/[id]` | 04 매니저 프로필 | 🌐 | ISR, `noindex` (ADR-0010) | `getManagerProfile`, `listManagerBrands` |
 | `/me/profile` | 02/04 내 프로필 편집 | 👤 | SSR | `getMyProfile` |
 | `/me/applications` | 12 내 지원 현황 | 🎨 | SSR | `listMyApplications`, `listMyOffers` |
+| `/me/collaborations/[id]` | 15 웜업 진행 | 🎨 (본인 협업만) | SSR | `getCollaboration` |
+| `/studio/creators` | 14 크리에이터 관리 | 🏢 | SSR | `listCollaborations`, `getCollaboration` |
 | `/me/saved` | 관심 공고 | 🎨 | SSR | `listSavedJobs` |
 | `/me/verify` | 05 인증 신청 | 🏢 | SSR | `listMyVerificationRequests` |
 | `/studio/jobs` | 내/브랜드 공고 목록 | 🏢 | SSR | `listMyJobs` |
 | `/studio/jobs/new` · `/studio/jobs/[id]/edit` | 07 공고 등록·수정 | 🏢 | SSR | `listMyOrgsForPosting`, `getJobForEdit` |
 | `/studio/jobs/[id]/applicants` | 13 지원자 관리 | 🏢 | SSR | `listApplicants`, `getJobStats` |
-| `/studio/brands/[orgId]/settings` | 브랜드 정보·매니저 관리 | 👑 | SSR | `getOrganization`, `listOrgMembers` |
+| `/studio/brands/[orgId]/settings` | 브랜드 정보·매니저 관리·기본 웜업 템플릿 | 👑 | SSR | `getOrganization`, `listOrgMembers`, `getWarmupTemplate` |
 | `/messages` · `/messages/[conversationId]` | 11 채팅 | 👤 (참여자) | SSR + Realtime | `listConversations`, `getConversation`, `listMessages` |
 | `/notifications` | 알림 | 👤 | SSR + Realtime | `listNotifications` |
 | `/me/settings/notifications` | 알림·수신 동의 설정 | 👤 | SSR | `getNotificationSettings`, `getMyConsents` |
@@ -210,7 +212,7 @@ type ActionResult<T> =
 | ② | `getJobById` | 🌐 | id | open 은 공개, draft/closed 는 멤버만. 캐시 태그 `job:{id}` |
 | ② | `listMyJobs` | 🏢 | status? | 내가 멤버인 모든 브랜드 공고. 13 지원자 관리의 공고 선택 드롭다운에도 씀 |
 | ② | `listMyOrgsForPosting` | 🏢 | — | 공고 브랜드 선택 목록 (인증 여부 표시) |
-| ③ | `saveJobDraft` | 🏢 | jobId?, orgId, title, jobType(canvas_ugc\|single_ugc\|review_unboxing), headcount, payType(per_video\|fixed), payAmount(정수, 최소단위), currency, videosPerCreator, videoLengthSec(최대 길이, 1~90초 정수), isRolling(상시모집), deadline(isRolling=false 일 때 필수, 오늘 이후), faceRequirement(required\|not_allowed\|any), platforms[](tiktok\|instagram\|youtube\|facebook\|naver_clip), languages[], countries[], productShipping, sampleRequired, usageRights(organic\|ads_30d\|ads_90d\|unlimited), brief, referenceVideoUrls[], attachmentPaths[], questions[](아래 지원서 질문) | 인증 전에도 가능. 부분 저장 허용 |
+| ③ | `saveJobDraft` | 🏢 | jobId?, orgId, title, jobType(canvas_ugc\|single_ugc\|review_unboxing), headcount, payType(per_video\|fixed), payAmount(정수, 최소단위), currency, videosPerCreator, videoLengthSec(최대 길이, 1~90초 정수), isRolling(상시모집), deadline(isRolling=false 일 때 필수, 오늘 이후), faceRequirement(required\|not_allowed\|any), platforms[](tiktok\|instagram\|youtube\|facebook\|naver_clip), languages[], countries[], productShipping, sampleRequired, usageRights(organic\|ads_30d\|ads_90d\|unlimited), brief, referenceVideoUrls[], attachmentPaths[], questions[](아래 지원서 질문), warmupSteps[]?({ title, description, platform?, requireAccountLink, requirePhoto, requireNote }, ≤10, 3-11장) | 인증 전에도 가능. 부분 저장 허용 |
 | ③ | `publishJob` | 🏢 | jobId | 전체 필드 검증 후 `open`. ④ `publish_job` |
 | ② | `listQuestionPresets` | 🏢 | jobType? | 질문 템플릿 목록 (예: canvas_ugc → "전용 계정 운영 가능?", "하루 업로드 가능 개수") |
 | ③ | `saveJobQuestions` | 🏢 | jobId, questions[]: { id?, kind, label, helpText?, options?[], required, knockout?, sortOrder } (최대 10개) | 공고 등록 화면의 "지원서 질문" 편집. 지원자가 1명이라도 생기면 기존 질문 수정·삭제 불가, 선택 질문 추가만 가능 |
@@ -317,7 +319,7 @@ type ActionResult<T> =
 | ② | `listMyServiceFeedback` | 👤 | — | "내가 보낸 의견": 상태, 답변 |
 | ② | `adminListServiceFeedback` | 🛡 | status(new\|reviewing\|planned\|done\|closed\|all), category?, page | A7 의견함 |
 | ③ | `adminUpdateServiceFeedback` | 🛡 | id, status, internalNote?, reply? | reply 가 있으면 `feedback.replied` 서비스 안 알림 |
-| ③ | `markCollaborationComplete` | 🏢 | applicationId | `selected` 지원만. `applications.completed_at` 기록 → 후기 쓰기 열림 (`review_opens_at = now()`) |
+| (3-11) | 협업 종료 | | | `endCollaboration` 이 후기 쓰기를 연다 (이전 `markCollaborationComplete` 대체, ADR-0018) |
 | ② | `listMyPendingReviews` | 👤 | — | 내가 쓸 수 있는 후기 (12·13 "후기 쓰기" 버튼용) |
 | ③ | `submitReview` | 👤 (그 협업의 크리에이터 또는 브랜드 멤버) | applicationId, rating(1~5), body(≤500자), paymentReceived?(received\|not_yet\|not_received, 크리에이터만) | ④ `submit_review`: 열린 기간 안에서만, 방향별 1개, 공개 전까지 덮어쓰기. 양쪽 다 쓰면 즉시 공개 |
 | ② | `listOrgReviews` | 🌐 | orgId, page | 브랜드 페이지용, 공개된 크리에이터→브랜드 후기. 평균 별점은 3개 이상일 때만 반환 |
@@ -326,7 +328,7 @@ type ActionResult<T> =
 | ③ | `sendApplicationFeedback` | 🏢 | applicationId, body(≤1000자) | 지원 완료·검토 중일 때만. 그 브랜드와의 채팅방에 `kind = brand_feedback`, `job_id` 를 붙여 넣음 (새 메시지 웹 푸시 규칙 그대로) |
 | ③ | `addApplicationNote` / `deleteApplicationNote` | 🏢 (그 org 멤버) | applicationId, body(≤1000자) / noteId(본인 것만) | 팀 내부 메모. 크리에이터에게 어떤 API 로도 반환하지 않음 |
 | ② | `listApplicationNotes` | 🏢 (그 org 멤버) | applicationId | 지원서 상세 패널 |
-| 예약 작업 | 후기 열기·공개 | | | 매일: 선정 후 30일 지난 협업의 후기 쓰기 열기(`review.requested`), 작성 기간(14일) 끝난 후기 공개(`review.published`) — pg_cron `process_reviews()`, 4-1장 |
+| 예약 작업 | 후기 열기·공개 | | | 매일: 활동 시작 후 30일 지난 협업의 후기 쓰기 열기(`review.requested`), 작성 기간(14일) 끝난 후기 공개(`review.published`) — pg_cron `process_reviews()`, 4-1장 |
 
 ### 3-10. 번역 보기 (2026-12-05, [ADR-0017](../adr/0017-user-content-translation.md), [policy/language-and-translation](../policy/language-and-translation.md))
 
@@ -337,6 +339,22 @@ type ActionResult<T> =
 
 - 원문 언어(`messages.lang`, `jobs.content_lang`)는 저장할 때 한글 포함 여부로 정한다. 보는 사람의 `locale` 과 다를 때만 화면에 "번역 보기" 를 보여준다.
 - Azure 키(`AZURE_TRANSLATOR_KEY`)는 서버 전용 환경변수.
+
+### 3-11. 크리에이터 관리 · 웜업 (2026-12-05, [ADR-0018](../adr/0018-collaboration-warmup-stage.md), [policy/collaboration](../policy/collaboration.md))
+
+| 종류 | 이름 | 권한 | 입력 | 설명 |
+|---|---|---|---|---|
+| ② | `getWarmupTemplate` / ③ `saveWarmupTemplate` | 👑 | orgId / orgId, steps[] (≤10) | 브랜드 기본 웜업 템플릿. 공고 등록(07)에서 불러옴 |
+| ② | `listCollaborations` | 🏢 | orgId?, jobId?, stage?(warmup\|review\|active\|ended), page | 14 크리에이터 관리 목록: 크리에이터, 공고, 단계, 웜업 진행(승인 n/전체), 계정 링크, 활동 시작일 |
+| ② | `listMyCollaborations` | 🎨 | — | 12 선정 카드의 협업 단계 표시 |
+| ② | `getCollaboration` | 그 크리에이터 · 그 org 멤버 | id | 웜업 단계별 제출물·상태, 인증 사진은 서명 URL(10분) |
+| ③ | `submitWarmupStep` | 🎨 (본인 협업) | stepId, accountUrl?, photoPaths[]?(≤3), note?(≤500자), addToProfile?(bool) | ④ `submit_warmup_step`: 켜진 제출물만 받음, 허용 SNS 링크만, `submitted` 로. 필수 단계를 모두 내면 협업을 `review` 로. `addToProfile` 이면 `social_accounts` 에도 추가 |
+| ③ | `reviewWarmupStep` | 🏢 | stepId, decision(approve\|request_revision), reviewNote?(보완 요청이면 필수) | ④ `review_warmup_step`. 보완 요청이면 협업을 `warmup` 으로 되돌림 |
+| ③ | `activateCollaboration` | 🏢 | collaborationId | ④ `activate_collaboration`: 모든 단계가 `approved` 이고 단계가 `review` 일 때만 → `active`, `activated_at`·`activated_by`, 채팅에 "정식 활동 시작" 시스템 메시지, 크리에이터 알림 |
+| ③ | `endCollaboration` | 🏢 | collaborationId | ④ `end_collaboration`: `active` → `ended`, 후기 쓰기 열림(`review_opens_at = now()`), 인증 사진 삭제 예정일 기록 |
+
+- 선정(`change_application_status` → `selected`)이 협업을 만들고 공고의 웜업 단계를 복사한다. 단계가 없으면 `review` 에서 시작.
+- 예약 작업 `purge_warmup_photos()` (매일, Edge Function): 종료 90일 지난 협업의 인증 사진 삭제 (4-1장).
 
 ---
 
@@ -362,8 +380,9 @@ type ActionResult<T> =
 | `close_expired_jobs()` | 매시간 | SQL | 마감일 지난 공고 `closed`. 상시모집(`is_rolling`)은 대상 아님 (브랜드가 직접 마감하거나 선정 인원이 차면 마감 안내). 지원·목록은 이와 별개로 항상 `deadline > now()` 확인 |
 | `expire_chat_requests()` | 매시간 | SQL | 14일 지난 채팅 요청 `expired`, 하루 남은 요청에 `chat_request.expiring` |
 | `expire_rolling_applications()` | 매일 | SQL | 상시모집 90일 무응답 지원 `expired` + 알림 |
-| `process_reviews()` | 매일 | SQL | 선정 후 30일 지난 협업의 후기 쓰기 열기(`review.requested`), 작성 기간(14일) 끝난 후기 공개(`review.published`) |
+| `process_reviews()` | 매일 | SQL | 활동 시작 후 30일 지난 협업의 후기 쓰기 열기(`review.requested`), 작성 기간(14일) 끝난 후기 공개(`review.published`) |
 | `purge_sample_links()` | 매일 | SQL | `application_samples.delete_after` 지난 링크 기록 삭제 + 크리에이터 알림 |
+| `purge-warmup-photos` | 매일 | Edge Function | 협업 종료 90일 지난 웜업 인증 사진 삭제 (3-11장) |
 | `cleanup-files` | 매일 | Edge Function | 90일 지난 증빙, 24시간 넘게 연결 안 된 업로드, 탈퇴 회원 파일 삭제 (Storage API 사용) |
 | `refresh_admin_daily_stats()` | 매시간 | SQL | 관리자 통계 뷰 갱신 |
 | 알림 outbox 재처리 · 매일 요약 메일 | 1분마다 · 매일 09:00 KST | Edge Function | [NOTIFICATIONS 3장](./NOTIFICATIONS.md) |
@@ -377,7 +396,7 @@ MVP 는 영상을 업로드받지 않는다 (ADR-0011). 아래 흐름은 이미�
 
 ```
 1. 클라: 파일 선택 → 형식·크기 1차 확인
-2. 클라 → POST /api/uploads/sign { kind: 'evidence' | 'avatar' | 'chat', conversationId? }
+2. 클라 → POST /api/uploads/sign { kind: 'evidence' | 'avatar' | 'chat' | 'warmup', conversationId?, collaborationId? }
    서버: 권한 확인 → 경로 생성 {bucket}/{owner|conversationId}/{uuid}.{ext} → 업로드 토큰 반환
 3. 클라 → Supabase Storage 직접 업로드 (진행률 표시)
 4. 클라 → POST /api/uploads/complete { path } → 서버 검증
@@ -427,7 +446,8 @@ MVP 는 영상을 업로드받지 않는다 (ADR-0011). 아래 흐름은 이미�
 - `social_accounts` (creator_id, platform, url, label, description, is_dedicated_app_account, sort_order)
 - `portfolio_items.kind` (upload | link), `external_url` — 포트폴리오를 직접 업로드 영상과 링크로 구분 (MVP 는 link 만, 드라이브 링크 허용)
 - `application_videos` → `application_samples` (`url`, `delete_after`) — MVP 샘플은 드라이브 링크
-- 피드백·후기 (3-9장): `service_feedback`, `reviews`, `application_notes`, `applications.completed_at`·`review_opens_at`·`rejection_reason_code`, `messages.kind` 에 `brand_feedback` 추가
+- 협업·웜업 (3-11장): `warmup_templates`, `job_warmup_steps`, `collaborations`, `collaboration_steps`, 버킷 `warmup-proofs`
+- 피드백·후기 (3-9장): `service_feedback`, `reviews`, `application_notes`, `applications.rejection_reason_code`, `messages.kind` 에 `brand_feedback` 추가
 - `creator_experiences` (id, creator_id, company_name, project_name, start_month, end_month, is_current, description, sort_order)
 - `experience_social_accounts` (experience_id, social_account_id) — 경험 ↔ SNS 계정 연결 (경험 하나에 여러 계정, 계정 하나가 여러 경험에). 둘 다 같은 크리에이터 것만 연결 가능 (DB 체크). SNS 계정을 삭제하면 연결만 사라짐
 - `conversations.origin` (application | offer | direct_request), `status` (pending | active | declined | expired | closed), `requested_by`, `expires_at`
