@@ -98,6 +98,7 @@
 | 2026-12-05 | **지원자·샘플에 주는 "브랜드 의견"은 일방 전달**: 회사가 보내면 끝이고 크리에이터가 답하는 기능·채팅은 열리지 않는다 (이어서 이야기하려면 선정 뒤 채팅). 크리에이터에게는 12 내 지원 현황 카드 + 서비스 안 알림 + **이메일 1통** (MVP 이메일 3종 → 4종) | [feedback-and-reviews](./feedback-and-reviews.md#지원자에게-주는-브랜드-의견), [ADR-0012](../adr/0012-mvp-notifications-minimal.md) |
 | 2026-12-05 | **브랜드 의견을 받은 지원은 취소할 수 없다.** 대신 의견 카드에서 새 샘플 링크를 보낼 수 있다 (마지막 의견 뒤 1개, 링크만). 크리에이터가 의견을 처음 연 날짜를 저장하고 회사에 보여 준다. 카드 구성은 [spec/feedback 3-2](../spec/feedback.md). **DB 변경은 최소로**: 새 테이블 1개(`application_feedback`)와 함수 몇 개만, 샘플은 기존 `application_samples` 재사용 | [feedback-and-reviews](./feedback-and-reviews.md#지원자에게-주는-브랜드-의견), [jobs-and-applications](./jobs-and-applications.md#지원-상태) |
 | 2026-12-05 | 매니저 초대 유효기간은 14일 (DB 기본값 그대로). 매니저 연결 요청에는 남길 말이 없다. 매니저에게 맡길 권한을 나누는 기능(공고 등록·수정 / 지원자 관리·채팅 / 먼저 제안)과 "권한 변경"은 MVP 이후 | [spec/brands](../spec/brands.md#05-1-매니저-초대--연결-요청-관리-회사용-brandinvite) |
+| 2026-12-05 | 브랜드 자료(정책·가이드라인·FAQ) 올리기는 MVP 이후 | [spec/README](../spec/README.md#브랜드-자료-올리기) |
 | 2026-12-05 | 단건 UGC·리뷰 협업은 선정 뒤 활동 계정 링크를 받지 않는다 (계정 링크는 캔버스 UGC 장기만). 단건의 기획→대본→영상 검토→게시 링크 흐름은 MVP 제외, 따로 기획 | [collaboration](./collaboration.md#단건-협업) |
 | 2026-12-05 | 선정 뒤 채팅은 크리에이터의 수락 없이 회사가 첫 메시지를 보내면 열린다 (확인) | [chat](./chat.md#선정-뒤-채팅-길-2) |
 | 2026-12-05 | 가입 정보 입력은 PNG 가 아니라 [spec/onboarding](../spec/onboarding.md) 을 따른다 (크리에이터: 활동명·국가·언어·카테고리 / 회사: 회사명·웹사이트·업종·국가 / 매니저: 이름·소속·유형) | [spec/onboarding](../spec/onboarding.md) |
