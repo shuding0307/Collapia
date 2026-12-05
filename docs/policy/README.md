@@ -73,3 +73,6 @@
 | 2026-12-05 | 협업 형태는 공고 유형으로: 캔버스 UGC = 장기(활동 계정 등록 필수 + 웜업 선택 + 활동 시작 임명), 단건 UGC·리뷰 = 선정 즉시 활동 중 | [collaboration](./collaboration.md#협업-형태) |
 | 2026-12-05 | 후기는 협업이 활동 중이면 언제든, 종료 후 14일까지 (서로 모르게 쓰고 동시 공개 유지) | [feedback-and-reviews](./feedback-and-reviews.md#후기를-쓰는-때) |
 | 2026-12-05 | 크리에이터용 "내 협업" 목록과 브랜드 둘러보기 화면 추가 | [collaboration](./collaboration.md#크리에이터가-보는-회사-목록) |
+| 2026-12-05 | 서버 위치는 서울 (Supabase `ap-northeast-2`, Vercel `icn1`). 글로벌 확장 때 다시 검토 | [ARCHITECTURE 12장](../architecture/ARCHITECTURE.md) |
+| 2026-12-05 | 관리자 계정 지정 (이메일은 저장소에 적지 않고 환경변수 `ADMIN_EMAILS`) | [accounts](./accounts.md#역할) |
+| 2026-12-05 | 다크 모드는 MVP 제외 | [DESIGN.md 7장](../DESIGN.md) |

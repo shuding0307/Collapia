@@ -20,5 +20,6 @@
 | [0016](./0016-ui-ko-en-locale-prefix.md) | UI 는 한국어·영어, 영어는 `/en` 주소 | 승인 |
 | [0017](./0017-user-content-translation.md) | 채팅·공고 본문 번역은 Chrome 내장 번역 + Azure 무료 구간 | 승인 |
 | [0018](./0018-collaboration-warmup-stage.md) | 선정 이후는 협업 단계로 분리, 웜업을 거쳐 활동 시작 임명 | 승인 |
+| [0019](./0019-static-csp-without-nonce.md) | CSP 는 nonce 없이 정적 헤더로 (공개 페이지 캐시 유지) | 승인 |
 
 새 ADR 은 [0000-template.md](./0000-template.md) 복사해서 다음 번호로.

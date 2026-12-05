@@ -1,6 +1,13 @@
 # COLLAPIA
 
-브랜드와 UGC 크리에이터를 연결하는 공고·지원 플랫폼. 현재는 기획 단계이며 코드는 아직 없다 (`wireframe/` 흑백 화면 + `docs/`. 와이어프레임 원본 캔버스는 25개 화면).
+브랜드와 UGC 크리에이터를 연결하는 공고·지원 플랫폼. Next.js 16.5 + Supabase, 1단계(프로젝트 기본 구성) 완료 (`wireframe/` 흑백 화면 + `docs/`. 와이어프레임 원본 캔버스는 25개 화면).
+
+## 개발 명령
+
+- `npm run dev` · `npm run build` · `npm run lint` · `npm run typecheck` · `npm run format`
+- `npm run check:messages` (ko·en 메시지 키 일치) · `npm run check:rls` (마이그레이션 RLS)
+- `npm run db:start` / `db:stop` (Supabase 로컬, Docker 필요) · `npm run db:types` (DB 타입 생성)
+- **Next.js 코드를 쓰기 전에 `AGENTS.md` 대로 `node_modules/next/dist/docs/` 의 해당 가이드를 읽는다.** Next 16 은 `proxy.ts`, Cache Components(`'use cache'`) 등 예전과 다르다.
 
 ## 문서 위치
 
@@ -28,5 +35,5 @@
   - 커밋한 뒤 **작업 브랜치는 원격에 push 한다** (요청을 기다리지 않는다). `dev` · `main` 에는 push 하지 않는다.
   - 작업이 끝나면 **`dev` 로 향하는 PR** 을 만든다. merge 는 일반 merge(squash 금지, 원자적 커밋 이력 보존). PR 을 머지하는 것과 `dev` → `main` 배포 PR 은 사용자가 요청할 때만 한다.
   - 사용자가 따로 말하지 않는 한 force push, `--no-verify`, 이미 push 한 커밋 수정은 하지 않는다.
-- 중요한 기술 결정은 `docs/adr/` 에 ADR 로 남긴다 (번호 중복 주의, 현재 마지막은 0018).
+- 중요한 기술 결정은 `docs/adr/` 에 ADR 로 남긴다 (번호 중복 주의, 현재 마지막은 0019).
 - 문서는 한국어. 사용자에게 보이는 문구는 **한국어·영어 두 언어**로, 코드에 직접 쓰지 않고 `messages/ko.json`·`messages/en.json` 에 둔다 (ADR-0016).
