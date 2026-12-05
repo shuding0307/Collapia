@@ -35,6 +35,7 @@
 - **1단계 프로젝트 기본 구성**: Next.js 16.5 + TypeScript strict + Prettier, FSD 레이어 lint 규칙, 한국어·영어 라우팅과 첫 화면, 정적 CSP·보안 헤더, Supabase 클라이언트·환경변수 검증, 로컬 Supabase 설정, CI(lint·typecheck·format·메시지 키·RLS·build·audit), Vercel 함수 서울 리전. Supabase 키 환경변수 이름을 publishable·secret 으로 변경.
 - `CLAUDE.md` 작성 (문서 위치, 디자인·Git 작업 규칙).
 - 사이드 비즈니스 메모를 [business/side-business.md](./business/side-business.md) 로 정리.
+- 지금까지의 docs 를 [사업계획서 초안](./business/business-plan.md) 으로 정리. 시장 규모·경쟁사·수익 모델 확정안·팀·재무는 근거가 없어 `[작성 필요]` 로 남김.
 
 ### 논의 · 확인 필요
 
