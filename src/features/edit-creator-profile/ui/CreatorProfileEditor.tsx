@@ -30,10 +30,10 @@ export function CreatorProfileEditor({ profile }: Props) {
 
   return (
     <div className="flex flex-col gap-6">
+      <PortfolioSection profile={profile} />
+      <ExperiencesSection profile={profile} accounts={accounts} />
       <BasicInfoSection profile={profile} />
       <SocialAccountsSection profile={profile} onAccountsChange={setAccounts} />
-      <ExperiencesSection profile={profile} accounts={accounts} />
-      <PortfolioSection profile={profile} />
       <SearchSettingSection profile={profile} />
     </div>
   );
