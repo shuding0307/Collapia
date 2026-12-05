@@ -366,5 +366,81 @@
       "any": "얼굴 노출 상관없음"
     },
     "rate": "희망 단가 {amount}~"
+  },
+  "apply": {
+    "title": "지원하기",
+    "backToJob": "공고로 돌아가기",
+    "manager": "담당 매니저 {name}",
+    "stepLabel": "{current} / {total}",
+    "profile": {
+      "title": "프로필 첨부",
+      "auto": "자동 첨부",
+      "hint": "연락처는 첨부되지 않아요."
+    },
+    "portfolio": {
+      "title": "포트폴리오에서 영상 선택",
+      "max": "(최대 {max}개)",
+      "selected": "선택됨",
+      "thumbnail": "썸네일",
+      "limitReached": "최대 {max}개까지 고를 수 있어요.",
+      "empty": "아직 포트폴리오에 영상이 없어요. 영상 링크를 추가하면 여기서 고를 수 있어요.",
+      "emptyAction": "포트폴리오 추가"
+    },
+    "sample": {
+      "title": "이 공고 전용 샘플 영상",
+      "required": "필수",
+      "intro": "브리프에 맞춰 이 공고용 영상 1개를 만들어 구글 드라이브 링크로 붙여 넣어 주세요.",
+      "guide1": "공유 설정을 \"링크가 있는 모든 사용자\"로 바꿔 주세요.",
+      "guide2": "이 공고 전용 파일을 따로 만들어 주세요.",
+      "guide3": "다른 곳에 링크를 공유하지 마세요.",
+      "guide4": "제출한 뒤에는 파일을 바꾸거나 지우지 마세요.",
+      "label": "구글 드라이브 링크",
+      "previewTitle": "샘플 영상 미리보기",
+      "previewFail": "재생이 안 되면 공유 설정이 \"링크가 있는 모든 사용자\"인지 확인해 주세요.",
+      "previewUnavailable": "미리보기를 만들 수 없어요. 드라이브 파일 링크가 맞는지 확인해 주세요.",
+      "usage": "샘플 사용 범위: 선정 판단용으로만 쓰고, 광고에는 쓸 수 없어요.",
+      "visibleOnly": "이 브랜드와 담당 매니저만 볼 수 있어요.",
+      "retention": "보관 기간",
+      "retentionTitle": "샘플 영상은 언제 지워지나요?",
+      "retentionItems": {
+        "rejected": "불합격·지원 취소: 확정되고 30일 뒤",
+        "closed": "공고가 끝나면: 선정되지 않은 샘플은 30일 뒤, 선정된 샘플은 90일 뒤",
+        "rolling": "상시 모집: 90일 동안 상태가 바뀌지 않으면 지원이 만료되고, 30일 뒤 삭제"
+      }
+    },
+    "questions": {
+      "title": "{org}의 질문",
+      "hint": "회사가 이 공고에 직접 넣은 질문이에요",
+      "required": "필수",
+      "optional": "선택",
+      "numberHint": "숫자",
+      "multiHint": "여러 개 선택 가능",
+      "yes": "예",
+      "no": "아니오",
+      "numberPlaceholder": "예: 3"
+    },
+    "message": {
+      "title": "회사에 남길 말",
+      "label": "회사에 남길 말",
+      "optional": "선택",
+      "placeholder": "경험, 가능한 일정 등",
+      "prefill": "답변을 다음 지원에 미리 채워 넣기"
+    },
+    "actions": {
+      "cancel": "취소",
+      "submit": "지원서 제출",
+      "submitting": "제출하는 중",
+      "next": "다음 · 질문 답변",
+      "previous": "이전"
+    },
+    "notice": "제출하면 이 공고 기준으로 회사와의 채팅방이 열려요. 상태는 \"지원 완료\"로 시작해요.",
+    "errors": {
+      "sampleRequired": "샘플 영상 링크를 붙여 넣어 주세요.",
+      "sampleInvalid": "구글 드라이브(drive.google.com) 링크만 받아요.",
+      "portfolioLimit": "포트폴리오는 최대 3개까지 고를 수 있어요.",
+      "answerRequired": "필수 질문이에요. 답을 입력해 주세요.",
+      "answerInvalid": "답변 형식을 확인해 주세요.",
+      "messageTooLong": "1,000자 이하로 적어 주세요."
+    }
   }
 }
