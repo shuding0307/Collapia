@@ -366,7 +366,17 @@
       "no": "No face on camera",
       "any": "Face optional"
     },
-    "rate": "Rate from {amount}"
+    "rate": "Rate from {amount}",
+    "card": {
+      "label": "Profile summary",
+      "country": "Country",
+      "languages": "Languages",
+      "face": "Face on camera",
+      "rate": "Rate",
+      "rateValue": "{amount} per video and up",
+      "categories": "Categories",
+      "sns": "Social accounts"
+    }
   },
   "apply": {
     "title": "Apply",
@@ -580,6 +590,124 @@
       "invite": "+ Invite a manager",
       "pendingRequests": "{count, plural, one {# connection request} other {# connection requests}}",
       "viewRequests": "Review"
+    }
+  },
+  "editProfile": {
+    "title": "My profile",
+    "viewMyProfile": "View my profile",
+    "save": {
+      "button": "Save",
+      "saving": "Saving",
+      "saved": "Saved."
+    },
+    "categories": {
+      "beauty": "Beauty",
+      "app": "Apps and services",
+      "food": "Food",
+      "fashion": "Fashion",
+      "game": "Games",
+      "education": "Education",
+      "health": "Health",
+      "travel": "Travel"
+    },
+    "basic": {
+      "title": "Basic info",
+      "photoChange": "Change photo",
+      "photoHint": "JPG, PNG or WebP image",
+      "photoPreview": "Preview of the selected profile photo",
+      "displayName": "Display name",
+      "headline": "One-line intro",
+      "headlineHint": "Up to {max} characters",
+      "country": "Country of residence",
+      "languages": "Languages (choose any)",
+      "face": "Face on camera",
+      "faceOptions": {
+        "yes": "Yes",
+        "no": "No",
+        "any": "Either way"
+      },
+      "rate": "Rate",
+      "rateHint": "Per video. Leave blank to hide it.",
+      "currency": "Currency",
+      "categories": "Categories (choose any)",
+      "handle": "Profile address",
+      "handleHint": "Lowercase letters, numbers, _ and . only, {min} to {max} characters. You can change it once every {days} days.",
+      "bio": "Intro",
+      "bioCount": "{count}/{max}",
+      "bioPlaceholder": "What kind of videos you make and which brands you’d like to work with"
+    },
+    "sns": {
+      "title": "Social accounts",
+      "description": "Optional. You can add several accounts per platform.",
+      "none": "No accounts added.",
+      "url": "Account link",
+      "urlPlaceholder": "https://www.tiktok.com/@account",
+      "label": "Account name",
+      "labelPlaceholder": "e.g. App-only account",
+      "accountDescription": "Description",
+      "descriptionCount": "{count}/{max}",
+      "add": "+ Add {platform} account",
+      "remove": "Remove",
+      "removeAccount": "Remove account {name}"
+    },
+    "experience": {
+      "title": "Experience",
+      "description": "List the brands and projects you’ve worked on. You can link the accounts you used.",
+      "add": "+ Add experience",
+      "empty": "No experience added.",
+      "company": "Brand",
+      "project": "Project",
+      "start": "Start",
+      "end": "End",
+      "current": "Ongoing",
+      "descriptionLabel": "Description",
+      "descriptionCount": "{count}/{max}",
+      "accounts": "Accounts used",
+      "accountsHint": "Link up to {max}.",
+      "unnamedAccount": "Unnamed account",
+      "remove": "Remove this experience"
+    },
+    "portfolio": {
+      "title": "Portfolio videos",
+      "description": "Add videos as links.",
+      "add": "+ Add video",
+      "empty": "No videos added.",
+      "url": "Video link",
+      "titleLabel": "Title",
+      "allowed": "We accept TikTok, Instagram and YouTube links, and Google Drive links for videos that aren’t on social media.",
+      "driveGuideLabel": "Google Drive sharing",
+      "driveGuideTitle": "How to share a Drive video",
+      "driveGuide1": "Set sharing to “Anyone with the link”.",
+      "driveGuide2": "If you delete the original or make it private, it will stop playing.",
+      "drive": "Google Drive",
+      "cancel": "Cancel",
+      "addConfirm": "Add",
+      "open": "Open {title} in a new tab",
+      "remove": "Remove",
+      "removeItem": "Remove {title}",
+      "errors": {
+        "required": "Enter a video link.",
+        "https": "Only links that start with https are accepted.",
+        "domain": "Only TikTok, Instagram, YouTube and Google Drive links are accepted."
+      }
+    },
+    "settings": {
+      "title": "Settings",
+      "searchIndexable": "Show my profile in search engines",
+      "searchIndexableHint": "When on, only your photo, name, intro, country, languages and categories appear in search engines. Your portfolio and social accounts never do."
+    },
+    "errors": {
+      "required": "This field is required.",
+      "tooLong": "Keep it to {max} characters or fewer.",
+      "invalidHandle": "Use lowercase letters, numbers, _ and . only, 3 to 30 characters.",
+      "handleLocked": "You can change your profile address again in {days} days.",
+      "invalidAmount": "Enter a number (up to 2 decimals).",
+      "invalidUrl": "Enter an address that starts with https.",
+      "wrongPlatformUrl": "Enter an account link for this platform.",
+      "notAllowedDomain": "Only TikTok, Instagram, YouTube and Google Drive links are accepted.",
+      "invalidPeriod": "The end must be the same as or later than the start.",
+      "tooMany": "Up to {max}.",
+      "unknownOption": "That value isn’t available."
     }
   }
 }
