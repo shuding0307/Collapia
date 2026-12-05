@@ -33,7 +33,7 @@
 - [ ] **크리에이터 열람 한도 숫자**: 초안 프로필 전체 열람 하루 100명, 검색 결과 하루 50페이지, 1분 20명 초과 시 확인. 출시 전 확정 ([crawling.md](./crawling.md#크리에이터-열람-한도))
 - [ ] **공개 페이지 IP 한도 숫자**: 초안 IP 당 1분 60페이지, 넘으면 확인 화면. 처음 몇 주는 기록만 하고 조정 ([crawling.md](./crawling.md#공개-페이지-ip-한도))
 - [ ] **웜업 숫자**: 초안 공고당 웜업 단계 최대 10개, 인증 사진 단계당 3장, 설명 500자, 인증 사진은 협업 종료 후 90일 삭제 ([collaboration.md](./collaboration.md))
-- [ ] **후기 숫자**: 초안 활동 시작 후 30일 지나면 후기 쓰기 자동 열림, 열린 뒤 14일 안에 작성, 평균 별점은 후기 3개 이상부터 ([feedback-and-reviews.md](./feedback-and-reviews.md#후기))
+- [ ] **후기 숫자**: 초안 협업 종료 후 14일까지 작성·그때 공개, 평균 별점은 후기 3개 이상부터 ([feedback-and-reviews.md](./feedback-and-reviews.md#후기))
 - [ ] **서비스 의견 보관 기간**: 초안 처리 후 1년 ([feedback-and-reviews.md](./feedback-and-reviews.md#서비스-의견))
 - [ ] **번역 사용자당 하루 한도**: 초안 100회 ([language-and-translation.md](./language-and-translation.md#번역-보기))
 - [ ] **.com 도메인 확보** (서비스명은 COLLAPIA 로 확정)
@@ -70,3 +70,6 @@
 | 2026-12-05 | UI 는 한국어·영어 두 언어, 영어는 `/en` 주소 | [language-and-translation](./language-and-translation.md), [ADR-0016](../adr/0016-ui-ko-en-locale-prefix.md) |
 | 2026-12-05 | 채팅·공고 본문만 "번역 보기" (Chrome 내장 번역 + Azure 무료 구간, 월 한도 90% 에서 서버 번역 중단) | [language-and-translation](./language-and-translation.md#번역-보기), [ADR-0017](../adr/0017-user-content-translation.md) |
 | 2026-12-05 | 선정 이후 협업 단계(웜업 → 회사 확인 → 활동 중 → 종료). 웜업 요구사항은 브랜드 기본 템플릿 + 공고별 수정, 활동 시작은 회사가 임명. 회사용 크리에이터 관리 화면 | [collaboration](./collaboration.md), [ADR-0018](../adr/0018-collaboration-warmup-stage.md) |
+| 2026-12-05 | 협업 형태는 공고 유형으로: 캔버스 UGC = 장기(활동 계정 등록 필수 + 웜업 선택 + 활동 시작 임명), 단건 UGC·리뷰 = 선정 즉시 활동 중 | [collaboration](./collaboration.md#협업-형태) |
+| 2026-12-05 | 후기는 협업이 활동 중이면 언제든, 종료 후 14일까지 (서로 모르게 쓰고 동시 공개 유지) | [feedback-and-reviews](./feedback-and-reviews.md#후기를-쓰는-때) |
+| 2026-12-05 | 크리에이터용 "내 협업" 목록과 브랜드 둘러보기 화면 추가 | [collaboration](./collaboration.md#크리에이터가-보는-회사-목록) |
