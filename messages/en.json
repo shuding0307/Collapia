@@ -1452,6 +1452,74 @@
       "reset": "Reset filters"
     }
   },
+  "adminDashboard": {
+    "title": "Dashboard",
+    "range": {
+      "label": "Period",
+      "today": "Today",
+      "7d": "Last 7 days",
+      "30d": "Last 30 days"
+    },
+    "summary": {
+      "label": "Overview",
+      "verifications": "Pending verifications",
+      "noneWaiting": "No requests waiting",
+      "oldest": "Oldest request {days, plural, one {# day} other {# days}} ago",
+      "reports": "Open reports",
+      "newToday": "{count} new today",
+      "jobs": "Jobs to review",
+      "jobsNote": "{open} live · {draft} drafts",
+      "signups": "New sign-ups",
+      "signupsNote": "Creators {creator} · Companies {company} · Managers {manager}"
+    },
+    "todoTitle": "To do today",
+    "todoCount": "{count} items",
+    "todoEmpty": "Nothing to do right now",
+    "todo": {
+      "verification": "Review verification: {name} · {brand}",
+      "autoApproval": "Check auto-approval: {brand}",
+      "report": "Report: {reason} · {target}",
+      "hideRequest": "Review hide request · {target}",
+      "unpaid": "\"Haven't been paid\" response · {brand} × {creator}",
+      "feedback": "{count} new feedback",
+      "job": "Review unpaid job \"{title}\"",
+      "member": "{count} member with 2 warnings · decide on suspension"
+    },
+    "area": {
+      "verification": "Verification",
+      "report": "Report",
+      "job": "Job",
+      "member": "Member",
+      "feedback": "Feedback"
+    },
+    "reasons": {
+      "externalContact": "Pushing external contact",
+      "spam": "Spam messages"
+    },
+    "methods": {
+      "businessLicense": "Business license"
+    },
+    "flow": {
+      "title": {
+        "today": "Today",
+        "7d": "Last 7 days",
+        "30d": "Last 30 days"
+      },
+      "more": "More stats →",
+      "items": {
+        "newJobs": "New jobs",
+        "newApplications": "New applications",
+        "selections": "Selections",
+        "openChatRooms": "Open chat rooms"
+      }
+    },
+    "logTitle": "Recent admin actions",
+    "log": {
+      "warn": "{target} warned · {reason}",
+      "suspend": "{target} suspended · {reason}",
+      "approveVerification": "{target} verification approved · {method}"
+    }
+  },
   "jobDetail": {
     "back": "Back to jobs",
     "managerLabel": "Manager",
