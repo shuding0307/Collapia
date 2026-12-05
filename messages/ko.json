@@ -680,6 +680,131 @@
       }
     }
   },
+  "chat": {
+    "list": {
+      "label": "대화 목록",
+      "title": "채팅",
+      "tabs": {
+        "label": "대화 구분",
+        "all": "전체",
+        "unread": "안 읽음",
+        "requests": "대화 요청"
+      },
+      "empty": {
+        "all": "아직 대화가 없어요.",
+        "unread": "안 읽은 대화가 없어요.",
+        "requests": "대화 요청이 없어요."
+      },
+      "yesterday": "어제",
+      "noMessages": "아직 메시지가 없어요.",
+      "request": "대화 요청",
+      "requestDays": "요청 · {days}일 뒤 닫힘",
+      "openJobs": "진행 중 공고 {count}개",
+      "unread": "안 읽은 메시지 {count}개"
+    },
+    "message": {
+      "statusChanged": "상태 변경",
+      "events": {
+        "applied": "{name} 님이 지원했어요",
+        "reapplied": "{name} 님이 다시 지원했어요",
+        "offered": "{name} 님에게 공고를 제안했어요",
+        "status_changed": "지원 상태가 바뀌었어요"
+      }
+    },
+    "room": {
+      "label": "{name} 님과의 대화",
+      "back": "대화 목록으로",
+      "openJobs": "진행 중 공고 {count}개",
+      "menu": "대화 메뉴",
+      "close": "닫기",
+      "menuHint": "신고하거나 차단해도 상대에게는 알리지 않아요.",
+      "unverifiedNotice": "미인증 브랜드예요. 선정 전에 외부 결제나 외부 메신저로 옮기자는 요구를 받으면 신고해 주세요.",
+      "safetyHint": "선정 전에 외부 결제나 외부 연락을 요구하면 신고해 주세요.",
+      "select": "대화를 골라 주세요."
+    },
+    "locked": {
+      "blockedByMe": "차단한 대화예요. 메시지를 보내려면 차단을 풀어 주세요.",
+      "blockedByThem": "상대가 차단한 대화라 메시지를 보낼 수 없어요.",
+      "requested": "수락하기 전에는 메시지를 보낼 수 없어요."
+    },
+    "composer": {
+      "label": "메시지 입력",
+      "placeholder": "메시지 입력",
+      "attach": "파일 첨부",
+      "attachHint": "이미지·PDF를 첨부할 수 있어요. 영상은 구글 드라이브 링크로 보내 주세요.",
+      "send": "보내기",
+      "removeFile": "{name} 지우기"
+    },
+    "translate": {
+      "show": "번역 보기",
+      "translating": "번역하는 중…",
+      "translatedShowOriginal": "번역됨 · 원문 보기",
+      "translated": "번역됨"
+    },
+    "request": {
+      "waiting": "크리에이터가 수락하면 대화가 열려요. {days}일 뒤에도 답이 없으면 자동으로 닫혀요.",
+      "incoming": "{brand}이(가) 대화를 요청했어요. 수락하면 채팅이 열리고, 답하지 않으면 {days}일 뒤 자동으로 닫혀요.",
+      "decline": "거절",
+      "accept": "수락",
+      "close": "닫기",
+      "declineTitle": "{brand}의 대화 요청을 거절할까요?",
+      "declineBody": "거절해도 상대에게 사유는 보이지 않아요.",
+      "declined": "대화 요청을 거절했어요.",
+      "backToList": "대화 목록으로"
+    },
+    "safety": {
+      "report": "신고하기",
+      "block": "차단하기",
+      "unblock": "차단 풀기",
+      "blockTitle": "이 대화를 차단할까요?",
+      "blockBody": "차단하면 이 방에서 메시지를 주고받을 수 없고 새 제안·채팅 요청도 보낼 수 없어요. 차단한 쪽만 풀 수 있어요.",
+      "close": "닫기"
+    },
+    "panel": {
+      "jobsTitle": "이 상대와 진행 중인 공고",
+      "noJobs": "진행 중인 공고가 없어요.",
+      "offeredByBrand": "제안함",
+      "offeredToMe": "받은 제안",
+      "viewJob": "공고 보기",
+      "changeStatus": "상태 변경",
+      "toBrand": "브랜드 페이지",
+      "toCreator": "크리에이터 프로필"
+    },
+    "status": {
+      "title": "{name} 님 상태 바꾸기",
+      "hint": "바꾸면 크리에이터의 내 지원 현황과 이 채팅에 바로 표시돼요.",
+      "legend": "바꿀 상태",
+      "cancel": "취소",
+      "changing": "바꾸는 중…",
+      "submit": "변경하기",
+      "reason": {
+        "label": "사유 (선택)",
+        "none": "사유 없음",
+        "not_matching": "조건이 맞지 않아요",
+        "sample_mismatch": "샘플이 브리프와 달라요",
+        "headcount_filled": "모집 인원이 마감됐어요",
+        "other": "직접 입력"
+      },
+      "note": {
+        "label": "덧붙일 말 (선택)",
+        "count": "{count} / {max}자"
+      },
+      "rejectedNotice": "불합격으로 바꾸면 그 공고에는 다시 지원할 수 없다는 안내가 함께 가요.",
+      "errors": {
+        "unknownReason": "목록에 있는 사유를 골라 주세요.",
+        "noteTooLong": "{max}자까지 쓸 수 있어요."
+      }
+    },
+    "errors": {
+      "blocked": "차단된 대화라 메시지를 보낼 수 없어요.",
+      "notAccepted": "대화 요청이 수락되기 전에는 메시지를 보낼 수 없어요.",
+      "empty": "메시지를 입력해 주세요.",
+      "tooLong": "{max}자까지 보낼 수 있어요.",
+      "tooManyFiles": "파일은 {max}개까지 첨부할 수 있어요.",
+      "fileType": "이미지(PNG·JPG·WebP)와 PDF만 보낼 수 있어요.",
+      "fileTooLarge": "파일은 {mb}MB 까지 보낼 수 있어요."
+    }
+  },
   "errors": {
     "VALIDATION_FAILED": "입력한 내용을 다시 확인해 주세요.",
     "UNAUTHENTICATED": "로그인이 필요해요.",
