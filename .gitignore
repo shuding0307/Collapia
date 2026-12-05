@@ -43,6 +43,8 @@ next-env.d.ts
 # supabase
 supabase/.temp/
 supabase/.branches/
+# 로컬 Studio 에서 저장한 SQL 메모 (개인 작업용, 데이터가 섞일 수 있음)
+supabase/snippets/
 
 # env example is committed
 !.env.example

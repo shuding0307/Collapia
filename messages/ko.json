@@ -3,10 +3,177 @@
     "title": "COLLAPIA",
     "description": "브랜드와 UGC 크리에이터를 연결하는 공고·지원 플랫폼"
   },
+  "common": {
+    "brand": "COLLAPIA",
+    "pagination": "페이지",
+    "previous": "이전",
+    "next": "다음",
+    "required": "필수",
+    "optional": "선택"
+  },
+  "nav": {
+    "label": "주 메뉴",
+    "jobs": "공고 찾기",
+    "myApplications": "내 지원",
+    "myCollaborations": "내 협업",
+    "messages": "채팅",
+    "postJob": "공고 등록",
+    "applicants": "지원자 관리",
+    "creatorManagement": "크리에이터 관리",
+    "creatorSearch": "크리에이터 찾기",
+    "adminDashboard": "대시보드",
+    "adminVerifications": "인증 요청",
+    "adminJobs": "공고 관리",
+    "adminUsers": "회원",
+    "adminReports": "신고",
+    "adminStats": "통계",
+    "adminSuffix": "관리자",
+    "browseJobs": "공고 둘러보기",
+    "login": "로그인",
+    "signup": "회원가입",
+    "home": "COLLAPIA 홈",
+    "tabLabel": "하단 메뉴",
+    "myProfile": "내 프로필",
+    "companyPage": "회사 페이지"
+  },
+  "profileMenu": {
+    "open": "프로필 메뉴 열기",
+    "myProfile": "내 프로필",
+    "companyPage": "회사 페이지",
+    "settings": "설정",
+    "feedback": "의견 보내기 · 내가 보낸 의견",
+    "signOut": "로그아웃"
+  },
+  "locale": {
+    "switchTo": "English",
+    "label": "언어 바꾸기"
+  },
+  "footer": {
+    "terms": "이용약관",
+    "privacy": "개인정보처리방침",
+    "language": "언어",
+    "copyright": "© 2026 COLLAPIA"
+  },
+  "feedback": {
+    "fab": "의견 보내기"
+  },
+  "previewRole": {
+    "label": "미리보기 역할",
+    "guest": "비로그인",
+    "creator": "크리에이터",
+    "company": "회사",
+    "manager": "매니저",
+    "admin": "관리자"
+  },
   "landing": {
-    "title": "브랜드와 UGC 크리에이터를 잇는 곳",
-    "description": "공고를 올리고, 지원을 받고, 채팅으로 조율해 선정하세요.",
-    "switchLanguage": "English"
+    "hero": {
+      "title": "브랜드와 UGC 크리에이터를 잇는 공고 플랫폼",
+      "description": "브랜드는 조건을 정해 공고를 올리고, 크리에이터는 포트폴리오와 샘플 영상으로 지원해요. 지원하면 그 브랜드와 채팅방이 열려요.",
+      "primary": "공고 둘러보기",
+      "secondary": "공고 올리기",
+      "factsLabel": "서비스 요약",
+      "factPlatforms": "TikTok · Instagram · YouTube 공고",
+      "factLanguages": "한국어·영어로 사용",
+      "factFree": "지금은 무료",
+      "previewLabel": "최근 올라온 공고"
+    },
+    "flow": {
+      "title": "공고를 올리고 지원하고 선정하기까지",
+      "creator": {
+        "label": "크리에이터",
+        "cta": "크리에이터로 시작하기",
+        "step1": {
+          "title": "프로필 만들기",
+          "description": "계정 링크, 포트폴리오 영상, 지난 경험을 올려요."
+        },
+        "step2": {
+          "title": "공고 찾기",
+          "description": "플랫폼·언어·국가·보수로 맞는 공고만 걸러요."
+        },
+        "step3": {
+          "title": "지원하기",
+          "description": "포트폴리오와 이 공고용 샘플을 함께 보내요."
+        },
+        "step4": {
+          "title": "채팅하고 선정되기",
+          "description": "결과는 내 지원 현황에서 확인해요."
+        }
+      },
+      "brand": {
+        "label": "브랜드 · 매니저",
+        "cta": "브랜드로 시작하기",
+        "step1": {
+          "title": "브랜드 페이지 만들기",
+          "description": "로고, 소개, 웹사이트를 채워요. 매니저와 일하면 초대할 수 있어요."
+        },
+        "step2": {
+          "title": "공고 등록",
+          "description": "보수·플랫폼·마감일과 지원서 질문을 직접 정해요."
+        },
+        "step3": {
+          "title": "지원자 검토",
+          "description": "보드에서 검토 중·선정·불합격으로 옮기며 골라요."
+        },
+        "step4": {
+          "title": "채팅하고 협업 시작",
+          "description": "선정한 크리에이터와 같은 채팅방에서 이어서 조율해요."
+        }
+      }
+    },
+    "conditions": {
+      "title": "조건이 공고에 다 적혀 있어요",
+      "description": "보수, 마감, 플랫폼, 영상 길이, 얼굴 노출, 언어, 국가, 제품 배송 여부까지 공고마다 정해져 있어요. 지원하기 전에 조건을 확인하고, 필터로 맞는 공고만 볼 수 있어요.",
+      "cta": "공고 필터 써 보기",
+      "listLabel": "공고 조건 예시",
+      "pay": "보수",
+      "headcount": "모집 인원",
+      "deadline": "마감",
+      "platform": "플랫폼",
+      "length": "영상 길이",
+      "face": "얼굴 노출",
+      "language": "언어",
+      "country": "국가",
+      "shipping": "제품 배송",
+      "yes": "있음",
+      "no": "없음",
+      "headcountValue": "{count}명"
+    },
+    "board": {
+      "title": "지원자는 보드에서 골라요",
+      "description": "지원서 답변과 샘플 영상을 한 화면에서 보고, 카드를 옮겨 상태를 바꿔요.",
+      "point1": "상태가 바뀌면 지원자의 내 지원 현황에 바로 반영돼요.",
+      "point2": "불합격 사유는 선택이에요. 지원자에게는 부드러운 문구로 보여줘요.",
+      "point3": "팀 내부 메모는 크리에이터에게 보이지 않아요.",
+      "boardLabel": "지원자 보드 예시",
+      "applied": "지원 완료",
+      "reviewing": "검토 중",
+      "selected": "선정",
+      "rejected": "불합격"
+    },
+    "trust": {
+      "title": "믿고 지원할 수 있는 장치",
+      "badge": {
+        "title": "인증 배지는 선택이에요",
+        "description": "도메인 이메일이나 사업자등록증으로 확인한 브랜드에만 배지가 붙어요. 인증하지 않아도 공고는 올릴 수 있어요."
+      },
+      "unverified": {
+        "title": "미인증 브랜드는 그대로 표시해요",
+        "description": "공고 카드에 \"미인증 브랜드\"로 보이고, 동시에 올릴 수 있는 공고는 3개예요. 선정 전에 외부 결제나 연락을 요구하면 신고할 수 있어요."
+      },
+      "sample": {
+        "title": "샘플 영상은 이 공고에만",
+        "description": "지원할 때 보낸 샘플은 해당 브랜드와 담당 매니저에게만 보이고, 선정·계약 전에는 광고에 쓸 수 없어요."
+      },
+      "review": {
+        "title": "후기는 서로 모르게",
+        "description": "선정된 협업이 끝나면 양쪽이 후기를 따로 쓰고, 함께 공개돼요."
+      }
+    },
+    "cta": {
+      "title": "첫 공고를 올리거나, 첫 지원을 해 보세요",
+      "primary": "회원가입",
+      "secondary": "공고 둘러보기"
+    }
   },
   "errors": {
     "VALIDATION_FAILED": "입력한 내용을 다시 확인해 주세요.",
@@ -24,5 +191,255 @@
     "RATE_LIMITED": "요청이 너무 많아요. 잠시 뒤에 다시 시도해 주세요.",
     "TRANSLATION_UNAVAILABLE": "지금은 번역을 쓸 수 없어요. 브라우저의 번역 기능을 써 주세요.",
     "INTERNAL": "문제가 생겼어요. 잠시 뒤에 다시 시도해 주세요."
+  },
+  "job": {
+    "type": {
+      "canvas_ugc": "캔버스 UGC",
+      "single_ugc": "단건 UGC",
+      "review_unboxing": "리뷰 · 언박싱"
+    },
+    "platform": {
+      "tiktok": "TikTok",
+      "instagram": "Instagram",
+      "youtube": "YouTube"
+    },
+    "face": {
+      "required": "얼굴 필수",
+      "any": "얼굴 무관",
+      "not_allowed": "얼굴 불가"
+    },
+    "payType": {
+      "per_video": "영상당",
+      "fixed": "고정"
+    },
+    "videoLength": "{seconds}초 이하",
+    "sampleRequired": "샘플 필수",
+    "productShipping": "제품 배송",
+    "manager": "담당 매니저 {name}",
+    "verified": "인증",
+    "unverified": "미인증 브랜드",
+    "meta": "모집 {headcount}명 · 지원 {applicants}",
+    "deadline": {
+      "rolling": "상시 모집",
+      "today": "오늘 마감",
+      "daysLeft": "마감 D-{days}",
+      "todayShort": "D-day"
+    },
+    "usageRights": {
+      "organic": "오가닉만",
+      "ads_30d": "광고 사용 30일",
+      "ads_90d": "광고 사용 90일",
+      "unlimited": "기간 제한 없음"
+    },
+    "sampleRequiredLong": "샘플 영상 필수"
+  },
+  "jobList": {
+    "title": "공고 찾기",
+    "tabs": {
+      "label": "공고 또는 브랜드",
+      "jobs": "공고",
+      "brands": "브랜드"
+    },
+    "search": {
+      "label": "공고 검색",
+      "placeholder": "브랜드, 앱 이름, 키워드로 검색"
+    },
+    "sort": {
+      "label": "정렬",
+      "latest": "최신순",
+      "pay_desc": "단가 높은순",
+      "deadline": "마감 임박순"
+    },
+    "results": "공고 목록",
+    "count": "공고 {count}개",
+    "filter": {
+      "title": "필터",
+      "reset": "초기화",
+      "open": "필터",
+      "openWithCount": "필터 · {count}",
+      "close": "닫기",
+      "remove": "{label} 필터 빼기",
+      "viewResults": "공고 {count}개 보기",
+      "viewResultsPlain": "공고 보기",
+      "all": "전체",
+      "min": "최소",
+      "max": "최대",
+      "payHint": "달러($) 환산 금액 기준이에요",
+      "sections": {
+        "type": "공고 유형",
+        "platform": "플랫폼",
+        "face": "얼굴 노출",
+        "language": "언어",
+        "country": "국가",
+        "pay": "보수",
+        "other": "기타"
+      },
+      "shipping": "제품 배송 있음",
+      "sampleOptional": "샘플 영상 없이 지원 가능",
+      "verifiedOnly": "인증된 브랜드만",
+      "rollingOnly": "상시 모집만 보기",
+      "payRangeBoth": "${min}–${max}",
+      "payRangeMin": "${min} 이상",
+      "payRangeMax": "${max} 이하"
+    },
+    "empty": {
+      "title": "조건에 맞는 공고가 없어요",
+      "description": "필터를 줄이거나 다른 키워드로 검색해 보세요.",
+      "reset": "필터 초기화"
+    }
+  },
+  "jobDetail": {
+    "back": "공고 목록",
+    "managerLabel": "담당 매니저",
+    "brief": "브리프",
+    "references": "레퍼런스 영상",
+    "referenceItem": "레퍼런스 {n}",
+    "referenceOpen": "레퍼런스 {n} 새 탭에서 보기 ({platform})",
+    "questions": "지원서 질문 {count}개",
+    "expand": {
+      "more": "더보기",
+      "less": "접기"
+    },
+    "status": {
+      "closed": "마감",
+      "filled": "모집 완료",
+      "draft": "임시저장"
+    },
+    "unverifiedNotice": "미인증 브랜드의 공고예요. 선정 전에 외부 결제나 외부 메신저로 옮기자는 요구를 받으면 <report>신고해 주세요</report>.",
+    "translate": {
+      "show": "번역 보기",
+      "showOriginal": "원문 보기"
+    },
+    "side": {
+      "label": "지원 정보",
+      "applicants": "지원자",
+      "applicantsValue": "{count}명",
+      "timeLeft": "마감까지",
+      "sampleNotice": "지원할 때 이 공고 전용 샘플 영상 링크가 필요해요. 샘플은 이 브랜드와 담당 매니저만 볼 수 있어요."
+    },
+    "actions": {
+      "apply": "지원하기",
+      "loginToApply": "로그인하고 지원하기",
+      "save": "관심 공고 저장",
+      "saved": "저장됨",
+      "saveShort": "저장",
+      "viewApplication": "내 지원서 보기",
+      "reapply": "다시 지원하기",
+      "cannotReapply": "다시 지원할 수 없어요",
+      "closed": "마감된 공고예요",
+      "edit": "수정",
+      "close": "마감",
+      "viewApplicants": "지원자 보기",
+      "adminOpen": "공고 관리에서 열기"
+    },
+    "conditions": {
+      "pay": "보수",
+      "headcount": "모집 인원",
+      "headcountValue": "{count}명",
+      "headcountSelected": "{count}명 · 선정 {selected}",
+      "headcountShort": "모집",
+      "deadline": "마감",
+      "platform": "플랫폼",
+      "video": "영상",
+      "videoSpec": "{seconds}초 이하 · 1인 {count}개",
+      "videosPerCreator": "1인당 영상",
+      "videosPerCreatorValue": "{count}개",
+      "face": "얼굴 노출",
+      "faceValue": {
+        "required": "필수",
+        "any": "무관",
+        "not_allowed": "불가"
+      },
+      "languageCountryLabel": "언어 · 국가",
+      "languageCountry": "{language} · {country} 타겟",
+      "shipping": "제품 배송",
+      "shippingShort": "배송",
+      "yes": "있음",
+      "no": "없음",
+      "usageRights": "사용 권한"
+    }
+  },
+  "creator": {
+    "face": {
+      "yes": "얼굴 노출 가능",
+      "no": "얼굴 노출 불가",
+      "any": "얼굴 노출 상관없음"
+    },
+    "rate": "희망 단가 {amount}~"
+  },
+  "apply": {
+    "title": "지원하기",
+    "backToJob": "공고로 돌아가기",
+    "manager": "담당 매니저 {name}",
+    "stepLabel": "{current} / {total}",
+    "profile": {
+      "title": "프로필 첨부",
+      "auto": "자동 첨부",
+      "hint": "연락처는 첨부되지 않아요."
+    },
+    "portfolio": {
+      "title": "포트폴리오에서 영상 선택",
+      "max": "(최대 {max}개)",
+      "selected": "선택됨",
+      "thumbnail": "썸네일",
+      "limitReached": "최대 {max}개까지 고를 수 있어요.",
+      "empty": "아직 포트폴리오에 영상이 없어요. 영상 링크를 추가하면 여기서 고를 수 있어요.",
+      "emptyAction": "포트폴리오 추가"
+    },
+    "sample": {
+      "title": "이 공고 전용 샘플 영상",
+      "required": "필수",
+      "intro": "브리프에 맞춰 이 공고용 영상 1개를 만들어 구글 드라이브 링크로 붙여 넣어 주세요.",
+      "guide1": "공유 설정을 \"링크가 있는 모든 사용자\"로 바꿔 주세요.",
+      "guide2": "이 공고 전용 파일을 따로 만들어 주세요.",
+      "guide3": "다른 곳에 링크를 공유하지 마세요.",
+      "guide4": "제출한 뒤에는 파일을 바꾸거나 지우지 마세요.",
+      "label": "구글 드라이브 링크",
+      "previewTitle": "샘플 영상 미리보기",
+      "previewFail": "재생이 안 되면 공유 설정이 \"링크가 있는 모든 사용자\"인지 확인해 주세요.",
+      "previewUnavailable": "미리보기를 만들 수 없어요. 드라이브 파일 링크가 맞는지 확인해 주세요.",
+      "usage": "샘플 사용 범위: 선정 판단용으로만 쓰고, 광고에는 쓸 수 없어요.",
+      "visibleOnly": "이 브랜드와 담당 매니저만 볼 수 있어요.",
+      "retention": "보관 기간",
+      "retentionTitle": "샘플 영상은 언제 지워지나요?",
+      "retentionItems": {
+        "rejected": "불합격·지원 취소: 확정되고 30일 뒤",
+        "closed": "공고가 끝나면: 선정되지 않은 샘플은 30일 뒤, 선정된 샘플은 90일 뒤",
+        "rolling": "상시 모집: 90일 동안 상태가 바뀌지 않으면 지원이 만료되고, 30일 뒤 삭제"
+      }
+    },
+    "questions": {
+      "title": "{org}의 질문",
+      "hint": "회사가 이 공고에 직접 넣은 질문이에요",
+      "required": "필수",
+      "optional": "선택",
+      "numberHint": "숫자",
+      "multiHint": "여러 개 선택 가능",
+      "yes": "예",
+      "no": "아니오",
+      "numberPlaceholder": "예: 3"
+    },
+    "message": {
+      "title": "회사에 남길 말",
+      "label": "회사에 남길 말",
+      "optional": "선택",
+      "placeholder": "경험, 가능한 일정 등"
+    },
+    "actions": {
+      "cancel": "취소",
+      "submit": "지원서 제출",
+      "submitting": "제출하는 중",
+      "next": "다음 · 질문 답변",
+      "previous": "이전"
+    },
+    "notice": "제출하면 이 공고 기준으로 회사와의 채팅방이 열려요. 상태는 \"지원 완료\"로 시작해요.",
+    "errors": {
+      "sampleRequired": "샘플 영상 링크를 붙여 넣어 주세요.",
+      "sampleInvalid": "구글 드라이브(drive.google.com) 링크만 받아요.",
+      "portfolioLimit": "포트폴리오는 최대 3개까지 고를 수 있어요.",
+      "answerRequired": "필수 질문이에요. 답을 입력해 주세요.",
+      "answerInvalid": "답변 형식을 확인해 주세요.",
+      "messageTooLong": "1,000자 이하로 적어 주세요."
+    }
   }
 }

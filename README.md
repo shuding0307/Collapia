@@ -1,6 +1,6 @@
 # COLLAPIA
 
-브랜드와 UGC 크리에이터를 연결하는 공고·지원 플랫폼입니다. 지금은 프로젝트 기본 구성(1단계)까지 마쳤어요.
+브랜드와 UGC 크리에이터를 연결하는 공고·지원 플랫폼입니다. 지금은 DB 스키마·권한(2단계)까지 마쳤어요.
 
 ## 개발 시작
 
@@ -13,7 +13,23 @@ npm run db:start             # Supabase 로컬 (처음엔 이미지 내려받느
 npm run dev                  # http://localhost:3000 (영어는 /en)
 ```
 
-검사: `npm run lint` · `npm run typecheck` · `npm run format:check` · `npm run check:messages` · `npm run check:rls` · `npm run build`
+검사: `npm run lint` · `npm run typecheck` · `npm run format:check` · `npm run check:messages` · `npm run check:rls` · `npm run test:db` · `npm run build`
+
+## 로컬 DB
+
+- 주소: API `http://127.0.0.1:55321`, Studio(DB 화면) `http://127.0.0.1:55323`, 메일함 `http://127.0.0.1:55324`. 다른 로컬 Supabase 프로젝트와 같이 켤 수 있게 기본 포트(5432x)를 피했어요.
+- `npm run db:reset`: 마이그레이션을 처음부터 다시 적용하고 시드(`supabase/seed.sql`)를 넣어요. 시드 계정과 비밀번호는 그 파일 맨 위에 있어요.
+- `npm run test:db`: 권한 테스트(pgTAP, `supabase/tests/database/`). CI 에서도 돌아요.
+- 마이그레이션을 바꾸면 `npm run db:types` 로 `src/shared/types/database.ts` 를 다시 만들어 같이 커밋해요.
+
+### 클라우드 DB 에 관리자 등록
+
+관리자는 DB 의 `admins` 테이블로 판단해요. 관리자 이메일로 가입·온보딩한 뒤 Supabase 대시보드 > SQL Editor 에서:
+
+```sql
+insert into public.admins (profile_id)
+select id from auth.users where email = '관리자 이메일';
+```
 
 ## 폴더 구성
 
