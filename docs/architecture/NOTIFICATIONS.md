@@ -4,6 +4,7 @@
 > 함께 보는 문서: [ARCHITECTURE](./ARCHITECTURE.md) · [SECURITY](./SECURITY.md) · [API](./API.md) · [ADR-0008](../adr/0008-notification-channels.md)
 >
 > 변경 (2026-12-04, 수현): 웹 푸시는 MVP 에서 제외. 수신 동의를 "공고·지원 정보 수신"과 "광고성 정보 수신"으로 분리.
+> 변경 (2026-12-05, 수현, 같은 날 뒤): 지원자·샘플에 주는 브랜드 의견은 채팅이 아니라 일방 전달이라서 **메일 1종 추가 → 메일 4종**(`application.feedback_received`).
 > 변경 (2026-12-05, 수현): MVP 는 메일 3종만(가입 인증, 비밀번호 재설정·변경, 받은 채팅 요청), **새 메시지는 웹 푸시**, 나머지는 서비스 안 알림만, 광고성 메일·광고 수신 동의 없음 ([ADR-0012](../adr/0012-mvp-notifications-minimal.md), 1-1장).
 
 ---
@@ -42,7 +43,7 @@
 
 | 채널 | MVP 에서 보내는 것 |
 |---|---|
-| 이메일 | ① 가입 이메일 인증 ② 비밀번호 재설정·변경 알림(`account.security`) ③ 받은 채팅 요청(`chat_request.received`) |
+| 이메일 | ① 가입 이메일 인증 ② 비밀번호 재설정·변경 알림(`account.security`) ③ 받은 채팅 요청(`chat_request.received`) ④ 받은 브랜드 의견(`application.feedback_received`) |
 | 웹 푸시 | 새 메시지(`message.received`): 상대가 10분 이상 접속하지 않았을 때, 대화방마다 1시간에 1번 |
 | 서비스 안 알림 | 2장 표의 나머지 전부 (선정·불합격, 지원 상태, 제안, 인증 결과, 매니저 초대, 채팅 요청 만료 임박, 새 공고 추천 등) |
 
@@ -120,6 +121,7 @@ iPhone(iOS 16.4 이상)의 Safari 는 일반 탭에서는 웹 푸시를 받을 �
 | `application.rejected` | 필수 서비스 | 크리에이터 | 이번 캠페인과는 함께하지 못하게 되었어요. | ✅ | ✅ (부드러운 문구) | — |
 | `offer.accepted` / `offer.declined` | 필수 서비스 | 제안한 브랜드 멤버 | 크리에이터가 제안을 수락했어요. | ✅ | ✅ | — |
 | `deliverable.submitted` | 필수 서비스 | 브랜드 멤버 | 크리에이터가 영상을 제출했어요. | ✅ | ✅ | ✅ |
+| `application.feedback_received` | 필수 서비스 | 지원한 크리에이터 | 브랜드가 지원서에 의견을 보냈어요. | ✅ | ✅ 즉시 (초안: 같은 지원에는 하루 1통, 나머지는 앱 알림만) | — |
 | `chat_request.received` | 공고·지원 정보 | 크리에이터 | ○○ 브랜드가 채팅을 요청했어요. | ✅ | 동의 시 즉시 | ✅ |
 | `chat_request.accepted` | 필수 서비스 | 요청한 브랜드 멤버 | 크리에이터가 채팅을 수락했어요. | ✅ | ✅ | — |
 | `chat_request.expiring` | 공고·지원 정보 | 크리에이터 | 채팅 요청이 내일 만료돼요. (14일째 하루 전) | ✅ | 동의 시 | — |
