@@ -441,8 +441,7 @@
         "individual": "Individual manager",
         "agency": "Agency"
       },
-      "metaWithMessage": "Requested {date} · \"{message}\"",
-      "metaNoMessage": "Requested {date} · no message",
+      "meta": "Requested {date}",
       "viewProfile": "View profile",
       "decline": "Decline",
       "declineTitle": "Decline {name}'s request?",
@@ -468,6 +467,62 @@
       "removeTitle": "Remove {name} as manager?",
       "removeBody": "They won't be able to post or edit {brand} jobs. Jobs already posted and chat history stay with the company.",
       "keep": "Close"
+    }
+  },
+  "brandLinks": {
+    "back": "My profile",
+    "title": "Connect brands · invitations",
+    "intro": "When an owner or admin of a brand page invites you or accepts your request, you can post jobs under that brand right away. No verification needed. If the brand is verified, your jobs carry the ✓ badge too.",
+    "invites": {
+      "title": "Invitations received",
+      "count": "{count} invitations",
+      "empty": "No invitations.",
+      "meta": "{name} invited you as manager · {date} · {days} days left",
+      "decline": "Decline",
+      "accept": "Accept and connect",
+      "declineTitle": "Decline the invitation from {brand}?",
+      "declineBody": "The person who invited you will be told. You can be invited again later.",
+      "close": "Close"
+    },
+    "request": {
+      "title": "Request an invitation from a brand",
+      "searchLabel": "Search brands",
+      "searchPlaceholder": "Brand name",
+      "results": "Search results",
+      "noResults": "No matching brand.",
+      "selected": "Selected",
+      "state": {
+        "pending": "Requested",
+        "connected": "Connected"
+      },
+      "submit": "Send request",
+      "sending": "Sending…",
+      "sent": "Request sent to {brand}.",
+      "note": "If you can't find the brand, create a new brand page and post jobs right away (shown as unverified). To get verified, use <verify>Apply for a verified badge</verify>. Use <create>+ Register a new brand</create>.",
+      "errors": {
+        "selectBrand": "Choose a brand to send the request to."
+      }
+    },
+    "sent": {
+      "title": "Requests sent",
+      "empty": "No requests sent.",
+      "metaPending": "Requested {date} · not yet reviewed by the brand",
+      "metaConnected": "{date} · accepted",
+      "metaDeclined": "Requested {date} · not connected this time",
+      "status": {
+        "pending": "Pending",
+        "connected": "Connected",
+        "declined": "Not connected"
+      },
+      "cancel": "Cancel request",
+      "cancelTitle": "Cancel your request to {brand}?",
+      "close": "Close"
+    },
+    "afterNote": "When a brand accepts you get a notification (in-app and email) and you're connected right away. If declined you'll see \"not connected this time\" without a reason. You can ask the same brand again after 7 days.",
+    "errors": {
+      "alreadyPending": "You've already sent a request. Please wait for the brand to respond.",
+      "alreadyConnected": "You're already connected to this brand.",
+      "waitToRetry": "You can ask a brand that declined again in {days} days."
     }
   },
   "errors": {

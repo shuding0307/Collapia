@@ -1,9 +1,17 @@
+export { getMyBrandLinks, searchBrandsByName } from './api/brandLinks.query';
 export { hasVerifiedOrgWithDomain } from './api/findVerifiedOrgByDomain.query';
 export { isVerifiedOrgName } from './api/findVerifiedOrgByName.query';
 export { getOrganizationById, listMockOrgIds } from './api/getOrganizationById.query';
 export { listOrgConnections } from './api/listOrgConnections.query';
 export { getOrganizationBySlug, listMockOrgSlugs } from './api/getOrganizationBySlug.query';
 export { listOrgReviews } from './api/listOrgReviews.query';
+export {
+  REREQUEST_WAIT_DAYS,
+  type BrandLinks,
+  type BrandSearchResult,
+  type ReceivedInvite,
+  type SentRequest,
+} from './model/brandLinks';
 export {
   addDays,
   daysUntil,
