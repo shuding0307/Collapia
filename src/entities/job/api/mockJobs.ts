@@ -3,13 +3,43 @@ import type { CurrencyCode, JobSummary } from '../model/types';
 // 화면 목업용 가짜 데이터. 5단계(브랜드·공고)에서 Supabase 조회로 바꾸고 지운다.
 
 const ORGS = {
-  fitplan: { id: 'org-fitplan', name: '핏플랜', logoUrl: null, isVerified: true },
-  glowlab: { id: 'org-glowlab', name: '글로우랩', logoUrl: null, isVerified: true },
-  snacko: { id: 'org-snacko', name: 'Snacko', logoUrl: null, isVerified: false },
-  nodepad: { id: 'org-nodepad', name: '노드패드', logoUrl: null, isVerified: true },
-  tinyfarm: { id: 'org-tinyfarm', name: '티니팜', logoUrl: null, isVerified: false },
-  lumenpay: { id: 'org-lumenpay', name: 'Lumen Pay', logoUrl: null, isVerified: true },
-  mosaic: { id: 'org-mosaic', name: '모자이크 스튜디오', logoUrl: null, isVerified: false },
+  fitplan: { id: 'org-fitplan', slug: 'fitplan', name: '핏플랜', logoUrl: null, isVerified: true },
+  glowlab: {
+    id: 'org-glowlab',
+    slug: 'glowlab',
+    name: '글로우랩',
+    logoUrl: null,
+    isVerified: true,
+  },
+  snacko: { id: 'org-snacko', slug: 'snacko', name: 'Snacko', logoUrl: null, isVerified: false },
+  nodepad: {
+    id: 'org-nodepad',
+    slug: 'nodepad',
+    name: '노드패드',
+    logoUrl: null,
+    isVerified: true,
+  },
+  tinyfarm: {
+    id: 'org-tinyfarm',
+    slug: 'tinyfarm',
+    name: '티니팜',
+    logoUrl: null,
+    isVerified: false,
+  },
+  lumenpay: {
+    id: 'org-lumenpay',
+    slug: 'lumenpay',
+    name: 'Lumen Pay',
+    logoUrl: null,
+    isVerified: true,
+  },
+  mosaic: {
+    id: 'org-mosaic',
+    slug: 'mosaic',
+    name: '모자이크 스튜디오',
+    logoUrl: null,
+    isVerified: false,
+  },
 } as const;
 
 type OrgKey = keyof typeof ORGS;

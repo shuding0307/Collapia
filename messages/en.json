@@ -231,7 +231,8 @@
       "ads_90d": "Ads for 90 days",
       "unlimited": "No time limit"
     },
-    "sampleRequiredLong": "Sample video required"
+    "sampleRequiredLong": "Sample video required",
+    "applicants": "{count} applied"
   },
   "jobList": {
     "title": "Find jobs",
@@ -534,6 +535,51 @@
       "closed": "No ended applications.",
       "offers": "No offers received.",
       "browse": "Browse jobs"
+    }
+  },
+  "org": {
+    "verified": "Verified",
+    "domainVerified": "Domain confirmed: {domain}",
+    "stats": {
+      "openJobs": "Open jobs",
+      "totalSelected": "Creators selected",
+      "avgResponse": "Avg. reply time",
+      "joined": "Joined",
+      "people": "{count}",
+      "days": "{days, plural, one {# day} other {# days}}",
+      "notYet": "Not enough data"
+    },
+    "managers": {
+      "title": "Managers who post jobs",
+      "empty": "No managers are connected.",
+      "via": {
+        "invite": "Connected by brand invite",
+        "request": "Connected by request"
+      }
+    },
+    "reviews": {
+      "title": "Creator reviews",
+      "count": "{count, plural, one {# review} other {# reviews}}",
+      "needMore": "The average rating appears once there are {min} or more reviews.",
+      "empty": "No reviews yet.",
+      "ratingLabel": "Rated {rating} out of 5",
+      "report": "Report"
+    }
+  },
+  "brandPage": {
+    "openJobs": {
+      "title": "Open jobs",
+      "empty": "No open jobs right now."
+    },
+    "actions": {
+      "editPage": "Edit page",
+      "postJob": "+ Post a job",
+      "applyVerification": "Apply for verification"
+    },
+    "managers": {
+      "invite": "+ Invite a manager",
+      "pendingRequests": "{count, plural, one {# connection request} other {# connection requests}}",
+      "viewRequests": "Review"
     }
   }
 }

@@ -19,7 +19,7 @@ export const PAY_TYPES: readonly PayType[] = ['per_video', 'fixed'];
 export interface JobSummary {
   id: string;
   title: string;
-  org: { id: string; name: string; logoUrl: string | null; isVerified: boolean };
+  org: { id: string; slug: string; name: string; logoUrl: string | null; isVerified: boolean };
   managerName: string | null;
   jobType: JobType;
   platforms: JobPlatform[];

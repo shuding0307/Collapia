@@ -45,7 +45,7 @@ export async function JobHeader({ job }: Props) {
         />
         <p className="col-start-2 row-start-1 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-neutral-600 md:row-start-2">
           <Link
-            href={`/brands/${job.org.id}`}
+            href={`/brands/${job.org.slug}`}
             className="font-medium text-neutral-900 underline-offset-2 hover:underline"
           >
             {job.org.name}

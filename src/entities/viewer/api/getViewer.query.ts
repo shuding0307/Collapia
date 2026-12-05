@@ -7,10 +7,31 @@ import type { Viewer, ViewerRole } from '../model/types';
 
 // TODO(3단계 가입·로그인): Supabase 세션으로 바꾼다. 지금은 화면 퍼블리싱용 목업이다.
 const MOCK_VIEWERS: Record<ViewerRole, Viewer> = {
-  creator: { id: 'c-1', name: '김하늘', role: 'creator', profileHref: '/creators/haneul' },
-  company: { id: 'o-1', name: '핏플랜', role: 'company', profileHref: '/brands/fitplan' },
-  manager: { id: 'm-1', name: '박지훈', role: 'manager', profileHref: '/managers/m-1' },
-  admin: { id: 'a-1', name: '운영팀', role: 'admin', profileHref: null },
+  creator: {
+    id: 'c-1',
+    name: '김하늘',
+    role: 'creator',
+    profileHref: '/creators/haneul',
+    orgs: [],
+  },
+  company: {
+    id: 'o-1',
+    name: '핏플랜',
+    role: 'company',
+    profileHref: '/brands/fitplan',
+    orgs: [{ slug: 'fitplan', role: 'owner' }],
+  },
+  manager: {
+    id: 'm-1',
+    name: '박지훈',
+    role: 'manager',
+    profileHref: '/managers/m-1',
+    orgs: [
+      { slug: 'fitplan', role: 'manager' },
+      { slug: 'glowlab', role: 'manager' },
+    ],
+  },
+  admin: { id: 'a-1', name: '운영팀', role: 'admin', profileHref: null, orgs: [] },
 };
 
 function isViewerRole(value: string | undefined): value is ViewerRole {

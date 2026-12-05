@@ -110,6 +110,14 @@ function buildReferences(job: JobSummary): ReferenceVideo[] {
   }));
 }
 
+// 브랜드 페이지의 매니저 목록(`entities/org` 목업)과 같은 id 를 쓴다.
+const MANAGER_IDS: Record<string, string> = {
+  박지훈: 'm-1',
+  'Mark Lee': 'm-2',
+  이서윤: 'm-3',
+  'Dana Kim': 'm-4',
+};
+
 export function toMockJobDetail(job: JobSummary): JobDetail {
   const extra = EXTRAS[job.id];
   return {
@@ -123,7 +131,8 @@ export function toMockJobDetail(job: JobSummary): JobDetail {
     videosPerCreator: extra?.videosPerCreator ?? 1,
     deadline: job.daysLeft === null ? null : new Date(MOCK_NOW + job.daysLeft * DAY).toISOString(),
     selectedCount: extra?.selectedCount ?? 0,
-    managerId: extra?.managerId ?? (job.managerName ? `m-${job.org.id}` : null),
+    managerId:
+      extra?.managerId ?? (job.managerName ? (MANAGER_IDS[job.managerName] ?? null) : null),
     questions: extra?.questions ?? DEFAULT_QUESTIONS[job.jobType],
   };
 }

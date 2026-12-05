@@ -231,7 +231,8 @@
       "ads_90d": "광고 사용 90일",
       "unlimited": "기간 제한 없음"
     },
-    "sampleRequiredLong": "샘플 영상 필수"
+    "sampleRequiredLong": "샘플 영상 필수",
+    "applicants": "지원 {count}"
   },
   "jobList": {
     "title": "공고 찾기",
@@ -534,6 +535,51 @@
       "closed": "끝난 지원이 없어요.",
       "offers": "받은 제안이 없어요.",
       "browse": "공고 둘러보기"
+    }
+  },
+  "org": {
+    "verified": "인증",
+    "domainVerified": "{domain} 도메인 확인",
+    "stats": {
+      "openJobs": "진행 중 공고",
+      "totalSelected": "누적 선정",
+      "avgResponse": "평균 응답",
+      "joined": "가입",
+      "people": "{count}명",
+      "days": "{days}일",
+      "notYet": "집계 전"
+    },
+    "managers": {
+      "title": "공고 담당 매니저",
+      "empty": "연결된 매니저가 없어요.",
+      "via": {
+        "invite": "브랜드 초대로 연결",
+        "request": "연결 요청으로 연결"
+      }
+    },
+    "reviews": {
+      "title": "크리에이터 후기",
+      "count": "후기 {count}개",
+      "needMore": "후기가 {min}개 이상 쌓이면 평균 별점이 보여요.",
+      "empty": "아직 후기가 없어요.",
+      "ratingLabel": "별점 {rating}점, 5점 만점",
+      "report": "신고"
+    }
+  },
+  "brandPage": {
+    "openJobs": {
+      "title": "진행 중인 공고",
+      "empty": "진행 중인 공고가 없어요."
+    },
+    "actions": {
+      "editPage": "페이지 편집",
+      "postJob": "+ 공고 등록",
+      "applyVerification": "인증 배지 신청"
+    },
+    "managers": {
+      "invite": "+ 매니저 초대",
+      "pendingRequests": "연결 요청 {count}건",
+      "viewRequests": "확인하기"
     }
   }
 }
