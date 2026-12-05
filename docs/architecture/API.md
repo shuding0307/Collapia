@@ -237,11 +237,11 @@ DB 함수(④)는 오류를 낼 때 `message` 에 위 코드를 담는다 (예: 
 | ③ | `withdrawApplication` | 🎨 | applicationId | `withdrawn` (선정 전만) |
 | ② | `listMyApplications` | 🎨 | tab(all\|active\|selected\|closed) | 진행 바용 상태 포함 |
 | ② | `getMyApplicationForJob` | 🎨 | jobId | 공고 상세의 "이미 지원함" 표시 (클라이언트에서 호출) |
-| ② | `getMyApplication` | 🎨 (본인 지원만) | applicationId | 12 "내 지원서": 제출한 포트폴리오·샘플 링크·질문 답변, 상태 이력, 불합격 사유(있으면) |
+| ② | `getMyApplication` | 🎨 (본인 지원만) | applicationId | **MVP 이후** (내 지원서 보기 화면을 열 때). 12 "내 지원서": 제출한 포트폴리오·샘플 링크·질문 답변, 상태 이력, 불합격 사유(있으면) |
 | ② | `getApplicationDetail` | 🏢 (그 공고 org 멤버) | applicationId | 13 지원서 상세 패널: 프로필(연락처 제외), 첨부 포트폴리오, 샘플 링크, 질문 답변과 조건 충족 여부, 상태 이력, 팀 메모 수. 열람 한도에 세지 않음 (지원자이므로) |
 | ② | `listApplicants` | 🏢 | jobId, view(board\|list), faceVisibility?, language?, hasSample?, meetsRequirements?, answerFilters?[] | 연락처 제외, 샘플은 드라이브 링크(이 공고 브랜드 멤버에게만 반환), 질문 답변과 조건 충족 여부 포함 |
 | ② | `getJobStats` | 🏢 | jobId | 선정 n / 모집 m, 상태별 수 |
-| ③ | `changeApplicationStatus` | 🏢 | applicationId, toStatus(reviewing\|selected\|rejected), rejectionReasonCode?(not_matching\|sample_mismatch\|headcount_filled\|chose_other\|other), rejectionReason?(≤300자) | ④ `change_application_status`. 시스템 메시지 + 알림. 선정 = 모집 인원이면 마감 안내. 불합격 사유는 선택 (policy/feedback-and-reviews) |
+| ③ | `changeApplicationStatus` | 🏢 | applicationId, toStatus(reviewing\|selected\|rejected), rejectionReasonCode?(not_matching\|sample_mismatch\|headcount_filled\|other, other 는 직접 쓴 사유), rejectionReason?(≤300자) | ④ `change_application_status`. 시스템 메시지 + 알림. 선정 = 모집 인원이면 마감 안내. 불합격 사유는 선택 (policy/feedback-and-reviews) |
 | ③ | `sendOffer` | 🏢✅ | jobId, creatorId, message | 제안 + 브랜드와의 채팅방 열기·재사용(ADR-0015), 채팅방에 공고 이름이 붙은 제안 카드. 차단된 방이면 `FORBIDDEN`. 하루 30건 제한 |
 | ③ | `respondToOffer` | 🎨 | offerId, action(accept_and_apply\|decline) | 수락 시 지원서 작성 화면으로 → `applyToJob` 에 offerId 연결 (④ `apply_to_job` 의 `p_offer_id`). 거절은 ④ `decline_offer` |
 | ② | `listMyOffers` | 🎨 | — | "받은 제안" 탭 |

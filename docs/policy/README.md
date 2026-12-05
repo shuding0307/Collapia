@@ -61,6 +61,10 @@
 | 2026-12-05 | 지원서 임시저장·"답변 미리 채워 넣기"는 MVP 이후 (지원서는 한 번에 써서 제출) | [spec/README](../spec/README.md#지원서-임시저장과-답변-미리-채우기) |
 | 2026-12-05 | 영상 직접 업로드와 진행률·이어올리기는 MVP 이후 (지금은 링크만, ADR-0011 재확인) | [content-and-retention](./content-and-retention.md#영상은-링크로-받아요-mvp) |
 | 2026-12-05 | 지원할 때 계정 링크를 따로 골라 붙이지 않음. 회사는 지원자 상세의 프로필에서 SNS 계정 링크를 봄 | [spec/applications](../spec/applications.md#10-지원--샘플-제출-apply) |
+| 2026-12-05 | 크리에이터가 먼저 회사에 채팅을 거는 기능은 없음 (지원·제안·수락된 채팅 요청으로만 방이 열림) | [chat](./chat.md#채팅방이-열리는-경우) |
+| 2026-12-05 | 내 지원 현황의 탭은 전체·진행 중·선정·종료·받은 제안 (종료 = 불합격·지원 취소·만료) | [spec/applications](../spec/applications.md#12-내-지원-현황-크리에이터용-myapplications) |
+| 2026-12-05 | "내 지원서 보기" 화면은 MVP 이후 | [spec/README](../spec/README.md#내-지원서-보기) |
+| 2026-12-05 | 불합격 사유에서 "다른 지원자와 진행하기로 했어요" 삭제. 기타는 회사가 직접 입력 | [spec/feedback](../spec/feedback.md#3-1-불합격-사유) |
 | 2026-12-05 | 검색엔진 색인은 공고·브랜드·크리에이터 기본 정보만 (크리에이터는 검색 노출 끄기 가능), 매니저 프로필 제외, AI·수집 크롤러 차단 | [crawling](./crawling.md), [ADR-0010](../adr/0010-crawling-scope.md) |
 | 2026-12-05 | 크리에이터 프로필 전체는 본인·인증된 회사·매니저·관리자만 (로그인만으로는 기본 정보) | [crawling](./crawling.md#크리에이터-정보를-누가-보나) |
 | 2026-12-05 | MVP 영상은 링크로: 포트폴리오는 SNS·구글 드라이브, 샘플은 구글 드라이브, 직접 업로드 없음 | [content-and-retention](./content-and-retention.md#영상은-링크로-받아요-mvp), [ADR-0011](../adr/0011-mvp-video-links.md) |

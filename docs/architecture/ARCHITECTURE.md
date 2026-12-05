@@ -297,7 +297,7 @@ conversations (org ↔ creator 하나, ADR-0015) 1─N messages, conversation_re
 - **collaboration_steps** (장기만): `id`, `collaboration_id`, `kind` (activity_account | warmup), `sort_order`, `title`, `description`, `platform`, `require_*` (공고 단계에서 복사), `status` (todo | submitted | approved | needs_revision), `account_url`, `photo_paths text[]` (≤3), `note` (≤500자), `submitted_at`, `reviewed_by`, `review_note`, `reviewed_at`
 
 **피드백·후기** (2026-12-05, [policy/feedback-and-reviews](../policy/feedback-and-reviews.md))
-- `applications` 에 추가: `rejection_reason_code` enum(not_matching | sample_mismatch | headcount_filled | chose_other | other), `rejection_reason` (≤300자)
+- `applications` 에 추가: `rejection_reason_code` enum(not_matching | sample_mismatch | headcount_filled | other), `rejection_reason` (≤300자)
 - **reviews**: `id`, `application_id`, `direction` (creator_to_brand | brand_to_creator), `reviewer_id`, `rating` (1~5), `body` (≤500자), `payment_received` (received | not_yet | not_received, creator_to_brand 만, 비공개), `status` (submitted | published | hidden), `submitted_at`, `published_at`, unique(`application_id`, `direction`)
 - **application_notes**: `id`, `application_id`, `author_id`, `body` (≤1000자), `created_at` — 팀 내부 메모
 - **service_feedback**: `id`, `user_id`, `category` (bug | inconvenience | suggestion | other), `body`, `page_url`, `user_agent`, `screenshot_paths[]`, `status` (new | reviewing | planned | done | closed), `internal_note`, `reply`, `replied_at`, `created_at`

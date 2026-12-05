@@ -147,7 +147,7 @@ API 에 모두 추가함 (2026-12-05).
 | 화면 | 필요한 것 | 추가할 API |
 |---|---|---|
 | 13 지원자 관리 | 카드 클릭 → 지원서 상세 패널 | ② `getApplicationDetail(applicationId)` 🏢 |
-| 12 내 지원 현황 | "내 지원서" 버튼 | ② `getMyApplication(applicationId)` 🎨 |
+| 12 내 지원 현황 | "내 지원서" 버튼 (MVP 이후, 2026-12-05) | ② `getMyApplication(applicationId)` 🎨 |
 | 06 관리자 | 상단 메뉴 "공고 관리 · 회원" | 페이지 `/admin/jobs`, `/admin/users` + `adminListJobs`, `adminListUsers` |
 | 01 가입 | 이메일 인증 안내·재발송 | 페이지 `/verify-email` + ③ `resendVerificationEmail` |
 | 13 지원자 관리 | 공고 선택 드롭다운 | `listMyJobs` 재사용 (명시만) |
