@@ -18,7 +18,6 @@
     "myCollaborations": "My collaborations",
     "messages": "Messages",
     "postJob": "Post a job",
-    "applicants": "Applicants",
     "creatorManagement": "Creator management",
     "creatorSearch": "Find creators",
     "adminDashboard": "Dashboard",
@@ -34,7 +33,8 @@
     "home": "COLLAPIA home",
     "tabLabel": "Bottom menu",
     "myProfile": "My profile",
-    "companyPage": "Company page"
+    "companyPage": "Company page",
+    "myJobs": "My jobs"
   },
   "profileMenu": {
     "open": "Open profile menu",
@@ -680,6 +680,301 @@
       }
     }
   },
+  "chat": {
+    "list": {
+      "label": "Conversations",
+      "title": "Chat",
+      "tabs": {
+        "label": "Conversation filter",
+        "all": "All",
+        "unread": "Unread",
+        "requests": "Requests"
+      },
+      "empty": {
+        "all": "No conversations yet.",
+        "unread": "No unread conversations.",
+        "requests": "No chat requests."
+      },
+      "yesterday": "Yesterday",
+      "noMessages": "No messages yet.",
+      "request": "Chat request",
+      "requestDays": "Request · closes in {days} days",
+      "openJobs": "{count} open jobs",
+      "unread": "{count} unread messages"
+    },
+    "message": {
+      "statusChanged": "Status changed",
+      "events": {
+        "applied": "{name} applied",
+        "reapplied": "{name} applied again",
+        "offered": "Job offered to {name}",
+        "status_changed": "Application status changed"
+      }
+    },
+    "room": {
+      "label": "Conversation with {name}",
+      "back": "Back to conversations",
+      "openJobs": "{count} open jobs",
+      "menu": "Conversation menu",
+      "close": "Close",
+      "menuHint": "The other person isn't told when you report or block.",
+      "unverifiedNotice": "This brand is unverified. If you're asked to pay or move to an outside messenger before selection, please report it.",
+      "safetyHint": "If you're asked to pay or contact outside the service before selection, please report it.",
+      "select": "Choose a conversation."
+    },
+    "locked": {
+      "blockedByMe": "You blocked this conversation. Unblock it to send messages.",
+      "blockedByThem": "The other side blocked this conversation, so you can't send messages.",
+      "requested": "You can't send messages until the request is accepted."
+    },
+    "composer": {
+      "label": "Message",
+      "placeholder": "Type a message",
+      "attach": "Attach a file",
+      "attachHint": "Attach images or PDFs. Send videos as Google Drive links.",
+      "send": "Send",
+      "removeFile": "Remove {name}"
+    },
+    "translate": {
+      "show": "Translate",
+      "translating": "Translating…",
+      "translatedShowOriginal": "Translated · show original",
+      "translated": "Translated"
+    },
+    "request": {
+      "waiting": "The chat opens when the creator accepts. It closes automatically if there's no reply in {days} days.",
+      "incoming": "{brand} asked to chat. Accept to open the chat; it closes automatically in {days} days if you don't reply.",
+      "decline": "Decline",
+      "accept": "Accept",
+      "close": "Close",
+      "declineTitle": "Decline the chat request from {brand}?",
+      "declineBody": "They won't see a reason.",
+      "declined": "You declined the chat request.",
+      "backToList": "Back to conversations"
+    },
+    "safety": {
+      "report": "Report",
+      "block": "Block",
+      "unblock": "Unblock",
+      "blockTitle": "Block this conversation?",
+      "blockBody": "You won't be able to exchange messages here or send new offers or chat requests. Only the side that blocked can unblock.",
+      "close": "Close"
+    },
+    "panel": {
+      "jobsTitle": "Open jobs with this person",
+      "noJobs": "No open jobs.",
+      "offeredByBrand": "Offered",
+      "offeredToMe": "Offer received",
+      "viewJob": "View job",
+      "changeStatus": "Change status",
+      "toBrand": "Brand page",
+      "toCreator": "Creator profile"
+    },
+    "status": {
+      "title": "Change {name}'s status",
+      "hint": "It shows right away in the creator's applications and in this chat.",
+      "legend": "New status",
+      "cancel": "Cancel",
+      "changing": "Changing…",
+      "submit": "Change",
+      "reason": {
+        "label": "Reason (optional)",
+        "none": "No reason",
+        "not_matching": "Doesn't match the requirements",
+        "sample_mismatch": "Sample differs from the brief",
+        "headcount_filled": "Headcount is filled",
+        "other": "Other"
+      },
+      "note": {
+        "label": "Note (optional)",
+        "count": "{count} / {max}"
+      },
+      "rejectedNotice": "If you mark it as rejected, the creator is told they can't apply to this job again.",
+      "errors": {
+        "unknownReason": "Choose a reason from the list.",
+        "noteTooLong": "Up to {max} characters."
+      }
+    },
+    "errors": {
+      "blocked": "This conversation is blocked.",
+      "notAccepted": "You can't send messages before the request is accepted.",
+      "empty": "Enter a message.",
+      "tooLong": "Up to {max} characters.",
+      "tooManyFiles": "Up to {max} files.",
+      "fileType": "Only images (PNG, JPG, WebP) and PDFs.",
+      "fileTooLarge": "Files can be up to {mb}MB."
+    }
+  },
+  "applicants": {
+    "jobSelect": "Choose a job",
+    "jobOption": "{title} ({count})",
+    "suggest": "Find creators to offer",
+    "orgWithManager": "{org} · manager {name}",
+    "summary": "{headcount} wanted · {selected} / {headcount} selected",
+    "deadline": "Closes {date}",
+    "rolling": "Rolling",
+    "fullNotice": "The {count} spots are filled. Close the job if you don't want more.",
+    "viewJob": "View job",
+    "empty": {
+      "title": "No applicants yet",
+      "description": "Applicants appear here when creators apply."
+    },
+    "noMatch": {
+      "title": "No applicants match",
+      "reset": "Reset filters"
+    },
+    "columnEmpty": "None",
+    "noJobs": {
+      "title": "You have no jobs yet",
+      "description": "Post a job to manage its applicants here.",
+      "post": "Post a job"
+    },
+    "toolbar": {
+      "view": {
+        "label": "View",
+        "board": "Board",
+        "list": "List"
+      },
+      "filter": "Filters",
+      "filterWithCount": "Filters · {count}",
+      "filterTitle": "Filters",
+      "close": "Close",
+      "reset": "Reset",
+      "apply": "View {count} applicants",
+      "status": {
+        "label": "Status",
+        "all": "All"
+      }
+    },
+    "filter": {
+      "face": "Face on camera",
+      "faceOptions": {
+        "yes": "Yes",
+        "no": "No"
+      },
+      "language": "Language",
+      "all": "All",
+      "sample": "Sample video",
+      "sampleOptions": {
+        "submitted": "Submitted",
+        "missing": "Not submitted"
+      }
+    },
+    "card": {
+      "startReview": "Start review",
+      "reapplied": "Reapplied",
+      "selectedOn": "Selected {date}",
+      "failed": "Not met ({items})",
+      "failedItem": {
+        "language": "Language",
+        "country": "Country",
+        "face": "Face",
+        "question": "Answers"
+      },
+      "rejectedPlain": "Rejected",
+      "requirementsMet": "Requirements met",
+      "samplePlay": "Watch sample",
+      "sampleMissing": "No sample",
+      "sampleSubmitted": "Sample submitted",
+      "toManagement": "View in creator management",
+      "reopen": "Move back to review",
+      "fullHint": "All spots are filled"
+    },
+    "detail": {
+      "close": "Close",
+      "viewProfile": "View profile",
+      "requirements": {
+        "title": "Requirements",
+        "met": "All met",
+        "failed": {
+          "language": "Language mismatch",
+          "country": "Country mismatch",
+          "face": "Face mismatch",
+          "question": "Answer mismatch"
+        }
+      },
+      "samples": {
+        "title": "Private sample videos",
+        "none": "No sample submitted.",
+        "afterFeedback": "Sent after your feedback",
+        "player": "Sample preview",
+        "open": "Open in Drive",
+        "note": "Only this brand and its managers see this link; it never appears on the profile."
+      },
+      "portfolio": "Portfolio videos",
+      "answers": "Answers",
+      "status": {
+        "title": "Status",
+        "reopen": "Move back to review",
+        "cannotReopen": "A rejection can only be undone within 24 hours.",
+        "toManagement": "View in creator management",
+        "full": "All spots are filled, so you can't select more."
+      },
+      "feedback": "Send feedback",
+      "notes": "Team notes",
+      "readOnly": "In the admin view you can't change status or send feedback."
+    },
+    "feedback": {
+      "intro": "Send your feedback in one go. The creator can't reply but can send a new sample link. An application with feedback can't be withdrawn.",
+      "label": "Feedback",
+      "placeholder": "e.g. Could you shorten the hook to under 3 seconds?",
+      "count": "{count} / {max}",
+      "send": "Send feedback",
+      "sending": "Sending…",
+      "readOn": "Read {date}",
+      "unread": "Not read yet",
+      "closed": "You can only send feedback while the application is submitted or in review.",
+      "errors": {
+        "closed": "You can only send feedback while the application is submitted or in review.",
+        "required": "Enter your feedback.",
+        "tooLong": "Up to {max} characters."
+      }
+    },
+    "notes": {
+      "intro": "Only people on this brand see these. Creators never do.",
+      "label": "Note",
+      "count": "{count} / {max}",
+      "add": "Add note",
+      "delete": "Delete",
+      "deleteTitle": "Delete this note?",
+      "close": "Close",
+      "errors": {
+        "required": "Enter a note.",
+        "tooLong": "Up to {max} characters."
+      }
+    },
+    "backToJobs": "Job page",
+    "readOnlyNotice": "Admins can view only. Private sample videos and team notes aren't shown."
+  },
+  "studioJobs": {
+    "title": "My jobs",
+    "intro": "Jobs of the brands you're connected to. Open a job to manage its applicants on the job page.",
+    "post": "Post a job",
+    "tabs": {
+      "label": "Job filter",
+      "all": "All",
+      "open": "Open",
+      "draft": "Drafts"
+    },
+    "empty": {
+      "all": "You have no jobs. Post one to manage applicants here.",
+      "open": "No open jobs.",
+      "draft": "No drafts."
+    },
+    "row": {
+      "status": {
+        "open": "Open",
+        "draft": "Draft"
+      },
+      "orgWithManager": "{org} · manager {name}",
+      "applicants": "{count} applicants",
+      "selected": "{selected} / {headcount} selected",
+      "deadline": "Closes {date}",
+      "rolling": "Rolling",
+      "view": "View job",
+      "continue": "Continue editing"
+    }
+  },
   "errors": {
     "VALIDATION_FAILED": "Please check what you entered.",
     "UNAUTHENTICATED": "Please log in.",
@@ -835,7 +1130,7 @@
       "closed": "This job is closed",
       "edit": "Edit",
       "close": "Close",
-      "viewApplicants": "View applicants",
+      "viewApplicants": "Manage applicants",
       "adminOpen": "Open in job management"
     },
     "conditions": {

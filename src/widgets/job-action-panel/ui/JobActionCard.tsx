@@ -51,7 +51,7 @@ export async function JobActionCard({ job }: Props) {
           )}
         </ul>
         <Suspense fallback={<div className="h-24" />}>
-          <JobActions jobId={job.id} jobStatus={job.status} variant="card" />
+          <JobActions jobId={job.id} orgSlug={job.org.slug} jobStatus={job.status} variant="card" />
         </Suspense>
       </Card>
       {job.sampleRequired && <Notice>{t('sampleNotice')}</Notice>}
