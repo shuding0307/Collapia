@@ -68,6 +68,7 @@ MVP 는 영상을 업로드받지 않는다 (ADR-0011). 영상은 SNS·구글 �
 | `verification` | private | 관리자만 | 해당 org 멤버 (쓰기만, 다시 읽기 불가) |
 | `chat-attachments` | private | 대화 참여자 | 대화 참여자 |
 | `feedback-attachments` | private | 관리자만 | 의견 작성자 (쓰기만, 다시 읽기 불가) |
+| `warmup-proofs` | private | 그 크리에이터 + 그 브랜드 멤버 (서명 URL 10분) | 그 크리에이터 (본인 협업 경로만) |
 | (나중) `portfolio` | private | 공개 항목은 누구나(서명 URL), 비공개는 본인 | 본인 경로만 |
 | (나중) `application-samples` | private | 지원자 본인 + 해당 공고 org 멤버 | 지원자 본인 |
 

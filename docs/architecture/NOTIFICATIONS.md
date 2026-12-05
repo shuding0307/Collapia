@@ -129,6 +129,10 @@ iPhone(iOS 16.4 이상)의 Safari 는 일반 탭에서는 웹 푸시를 받을 �
 | `verification.approved` / `rejected` / `needs_info` | 필수 서비스 | 신청자 | 브랜드 인증이 승인되었어요. | ✅ | ✅ | — |
 | `org.invite_received` | 필수 서비스 | 초대받은 매니저 | ○○ 브랜드가 매니저로 초대했어요. | ✅ | ✅ | — |
 | `account.security` | 필수 서비스 | 본인 | 비밀번호가 변경되었어요. | — | ✅ (끌 수 없음) | — |
+| `warmup.assigned` | 필수 서비스 | 선정된 크리에이터 | 선정되었어요. 웜업 단계를 확인해 주세요. | ✅ | — (MVP) | — |
+| `warmup.submitted` | 필수 서비스 | 그 브랜드 멤버 | 크리에이터가 웜업을 제출했어요. | ✅ | — (MVP) | — |
+| `warmup.revision_requested` | 필수 서비스 | 크리에이터 | 웜업 단계에 보완 요청이 왔어요. | ✅ | — (MVP) | — |
+| `collaboration.activated` | 필수 서비스 | 크리에이터 | 정식 활동이 시작되었어요. | ✅ | — (MVP) | — |
 | `review.requested` | 필수 서비스 | 선정 협업의 크리에이터·브랜드 멤버 | 협업은 어떠셨나요? 후기를 남겨 주세요. (14일 안에) | ✅ | — (MVP) | — |
 | `review.published` | 필수 서비스 | 후기를 받은 쪽 | 새 후기가 공개되었어요. | ✅ | — (MVP) | — |
 | `feedback.replied` | 필수 서비스 | 의견을 보낸 사용자 | 보내 주신 의견에 답변이 도착했어요. | ✅ | — (MVP) | — |
