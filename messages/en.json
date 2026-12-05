@@ -587,7 +587,7 @@
       "applyVerification": "Apply for verification"
     },
     "managers": {
-      "invite": "+ Invite a manager",
+      "invite": "+ Invite managers · manage requests",
       "pendingRequests": "{count, plural, one {# connection request} other {# connection requests}}",
       "viewRequests": "Review"
     }

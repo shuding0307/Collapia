@@ -587,7 +587,7 @@
       "applyVerification": "인증 배지 신청"
     },
     "managers": {
-      "invite": "+ 매니저 초대",
+      "invite": "+ 매니저 초대 · 요청 관리",
       "pendingRequests": "연결 요청 {count}건",
       "viewRequests": "확인하기"
     }
