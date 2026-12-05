@@ -15,27 +15,33 @@ import {
 } from '../model/transitions';
 
 interface Props {
-  conversationId: string;
   applicationId: string;
   creatorName: string;
   current: ApplicationStatus;
+  /** 처음부터 골라 둘 상태 (카드의 "불합격" 버튼에서 열었을 때) */
+  initialNext?: ApplicationStatus;
+  /** 고를 수 없는 상태 (선정 인원이 다 찼을 때의 "선정") */
+  excluded?: ApplicationStatus[];
   onChanged: (status: ApplicationStatus) => void;
   onCancel: () => void;
 }
 
 // 상태 바꾸기: 지금보다 앞 단계 중에서 고른다. 불합격이면 사유(선택)를 남길 수 있고, 바꾸면 크리에이터의 내 지원 현황과 대화에 바로 반영된다.
 export function StatusChangeForm({
-  conversationId,
   applicationId,
   creatorName,
   current,
+  initialNext,
+  excluded = [],
   onChanged,
   onCancel,
 }: Props) {
   const t = useTranslations('chat.status');
   const tStatus = useTranslations('application.status');
-  const options = STATUS_TRANSITIONS[current] ?? [];
-  const [next, setNext] = useState<ApplicationStatus | ''>('');
+  const options = (STATUS_TRANSITIONS[current] ?? []).filter(
+    (status) => !excluded.includes(status),
+  );
+  const [next, setNext] = useState<ApplicationStatus | ''>(initialNext ?? '');
   const [reason, setReason] = useState<RejectionReason | ''>('');
   const [note, setNote] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -47,7 +53,6 @@ export function StatusChangeForm({
     if (next === '') return;
     startTransition(async () => {
       const result = await changeApplicationStatus(
-        conversationId,
         applicationId,
         current,
         next,

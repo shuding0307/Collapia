@@ -247,7 +247,6 @@ export function ChatRoom({ conversation, viewerSide }: Props) {
         closeLabel={t('room.close')}
       >
         <JobThreadList
-          conversationId={conversation.id}
           jobs={jobs}
           viewerSide={viewerSide}
           creatorName={conversation.creator.name}

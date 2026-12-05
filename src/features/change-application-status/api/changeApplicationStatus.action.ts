@@ -2,17 +2,17 @@
 
 import { getTranslations } from 'next-intl/server';
 
-import { chatViewerFrom, getConversation, type ApplicationStatus } from '@/entities/chat';
+import { chatViewerFrom, type ApplicationStatus } from '@/entities/chat';
 import { getViewer } from '@/entities/viewer';
 import { fail, ok, type ActionResult } from '@/shared/lib';
 
 import { REJECTION_NOTE_MAX, REJECTION_REASONS, STATUS_TRANSITIONS } from '../model/transitions';
 
-// 지원 상태 바꾸기 (API 3-6 changeApplicationStatus). 그 브랜드의 회사·매니저만, 지원 완료 → 검토 중 → 선정 / 불합격 순서로만.
+// 지원 상태 바꾸기 (API 3-6 changeApplicationStatus). 그 브랜드의 회사·매니저만, 지원 완료 → 검토 중 → 선정 / 불합격 순서로만 (불합격은 24시간 안에 검토 중으로 되돌릴 수 있다).
+// 채팅(11)과 지원자 관리(13)가 같이 쓴다.
 // 목업이라 저장·알림은 하지 않는다.
-// TODO(6단계): change_application_status RPC (불합격 되돌리기 24시간, 선정 인원 마감 안내, 크리에이터 알림, 방이 있으면 시스템 메시지).
+// TODO(6단계): change_application_status RPC (그 공고 브랜드 멤버 확인, 불합격 되돌리기 24시간 검사, 선정 인원 마감 안내, 크리에이터 알림, 방이 있으면 시스템 메시지).
 export async function changeApplicationStatus(
-  conversationId: string,
   applicationId: string,
   from: ApplicationStatus,
   to: ApplicationStatus,
@@ -27,11 +27,7 @@ export async function changeApplicationStatus(
   const context = chatViewerFrom(viewer);
   if (context?.side !== 'brand') return fail('FORBIDDEN', tErrors('FORBIDDEN'));
 
-  const conversation = await getConversation(conversationId, context);
-  const thread = conversation?.jobs.find(
-    (job) => job.id === applicationId && job.kind === 'application',
-  );
-  if (!conversation || !thread) return fail('NOT_FOUND', tErrors('NOT_FOUND'));
+  if (applicationId === '') return fail('NOT_FOUND', tErrors('NOT_FOUND'));
   if (!(STATUS_TRANSITIONS[from] ?? []).includes(to)) {
     return fail('INVALID_TRANSITION', tErrors('INVALID_TRANSITION'));
   }
