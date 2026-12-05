@@ -20,21 +20,14 @@ export function CompanyInfoForm({ defaultCountry }: Props) {
   const tIndustry = useTranslations('onboarding.industries');
   const locale = useLocale();
   const regionNames = new Intl.DisplayNames(locale, { type: 'region' });
-  const [contactName, setContactName] = useState('');
   const [brandName, setBrandName] = useState('');
   const [website, setWebsite] = useState('');
   const [industry, setIndustry] = useState('');
   const [country, setCountry] = useState(defaultCountry);
-  const [logoName, setLogoName] = useState('');
   const form = useOnboardingSubmit();
 
   function send(after: CompanyAfter) {
-    form.submit(() =>
-      completeCompanyOnboarding(
-        { contactName, brandName, website, industry, country, logoName },
-        after,
-      ),
-    );
+    form.submit(() => completeCompanyOnboarding({ brandName, website, industry, country }, after));
   }
 
   function text(field: string, setter: (value: string) => void) {
@@ -54,20 +47,6 @@ export function CompanyInfoForm({ defaultCountry }: Props) {
       className="flex flex-col gap-5 rounded-card border border-neutral-200 bg-neutral-0 p-6"
     >
       {form.message && <Notice tone="warning">{form.message}</Notice>}
-      <Field
-        label={t('contactName')}
-        htmlFor="company-contact-name"
-        error={form.errors.contactName}
-        isRequired
-      >
-        <Input
-          id="company-contact-name"
-          value={contactName}
-          maxLength={ONBOARDING_LIMITS.personName}
-          autoComplete="name"
-          onChange={text('contactName', setContactName)}
-        />
-      </Field>
       <Field
         label={t('brandName')}
         htmlFor="company-brand-name"
@@ -141,16 +120,6 @@ export function CompanyInfoForm({ defaultCountry }: Props) {
           </Select>
         </Field>
       </div>
-      <Field label={t('logo')} htmlFor="company-logo" hint={t('logoHint')}>
-        {/* 업로드는 4단계 업로드 파이프라인에서 붙인다. 지금은 고른 파일 이름만 보여 준다. */}
-        <Input
-          id="company-logo"
-          type="file"
-          accept="image/png,image/jpeg,image/webp"
-          className="h-auto py-2.5"
-          onChange={(event) => setLogoName(event.target.files?.[0]?.name ?? '')}
-        />
-      </Field>
       <div className="flex flex-col gap-2 pt-1">
         <Button type="submit" variant="primary" disabled={form.isPending}>
           {form.isPending ? t('submitting') : t('toVerify')}

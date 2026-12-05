@@ -21,26 +21,21 @@ export type IndustryKey = (typeof INDUSTRY_KEYS)[number];
 export interface CreatorInfoInput {
   displayName: string;
   country: string;
+  languages: string[];
+  categories: string[];
 }
 
 export interface CompanyInfoInput {
-  contactName: string;
   brandName: string;
   website: string;
   industry: string;
   country: string;
-  /** 로고 파일 이름 (선택, 업로드는 4단계 업로드 파이프라인에서) */
-  logoName: string;
 }
 
 export interface ManagerInfoInput {
   name: string;
   type: 'individual' | 'agency';
   agencyName: string;
-  country: string;
-  languages: string[];
-  /** 대행할 브랜드 이름 (선택, 검색·연결은 05-2 에서) */
-  brandQuery: string;
 }
 
 export type CompanyAfter = 'verify' | 'start';
@@ -49,7 +44,7 @@ export type CompanyAfter = 'verify' | 'start';
 export const ONBOARDING_LIMITS = {
   displayName: 30,
   personName: 30,
+  categoriesMax: 10,
   brandName: 80,
   agencyName: 80,
-  brandQuery: 80,
 } as const;

@@ -35,11 +35,11 @@ export async function InfoPage({ params, searchParams }: Props) {
         <h1 className="text-2xl font-semibold text-neutral-900">{t('title')}</h1>
         <p className="text-sm text-neutral-600">{t('subtitle')}</p>
       </div>
-      {roleValue === 'creator' && <CreatorInfoForm defaultCountry={defaultCountry} />}
-      {roleValue === 'company' && <CompanyInfoForm defaultCountry={defaultCountry} />}
-      {roleValue === 'manager' && (
-        <ManagerInfoForm defaultCountry={defaultCountry} defaultLanguage={typedLocale} />
+      {roleValue === 'creator' && (
+        <CreatorInfoForm defaultCountry={defaultCountry} defaultLanguage={typedLocale} />
       )}
+      {roleValue === 'company' && <CompanyInfoForm defaultCountry={defaultCountry} />}
+      {roleValue === 'manager' && <ManagerInfoForm />}
     </PageContainer>
   );
 }

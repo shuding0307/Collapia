@@ -262,12 +262,15 @@
       "displayNameHint": "Your profile address is created from this name. You can change it later in profile settings.",
       "country": "Country of residence",
       "submit": "Next",
-      "submitting": "Saving…"
+      "submitting": "Saving…",
+      "languages": "Languages",
+      "languagesHint": "Shown on your profile and used when brands search for creators.",
+      "categories": "Categories (optional)",
+      "categoriesHint": "You can change these later in your profile."
     },
     "company": {
       "title": "Company / brand info",
       "subtitle": "This is the brand info shown on your jobs. You can edit it later.",
-      "contactName": "Contact name",
       "brandName": "Company / brand name",
       "brandNameHint": "You can't use the name of an already verified brand.",
       "website": "Website",
@@ -275,8 +278,6 @@
       "industry": "Industry",
       "industryPlaceholder": "Choose an industry",
       "country": "Country",
-      "logo": "Logo (optional)",
-      "logoHint": "PNG, JPG or WebP. You can add it later.",
       "toVerify": "Continue to brand verification",
       "submitting": "Saving…",
       "skipVerify": "Skip verification and start now",
@@ -293,11 +294,6 @@
       },
       "agencyName": "Agency (optional)",
       "agencyNameHint": "Enter your agency if you belong to one.",
-      "country": "Country",
-      "languages": "Languages",
-      "languagesHint": "Pick every language you can use with brands and creators.",
-      "brandQuery": "Brands you represent (optional)",
-      "brandQueryHint": "Enter a brand name to request a connection on the next screen.",
       "submit": "Next",
       "submitting": "Saving…"
     },
@@ -317,7 +313,8 @@
       "tooLong": "Up to {max} characters.",
       "invalidUrl": "Enter an address that starts with https.",
       "unknownOption": "Choose a value from the list.",
-      "brandNameTaken": "This matches an already verified brand. Please use a different name."
+      "brandNameTaken": "This matches an already verified brand. Please use a different name.",
+      "tooMany": "You can pick up to {max}."
     }
   },
   "errors": {
