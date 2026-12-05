@@ -31,7 +31,10 @@
     "browseJobs": "공고 둘러보기",
     "login": "로그인",
     "signup": "회원가입",
-    "home": "COLLAPIA 홈"
+    "home": "COLLAPIA 홈",
+    "tabLabel": "하단 메뉴",
+    "myProfile": "내 프로필",
+    "companyPage": "회사 페이지"
   },
   "profileMenu": {
     "open": "프로필 메뉴 열기",

@@ -21,7 +21,7 @@ export async function SiteHeader({ variant, viewer }: Props) {
 
   return (
     <header className="sticky top-0 z-20 border-b border-neutral-200 bg-neutral-0">
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-8 px-8">
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-8 px-4 md:px-8">
         <Logo suffix={variant === 'full' && isAdmin ? t('adminSuffix') : undefined} />
         {variant === 'full' ? (
           <div className="flex flex-1 items-center gap-2">

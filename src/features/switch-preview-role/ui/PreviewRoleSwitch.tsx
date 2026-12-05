@@ -27,7 +27,7 @@ export function PreviewRoleSwitch({ roles, currentRole }: Props) {
   }
 
   return (
-    <label className="fixed bottom-6 left-20 z-30 flex items-center gap-2 rounded-control border border-dashed border-neutral-300 bg-neutral-0 px-3 py-2 text-xs text-neutral-500">
+    <label className="fixed bottom-20 left-4 z-30 flex items-center gap-2 rounded-control border border-dashed border-neutral-300 bg-neutral-0 px-3 py-2 text-xs text-neutral-500 md:bottom-6 md:left-20">
       {t('label')}
       <select
         value={currentRole}

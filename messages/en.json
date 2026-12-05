@@ -31,7 +31,10 @@
     "browseJobs": "Browse jobs",
     "login": "Log in",
     "signup": "Sign up",
-    "home": "COLLAPIA home"
+    "home": "COLLAPIA home",
+    "tabLabel": "Bottom menu",
+    "myProfile": "My profile",
+    "companyPage": "Company page"
   },
   "profileMenu": {
     "open": "Open profile menu",
