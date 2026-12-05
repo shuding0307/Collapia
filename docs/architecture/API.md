@@ -234,7 +234,10 @@ DB 함수(④)는 오류를 낼 때 `message` 에 위 코드를 담는다 (예: 
 | 종류 | 이름 | 권한 | 입력 | 설명 |
 |---|---|---|---|---|
 | ③ | `applyToJob` | 🎨 | jobId, portfolioItemIds[](≤3), sampleUrls[](구글 드라이브 링크만, 공고가 필수면 ≥1, ADR-0011), answers[]: { questionId, value }, message | ④ `apply_to_job`: 필수 질문 답변 검사(형식은 질문 kind 기준) → 지원 생성 + 답변 저장 + knockout 판정 + 브랜드와의 채팅방 열기·재사용(ADR-0015) + 시스템 메시지 + 알림. 진행 중인 지원이 있으면 `CONFLICT`, 같은 공고에서 불합격된 적이 있으면 `CONFLICT`(재지원 불가), 이전 지원이 `withdrawn`·`expired` 면 새 지원으로 생성하고 기존 채팅방 재사용 (2026-12-05), 마감 `JOB_CLOSED`. |
-| ③ | `withdrawApplication` | 🎨 | applicationId | `withdrawn` (선정 전만) |
+| ③ | `withdrawApplication` | 🎨 | applicationId | `withdrawn` (선정 전만, **브랜드 의견을 받은 지원은 불가** `INVALID_TRANSITION`) |
+| ③ | `sendApplicationFeedback` | 🏢 | applicationId, body(≤1000자) | ④ `send_application_feedback`: 지원 완료·검토 중만 → `application_feedback` 에 행 추가, 크리에이터에게 `application.feedback_received` (메일은 같은 지원에 하루 1통) |
+| ③ | `markApplicationFeedbackRead` | 🎨 | applicationId | ④ `mark_application_feedback_read`: 이 지원의 안 읽은 의견에 `read_at` 기록 (처음 한 번만) |
+| ③ | `addApplicationSample` | 🎨 | applicationId, url(구글 드라이브 링크만) | ④ `add_application_sample`: 의견을 받은 지원이고 마지막 의견 뒤 1개까지, 지원 완료·검토 중만 → `application_samples` 에 행 추가, 보관 기간 재계산, 회사에 `application.sample_added` |
 | ② | `listMyApplications` | 🎨 | tab(all\|active\|selected\|closed) | 진행 바용 상태 포함 |
 | ② | `getMyApplicationForJob` | 🎨 | jobId | 공고 상세의 "이미 지원함" 표시 (클라이언트에서 호출) |
 | ② | `getMyApplication` | 🎨 (본인 지원만) | applicationId | **MVP 이후** (내 지원서 보기 화면을 열 때). 12 "내 지원서": 제출한 포트폴리오·샘플 링크·질문 답변, 상태 이력, 불합격 사유(있으면) |
