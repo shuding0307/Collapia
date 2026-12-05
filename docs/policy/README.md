@@ -23,6 +23,9 @@
 | [feedback-and-reviews.md](./feedback-and-reviews.md) | 서비스 의견, 브랜드↔크리에이터 후기, 지원자에게 주는 브랜드 의견 |
 | [language-and-translation.md](./language-and-translation.md) | UI 언어(한국어·영어), 사용자 글 번역 대상·한도·개인정보 |
 | [collaboration.md](./collaboration.md) | 선정 이후 협업 단계, 웜업 요구사항·제출·확인, 활동 시작 임명 |
+| [ad-disclosure.md](./ad-disclosure.md) | 광고 표기: 원칙, 책임 구조, 회사 고지, 위반 처리 |
+| [이용약관 초안](../legal/terms.md) | 가입 때 동의하는 약관 본문 (운영자 지위, 협업 계약, 광고 표기, 게시물 권리, 금지 행위, 이용 제한). 정책이 바뀌면 같이 고침 |
+| [collaboration-agreement.md](./collaboration-agreement.md) | 표준 협업 조건(계약): 동의 흐름, 표기 책임·계정·권리·보수 조항 |
 | [NOTIFICATIONS 1-1·2-1장](../architecture/NOTIFICATIONS.md) | MVP 발송 범위, 알림 분류, 수신 동의, 광고성 정보 규칙 (설계 문서 안에 있음) |
 
 ## 결정 기록
@@ -42,6 +45,10 @@
 - [ ] **후기 숫자**: 초안 협업 종료 후 14일까지 작성·그때 공개, 평균 별점은 후기 3개 이상부터 ([feedback-and-reviews.md](./feedback-and-reviews.md#후기))
 - [ ] **서비스 의견 보관 기간**: 초안 처리 후 1년 ([feedback-and-reviews.md](./feedback-and-reviews.md#서비스-의견))
 - [ ] **번역 사용자당 하루 한도**: 초안 100회 ([language-and-translation.md](./language-and-translation.md#번역-보기))
+- [ ] **표준 협업 조건 숫자 (초안, 2026-12-06)**: 크리에이터 동의 기한 7일, 수정 요청 영상당 2회, 보수 지급 기한 승인 뒤 14일, 크리에이터 쪽 종료 예고 14일, 협업 종료 뒤 계정의 브랜드 표시 정리 30일, 회사 추가 조건 2,000자 ([collaboration-agreement](./collaboration-agreement.md))
+- [ ] **통신판매중개자 해당 여부 (2026-12-06)**: B2B 중심·결제 없음이라 전자상거래법 적용이 불확실. 변호사에게 해당 여부와 통신판매업 신고 필요성 확인
+- [ ] **이용약관 시행 준비 (2026-12-06 초안)**: 변호사 검토, 개인정보 처리방침, 운영정책 공개 페이지, 영어 번역본, 사업자 등록 뒤 운영자 정보 ([legal/terms](../legal/terms.md#시행-전-할-일))
+- [ ] **광고 표기 고지·조항 법률 검토 (출시 전)**: 회사 고지 문구, 크리에이터·회사 이용약관 조항, 표준 협업 조건을 변호사에게 검토받는다 ([ad-disclosure](./ad-disclosure.md#출시-전-확인할-것))
 - [ ] **.com 도메인 확보** (서비스명은 COLLAPIA 로 확정)
 
 ### 정한 것
@@ -55,7 +62,7 @@
 | 2026-12-05 | 미인증 브랜드 동시 게시 3개 | [brand-verification](./brand-verification.md#미인증-브랜드-안전장치) |
 | 2026-12-05 | 검색 기본 정렬에서 인증 브랜드를 위로 올리지 않음 | [brand-verification](./brand-verification.md#미인증-브랜드-안전장치) |
 | 2026-12-05 | 매니저가 만든 브랜드를 실제 회사가 넘겨받는 기능은 MVP 이후 | [brand-verification](./brand-verification.md#브랜드-넘겨받기) |
-| 2026-12-05 | 선정 뒤 계약·정산은 MVP 제외 | [jobs-and-applications](./jobs-and-applications.md#계약정산) |
+| 2026-12-05 | 선정 뒤 계약·정산은 MVP 제외 (→ 2026-12-06 계약은 MVP 에 넣음, 정산만 제외) | [jobs-and-applications](./jobs-and-applications.md#계약정산) |
 | 2026-12-05 | 채팅 연락처는 MVP 에서 가리지 않음 | [chat](./chat.md#연락처) |
 | 2026-12-05 | 채팅 요청 자동 만료 14일 | [chat](./chat.md#채팅-요청-길-1) |
 | 2026-12-05 | 취소·만료는 재지원 가능, 불합격은 불가 | [jobs-and-applications](./jobs-and-applications.md#재지원) |
@@ -105,3 +112,10 @@
 | 2026-12-05 | 가입 정보 입력은 PNG 가 아니라 [spec/onboarding](../spec/onboarding.md) 을 따른다 (크리에이터: 활동명·국가·언어·카테고리 / 회사: 회사명·웹사이트·업종·국가 / 매니저: 이름·소속·유형) | [spec/onboarding](../spec/onboarding.md) |
 | 2026-12-05 | 웜업 기본 항목은 하루 이용 시간·좋아요·팔로우·리포스트 4개, 회사가 목표 수치를 정하고 고침. 계정 넘겨받기·세팅 템플릿·웜업 보수 등 그다음 단계는 미정 | [collaboration](./collaboration.md#웜업-요구사항-장기-협업만) |
 | 2026-12-05 | 첫 게시 링크·시각과 활동 계정 제재 기록은 MVP 이후. 베타 동안 첫 업로드 전 이탈률·첫 업로드까지 걸린 시간·90일 계정 생존율은 회사에 직접 확인, 게이트 통과율은 활동 시작 비율로 잼 | [사업계획서 5-1](../business/business-plan.md#5-1-핵심-지표-가설) |
+| 2026-12-06 | **광고 표기는 끌 수 없는 기본 규칙.** COLLAPIA 협업 게시물은 모두 광고이고, 게시 국가 법령과 플랫폼 규칙에 맞게 분명히 표기. 계정 소유·얼굴 노출과 상관없음. 회사는 표기 삭제를 요구할 수 없음 | [ad-disclosure](./ad-disclosure.md), [ADR-0021](../adr/0021-collaboration-agreement-and-ad-disclosure.md) |
+| 2026-12-06 | 회사에 분명히 고지: "한국 크리에이터와 협업하려면 광고 표기와 계약이 필수". 회사·매니저 가입 때 동의(필수), 브랜드별 첫 공고 게시 때 다시 확인, 공개 안내 페이지 | [ad-disclosure](./ad-disclosure.md#회사에-알리기) |
+| 2026-12-06 | **변경: 계약은 MVP 에 넣음.** 선정하면 협업이 "조건 확인" 단계로 시작하고, 표준 협업 조건에 크리에이터가 동의해야 진행. 결제·정산은 계속 MVP 제외 | [collaboration-agreement](./collaboration-agreement.md), [ADR-0021](../adr/0021-collaboration-agreement-and-ad-disclosure.md) |
+| 2026-12-06 | **책임 구조 (viral.app 방식)**: 표기 의무는 크리에이터(이용약관), 협업 계약의 내용·체결·이행과 표기 의무 준수 책임은 브랜드 단독, COLLAPIA 는 당사자·대리인 아님. 브랜드 지시로 표기가 빠져 생긴 COLLAPIA 손해는 브랜드 배상, COLLAPIA 는 기준 위반 공고·게시물 거절·숨김 가능. 회사 동의는 공고마다 받고 기록 | [ad-disclosure](./ad-disclosure.md#누가-무엇을-책임지나), [collaboration-agreement](./collaboration-agreement.md#1-당사자와-collapia) |
+| 2026-12-06 | 이용약관 초안 작성 (UGC KOREA 약관 참고). 회원 콘텐츠를 서비스 홍보에 쓰는 것은 필수 약관이 아니라 **별도 선택 동의**, 운영자는 협업 계약 당사자·대리인 아님, 광고 표기 조항(크리에이터 의무·브랜드 책임·배상·운영자 조치권), 고의·과실 책임은 면제하지 않음, 이의 신청 14일 | [legal/terms](../legal/terms.md) |
+| 2026-12-06 | **변경: 구체적인 표기 방법은 정하지 않음.** 영상마다 3가지(플랫폼 설정·캡션 맨 앞·첫 화면 자막), 플랫폼별 설정 안내, 계정 소개글 요건, 표기 키트·자동 삽입·게시 링크 자동 확인 기능을 모두 뺌. 공고의 "광고 표기 필수"와 신고 사유만 남김 | [ad-disclosure](./ad-disclosure.md#collapia-가-하는-것) |
+| 2026-12-06 | 중개자 의무 반영: "당사자가 아니다" 고지를 가입·공고 상세·지원·조건 동의 화면에 표시, 브랜드 신원정보(사업자: 상호·대표자·주소·전화·사업자번호 / 개인: 이름·연락처)를 선정 전에 등록하고 크리에이터가 동의 전에 봄, 분쟁 접수 절차(접수 확인 3영업일·결과 14일, 초안). 표준 조건은 양식이고 가격·조건은 당사자가 정함 | [legal/terms 제14~15조의2](../legal/terms.md), [reports-and-sanctions](./reports-and-sanctions.md#분쟁-접수) |
