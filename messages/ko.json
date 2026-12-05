@@ -615,7 +615,7 @@
       "linked": "연결된 계정 · {handle}"
     },
     "reviews": {
-      "title": "브랜드 후기",
+      "title": "브랜드가 쓴 후기",
       "count": "후기 {count}개",
       "empty": "아직 후기가 없어요.",
       "needMore": "후기가 3개 이상 쌓이면 평균 별점이 보여요.",

@@ -615,7 +615,7 @@
       "linked": "Linked account · {handle}"
     },
     "reviews": {
-      "title": "Brand reviews",
+      "title": "Reviews from brands",
       "count": "{count} reviews",
       "empty": "No reviews yet.",
       "needMore": "The average rating shows once there are 3 or more reviews.",
