@@ -23,6 +23,7 @@ export {
   type OrgConnections,
   type SentInvite,
 } from './model/connections';
+export { INDUSTRY_KEYS, type IndustryKey } from './model/industries';
 export {
   MIN_REVIEWS_FOR_AVERAGE,
   type OrgManager,

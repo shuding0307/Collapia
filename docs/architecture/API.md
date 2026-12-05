@@ -119,6 +119,7 @@ DB 함수(④)는 오류를 낼 때 `message` 에 위 코드를 담는다 (예: 
 | `/me/saved` | 관심 공고 | 🎨 | SSR | `listSavedJobs` |
 | `/me/verify` | 05 인증 신청 | 🏢 | SSR | `listMyVerificationRequests` |
 | `/me/brands` | 05-2 브랜드 연결 · 초대 받기 | 매니저 | SSR | `listMyOrgInvites`, `listMyConnectionRequests`, `searchBrands` |
+| `/me/brands/new` | 05-2 새 브랜드 등록 | 매니저 | SSR | `createOrganization` |
 | `/studio/jobs` | 내/브랜드 공고 목록 | 🏢 | SSR | `listMyJobs` |
 | `/studio/jobs/new` · `/studio/jobs/[id]/edit` | 07 공고 등록·수정 | 🏢 | SSR | `listMyOrgsForPosting`, `getJobForEdit` |
 | `/studio/jobs/[id]/applicants` | 13 지원자 관리 | 🏢 | SSR | `listApplicants`, `getJobStats` |

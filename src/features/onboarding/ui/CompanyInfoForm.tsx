@@ -4,10 +4,11 @@ import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import { PROFILE_COUNTRY_OPTIONS } from '@/entities/creator';
+import { INDUSTRY_KEYS } from '@/entities/org';
 import { Button, Field, Input, Notice, Select } from '@/shared/ui';
 
 import { completeCompanyOnboarding } from '../api/completeOnboarding.action';
-import { INDUSTRY_KEYS, ONBOARDING_LIMITS, type CompanyAfter } from '../model/types';
+import { ONBOARDING_LIMITS, type CompanyAfter } from '../model/types';
 import { useOnboardingSubmit } from '../model/useOnboardingSubmit';
 
 interface Props {
