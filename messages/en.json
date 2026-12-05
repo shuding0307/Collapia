@@ -18,7 +18,6 @@
     "myCollaborations": "My collaborations",
     "messages": "Messages",
     "postJob": "Post a job",
-    "applicants": "Applicants",
     "creatorManagement": "Creator management",
     "creatorSearch": "Find creators",
     "adminDashboard": "Dashboard",
@@ -34,7 +33,8 @@
     "home": "COLLAPIA home",
     "tabLabel": "Bottom menu",
     "myProfile": "My profile",
-    "companyPage": "Company page"
+    "companyPage": "Company page",
+    "myJobs": "My jobs"
   },
   "profileMenu": {
     "open": "Open profile menu",
@@ -945,6 +945,35 @@
     },
     "backToJobs": "Job page",
     "readOnlyNotice": "Admins can view only. Private sample videos and team notes aren't shown."
+  },
+  "studioJobs": {
+    "title": "My jobs",
+    "intro": "Jobs of the brands you're connected to. Open a job to manage its applicants on the job page.",
+    "post": "Post a job",
+    "tabs": {
+      "label": "Job filter",
+      "all": "All",
+      "open": "Open",
+      "draft": "Drafts"
+    },
+    "empty": {
+      "all": "You have no jobs. Post one to manage applicants here.",
+      "open": "No open jobs.",
+      "draft": "No drafts."
+    },
+    "row": {
+      "status": {
+        "open": "Open",
+        "draft": "Draft"
+      },
+      "orgWithManager": "{org} · manager {name}",
+      "applicants": "{count} applicants",
+      "selected": "{selected} / {headcount} selected",
+      "deadline": "Closes {date}",
+      "rolling": "Rolling",
+      "view": "View job",
+      "continue": "Continue editing"
+    }
   },
   "errors": {
     "VALIDATION_FAILED": "Please check what you entered.",

@@ -18,7 +18,6 @@
     "myCollaborations": "내 협업",
     "messages": "채팅",
     "postJob": "공고 등록",
-    "applicants": "지원자 관리",
     "creatorManagement": "크리에이터 관리",
     "creatorSearch": "크리에이터 찾기",
     "adminDashboard": "대시보드",
@@ -34,7 +33,8 @@
     "home": "COLLAPIA 홈",
     "tabLabel": "하단 메뉴",
     "myProfile": "내 프로필",
-    "companyPage": "회사 페이지"
+    "companyPage": "회사 페이지",
+    "myJobs": "내 공고"
   },
   "profileMenu": {
     "open": "프로필 메뉴 열기",
@@ -945,6 +945,35 @@
     },
     "backToJobs": "공고 페이지",
     "readOnlyNotice": "관리자는 보기만 할 수 있어요. 비공개 샘플 영상과 팀 메모는 보이지 않아요."
+  },
+  "studioJobs": {
+    "title": "내 공고",
+    "intro": "연결된 브랜드의 공고예요. 공고를 누르면 공고 페이지에서 지원자를 관리할 수 있어요.",
+    "post": "공고 등록",
+    "tabs": {
+      "label": "공고 구분",
+      "all": "전체",
+      "open": "게시 중",
+      "draft": "임시저장"
+    },
+    "empty": {
+      "all": "올린 공고가 없어요. 공고를 등록하면 지원자를 여기서 관리할 수 있어요.",
+      "open": "게시 중인 공고가 없어요.",
+      "draft": "임시저장한 공고가 없어요."
+    },
+    "row": {
+      "status": {
+        "open": "게시 중",
+        "draft": "임시저장"
+      },
+      "orgWithManager": "{org} · 담당 매니저 {name}",
+      "applicants": "지원자 {count}명",
+      "selected": "선정 {selected} / {headcount}",
+      "deadline": "마감 {date}",
+      "rolling": "상시 모집",
+      "view": "공고 보기",
+      "continue": "이어서 작성"
+    }
   },
   "errors": {
     "VALIDATION_FAILED": "입력한 내용을 다시 확인해 주세요.",
