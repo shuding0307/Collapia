@@ -106,11 +106,13 @@ type ActionResult<T> =
 | `/jobs/[id]` | 09 공고 상세 | 🌐 (초안은 멤버만) | ISR + 태그 갱신 | `getJobById`, (클라) `getMyApplicationForJob` |
 | `/creators?page=2&…` | 크리에이터 찾기 (페이지 번호 1, 2, 3…) | 🏢✅ (인증 회사·매니저만) | SSR, `noindex` | `searchCreators` |
 | `/creators/[handle]` | 06-1 크리에이터 프로필 (보는 사람마다 다름) | 🌐 기본 정보 · 🎨 본인: 전체 + 편집 버튼 · 🏢✅ 회사·매니저: 전체 + 채팅 걸기 · 🛡 관리자: 전체 + 인증 상태·신고 기록·경고/정지 + 연락처 "보기" | 공개 부분 ISR + 보는 사람별 부분은 로그인 후 채움. 기본 정보만 색인, 크리에이터가 검색 노출을 끄면 `noindex` (ADR-0010). 전체 정보는 본인·인증된 회사·매니저·관리자만, 그 외(비로그인, 다른 크리에이터, 미인증 회사)는 기본 정보만. 지원·채팅 관계 없는 프로필 열람은 하루 열람 한도에 세고 열람 기록을 남김 (policy/crawling) | `getCreatorByHandle`, `listPortfolio`, `listExperiences`, `getCreatorForBrand`, `adminGetCreatorModeration` |
+| `/brands` | 17 브랜드 둘러보기 (페이지 번호) | 🌐 | 필터 없는 1페이지 ISR / 필터 SSR | `listBrands` |
 | `/brands/[slug]` | 03 브랜드 페이지 | 🌐 | ISR | `getOrganization`, `listOrgJobs`, `listOrgManagers` |
 | `/managers/[id]` | 04 매니저 프로필 | 🌐 | ISR, `noindex` (ADR-0010) | `getManagerProfile`, `listManagerBrands` |
 | `/me/profile` | 02/04 내 프로필 편집 | 👤 | SSR | `getMyProfile` |
 | `/me/applications` | 12 내 지원 현황 | 🎨 | SSR | `listMyApplications`, `listMyOffers` |
-| `/me/collaborations/[id]` | 15 웜업 진행 | 🎨 (본인 협업만) | SSR | `getCollaboration` |
+| `/me/collaborations` | 16 내 협업 (크리에이터의 회사 목록) | 🎨 | SSR | `listMyCollaborations` |
+| `/me/collaborations/[id]` | 15 협업 상세 · 웜업 진행 | 🎨 (본인 협업만) | SSR | `getCollaboration` |
 | `/studio/creators` | 14 크리에이터 관리 | 🏢 | SSR | `listCollaborations`, `getCollaboration` |
 | `/me/saved` | 관심 공고 | 🎨 | SSR | `listSavedJobs` |
 | `/me/verify` | 05 인증 신청 | 🏢 | SSR | `listMyVerificationRequests` |
@@ -180,6 +182,7 @@ type ActionResult<T> =
 |---|---|---|---|---|
 | ② | `getOrganization` | 🌐 | slug | 인증 배지·요약 수치(진행 공고, 누적 선정, 평균 응답시간) |
 | ② | `listOrgJobs` / `listOrgManagers` | 🌐 | orgId | |
+| ② | `listBrands` | 🌐 | q?, industry?, country?, verifiedOnly?, hasOpenJobs?, sort(open_jobs\|recent), page | 17 브랜드 둘러보기. 카드: 로고, 이름, 인증 여부, 업종·국가, 진행 중 공고 수, 평균 별점(후기 3개 이상) |
 | ③ | `createOrganization` | 👤(company/manager) | name, website, industry, country | 생성자를 owner(회사) 또는 manager(대행)로 등록, 상태 `unverified` |
 | ③ | `updateOrganization` | 👑 | logo, cover, description, website, industry | |
 | ③ | `inviteManager` | 👑✅ | email 또는 managerId | 초대 메일 발송. **인증된 브랜드가 초대한 매니저는 수락 즉시 인증** |
@@ -212,7 +215,7 @@ type ActionResult<T> =
 | ② | `getJobById` | 🌐 | id | open 은 공개, draft/closed 는 멤버만. 캐시 태그 `job:{id}` |
 | ② | `listMyJobs` | 🏢 | status? | 내가 멤버인 모든 브랜드 공고. 13 지원자 관리의 공고 선택 드롭다운에도 씀 |
 | ② | `listMyOrgsForPosting` | 🏢 | — | 공고 브랜드 선택 목록 (인증 여부 표시) |
-| ③ | `saveJobDraft` | 🏢 | jobId?, orgId, title, jobType(canvas_ugc\|single_ugc\|review_unboxing), headcount, payType(per_video\|fixed), payAmount(정수, 최소단위), currency, videosPerCreator, videoLengthSec(최대 길이, 1~90초 정수), isRolling(상시모집), deadline(isRolling=false 일 때 필수, 오늘 이후), faceRequirement(required\|not_allowed\|any), platforms[](tiktok\|instagram\|youtube\|facebook\|naver_clip), languages[], countries[], productShipping, sampleRequired, usageRights(organic\|ads_30d\|ads_90d\|unlimited), brief, referenceVideoUrls[], attachmentPaths[], questions[](아래 지원서 질문), warmupSteps[]?({ title, description, platform?, requireAccountLink, requirePhoto, requireNote }, ≤10, 3-11장) | 인증 전에도 가능. 부분 저장 허용 |
+| ③ | `saveJobDraft` | 🏢 | jobId?, orgId, title, jobType(canvas_ugc\|single_ugc\|review_unboxing), headcount, payType(per_video\|fixed), payAmount(정수, 최소단위), currency, videosPerCreator, videoLengthSec(최대 길이, 1~90초 정수), isRolling(상시모집), deadline(isRolling=false 일 때 필수, 오늘 이후), faceRequirement(required\|not_allowed\|any), platforms[](tiktok\|instagram\|youtube\|facebook\|naver_clip), languages[], countries[], productShipping, sampleRequired, usageRights(organic\|ads_30d\|ads_90d\|unlimited), brief, referenceVideoUrls[], attachmentPaths[], questions[](아래 지원서 질문), warmupSteps[]?(캔버스 UGC 일 때만, { title, description, platform?, requireAccountLink, requirePhoto, requireNote }, ≤10, 3-11장) | 인증 전에도 가능. 부분 저장 허용 |
 | ③ | `publishJob` | 🏢 | jobId | 전체 필드 검증 후 `open`. ④ `publish_job` |
 | ② | `listQuestionPresets` | 🏢 | jobType? | 질문 템플릿 목록 (예: canvas_ugc → "전용 계정 운영 가능?", "하루 업로드 가능 개수") |
 | ③ | `saveJobQuestions` | 🏢 | jobId, questions[]: { id?, kind, label, helpText?, options?[], required, knockout?, sortOrder } (최대 10개) | 공고 등록 화면의 "지원서 질문" 편집. 지원자가 1명이라도 생기면 기존 질문 수정·삭제 불가, 선택 질문 추가만 가능 |
@@ -321,14 +324,14 @@ type ActionResult<T> =
 | ③ | `adminUpdateServiceFeedback` | 🛡 | id, status, internalNote?, reply? | reply 가 있으면 `feedback.replied` 서비스 안 알림 |
 | (3-11) | 협업 종료 | | | `endCollaboration` 이 후기 쓰기를 연다 (이전 `markCollaborationComplete` 대체, ADR-0018) |
 | ② | `listMyPendingReviews` | 👤 | — | 내가 쓸 수 있는 후기 (12·13 "후기 쓰기" 버튼용) |
-| ③ | `submitReview` | 👤 (그 협업의 크리에이터 또는 브랜드 멤버) | applicationId, rating(1~5), body(≤500자), paymentReceived?(received\|not_yet\|not_received, 크리에이터만) | ④ `submit_review`: 열린 기간 안에서만, 방향별 1개, 공개 전까지 덮어쓰기. 양쪽 다 쓰면 즉시 공개 |
+| ③ | `submitReview` | 👤 (그 협업의 크리에이터 또는 브랜드 멤버) | applicationId, rating(1~5), body(≤500자), paymentReceived?(received\|not_yet\|not_received, 크리에이터만) | ④ `submit_review`: 협업이 `active` 이거나 종료 후 14일 안일 때만, 방향별 1개, 공개 전까지 덮어쓰기. 양쪽 다 쓰면 즉시 공개 |
 | ② | `listOrgReviews` | 🌐 | orgId, page | 브랜드 페이지용, 공개된 크리에이터→브랜드 후기. 평균 별점은 3개 이상일 때만 반환 |
 | ② | `listCreatorReviews` | 본인·🏢✅·🛡 | creatorId, page | 크리에이터 프로필용, 공개된 브랜드→크리에이터 후기. 열람 한도 대상 아님 (프로필 열람에 포함) |
 | ③ | `adminHideReview` | 🛡 | reviewId, reason | 숨김 + 평균에서 제외 + 감사 로그 |
 | ③ | `sendApplicationFeedback` | 🏢 | applicationId, body(≤1000자) | 지원 완료·검토 중일 때만. 그 브랜드와의 채팅방에 `kind = brand_feedback`, `job_id` 를 붙여 넣음 (새 메시지 웹 푸시 규칙 그대로) |
 | ③ | `addApplicationNote` / `deleteApplicationNote` | 🏢 (그 org 멤버) | applicationId, body(≤1000자) / noteId(본인 것만) | 팀 내부 메모. 크리에이터에게 어떤 API 로도 반환하지 않음 |
 | ② | `listApplicationNotes` | 🏢 (그 org 멤버) | applicationId | 지원서 상세 패널 |
-| 예약 작업 | 후기 열기·공개 | | | 매일: 활동 시작 후 30일 지난 협업의 후기 쓰기 열기(`review.requested`), 작성 기간(14일) 끝난 후기 공개(`review.published`) — pg_cron `process_reviews()`, 4-1장 |
+| 예약 작업 | 후기 공개 | | | 매일: 종료 후 14일 지난 협업의 한쪽만 쓴 후기 공개(`review.published`) — pg_cron `process_reviews()`, 4-1장 |
 
 ### 3-10. 번역 보기 (2026-12-05, [ADR-0017](../adr/0017-user-content-translation.md), [policy/language-and-translation](../policy/language-and-translation.md))
 
@@ -346,14 +349,16 @@ type ActionResult<T> =
 |---|---|---|---|---|
 | ② | `getWarmupTemplate` / ③ `saveWarmupTemplate` | 👑 | orgId / orgId, steps[] (≤10) | 브랜드 기본 웜업 템플릿. 공고 등록(07)에서 불러옴 |
 | ② | `listCollaborations` | 🏢 | orgId?, jobId?, stage?(warmup\|review\|active\|ended), page | 14 크리에이터 관리 목록: 크리에이터, 공고, 단계, 웜업 진행(승인 n/전체), 계정 링크, 활동 시작일 |
-| ② | `listMyCollaborations` | 🎨 | — | 12 선정 카드의 협업 단계 표시 |
+| ② | `listMyCollaborations` | 🎨 | status?(ongoing\|ended) | 16 내 협업: 브랜드별로 묶은 협업 목록, 해야 할 일(활동 계정 등록·웜업 제출·보완 요청), 12 선정 카드의 단계 표시 |
 | ② | `getCollaboration` | 그 크리에이터 · 그 org 멤버 | id | 웜업 단계별 제출물·상태, 인증 사진은 서명 URL(10분) |
 | ③ | `submitWarmupStep` | 🎨 (본인 협업) | stepId, accountUrl?, photoPaths[]?(≤3), note?(≤500자), addToProfile?(bool) | ④ `submit_warmup_step`: 켜진 제출물만 받음, 허용 SNS 링크만, `submitted` 로. 필수 단계를 모두 내면 협업을 `review` 로. `addToProfile` 이면 `social_accounts` 에도 추가 |
 | ③ | `reviewWarmupStep` | 🏢 | stepId, decision(approve\|request_revision), reviewNote?(보완 요청이면 필수) | ④ `review_warmup_step`. 보완 요청이면 협업을 `warmup` 으로 되돌림 |
-| ③ | `activateCollaboration` | 🏢 | collaborationId | ④ `activate_collaboration`: 모든 단계가 `approved` 이고 단계가 `review` 일 때만 → `active`, `activated_at`·`activated_by`, 채팅에 "정식 활동 시작" 시스템 메시지, 크리에이터 알림 |
-| ③ | `endCollaboration` | 🏢 | collaborationId | ④ `end_collaboration`: `active` → `ended`, 후기 쓰기 열림(`review_opens_at = now()`), 인증 사진 삭제 예정일 기록 |
+| ③ | `activateCollaboration` | 🏢 | collaborationId | ④ `activate_collaboration`: **장기 협업만**. 모든 단계가 `approved` 이고 단계가 `review` 일 때만 → `active`, `activated_at`·`activated_by`, 채팅에 "정식 활동 시작" 시스템 메시지, 크리에이터 알림 |
+| ③ | `endCollaboration` | 🏢 | collaborationId | ④ `end_collaboration`: `active` → `ended`, 아직 후기를 안 쓴 쪽에 `review.requested`, 인증 사진 삭제 예정일 기록 (장기·단건 공통) |
 
-- 선정(`change_application_status` → `selected`)이 협업을 만들고 공고의 웜업 단계를 복사한다. 단계가 없으면 `review` 에서 시작.
+- 선정(`change_application_status` → `selected`)이 협업을 만든다.
+  - 단건(단건 UGC·리뷰·언박싱): 바로 `active` (`activated_at` = 선정 시각). 단계 없음.
+  - 장기(캔버스 UGC): 공고 플랫폼마다 `activity_account` 단계(계정 링크 필수)를 만들고, 공고의 웜업 단계를 복사해 `warmup` 에서 시작. 활동 시작은 `activateCollaboration` 으로만.
 - 예약 작업 `purge_warmup_photos()` (매일, Edge Function): 종료 90일 지난 협업의 인증 사진 삭제 (4-1장).
 
 ---
@@ -380,7 +385,7 @@ type ActionResult<T> =
 | `close_expired_jobs()` | 매시간 | SQL | 마감일 지난 공고 `closed`. 상시모집(`is_rolling`)은 대상 아님 (브랜드가 직접 마감하거나 선정 인원이 차면 마감 안내). 지원·목록은 이와 별개로 항상 `deadline > now()` 확인 |
 | `expire_chat_requests()` | 매시간 | SQL | 14일 지난 채팅 요청 `expired`, 하루 남은 요청에 `chat_request.expiring` |
 | `expire_rolling_applications()` | 매일 | SQL | 상시모집 90일 무응답 지원 `expired` + 알림 |
-| `process_reviews()` | 매일 | SQL | 활동 시작 후 30일 지난 협업의 후기 쓰기 열기(`review.requested`), 작성 기간(14일) 끝난 후기 공개(`review.published`) |
+| `process_reviews()` | 매일 | SQL | 종료 후 14일 지난 협업의 한쪽만 쓴 후기 공개(`review.published`) |
 | `purge_sample_links()` | 매일 | SQL | `application_samples.delete_after` 지난 링크 기록 삭제 + 크리에이터 알림 |
 | `purge-warmup-photos` | 매일 | Edge Function | 협업 종료 90일 지난 웜업 인증 사진 삭제 (3-11장) |
 | `cleanup-files` | 매일 | Edge Function | 90일 지난 증빙, 24시간 넘게 연결 안 된 업로드, 탈퇴 회원 파일 삭제 (Storage API 사용) |

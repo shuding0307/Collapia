@@ -43,6 +43,7 @@
 | 02 | 크리에이터 프로필 (편집) | [profiles.md](./profiles.md) |
 | 06-1 | 크리에이터 프로필 보기 | [profiles.md](./profiles.md) |
 | 04 | 매니저·에이전시 프로필 | [profiles.md](./profiles.md) |
+| 17 | 브랜드 둘러보기 | [brands.md](./brands.md) |
 | 03 | 회사·브랜드 페이지 | [brands.md](./brands.md) |
 | 05-1 | 매니저 초대 · 연결 요청 관리 (회사용) | [brands.md](./brands.md) |
 | 05-2 | 브랜드 연결 · 초대 받기 (매니저용) | [brands.md](./brands.md) |
@@ -60,7 +61,8 @@
 | 공통 | 피드백 · 후기 (의견 보내기, 후기, 지원자 의견) | [feedback.md](./feedback.md) |
 | 공통 | 언어 전환 (한국어·영어) · 번역 보기 | [language.md](./language.md) |
 | 14 | 크리에이터 관리 (회사·매니저) | [creator-management.md](./creator-management.md) |
-| 15 | 웜업 진행 (크리에이터) | [creator-management.md](./creator-management.md) |
+| 15 | 협업 상세 · 웜업 진행 (크리에이터) | [creator-management.md](./creator-management.md) |
+| 16 | 내 협업 (크리에이터의 회사 목록) | [creator-management.md](./creator-management.md) |
 
 ## MVP 이후
 
