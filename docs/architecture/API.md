@@ -65,6 +65,8 @@ type ActionResult<T> =
 | `TRANSLATION_UNAVAILABLE` | 번역 하루 한도 초과 또는 이달 무료 한도 도달 (브라우저 번역 안내) | 429 |
 | `INTERNAL` | 서버 오류 (상세는 로그만) | 500 |
 
+DB 함수(④)는 오류를 낼 때 `message` 에 위 코드를 담는다 (예: `{ code: 'P0001', message: 'ORG_POST_LIMIT' }`). 서비스 코드는 이 값을 그대로 `error` 로 쓰고, 목록에 없는 오류는 `INTERNAL` 로 바꾼다 (2026-12-05).
+
 ### 1-3. 권한 표기
 
 | 표기 | 뜻 |
@@ -241,7 +243,7 @@ type ActionResult<T> =
 | ② | `getJobStats` | 🏢 | jobId | 선정 n / 모집 m, 상태별 수 |
 | ③ | `changeApplicationStatus` | 🏢 | applicationId, toStatus(reviewing\|selected\|rejected), rejectionReasonCode?(not_matching\|sample_mismatch\|headcount_filled\|chose_other\|other), rejectionReason?(≤300자) | ④ `change_application_status`. 시스템 메시지 + 알림. 선정 = 모집 인원이면 마감 안내. 불합격 사유는 선택 (policy/feedback-and-reviews) |
 | ③ | `sendOffer` | 🏢✅ | jobId, creatorId, message | 제안 + 브랜드와의 채팅방 열기·재사용(ADR-0015), 채팅방에 공고 이름이 붙은 제안 카드. 차단된 방이면 `FORBIDDEN`. 하루 30건 제한 |
-| ③ | `respondToOffer` | 🎨 | offerId, action(accept_and_apply\|decline) | 수락 시 지원서 작성 화면으로 → `applyToJob` 에 offerId 연결 |
+| ③ | `respondToOffer` | 🎨 | offerId, action(accept_and_apply\|decline) | 수락 시 지원서 작성 화면으로 → `applyToJob` 에 offerId 연결 (④ `apply_to_job` 의 `p_offer_id`). 거절은 ④ `decline_offer` |
 | ② | `listMyOffers` | 🎨 | — | "받은 제안" 탭 |
 | ④ | `apply_to_job(...)` | | | 한 트랜잭션: application + videos + conversation + participants + system message |
 | ④ | `change_application_status(app_id, to, reason)` | | | 허용 전이만 통과 (아래 표), history 기록 |
