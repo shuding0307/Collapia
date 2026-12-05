@@ -317,6 +317,90 @@
       "tooMany": "{max}개까지 고를 수 있어요."
     }
   },
+  "verify": {
+    "title": "인증 배지 신청",
+    "optional": "선택",
+    "intro": "인증하지 않아도 공고 게시, 지원자 관리, 채팅을 모두 할 수 있어요. 인증하면 브랜드 페이지와 공고에 ✓ 배지가 붙고, 미인증 브랜드의 \"동시 게시 3개\" 제한이 풀려요. 회사 도메인 이메일은 조건을 통과하면 바로 배지가 붙고, 나머지 방법은 운영팀이 확인해요 (보통 1영업일).",
+    "steps": {
+      "label": "인증 진행 단계",
+      "write": "신청서 작성",
+      "review": "관리자 검토",
+      "approved": "승인 · 인증 배지 표시"
+    },
+    "brand": {
+      "title": "어떤 브랜드를 대신해 인증하나요?",
+      "name": "브랜드 · 회사명",
+      "website": "브랜드 웹사이트",
+      "role": "내 역할",
+      "roles": {
+        "employee": "이 회사 직원",
+        "external": "외부 매니저 · 에이전시"
+      }
+    },
+    "methods": {
+      "title": "인증 방법 선택",
+      "hint": "(하나 이상)",
+      "domain": {
+        "title": "회사 도메인 이메일",
+        "description": "브랜드 웹사이트와 같은 도메인의 메일로 인증 코드를 받아요. 조건을 통과하면 바로 배지가 붙어요 (예: \"fitplan.app 도메인 확인\").",
+        "emailLabel": "회사 도메인 이메일",
+        "sendCode": "코드 받기",
+        "resend": "다시 받기",
+        "codeSent": "메일로 6자리 코드를 보냈어요. 받은 코드를 입력해 주세요.",
+        "codeLabel": "인증 코드",
+        "confirm": "확인",
+        "confirmed": "도메인 메일 확인됨"
+      },
+      "license": {
+        "title": "사업자등록증",
+        "description": "회사 직원 또는 에이전시 사업자일 때. PDF · 이미지."
+      },
+      "invite": {
+        "title": "브랜드 초대 받기",
+        "description": "이미 인증된 브랜드에 연결 요청을 보내요. 수락되면 그 브랜드의 배지가 내 공고에도 붙어요.",
+        "link": "받은 초대 확인 · 브랜드에 요청 보내기 →"
+      },
+      "other": {
+        "title": "기타 증빙 (관리자 검토)",
+        "description": "위임 계약서, 브랜드 담당자와의 업무 메일 캡처 등.",
+        "noteLabel": "증빙 설명",
+        "noteCount": "{count} / {max}자",
+        "notePlaceholder": "어떤 자료인지, 브랜드와 어떤 관계인지 적어 주세요."
+      }
+    },
+    "files": {
+      "drop": "파일 끌어다 놓기 · 클릭해서 업로드",
+      "dropMany": "파일 첨부 · 끌어다 놓거나 클릭 (PDF · 이미지 · 여러 개, 파일당 최대 {mb}MB)",
+      "remove": "{name} 지우기"
+    },
+    "later": "나중에 하기",
+    "submit": "인증 신청 제출",
+    "submitting": "제출하는 중…",
+    "afterNote": "제출 후 상태: 검토 중 → 승인 / 반려(사유 표시, 다시 신청 가능). 검토 중에도 공고 게시 · 지원자 관리 · 채팅은 그대로 할 수 있어요. 매니저는 프로필에서 원할 때 신청해요.",
+    "status": {
+      "approvedTitle": "인증 배지가 붙었어요",
+      "approvedBody": "{domain} 도메인 확인으로 바로 승인됐어요. 브랜드 페이지와 공고에 배지가 보이고, 동시 게시 제한이 풀렸어요. 운영팀이 나중에 한 번 더 확인해요.",
+      "pendingTitle": "검토 중이에요",
+      "pendingBody": "운영팀이 확인하고 결과를 알림으로 알려 드려요 (보통 1영업일). 검토 중에도 공고 게시 · 지원자 관리 · 채팅은 그대로 할 수 있어요.",
+      "pendingDomainCheck": "도메인 메일은 확인했지만, 같은 도메인이나 같은 이름의 인증 브랜드가 이미 있어서 운영팀이 한 번 더 확인해요 (보통 1영업일). 검토 중에도 공고 게시 · 지원자 관리 · 채팅은 그대로 할 수 있어요.",
+      "nextCompany": "공고 등록하기",
+      "nextManager": "브랜드 연결하기"
+    },
+    "errors": {
+      "required": "입력해 주세요.",
+      "fileRequired": "파일을 올려 주세요.",
+      "tooLong": "{max}자까지 쓸 수 있어요.",
+      "invalidUrl": "https 로 시작하는 주소를 입력해 주세요.",
+      "invalidEmail": "이메일 형식이 맞지 않아요.",
+      "domainMismatch": "브랜드 웹사이트와 같은 도메인의 메일이어야 해요.",
+      "freeMail": "gmail 같은 무료 메일은 쓸 수 없어요. 회사 도메인 메일을 입력해 주세요.",
+      "codeNotConfirmed": "코드 받기를 누르고 받은 코드를 확인해 주세요.",
+      "invalidCode": "6자리 숫자 코드를 입력해 주세요.",
+      "fileType": "PDF 또는 이미지(PNG · JPG · WebP)만 올릴 수 있어요.",
+      "fileTooLarge": "파일은 {mb}MB 까지 올릴 수 있어요.",
+      "tooManyFiles": "파일은 {max}개까지 올릴 수 있어요."
+    }
+  },
   "errors": {
     "VALIDATION_FAILED": "입력한 내용을 다시 확인해 주세요.",
     "UNAUTHENTICATED": "로그인이 필요해요.",
