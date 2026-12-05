@@ -483,7 +483,7 @@ MVP 부터 도메인 이메일은 **자동 승인 + 관리자 사후 확인** (2
 - 환경: `local` (Supabase CLI 로 로컬 DB, Postgres 17) → `staging` → `production` (Supabase 프로젝트 2개)
 - 서버 위치: **서울** — Supabase `ap-northeast-2`, Vercel 함수 `icn1` (`vercel.json`). 사용자는 한국인이 대부분이고 회사는 외국 기업이 많아, 글로벌 확장 때 리전을 다시 검토한다 (2026-12-05)
 - 배포: Next.js → Vercel, DB 변경은 `supabase/migrations` SQL 로만 (대시보드에서 직접 수정 금지)
-- 비밀값: `.env.local` (git 제외). `SUPABASE_SERVICE_ROLE_KEY` 는 절대 클라이언트 번들에 넣지 않음.
+- 비밀값: `.env.local` (git 제외). `SUPABASE_SECRET_KEY` 는 절대 클라이언트 번들에 넣지 않음.
 
 ---
 

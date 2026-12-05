@@ -12,8 +12,8 @@ jobs:
     env:
       # 빌드용 더미 값 (실제 키 아님)
       NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
-      NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-dummy-anon-key
-      SUPABASE_SERVICE_ROLE_KEY: ci-dummy-service-role-key
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ci-dummy-publishable-key
+      SUPABASE_SECRET_KEY: ci-dummy-secret-key
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
