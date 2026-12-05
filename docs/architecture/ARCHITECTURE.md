@@ -136,8 +136,9 @@ COLLAPIA/
 │  ├─ widgets/
 │  ├─ features/
 │  ├─ entities/
-│  └─ shared/     (ui/, api/supabase/, api/storage/, lib/, config/, types/)
-├─ middleware.ts                 # 세션 갱신 + 보호 경로 (Next 16 이상이면 proxy.ts, dev-plan 4장)
+│  └─ shared/     (ui/, api/supabase/, api/storage/, i18n/, lib/, config/, types/)
+├─ scripts/                      # check-rls.mts · check-messages.mts (CI)
+├─ proxy.ts                      # 언어 판별(next-intl) · 나중에 세션 갱신 + 보호 경로 (Next 16 에서 middleware.ts → proxy.ts)
 ├─ messages/ (ko.json, en.json) # 화면 문구 (next-intl)
 ├─ supabase/migrations/ · seed.sql
 └─ docs/ (spec/, policy/, architecture/, adr/, CONVENTIONS.md, DESIGN.md)
@@ -179,6 +180,7 @@ SEO 와 첫 로딩 속도를 위해 **"공개 화면은 HTML 을 미리 만들�
 구현 원칙
 - 공개 캐시 페이지에서는 **쿠키를 읽지 않는 Supabase 클라이언트**(anon, 공개 데이터만)를 쓴다. 쿠키를 읽으면 페이지 전체가 dynamic 으로 바뀌어 캐시가 깨진다.
 - 공개 페이지 안의 "로그인 사용자 전용" 부분(예: 공고 상세의 "지원하기/이미 지원함" 버튼)은 작은 Client Component 또는 Suspense 로 분리해 나중에 채운다.
+- **Next.js 16 의 Cache Components 가 켜져 있다** (`cacheComponents: true`, 1단계 확인). 위 표의 "ISR" 은 `'use cache'` + `cacheLife()` + `cacheTag()` 로 만들고, 수정 시 `revalidateTag()` 로 갱신한다. 쿠키·헤더를 읽는 부분은 `<Suspense>` 안에 둔다. 코드를 쓰기 전에 `node_modules/next/dist/docs/` 의 해당 가이드를 확인한다 (AGENTS.md).
 - 기본은 Server Component, `'use client'` 는 상호작용이 필요한 말단 컴포넌트에만.
 - **언어**: 공개 캐시 페이지는 언어(`ko`·`en`)별로 따로 ISR 캐시된다. 각 페이지에 `hreflang` 대체 링크, sitemap 은 언어별 주소를 모두 넣는다. 사용자가 쓴 글은 번역하지 않고 원문으로 색인 (ADR-0016).
 - 이미지 `next/image`, 영상은 클릭 전까지 썸네일만 (lazy).
@@ -478,7 +480,8 @@ MVP 부터 도메인 이메일은 **자동 승인 + 관리자 사후 확인** (2
 
 ## 12. 환경 · 배포
 
-- 환경: `local` (Supabase CLI 로 로컬 DB) → `staging` → `production` (Supabase 프로젝트 2개)
+- 환경: `local` (Supabase CLI 로 로컬 DB, Postgres 17) → `staging` → `production` (Supabase 프로젝트 2개)
+- 서버 위치: **서울** — Supabase `ap-northeast-2`, Vercel 함수 `icn1` (`vercel.json`). 사용자는 한국인이 대부분이고 회사는 외국 기업이 많아, 글로벌 확장 때 리전을 다시 검토한다 (2026-12-05)
 - 배포: Next.js → Vercel, DB 변경은 `supabase/migrations` SQL 로만 (대시보드에서 직접 수정 금지)
 - 비밀값: `.env.local` (git 제외). `SUPABASE_SERVICE_ROLE_KEY` 는 절대 클라이언트 번들에 넣지 않음.
 

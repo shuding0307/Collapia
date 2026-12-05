@@ -158,7 +158,7 @@ API 에 모두 추가함 (2026-12-05).
 
 직접 검증하지 못한 항목. 1단계 스캐폴딩 때 확인한다.
 
-- [ ] **Next.js 버전**: 16 부터 `middleware.ts` → `proxy.ts` 로 이름이 바뀐 것으로 알고 있음. 쓸 버전 문서로 확인 후 ARCHITECTURE·API 표기 수정
+- [x] **Next.js 버전** (2026-12-05 1단계 확인): **16.5.0**. `middleware.ts` → **`proxy.ts`** 맞음 (함수 이름 `proxy`, 이벤트 객체 대신 `request` 를 받는 새 형식). `cacheComponents`·`partialPrefetching` 이 기본으로 켜져 있어 캐시는 `'use cache'`·`cacheTag` 로 만든다. nonce CSP 는 캐시와 맞지 않아 정적 CSP 로 (ADR-0019). 코드 전에 `node_modules/next/dist/docs/` 확인 (AGENTS.md)
 - [x] **Vercel Cron**: Hobby 는 하루 1회로 알고 있어 예약 작업을 **Supabase pg_cron** 으로 옮김 (ADR-0014, API 4-1장). 마감 판정은 예약 작업에만 맡기지 않고 `apply_to_job` 과 목록 쿼리에서 항상 `deadline > now()` 확인
 - [x] **Vercel 요금제** (2026-12-05 공식 문서·약관 확인): Hobby 는 약관 4조 "personal or non-commercial use" 전용인데 "commercial" 의 정의는 약관·요금 문서에 없다. 블로그(roundfigure.tistory.com/177, 2026-11-15)에 따르면 Vercel 도움말 "Why has my account or deployment been paused?" 가 "any deployment used for financial gain" 으로 정의하고 예시로 결제 수령·광고 게재·유료 제작/호스팅·제휴 링크가 주목적인 사이트를 든다 (원문 미확인). 기준은 사업자 등록 여부가 아니라 사용 목적이다. **결정 (2026-12-05)**: 수익이 없는 동안은 공개 운영도 **Hobby** 로 하고, 아래 중 하나가 생기면 **Pro($20/월, 개발자 1명 기준, $20 사용 크레딧 포함)** 로 올린다. ① 구글 애드센스 등 광고를 붙일 때 ② 수수료·결제 등 수익이 생길 때 ③ 사용자가 늘어 Hobby 한도(월 CDN 요청 100만, 데이터 전송 100GB, 함수 호출 100만)의 70% 에 가까워질 때 (Hobby 는 한도를 넘으면 추가 구매 없이 사이트가 멈춤). 공개 출시 전에 Vercel 지원팀에 무료 중개 서비스의 Hobby 사용 가능 여부를 한 번 확인한다. 기본 봇 차단(Bot Protection·AI Bots 규칙, BotID Basic)은 모든 요금제 포함. 사용자 방화벽 규칙은 Hobby 3개 / Pro 40개, 정밀 탐지(BotID Deep Analysis)는 Pro 에서 1,000회당 $1. Pro 포함량: CDN 요청 1,000만/월, 데이터 전송 1TB/월
 - [ ] **Supabase Storage**: 서버가 경로를 정하는 업로드 토큰(`createSignedUploadUrl`) 사용 방법. TUS 이어올리기는 영상 직접 업로드를 다시 열 때 확인 (MVP 는 이미지·PDF 만)
@@ -179,7 +179,7 @@ ARCHITECTURE 13장의 순서(공고 → 지원 → 지원자 → 채팅 → 인�
 | 단계 | 화면 | 내용 | 완료 기준 |
 |---|---|---|---|
 | **0. 문서 정리** ✅ | - | 1~3장 반영, ADR-0013(다중 테이블 쓰기 RPC 전용)·ADR-0014(예약 작업 pg_cron) 추가, 6장 결정. 회사 인증 선택화는 ADR-0009 로 반영 (2026-12-05 완료) | 문서끼리 충돌 없음 |
-| **1. 기반** | - | **next-intl 한국어·영어 + `app/[locale]` 라우팅(영어 `/en`), `messages/ko.json`·`en.json`** (ADR-0016), Next.js 생성, TS strict, eslint boundaries, Prettier, Tailwind + shadcn, Pretendard 폰트, Supabase 로컬(CLI), Supabase 클라이언트 3종(서버 세션용 / 쿠키 안 읽는 공개용 / `server-only` admin), `ActionResult`·`ErrorCode`, 보안 헤더, CI (lint · typecheck · RLS 꺼진 테이블 검출) | 빈 앱이 CI 통과 |
+| **1. 기반** ✅ | - | Next.js 16.5 + TS strict(`noUncheckedIndexedAccess`), next-intl 한국어·영어(`/en`, `proxy.ts`, 언어별 정적 생성), FSD 폴더·ESLint 레이어 규칙(boundaries + Public API), Prettier, Tailwind v4 + DESIGN 토큰 + Pretendard, shadcn 설정(`components.json`), Supabase 로컬(`supabase init`, Postgres 17), Supabase 클라이언트 4종(서버 세션 / 공개 캐시용 / 브라우저 / `server-only` admin), 환경변수 검증(zod), `ActionResult`·`ErrorCode`, 정적 CSP·보안 헤더(ADR-0019), CI(lint·typecheck·format·메시지 키·RLS·build·audit), `vercel.json` 서울 리전 (2026-12-05 완료) | `/`(한국어)·`/en` 정적 생성, 영어 브라우저 첫 방문 `/en` 리다이렉트, 보안 헤더 확인, 레이어 위반 린트 오류 확인 |
 | **2. 스키마 · RLS** | - | MVP 전체 테이블 + RLS + RPC 마이그레이션, Storage 버킷·정책, `supabase gen types`, pgTAP 테스트, 시드(인증·미인증 브랜드, 매니저, 공고, 크리에이터) | "남의 샘플 영상 조회 → 0건", "미인증 브랜드 4번째 공고 open → 실패", "연결 요청 중(`requested`) 매니저가 그 브랜드로 공고 작성 → 실패", "크리에이터가 팀 내부 메모 조회 → 0건", "다른 브랜드가 웜업 인증 사진 조회 → 0건", "웜업 미승인 단계가 있는데 활동 시작 → 실패", "공개 전 상대 후기 조회 → 0건" 테스트 통과 |
 | **3. 가입 · 로그인** | 01, 01-1~3 | 이메일 가입·로그인, 카카오 OAuth + 콜백, 역할 저장, 이메일 인증 안내, `getViewer`, 보호 경로, 온보딩(역할 선택 → 정보 입력 → 회사 인증 단계 건너뛰기), 역할별 헤더, 우측 상단 프로필 메뉴 | 세 역할로 가입해 각자 첫 화면 진입 |
 | **4. 크리에이터 프로필 + 업로드** | 02 | 프로필 편집, SNS 계정 다중 등록, **업로드 파이프라인** (이미지·PDF용 `/api/uploads/sign`·`complete`, 매직바이트 검사, 저장소 코드는 `shared/api/storage` 한 곳에 S3 방식으로), 포트폴리오 **링크** 추가(SNS·드라이브, 플랫폼 플레이어 임베드, CSP `frame-src`), 공개 프로필(기본 정보만 ISR·색인, 검색 노출 끄기 설정, 전체는 본인·인증된 회사·관리자만, 열람 기록) | 포트폴리오 링크 추가 → 공개 프로필에서 재생, 다른 크리에이터 계정으로는 기본 정보만 보임 |
@@ -249,6 +249,8 @@ ARCHITECTURE 13장의 순서(공고 → 지원 → 지원자 → 채팅 → 인�
 - [ ] Vercel 은 Hobby 로 운영하다 광고(애드센스)·수익이 생기거나 사용량이 Hobby 한도의 70% 에 가까워지면 Pro 로 올리기 (4장). 공개 전에 Vercel 지원팀 확인. Supabase 는 Free 로 시작하고 사용자 데이터가 쌓이면 Pro
 - [ ] Vercel 사용량 화면(Usage)을 주 1회 확인하거나 사용량 알림 설정 (Hobby 한도 초과 시 사이트가 멈추므로)
 - [ ] (애드센스를 붙일 때) Vercel Pro 전환, CSP 에 애드센스 도메인 추가 (SECURITY 9장), 개인정보처리방침에 광고 쿠키 고지
+- [ ] Supabase 프로젝트를 **서울(`ap-northeast-2`)** 리전으로 만들기 (staging·production 2개), `vercel.json` 의 `icn1` 이 쓰는 요금제에서 적용되는지 배포 로그로 확인
+- [ ] 환경변수 등록: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_EMAILS` (`.env.example`)
 - [ ] Supabase 버킷별 파일 크기·형식 제한 설정 (이미지·PDF, 영상 MIME 없음)
 - [ ] Supabase Auth 메일 발송을 Resend SMTP 로 연결 (기본 발송기는 개발용으로 알고 있음)
 - [ ] 웹 푸시 VAPID 키 생성·환경변수 등록

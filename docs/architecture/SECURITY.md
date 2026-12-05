@@ -135,7 +135,7 @@ MVP 는 영상을 업로드받지 않는다 (ADR-0011). 영상은 SNS·구글 �
 - **회원 탈퇴**: 계정·프로필·영상 삭제, 법적 보관이 필요한 기록(나중 결제)만 분리 보관.
 - **보관 기한**: 증빙 90일, 공고 전용 샘플은 지원 단위 (불합격·취소·만료 30일, 공고 종료 시 미선정 30일·선정 90일, API 5장. MVP 는 드라이브 링크 기록을 지우고 크리에이터에게 알림), 탈퇴 회원 데이터 즉시(백업은 롤링 삭제), 감사 로그 1년.
 - 로그에 비밀번호·토큰·연락처 원문을 남기지 않는다.
-- 국외 이전 고지: Supabase·Vercel 리전(서버 위치)을 처리방침에 명시. Supabase 리전은 서울(ap-northeast-2) 선택 권장. 번역 보기를 누르면 채팅·공고 텍스트가 Microsoft(Azure Translator)로 전송되므로 함께 고지 (ADR-0017). PC Chrome·Edge 의 내장 번역은 기기 안에서 처리돼 전송 없음.
+- 국외 이전 고지: Supabase·Vercel 리전(서버 위치)을 처리방침에 명시. 서버 위치는 **서울**: Supabase `ap-northeast-2`, Vercel 함수 `icn1` (2026-12-05 확정, 글로벌 확장 때 다시 검토). 번역 보기를 누르면 채팅·공고 텍스트가 Microsoft(Azure Translator)로 전송되므로 함께 고지 (ADR-0017). PC Chrome·Edge 의 내장 번역은 기기 안에서 처리돼 전송 없음.
 
 ---
 
@@ -145,7 +145,7 @@ MVP 는 영상을 업로드받지 않는다 (ADR-0011). 영상은 SNS·구글 �
 - `SUPABASE_SERVICE_ROLE_KEY`, DB 비밀번호, 웹훅 시크릿은 **production / staging 분리**, 유출 의심 시 즉시 교체.
 - Git 저장소에 시크릿 스캔(GitHub secret scanning / gitleaks) 켜기.
 - **보안 헤더** (`next.config` headers):
-  - `Content-Security-Policy` (script-src 'self' + nonce, 애드센스 도입 시 해당 도메인 추가)
+  - `Content-Security-Policy`: nonce 없이 `next.config.ts` 에서 정적으로 (`script-src 'self' 'unsafe-inline'`, 영상 플레이어 `frame-src`, Supabase `connect-src`). nonce 는 모든 페이지를 요청마다 렌더링하게 만들어 공개 페이지 캐시와 맞지 않음 ([ADR-0019](../adr/0019-static-csp-without-nonce.md)). 애드센스 도입 시 해당 도메인 추가
   - `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`
   - `X-Content-Type-Options: nosniff`
   - `Referrer-Policy: strict-origin-when-cross-origin`
