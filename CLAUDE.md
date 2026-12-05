@@ -1,12 +1,12 @@
 # COLLAPIA
 
-브랜드와 UGC 크리에이터를 연결하는 공고·지원 플랫폼. Next.js 16.5 + Supabase, 1단계(프로젝트 기본 구성) 완료 (`wireframe/` 흑백 화면 + `docs/`. 와이어프레임 원본 캔버스는 25개 화면).
+브랜드와 UGC 크리에이터를 연결하는 공고·지원 플랫폼. Next.js 16.5 + Supabase, 2단계(스키마·RLS) 완료 (`wireframe/` 흑백 화면 + `docs/`. 와이어프레임 원본 캔버스는 25개 화면).
 
 ## 개발 명령
 
 - `npm run dev` · `npm run build` · `npm run lint` · `npm run typecheck` · `npm run format`
-- `npm run check:messages` (ko·en 메시지 키 일치) · `npm run check:rls` (마이그레이션 RLS)
-- `npm run db:start` / `db:stop` (Supabase 로컬, Docker 필요) · `npm run db:types` (DB 타입 생성)
+- `npm run check:messages` (ko·en 메시지 키 일치) · `npm run check:rls` (마이그레이션 RLS) · `npm run test:db` (pgTAP 권한 테스트, 로컬 DB 필요)
+- `npm run db:start` / `db:stop` / `db:reset` (Supabase 로컬, Docker 필요, API `127.0.0.1:55321`) · `npm run db:types` (DB 타입 생성)
 - **Next.js 코드를 쓰기 전에 `AGENTS.md` 대로 `node_modules/next/dist/docs/` 의 해당 가이드를 읽는다.** Next 16 은 `proxy.ts`, Cache Components(`'use cache'`) 등 예전과 다르다.
 
 ## 문서 위치

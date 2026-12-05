@@ -3,10 +3,177 @@
     "title": "COLLAPIA",
     "description": "Where brands post UGC jobs and creators apply"
   },
+  "common": {
+    "brand": "COLLAPIA",
+    "pagination": "Pages",
+    "previous": "Previous",
+    "next": "Next",
+    "required": "Required",
+    "optional": "Optional"
+  },
+  "nav": {
+    "label": "Main menu",
+    "jobs": "Find jobs",
+    "myApplications": "My applications",
+    "myCollaborations": "My collaborations",
+    "messages": "Messages",
+    "postJob": "Post a job",
+    "applicants": "Applicants",
+    "creatorManagement": "Creator management",
+    "creatorSearch": "Find creators",
+    "adminDashboard": "Dashboard",
+    "adminVerifications": "Verifications",
+    "adminJobs": "Jobs",
+    "adminUsers": "Members",
+    "adminReports": "Reports",
+    "adminStats": "Stats",
+    "adminSuffix": "Admin",
+    "browseJobs": "Browse jobs",
+    "login": "Log in",
+    "signup": "Sign up",
+    "home": "COLLAPIA home",
+    "tabLabel": "Bottom menu",
+    "myProfile": "My profile",
+    "companyPage": "Company page"
+  },
+  "profileMenu": {
+    "open": "Open profile menu",
+    "myProfile": "My profile",
+    "companyPage": "Company page",
+    "settings": "Settings",
+    "feedback": "Send feedback · My feedback",
+    "signOut": "Log out"
+  },
+  "locale": {
+    "switchTo": "한국어",
+    "label": "Change language"
+  },
+  "footer": {
+    "terms": "Terms of service",
+    "privacy": "Privacy policy",
+    "language": "Language",
+    "copyright": "© 2026 COLLAPIA"
+  },
+  "feedback": {
+    "fab": "Send feedback"
+  },
+  "previewRole": {
+    "label": "Preview role",
+    "guest": "Signed out",
+    "creator": "Creator",
+    "company": "Company",
+    "manager": "Manager",
+    "admin": "Admin"
+  },
   "landing": {
-    "title": "Connecting brands with UGC creators",
-    "description": "Post a job, receive applications, and pick creators through chat.",
-    "switchLanguage": "한국어"
+    "hero": {
+      "title": "A job board that connects brands and UGC creators",
+      "description": "Brands post a job with clear terms. Creators apply with a portfolio and a sample video. Applying opens a chat with the brand.",
+      "primary": "Browse jobs",
+      "secondary": "Post a job",
+      "factsLabel": "Service summary",
+      "factPlatforms": "Jobs for TikTok, Instagram and YouTube",
+      "factLanguages": "Korean and English",
+      "factFree": "Free for now",
+      "previewLabel": "Recently posted jobs"
+    },
+    "flow": {
+      "title": "From posting a job to choosing a creator",
+      "creator": {
+        "label": "Creators",
+        "cta": "Start as a creator",
+        "step1": {
+          "title": "Build your profile",
+          "description": "Add your account links, portfolio videos and past work."
+        },
+        "step2": {
+          "title": "Find a job",
+          "description": "Filter by platform, language, country and pay."
+        },
+        "step3": {
+          "title": "Apply",
+          "description": "Send your portfolio and a sample made for that job."
+        },
+        "step4": {
+          "title": "Chat and get selected",
+          "description": "Track the result on your applications page."
+        }
+      },
+      "brand": {
+        "label": "Brands and managers",
+        "cta": "Start as a brand",
+        "step1": {
+          "title": "Create a brand page",
+          "description": "Add a logo, an intro and your website. Invite a manager if you work with one."
+        },
+        "step2": {
+          "title": "Post a job",
+          "description": "Set the pay, platforms, deadline and your own application questions."
+        },
+        "step3": {
+          "title": "Review applicants",
+          "description": "Move each applicant between reviewing, selected and not selected on a board."
+        },
+        "step4": {
+          "title": "Chat and start working",
+          "description": "Keep talking with selected creators in the same chat room."
+        }
+      }
+    },
+    "conditions": {
+      "title": "Every job lists its terms",
+      "description": "Pay, deadline, platform, video length, face on camera, language, country and product shipping are set on each job. Check the terms before you apply, and use filters to see only the jobs that fit.",
+      "cta": "Try the job filters",
+      "listLabel": "Example job terms",
+      "pay": "Pay",
+      "headcount": "Creators wanted",
+      "deadline": "Deadline",
+      "platform": "Platform",
+      "length": "Video length",
+      "face": "Face on camera",
+      "language": "Language",
+      "country": "Country",
+      "shipping": "Product shipping",
+      "yes": "Yes",
+      "no": "No",
+      "headcountValue": "{count, plural, one {# creator} other {# creators}}"
+    },
+    "board": {
+      "title": "Choose applicants on a board",
+      "description": "See application answers and sample videos on one screen, then move cards to change status.",
+      "point1": "Status changes show up right away on the creator's applications page.",
+      "point2": "A reason for not selecting is optional. Creators see it in gentle wording.",
+      "point3": "Internal team notes are never shown to creators.",
+      "boardLabel": "Example applicant board",
+      "applied": "Applied",
+      "reviewing": "Reviewing",
+      "selected": "Selected",
+      "rejected": "Not selected"
+    },
+    "trust": {
+      "title": "How you can check who you work with",
+      "badge": {
+        "title": "Verification is optional",
+        "description": "Only brands confirmed by a company email domain or a business registration get a badge. You can post jobs without it."
+      },
+      "unverified": {
+        "title": "Unverified brands stay marked",
+        "description": "Their jobs show \"Unverified brand\", and they can have 3 jobs open at a time. Report anyone who asks for outside payment or contact before selection."
+      },
+      "sample": {
+        "title": "Samples stay with one job",
+        "description": "A sample you send is visible only to that brand and its manager, and cannot be used in ads before selection and a contract."
+      },
+      "review": {
+        "title": "Reviews are written blind",
+        "description": "When a selected collaboration ends, both sides write a review separately and they are published together."
+      }
+    },
+    "cta": {
+      "title": "Post your first job or send your first application",
+      "primary": "Sign up",
+      "secondary": "Browse jobs"
+    }
   },
   "errors": {
     "VALIDATION_FAILED": "Please check what you entered.",
@@ -24,5 +191,255 @@
     "RATE_LIMITED": "Too many requests. Please try again shortly.",
     "TRANSLATION_UNAVAILABLE": "Translation isn't available right now. Please use your browser's translate feature.",
     "INTERNAL": "Something went wrong. Please try again shortly."
+  },
+  "job": {
+    "type": {
+      "canvas_ugc": "Canvas UGC",
+      "single_ugc": "Single UGC",
+      "review_unboxing": "Review · unboxing"
+    },
+    "platform": {
+      "tiktok": "TikTok",
+      "instagram": "Instagram",
+      "youtube": "YouTube"
+    },
+    "face": {
+      "required": "Face required",
+      "any": "Face optional",
+      "not_allowed": "No face"
+    },
+    "payType": {
+      "per_video": "Per video",
+      "fixed": "Fixed"
+    },
+    "videoLength": "Up to {seconds}s",
+    "sampleRequired": "Sample required",
+    "productShipping": "Product shipped",
+    "manager": "Manager {name}",
+    "verified": "Verified",
+    "unverified": "Unverified brand",
+    "meta": "{headcount, plural, one {# creator} other {# creators}} wanted · {applicants} applied",
+    "deadline": {
+      "rolling": "Open until filled",
+      "today": "Closes today",
+      "daysLeft": "{days, plural, one {Closes in # day} other {Closes in # days}}",
+      "todayShort": "Today"
+    },
+    "usageRights": {
+      "organic": "Organic only",
+      "ads_30d": "Ads for 30 days",
+      "ads_90d": "Ads for 90 days",
+      "unlimited": "No time limit"
+    },
+    "sampleRequiredLong": "Sample video required"
+  },
+  "jobList": {
+    "title": "Find jobs",
+    "tabs": {
+      "label": "Jobs or brands",
+      "jobs": "Jobs",
+      "brands": "Brands"
+    },
+    "search": {
+      "label": "Search jobs",
+      "placeholder": "Search by brand, app name or keyword"
+    },
+    "sort": {
+      "label": "Sort",
+      "latest": "Newest",
+      "pay_desc": "Highest pay",
+      "deadline": "Closing soon"
+    },
+    "results": "Job list",
+    "count": "{count, plural, one {# job} other {# jobs}}",
+    "filter": {
+      "title": "Filters",
+      "reset": "Reset",
+      "open": "Filters",
+      "openWithCount": "Filters · {count}",
+      "close": "Close",
+      "remove": "Remove filter: {label}",
+      "viewResults": "{count, plural, one {Show # job} other {Show # jobs}}",
+      "viewResultsPlain": "Show jobs",
+      "all": "All",
+      "min": "Min",
+      "max": "Max",
+      "payHint": "Based on the US dollar equivalent",
+      "sections": {
+        "type": "Job type",
+        "platform": "Platform",
+        "face": "Face on camera",
+        "language": "Language",
+        "country": "Country",
+        "pay": "Pay",
+        "other": "More"
+      },
+      "shipping": "Product shipped",
+      "sampleOptional": "Apply without a sample video",
+      "verifiedOnly": "Verified brands only",
+      "rollingOnly": "Open-ended jobs only",
+      "payRangeBoth": "${min}–${max}",
+      "payRangeMin": "From ${min}",
+      "payRangeMax": "Up to ${max}"
+    },
+    "empty": {
+      "title": "No jobs match these filters",
+      "description": "Remove a filter or try a different keyword.",
+      "reset": "Reset filters"
+    }
+  },
+  "jobDetail": {
+    "back": "Back to jobs",
+    "managerLabel": "Manager",
+    "brief": "Brief",
+    "references": "Reference videos",
+    "referenceItem": "Reference {n}",
+    "referenceOpen": "Open reference {n} in a new tab ({platform})",
+    "questions": "{count, plural, one {# application question} other {# application questions}}",
+    "expand": {
+      "more": "Show more",
+      "less": "Show less"
+    },
+    "status": {
+      "closed": "Closed",
+      "filled": "Filled",
+      "draft": "Draft"
+    },
+    "unverifiedNotice": "This job is from an unverified brand. If anyone asks you to pay or chat outside COLLAPIA before selection, <report>report it</report>.",
+    "translate": {
+      "show": "Translate",
+      "showOriginal": "Show original"
+    },
+    "side": {
+      "label": "Application info",
+      "applicants": "Applicants",
+      "applicantsValue": "{count}",
+      "timeLeft": "Time left",
+      "sampleNotice": "You need a link to a sample video made for this job when you apply. Only this brand and its manager can see it."
+    },
+    "actions": {
+      "apply": "Apply",
+      "loginToApply": "Log in to apply",
+      "save": "Save job",
+      "saved": "Saved",
+      "saveShort": "Save",
+      "viewApplication": "View my application",
+      "reapply": "Apply again",
+      "cannotReapply": "You can’t apply again",
+      "closed": "This job is closed",
+      "edit": "Edit",
+      "close": "Close",
+      "viewApplicants": "View applicants",
+      "adminOpen": "Open in job management"
+    },
+    "conditions": {
+      "pay": "Pay",
+      "headcount": "Creators wanted",
+      "headcountValue": "{count, plural, one {# creator} other {# creators}}",
+      "headcountSelected": "{count} wanted · {selected} selected",
+      "headcountShort": "Wanted",
+      "deadline": "Deadline",
+      "platform": "Platform",
+      "video": "Video",
+      "videoSpec": "Up to {seconds}s · {count} per creator",
+      "videosPerCreator": "Videos per creator",
+      "videosPerCreatorValue": "{count}",
+      "face": "Face on camera",
+      "faceValue": {
+        "required": "Required",
+        "any": "Optional",
+        "not_allowed": "Not allowed"
+      },
+      "languageCountryLabel": "Language · country",
+      "languageCountry": "{language} · targeting {country}",
+      "shipping": "Product shipping",
+      "shippingShort": "Shipping",
+      "yes": "Yes",
+      "no": "No",
+      "usageRights": "Usage rights"
+    }
+  },
+  "creator": {
+    "face": {
+      "yes": "Can show face",
+      "no": "No face on camera",
+      "any": "Face optional"
+    },
+    "rate": "Rate from {amount}"
+  },
+  "apply": {
+    "title": "Apply",
+    "backToJob": "Back to the job",
+    "manager": "Manager {name}",
+    "stepLabel": "{current} / {total}",
+    "profile": {
+      "title": "Attach your profile",
+      "auto": "Attached automatically",
+      "hint": "Your contact details are not attached."
+    },
+    "portfolio": {
+      "title": "Choose videos from your portfolio",
+      "max": "(up to {max})",
+      "selected": "Selected",
+      "thumbnail": "Thumbnail",
+      "limitReached": "You can choose up to {max}.",
+      "empty": "Your portfolio has no videos yet. Add a video link and you can choose it here.",
+      "emptyAction": "Add to portfolio"
+    },
+    "sample": {
+      "title": "Sample video for this job",
+      "required": "Required",
+      "intro": "Make one video for this job following the brief, and paste its Google Drive link.",
+      "guide1": "Set sharing to “Anyone with the link”.",
+      "guide2": "Make a separate file just for this job.",
+      "guide3": "Don’t share the link anywhere else.",
+      "guide4": "Don’t change or delete the file after you submit.",
+      "label": "Google Drive link",
+      "previewTitle": "Sample video preview",
+      "previewFail": "If it doesn’t play, check that sharing is set to “Anyone with the link”.",
+      "previewUnavailable": "We can’t show a preview. Check that this is a link to a Drive file.",
+      "usage": "Usage: used only to decide who to select, never in ads.",
+      "visibleOnly": "Only this brand and its manager can see it.",
+      "retention": "Retention",
+      "retentionTitle": "When is a sample deleted?",
+      "retentionItems": {
+        "rejected": "Not selected or withdrawn: 30 days after it is final",
+        "closed": "When the job ends: 30 days for samples not selected, 90 days for selected ones",
+        "rolling": "Open-ended jobs: the application expires after 90 days without a status change, and the link is deleted 30 days later"
+      }
+    },
+    "questions": {
+      "title": "Questions from {org}",
+      "hint": "Questions the brand added to this job",
+      "required": "Required",
+      "optional": "Optional",
+      "numberHint": "number",
+      "multiHint": "choose any",
+      "yes": "Yes",
+      "no": "No",
+      "numberPlaceholder": "e.g. 3"
+    },
+    "message": {
+      "title": "Message to the brand",
+      "label": "Message to the brand",
+      "optional": "Optional",
+      "placeholder": "Your experience, when you’re available, and so on"
+    },
+    "actions": {
+      "cancel": "Cancel",
+      "submit": "Submit application",
+      "submitting": "Submitting",
+      "next": "Next · questions",
+      "previous": "Back"
+    },
+    "notice": "Submitting opens a chat room with the brand for this job. Your status starts as “Applied”.",
+    "errors": {
+      "sampleRequired": "Paste a link to your sample video.",
+      "sampleInvalid": "Only Google Drive (drive.google.com) links are accepted.",
+      "portfolioLimit": "You can choose up to 3 portfolio videos.",
+      "answerRequired": "This question is required. Please answer it.",
+      "answerInvalid": "Check the format of your answer.",
+      "messageTooLong": "Keep it to 1,000 characters or fewer."
+    }
   }
 }

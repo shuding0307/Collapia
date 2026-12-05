@@ -65,6 +65,8 @@ type ActionResult<T> =
 | `TRANSLATION_UNAVAILABLE` | 번역 하루 한도 초과 또는 이달 무료 한도 도달 (브라우저 번역 안내) | 429 |
 | `INTERNAL` | 서버 오류 (상세는 로그만) | 500 |
 
+DB 함수(④)는 오류를 낼 때 `message` 에 위 코드를 담는다 (예: `{ code: 'P0001', message: 'ORG_POST_LIMIT' }`). 서비스 코드는 이 값을 그대로 `error` 로 쓰고, 목록에 없는 오류는 `INTERNAL` 로 바꾼다 (2026-12-05).
+
 ### 1-3. 권한 표기
 
 | 표기 | 뜻 |
@@ -147,7 +149,7 @@ type ActionResult<T> =
 | ③ | `signUpWithEmail` | 🌐 | email, password(≥10자) | **로그인 계정만 만든다.** 이메일 인증 메일 발송 → ⑤ 콜백 → `/onboarding`. 트리거가 빈 `profiles`(account_type null) 생성 |
 | ③ | `signIn` | 🌐 | email, password | 실패 메시지 통일 |
 | ③ | `signInWithKakao` | 🌐 | — | 카카오 OAuth → ⑤ 콜백. 처음이면 `/onboarding` 으로, 이미 온보딩했으면 원래 가려던 곳으로 |
-| ③ | `completeOnboarding` | 로그인 + 미완료 | 1단계 accountType(creator\|company\|manager) → 2단계 정보 입력: 공통 displayName, country, email?(카카오가 이메일을 안 준 경우만), consents{ age14, terms, privacy, overseasTransfer (필수) · marketingUse?, jobInfoEmail?, marketingEmail? (선택) } + 역할별: 크리에이터(활동명·언어·카테고리) / 회사(회사명·웹사이트·업종·국가) / 매니저(이름·소속 에이전시·유형) | 역할·정보·동의를 한 번에 저장 + `onboarded_at` 기록 + 역할별 레코드 생성. 이메일은 로그인 계정 이메일 자동 사용. **계정 유형은 이후 변경 불가 (MVP 는 한 계정 한 역할)**. 완료 후 이동: 크리에이터 → 프로필 편집 / 회사 → **3단계 인증 화면**(건너뛰기 가능, 미인증이면 동시 게시 3개 제한) / 매니저 → 대행 브랜드 등록 + 인증은 선택 안내 |
+| ③ | `completeOnboarding` | 로그인 + 미완료 | 1단계 accountType(creator\|company\|manager) → 2단계 정보 입력: 공통 displayName, country, email?(카카오가 이메일을 안 준 경우만), consents{ age14, terms, privacy, overseasTransfer (필수) · marketingUse?, jobInfoEmail?, marketingEmail? (선택) } + 역할별: 크리에이터(활동명·언어·카테고리, handle 은 활동명으로 자동 생성) / 회사(회사명·웹사이트·업종·국가) / 매니저(이름·소속 에이전시·유형) | 역할·정보·동의를 한 번에 저장 + `onboarded_at` 기록 + 역할별 레코드 생성. 이메일은 로그인 계정 이메일 자동 사용. **계정 유형은 이후 변경 불가 (MVP 는 한 계정 한 역할)**. 완료 후 이동: 크리에이터 → 프로필 편집 / 회사 → **3단계 인증 화면**(건너뛰기 가능, 미인증이면 동시 게시 3개 제한) / 매니저 → 대행 브랜드 등록 + 인증은 선택 안내 |
 | (나중) | `addRole` | 👤 | role + 역할별 최소 정보 | **MVP 제외, 나중에 확장** (2026-12-05 수현): 한 계정 여러 역할 + 상단 메뉴 역할 전환. 권한을 역할 행 존재로 판단해 두었으므로 이 액션과 화면만 추가하면 됨 |
 | (보류) | `signInWithGoogle` | 🌐 | — | 해외 사용자 늘면 추가 (2026-12-04 보류) |
 | ③ | `signOut` | 👤 | — | |
@@ -165,15 +167,15 @@ type ActionResult<T> =
 | ② | `getCreatorByHandle` | 🌐 | handle → 공개 프로필 | 연락처 필드는 절대 포함 X |
 | ② | `getMyProfile` | 👤 | → 내 프로필 전체 | |
 | ③ | `updateCreatorProfile` | 🎨 | avatar, displayName, headline, country, languages[], faceVisibility(yes\|no\|any), rateAmount, currency(USD\|KRW\|EUR), categories[] | handle 변경은 30일 1회 |
-| ③ | `addSocialAccount` / `updateSocialAccount` / `removeSocialAccount` | 🎨 | platform(tiktok\|instagram\|youtube\|facebook\|naver_clip), url, label(계정 이름, 예: "앱 전용 계정", ≤30자), description?(≤200자), isDedicatedAppAccount / id, … / id | 프로필 설정에서 크리에이터가 직접 입력. 플랫폼마다 여러 개 |
+| ③ | `addSocialAccount` / `updateSocialAccount` / `removeSocialAccount` | 🎨 | platform(tiktok\|instagram\|youtube), url, label(계정 이름, 예: "앱 전용 계정", ≤30자), description?(≤300자), isDedicatedAppAccount / id, … / id | 프로필 설정에서 크리에이터가 직접 입력. 플랫폼마다 여러 개 |
 | (나중) | `addPortfolioVideo` | 🎨 | videoPath(업로드 완료 경로), title, platform | 직접 업로드한 영상. **MVP 제외** (ADR-0011) |
-| ③ | `addPortfolioLink` | 🎨 | url, platform?(tiktok\|instagram\|youtube\|facebook\|naver_clip, 드라이브면 생략), title? | **MVP 의 유일한 포트폴리오 추가 방법.** 계정·영상 링크. **허용 도메인만**(tiktok.com, instagram.com, youtube.com, youtu.be, facebook.com, fb.watch, 네이버 클립 공유 주소 — naver.com·naver.me 중 클립 경로, 실제 공유 URL 형식은 구현 때 확인, `drive.google.com`), https 만. 서버가 그 URL 을 가져오지 않음. 화면에서는 각 플랫폼 플레이어(iframe)로 재생하고, 플레이어가 없는 플랫폼은 링크 버튼으로 |
+| ③ | `addPortfolioLink` | 🎨 | url, platform?(tiktok\|instagram\|youtube, 드라이브면 생략), title? | **MVP 의 유일한 포트폴리오 추가 방법.** 계정·영상 링크. **허용 도메인만**(tiktok.com, instagram.com, youtube.com, youtu.be, `drive.google.com`), https 만. 서버가 그 URL 을 가져오지 않음. 화면에서는 각 플랫폼 플레이어(iframe)로 재생하고, 플레이어가 없는 플랫폼은 링크 버튼으로 |
 | ③ | `addExperience` / `updateExperience` / `deleteExperience` | 🎨 | companyName, projectName?, startMonth(YYYY-MM), endMonth?, isCurrent, description(≤1000자), socialAccountIds[]?(내 SNS 계정 중 이 경험에 쓴 것, 최대 10개) / id, … / id | 프로필 "경험" 섹션. 최대 30개, 시작 ≤ 종료 검사 |
 | ② | `listExperiences` | 🌐 | creatorId | 최근 순, 연결된 SNS 계정(플랫폼·핸들·링크) 포함 |
 | ③ | `updatePortfolioItem` / `deletePortfolioItem` / `reorderPortfolio` | 🎨 | id, … / id / ids[] | 삭제 시 Storage 파일도 삭제 |
 | ② | `getManagerProfile` | 🌐 | managerId | |
 | ③ | `updateManagerProfile` | 👤(manager) | avatar, name, agencyName, managerType(individual\|agency), countries[], languages[], specialties[] | |
-| ② | `searchCreators` | 🏢✅ | q, countries[], languages[], categories[], faceVisibility, platforms[](tiktok\|instagram\|youtube\|facebook\|naver_clip), rateMin, rateMax, currency, sort(recent\|rate_asc\|rate_desc), page, pageSize(기본 20) → `{ items, page, totalCount, totalPages }` | 크리에이터 찾기 화면 + 13 "먼저 제안하기". **목록 카드 반환 필드는 최소로**: handle, 사진, 활동명, 한 줄 소개, 국가, 언어, 카테고리, 얼굴 노출, 플랫폼만 (조회수·선정 횟수·단가·영상·저장 기능 없음, 카드를 누르면 프로필 페이지로). 인증된 회사·매니저만, 페이지당 20명·하루 조회 상한 (스크래핑 방지). `is_public=false` 크리에이터는 제외 |
+| ② | `searchCreators` | 🏢✅ | q, countries[], languages[], categories[], faceVisibility, platforms[](tiktok\|instagram\|youtube), rateMin, rateMax, currency, sort(recent\|rate_asc\|rate_desc), page, pageSize(기본 20) → `{ items, page, totalCount, totalPages }` | 크리에이터 찾기 화면 + 13 "먼저 제안하기". **목록 카드 반환 필드는 최소로**: handle, 사진, 활동명, 한 줄 소개, 국가, 언어, 카테고리, 얼굴 노출, 플랫폼만 (조회수·선정 횟수·단가·영상·저장 기능 없음, 카드를 누르면 프로필 페이지로). 인증된 회사·매니저만, 페이지당 20명·하루 조회 상한 (스크래핑 방지). `is_public=false` 크리에이터는 제외 |
 | ② | `getCreatorForBrand` | 🏢✅ | handle | 브랜드 전용 정보: 비공개 포트폴리오 제외한 전체, 이 브랜드 공고 지원 이력, 기존 대화방 여부. 연락처는 여전히 제외 |
 
 ### 3-3. 브랜드 · 멤버 (03)
@@ -215,7 +217,7 @@ type ActionResult<T> =
 | ② | `getJobById` | 🌐 | id | open 은 공개, draft/closed 는 멤버만. 캐시 태그 `job:{id}` |
 | ② | `listMyJobs` | 🏢 | status? | 내가 멤버인 모든 브랜드 공고. 13 지원자 관리의 공고 선택 드롭다운에도 씀 |
 | ② | `listMyOrgsForPosting` | 🏢 | — | 공고 브랜드 선택 목록 (인증 여부 표시) |
-| ③ | `saveJobDraft` | 🏢 | jobId?, orgId, title, jobType(canvas_ugc\|single_ugc\|review_unboxing), headcount, payType(per_video\|fixed), payAmount(정수, 최소단위), currency, videosPerCreator, videoLengthSec(최대 길이, 1~90초 정수), isRolling(상시모집), deadline(isRolling=false 일 때 필수, 오늘 이후), faceRequirement(required\|not_allowed\|any), platforms[](tiktok\|instagram\|youtube\|facebook\|naver_clip), languages[], countries[], productShipping, sampleRequired, usageRights(organic\|ads_30d\|ads_90d\|unlimited), brief, referenceVideoUrls[], attachmentPaths[], questions[](아래 지원서 질문), warmupSteps[]?(캔버스 UGC 일 때만, { title, description, platform?, requireAccountLink, requirePhoto, requireNote }, ≤10, 3-11장) | 인증 전에도 가능. 부분 저장 허용 |
+| ③ | `saveJobDraft` | 🏢 | jobId?, orgId, title, jobType(canvas_ugc\|single_ugc\|review_unboxing), headcount, payType(per_video\|fixed), payAmount(정수, 최소단위), currency, videosPerCreator, videoLengthSec(최대 길이, 1~90초 정수), isRolling(상시모집), deadline(isRolling=false 일 때 필수, 오늘 이후), faceRequirement(required\|not_allowed\|any), platforms[](tiktok\|instagram\|youtube), languages[], countries[], productShipping, sampleRequired, usageRights(organic\|ads_30d\|ads_90d\|unlimited), brief, referenceVideoUrls[], attachmentPaths[], questions[](아래 지원서 질문), warmupSteps[]?(캔버스 UGC 일 때만, { title, description, platform?, requireAccountLink, requirePhoto, requireNote }, ≤10, 3-11장) | 인증 전에도 가능. 부분 저장 허용 |
 | ③ | `publishJob` | 🏢 | jobId | 전체 필드 검증 후 `open`. ④ `publish_job` |
 | ② | `listQuestionPresets` | 🏢 | jobType? | 질문 템플릿 목록 (예: canvas_ugc → "전용 계정 운영 가능?", "하루 업로드 가능 개수") |
 | ③ | `saveJobQuestions` | 🏢 | jobId, questions[]: { id?, kind, label, helpText?, options?[], required, knockout?, sortOrder } (최대 10개) | 공고 등록 화면의 "지원서 질문" 편집. 지원자가 1명이라도 생기면 기존 질문 수정·삭제 불가, 선택 질문 추가만 가능 |
@@ -241,7 +243,7 @@ type ActionResult<T> =
 | ② | `getJobStats` | 🏢 | jobId | 선정 n / 모집 m, 상태별 수 |
 | ③ | `changeApplicationStatus` | 🏢 | applicationId, toStatus(reviewing\|selected\|rejected), rejectionReasonCode?(not_matching\|sample_mismatch\|headcount_filled\|chose_other\|other), rejectionReason?(≤300자) | ④ `change_application_status`. 시스템 메시지 + 알림. 선정 = 모집 인원이면 마감 안내. 불합격 사유는 선택 (policy/feedback-and-reviews) |
 | ③ | `sendOffer` | 🏢✅ | jobId, creatorId, message | 제안 + 브랜드와의 채팅방 열기·재사용(ADR-0015), 채팅방에 공고 이름이 붙은 제안 카드. 차단된 방이면 `FORBIDDEN`. 하루 30건 제한 |
-| ③ | `respondToOffer` | 🎨 | offerId, action(accept_and_apply\|decline) | 수락 시 지원서 작성 화면으로 → `applyToJob` 에 offerId 연결 |
+| ③ | `respondToOffer` | 🎨 | offerId, action(accept_and_apply\|decline) | 수락 시 지원서 작성 화면으로 → `applyToJob` 에 offerId 연결 (④ `apply_to_job` 의 `p_offer_id`). 거절은 ④ `decline_offer` |
 | ② | `listMyOffers` | 🎨 | — | "받은 제안" 탭 |
 | ④ | `apply_to_job(...)` | | | 한 트랜잭션: application + videos + conversation + participants + system message |
 | ④ | `change_application_status(app_id, to, reason)` | | | 허용 전이만 통과 (아래 표), history 기록 |

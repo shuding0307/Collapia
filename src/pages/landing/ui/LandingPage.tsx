@@ -1,24 +1,20 @@
-import { getLocale, getTranslations } from 'next-intl/server';
+import { BoardSection } from './BoardSection';
+import { ConditionsSection } from './ConditionsSection';
+import { CtaSection } from './CtaSection';
+import { FlowSection } from './FlowSection';
+import { HeroSection } from './HeroSection';
+import { TrustSection } from './TrustSection';
 
-import { Link } from '@/shared/i18n';
-
-export async function LandingPage() {
-  const t = await getTranslations('landing');
-  const locale = await getLocale();
-  const otherLocale = locale === 'ko' ? 'en' : 'ko';
-
+// 랜딩 (10단계 출시 준비에서 sitemap·SEO 를 붙인다). 섹션 순서와 내용은 와이어프레임이 없어 스토리보드와 정책 문서를 따른다.
+export function LandingPage() {
   return (
-    <main className="mx-auto flex min-h-screen max-w-3xl flex-col justify-center gap-6 px-4">
-      <p className="text-sm font-semibold text-neutral-500">COLLAPIA</p>
-      <h1 className="text-3xl font-semibold text-neutral-900">{t('title')}</h1>
-      <p className="text-neutral-600">{t('description')}</p>
-      <Link
-        href="/"
-        locale={otherLocale}
-        className="w-fit rounded-control border border-neutral-200 bg-neutral-0 px-4 py-2 text-sm text-neutral-600 hover:border-neutral-300"
-      >
-        {t('switchLanguage')}
-      </Link>
-    </main>
+    <>
+      <HeroSection />
+      <FlowSection />
+      <ConditionsSection />
+      <BoardSection />
+      <TrustSection />
+      <CtaSection />
+    </>
   );
 }

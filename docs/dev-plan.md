@@ -107,7 +107,7 @@ API 8장 목록에 아래를 추가한다.
 - [x] `jobs.usage_rights`: enum 4종(`organic | ads_30d | ads_90d | unlimited`) + 상세용 nullable jsonb
 - [x] `profiles.status` (`active | suspended`) — SECURITY 7장에서 참조
 - [x] 지원서 질문: `job_questions` · `application_answers` · `question_presets` (API 반영 완료). 캔버스 UGC 자동 질문도 여기로
-- [x] `jobs.is_rolling` (상시모집, deadline null), 플랫폼 enum 5개 (`tiktok | instagram | youtube | facebook | naver_clip`)
+- [x] `jobs.is_rolling` (상시모집, deadline null), 플랫폼 enum 5개 (`tiktok | instagram | youtube | facebook | naver_clip`) (→ 12-05 3개로 축소, policy/README 결정 기록)
 - [x] `social_accounts.label`·`description`, `experiences` + `experience_social_accounts` (경험에 SNS 계정 연결)
 - [x] 조회수 컬럼은 **두지 않는다** (2026-12-05, 조회수 전부 삭제)
 - [x] `applications.status` 에 `expired` 추가 (상시모집 90일 무응답), `application_samples` (드라이브 링크 `url`, `delete_after`. 샘플 보관 규칙, API 5장), `push_subscriptions` (웹 푸시, NOTIFICATIONS 1-1장)
@@ -174,13 +174,15 @@ API 에 모두 추가함 (2026-12-05).
 ARCHITECTURE 13장의 순서(공고 → 지원 → 지원자 → 채팅 → 인증)를 따른다.
 이유: 인증은 선택 배지라 공고 게시의 선행 조건이 아니고(ADR-0009), **지원을 만들면 채팅방이 함께 생성**되므로 지원 → 채팅 순이 자연스럽다.
 
+> **변경 (2026-12-05)**: 2단계(스키마·RLS) 뒤에 **화면 목업(퍼블리싱)을 먼저** 만든다. 와이어프레임 화면을 가짜 데이터로 먼저 다 만들어 보고, 3단계(가입·로그인)부터 아래 순서대로 실제 DB 를 붙인다. 목업의 가짜 로그인(`entities/viewer` 의 미리보기 역할 쿠키)은 3단계에서 Supabase 세션으로 바꾸고 지운다.
+
 1인 개발 기준으로 화면 하나를 DB부터 UI까지 끝내고 다음으로 넘어간다.
 
 | 단계 | 화면 | 내용 | 완료 기준 |
 |---|---|---|---|
 | **0. 문서 정리** ✅ | - | 1~3장 반영, ADR-0013(다중 테이블 쓰기 RPC 전용)·ADR-0014(예약 작업 pg_cron) 추가, 6장 결정. 회사 인증 선택화는 ADR-0009 로 반영 (2026-12-05 완료) | 문서끼리 충돌 없음 |
 | **1. 기반** ✅ | - | Next.js 16.5 + TS strict(`noUncheckedIndexedAccess`), next-intl 한국어·영어(`/en`, `proxy.ts`, 언어별 정적 생성), FSD 폴더·ESLint 레이어 규칙(boundaries + Public API), Prettier, Tailwind v4 + DESIGN 토큰 + Pretendard, shadcn 설정(`components.json`), Supabase 로컬(`supabase init`, Postgres 17), Supabase 클라이언트 4종(서버 세션 / 공개 캐시용 / 브라우저 / `server-only` admin), 환경변수 검증(zod), `ActionResult`·`ErrorCode`, 정적 CSP·보안 헤더(ADR-0019), CI(lint·typecheck·format·메시지 키·RLS·build·audit), `vercel.json` 서울 리전 (2026-12-05 완료) | `/`(한국어)·`/en` 정적 생성, 영어 브라우저 첫 방문 `/en` 리다이렉트, 보안 헤더 확인, 레이어 위반 린트 오류 확인 |
-| **2. 스키마 · RLS** | - | MVP 전체 테이블 + RLS + RPC 마이그레이션, Storage 버킷·정책, `supabase gen types`, pgTAP 테스트, 시드(인증·미인증 브랜드, 매니저, 공고, 크리에이터) | "남의 샘플 영상 조회 → 0건", "미인증 브랜드 4번째 공고 open → 실패", "연결 요청 중(`requested`) 매니저가 그 브랜드로 공고 작성 → 실패", "크리에이터가 팀 내부 메모 조회 → 0건", "다른 브랜드가 웜업 인증 사진 조회 → 0건", "웜업 미승인 단계가 있는데 활동 시작 → 실패", "공개 전 상대 후기 조회 → 0건" 테스트 통과 |
+| **2. 스키마 · RLS** ✅ | - | MVP 전체 테이블 + RLS + RPC 마이그레이션, Storage 버킷·정책, `supabase gen types`, pgTAP 테스트, 시드(인증·미인증 브랜드, 매니저, 공고, 크리에이터), CI 에 DB 테스트 작업 추가 (2026-12-05 완료. 테이블 49개·pgTAP 94개. 크리에이터 찾기·인증 승인·예약 작업 함수는 해당 단계에서, ARCHITECTURE 6장 구현 메모) | "남의 샘플 영상 조회 → 0건", "미인증 브랜드 4번째 공고 open → 실패", "연결 요청 중(`requested`) 매니저가 그 브랜드로 공고 작성 → 실패", "크리에이터가 팀 내부 메모 조회 → 0건", "다른 브랜드가 웜업 인증 사진 조회 → 0건", "웜업 미승인 단계가 있는데 활동 시작 → 실패", "공개 전 상대 후기 조회 → 0건" 테스트 통과 |
 | **3. 가입 · 로그인** | 01, 01-1~3 | 이메일 가입·로그인, 카카오 OAuth + 콜백, 역할 저장, 이메일 인증 안내, `getViewer`, 보호 경로, 온보딩(역할 선택 → 정보 입력 → 회사 인증 단계 건너뛰기), 역할별 헤더, 우측 상단 프로필 메뉴 | 세 역할로 가입해 각자 첫 화면 진입 |
 | **4. 크리에이터 프로필 + 업로드** | 02 | 프로필 편집, SNS 계정 다중 등록, **업로드 파이프라인** (이미지·PDF용 `/api/uploads/sign`·`complete`, 매직바이트 검사, 저장소 코드는 `shared/api/storage` 한 곳에 S3 방식으로), 포트폴리오 **링크** 추가(SNS·드라이브, 플랫폼 플레이어 임베드, CSP `frame-src`), 공개 프로필(기본 정보만 ISR·색인, 검색 노출 끄기 설정, 전체는 본인·인증된 회사·관리자만, 열람 기록) | 포트폴리오 링크 추가 → 공개 프로필에서 재생, 다른 크리에이터 계정으로는 기본 정보만 보임 |
 | **5. 브랜드 · 공고** | 03, 04, 07, 09, 08 | org 생성·편집(같은 이름의 인증 org 차단), 매니저 프로필·대행 브랜드 등록, 연결 요청·수락, 앱 내 매니저 초대, 공고 임시저장·게시·수정·마감(미인증 동시 게시 제한, "미인증 브랜드" 표시·주의 안내), 공고 상세(ISR + `revalidateTag`, JSON-LD), 목록·필터·검색·정렬, 관심 공고, 17 브랜드 둘러보기, 공고 제목·브리프 \"번역 보기\" (Chrome 내장 번역 → 서버 `translateText`·Azure, ADR-0017) | 미인증 브랜드로 게시 → 목록에 "미인증 브랜드"로 노출, 수정하면 상세 즉시 갱신 |
@@ -249,8 +251,8 @@ ARCHITECTURE 13장의 순서(공고 → 지원 → 지원자 → 채팅 → 인�
 - [ ] Vercel 은 Hobby 로 운영하다 광고(애드센스)·수익이 생기거나 사용량이 Hobby 한도의 70% 에 가까워지면 Pro 로 올리기 (4장). 공개 전에 Vercel 지원팀 확인. Supabase 는 Free 로 시작하고 사용자 데이터가 쌓이면 Pro
 - [ ] Vercel 사용량 화면(Usage)을 주 1회 확인하거나 사용량 알림 설정 (Hobby 한도 초과 시 사이트가 멈추므로)
 - [ ] (애드센스를 붙일 때) Vercel Pro 전환, CSP 에 애드센스 도메인 추가 (SECURITY 9장), 개인정보처리방침에 광고 쿠키 고지
-- [ ] Supabase 프로젝트를 **서울(`ap-northeast-2`)** 리전으로 만들기 (staging·production 2개), `vercel.json` 의 `icn1` 이 쓰는 요금제에서 적용되는지 배포 로그로 확인
-- [ ] 환경변수 등록: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `ADMIN_EMAILS` (`.env.example`)
+- [ ] Supabase 클라우드 프로젝트 2개를 **서울(`ap-northeast-2`)** 에: `collapia-dev`(`dev` 브랜치용), `collapia-prod`(`main` 브랜치용). 리전은 만든 뒤 바꿀 수 없음 — 첫 프로젝트가 시드니(`ap-southeast-2`)로 만들어져 다시 만들고 삭제 (2026-12-05). `vercel.json` 의 `icn1` 이 쓰는 요금제에서 적용되는지 배포 로그로 확인
+- [ ] Vercel 환경변수 등록: Production(=`main`)에는 `collapia-prod` 값, Preview 의 `dev` 브랜치에는 `collapia-dev` 값 — `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `ADMIN_EMAILS` (`.env.example`). 로컬 `.env.local` 은 로컬 DB 또는 `collapia-dev`
 - [ ] Supabase 버킷별 파일 크기·형식 제한 설정 (이미지·PDF, 영상 MIME 없음)
 - [ ] Supabase Auth 메일 발송을 Resend SMTP 로 연결 (기본 발송기는 개발용으로 알고 있음)
 - [ ] 웹 푸시 VAPID 키 생성·환경변수 등록

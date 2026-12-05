@@ -72,7 +72,7 @@ MVP 는 영상을 업로드받지 않는다 (ADR-0011). 영상은 SNS·구글 �
 | (나중) `portfolio` | private | 공개 항목은 누구나(서명 URL), 비공개는 본인 | 본인 경로만 |
 | (나중) `application-samples` | private | 지원자 본인 + 해당 공고 org 멤버 | 지원자 본인 |
 
-- **영상 링크**: 허용 도메인(SNS 5개 + `drive.google.com`)의 https 링크만 저장. 서버는 링크를 가져오지 않는다(SSRF 방지). 화면에서는 플랫폼 플레이어를 iframe 으로 넣으므로 CSP `frame-src` 에 youtube.com·youtube-nocookie.com·tiktok.com·instagram.com·drive.google.com 을 허용한다 (페이스북·네이버 클립은 플레이어 지원 확인 후).
+- **영상 링크**: 허용 도메인(SNS 3개: TikTok·Instagram·YouTube + `drive.google.com`)의 https 링크만 저장. 서버는 링크를 가져오지 않는다(SSRF 방지). 화면에서는 플랫폼 플레이어를 iframe 으로 넣으므로 CSP `frame-src` 에 youtube.com·youtube-nocookie.com·tiktok.com·instagram.com·drive.google.com 을 허용한다.
 
 - 경로에 소유 정보 포함: `{bucket}/{owner_or_job_id}/{uuid}.{ext}` → Storage RLS 가 경로로 권한 검사. 파일명은 **서버가 만든 UUID**, 사용자가 올린 파일명은 DB 메타데이터로만.
 - **서명 URL 만료**: 증빙 5분, 채팅 첨부 10분. URL 을 DB 에 저장하지 않고 볼 때마다 발급.
@@ -122,7 +122,7 @@ MVP 는 영상을 업로드받지 않는다 (ADR-0011). 영상은 SNS·구글 �
 - **크리에이터 보호**: "외부 결제·외부 연락 요구"를 신고 사유로 제공, 공고에 보수 금액 필수.
 - **스크래핑 방지**: 크리에이터 목록은 로그인 + 페이지당 개수 제한, 연락처는 어디에도 공개 노출 X. 검색엔진 색인은 공고·브랜드·크리에이터 기본 정보만(검증된 검색엔진 봇만 통과), 매니저 프로필은 `noindex`, 크리에이터 프로필 전체는 본인·인증된 회사·관리자만 + 열람 한도, AI·수집 크롤러는 `robots.txt` + Vercel Bot Protection·AI Bots 규칙, 로그인 후 화면은 BotID, 공개 페이지 IP 레이트리밋 ([policy/crawling](../policy/crawling.md), ADR-0010).
 - **크리에이터 찾기**: 인증된 회사·매니저만, 검색 결과·프로필 조회는 감사 로그에 남기고 계정당 하루 조회 상한 (예: 300건). 크리에이터는 `is_public` 을 꺼서 검색에서 빠질 수 있다.
-- **포트폴리오 링크**: 허용 도메인(tiktok, instagram, youtube, facebook, 네이버 클립, 구글 드라이브)의 https 링크만 저장, `rel="noopener noreferrer nofollow"` 로 표시, 서버가 링크를 가져오지 않음 (SSRF 방지).
+- **포트폴리오 링크**: 허용 도메인(tiktok, instagram, youtube, 구글 드라이브)의 https 링크만 저장, `rel="noopener noreferrer nofollow"` 로 표시, 서버가 링크를 가져오지 않음 (SSRF 방지).
 - **신고 → 관리자 검토 → 경고/정지**, 정지 계정은 RLS 에서 `profiles.status='suspended'` 로 쓰기 차단.
 
 ---
