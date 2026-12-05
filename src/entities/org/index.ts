@@ -1,3 +1,4 @@
+export { isVerifiedOrgName } from './api/findVerifiedOrgByName.query';
 export { getOrganizationBySlug, listMockOrgSlugs } from './api/getOrganizationBySlug.query';
 export { listOrgReviews } from './api/listOrgReviews.query';
 export {
