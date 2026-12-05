@@ -1,7 +1,20 @@
 export { hasVerifiedOrgWithDomain } from './api/findVerifiedOrgByDomain.query';
 export { isVerifiedOrgName } from './api/findVerifiedOrgByName.query';
+export { getOrganizationById, listMockOrgIds } from './api/getOrganizationById.query';
+export { listOrgConnections } from './api/listOrgConnections.query';
 export { getOrganizationBySlug, listMockOrgSlugs } from './api/getOrganizationBySlug.query';
 export { listOrgReviews } from './api/listOrgReviews.query';
+export {
+  addDays,
+  daysUntil,
+  INVITE_VALID_DAYS,
+  MOCK_TODAY,
+  type ConnectedManager,
+  type ManagerKind,
+  type ManagerRequest,
+  type OrgConnections,
+  type SentInvite,
+} from './model/connections';
 export {
   MIN_REVIEWS_FOR_AVERAGE,
   type OrgManager,
