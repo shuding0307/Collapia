@@ -4,6 +4,8 @@ import { usePathname } from '@/shared/i18n';
 import { Link } from '@/shared/i18n';
 import { cn } from '@/shared/lib';
 
+import { findActiveHref } from '../lib/findActiveHref';
+
 interface Item {
   href: string;
   label: string;
@@ -14,16 +16,12 @@ interface Props {
   label: string;
 }
 
-// 가장 길게 겹치는 메뉴 하나만 활성으로 표시한다 (/studio/jobs/new 에서 /studio/jobs 가 같이 켜지지 않게).
-function findActiveHref(pathname: string, items: Item[]) {
-  return items
-    .filter((item) => pathname === item.href || pathname.startsWith(`${item.href}/`))
-    .sort((a, b) => b.href.length - a.href.length)[0]?.href;
-}
-
 export function MainNav({ items, label }: Props) {
   const pathname = usePathname();
-  const activeHref = findActiveHref(pathname, items);
+  const activeHref = findActiveHref(
+    pathname,
+    items.map((item) => item.href),
+  );
 
   return (
     <nav aria-label={label} className="flex items-center gap-1">

@@ -16,6 +16,24 @@ export type NavLabelKey =
   | 'adminReports'
   | 'adminStats';
 
+export type TabLabelKey = NavLabelKey | 'myProfile' | 'companyPage';
+export type TabIcon =
+  | 'search'
+  | 'applications'
+  | 'collaborations'
+  | 'messages'
+  | 'postJob'
+  | 'applicants'
+  | 'profile'
+  | 'company';
+
+export interface TabItem {
+  /** 'profile' 은 로그인한 사용자의 내 프로필 주소로 바뀐다 */
+  href: string;
+  labelKey: TabLabelKey;
+  icon: TabIcon;
+}
+
 export interface NavItem {
   href: string;
   labelKey: NavLabelKey;
@@ -47,5 +65,30 @@ export const NAV_BY_ROLE: Record<ViewerRole | 'guest', NavItem[]> = {
     { href: '/admin/users', labelKey: 'adminUsers' },
     { href: '/admin/reports', labelKey: 'adminReports' },
     { href: '/admin/stats', labelKey: 'adminStats' },
+  ],
+};
+
+// 모바일 하단 탭 (spec/mobile.md). 관리자·비로그인은 탭 없이 상단 헤더만 쓴다.
+export const TABS_BY_ROLE: Partial<Record<ViewerRole, TabItem[]>> = {
+  creator: [
+    { href: '/jobs', labelKey: 'jobs', icon: 'search' },
+    { href: '/me/applications', labelKey: 'myApplications', icon: 'applications' },
+    { href: '/me/collaborations', labelKey: 'myCollaborations', icon: 'collaborations' },
+    { href: '/messages', labelKey: 'messages', icon: 'messages' },
+    { href: 'profile', labelKey: 'myProfile', icon: 'profile' },
+  ],
+  company: [
+    { href: '/studio/jobs/new', labelKey: 'postJob', icon: 'postJob' },
+    { href: '/studio/jobs', labelKey: 'applicants', icon: 'applicants' },
+    { href: '/studio/creators', labelKey: 'creatorManagement', icon: 'collaborations' },
+    { href: '/messages', labelKey: 'messages', icon: 'messages' },
+    { href: 'profile', labelKey: 'companyPage', icon: 'company' },
+  ],
+  manager: [
+    { href: '/studio/jobs/new', labelKey: 'postJob', icon: 'postJob' },
+    { href: '/studio/jobs', labelKey: 'applicants', icon: 'applicants' },
+    { href: '/studio/creators', labelKey: 'creatorManagement', icon: 'collaborations' },
+    { href: '/messages', labelKey: 'messages', icon: 'messages' },
+    { href: 'profile', labelKey: 'myProfile', icon: 'profile' },
   ],
 };

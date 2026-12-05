@@ -5,6 +5,7 @@ import { PreviewRoleSwitch } from '@/features/switch-preview-role';
 import { getViewer, PREVIEW_ROLES } from '@/entities/viewer';
 
 import { SiteFooter } from './SiteFooter';
+import { MobileTabBar } from './MobileTabBar';
 import { SiteHeader } from './SiteHeader';
 
 interface Props {
@@ -21,6 +22,7 @@ async function ViewerChrome({ variant }: { variant: 'full' | 'minimal' }) {
     <>
       <SiteHeader variant={variant} viewer={viewer} />
       {variant === 'full' && viewer && <FeedbackFab />}
+      {variant === 'full' && <MobileTabBar viewer={viewer} />}
       {IS_PREVIEW && (
         <PreviewRoleSwitch roles={PREVIEW_ROLES} currentRole={viewer?.role ?? 'guest'} />
       )}
@@ -34,7 +36,7 @@ export function SiteShell({ variant = 'full', children }: Props) {
       <Suspense fallback={<SiteHeader variant={variant} />}>
         <ViewerChrome variant={variant} />
       </Suspense>
-      <main className="flex-1 py-10">{children}</main>
+      <main className="flex-1 py-6 pb-24 md:py-10">{children}</main>
       <SiteFooter />
     </div>
   );
