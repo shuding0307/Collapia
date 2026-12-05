@@ -2,13 +2,15 @@ import { BadgeCheck } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 
 import { Link } from '@/shared/i18n';
-import { formatMoney } from '@/shared/lib';
+import { cn, formatMoney } from '@/shared/lib';
 import { Avatar, Badge, Tag } from '@/shared/ui';
 
 import type { JobSummary } from '../model/types';
 
 interface Props {
   job: JobSummary;
+  /** 좁은 칸(미리보기 등)에서 화면 크기와 상관없이 모바일 배치로 그린다 */
+  isCompact?: boolean;
 }
 
 function getLanguageName(code: string, locale: string) {
@@ -17,7 +19,7 @@ function getLanguageName(code: string, locale: string) {
 
 // 공고 목록 카드 (08). 서버·클라이언트 어디서든 쓸 수 있게 useTranslations 를 쓴다.
 // 제목 링크가 카드 전체를 덮어 카드 어디를 눌러도 상세로 간다.
-export function JobCard({ job }: Props) {
+export function JobCard({ job, isCompact = false }: Props) {
   const t = useTranslations('job');
   const locale = useLocale();
   const pay = `${t(`payType.${job.payType}`)} ${formatMoney(job.payAmount, job.currency, locale)}`;
@@ -41,8 +43,18 @@ export function JobCard({ job }: Props) {
   ];
 
   return (
-    <article className="relative flex gap-4 rounded-card border border-neutral-200 bg-neutral-0 p-4 transition-colors focus-within:border-neutral-300 hover:border-neutral-300 md:p-5">
-      <Avatar name={job.org.name} shape="square" size="lg" className="hidden md:inline-flex" />
+    <article
+      className={cn(
+        'relative flex gap-4 rounded-card border border-neutral-200 bg-neutral-0 p-4 transition-colors focus-within:border-neutral-300 hover:border-neutral-300',
+        !isCompact && 'md:p-5',
+      )}
+    >
+      <Avatar
+        name={job.org.name}
+        shape="square"
+        size="lg"
+        className={cn('hidden', !isCompact && 'md:inline-flex')}
+      />
       <div className="flex min-w-0 flex-1 flex-col gap-2">
         <div className="flex items-start justify-between gap-4">
           <h3 className="text-base font-semibold text-neutral-900">
@@ -53,7 +65,12 @@ export function JobCard({ job }: Props) {
               {job.title}
             </Link>
           </h3>
-          <p className="hidden shrink-0 text-base font-semibold text-neutral-900 tabular-nums md:block">
+          <p
+            className={cn(
+              'hidden shrink-0 text-base font-semibold text-neutral-900 tabular-nums',
+              !isCompact && 'md:block',
+            )}
+          >
             {pay}
           </p>
         </div>
@@ -72,7 +89,7 @@ export function JobCard({ job }: Props) {
         </p>
 
         <ul className="flex flex-wrap gap-1.5">
-          <li className="md:hidden">
+          <li className={cn(!isCompact && 'md:hidden')}>
             <Tag className="font-medium text-neutral-900 tabular-nums">{pay}</Tag>
           </li>
           {tags.map((tag, index) => (
