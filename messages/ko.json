@@ -222,8 +222,16 @@
     "deadline": {
       "rolling": "상시 모집",
       "today": "오늘 마감",
-      "daysLeft": "마감 D-{days}"
-    }
+      "daysLeft": "마감 D-{days}",
+      "todayShort": "D-day"
+    },
+    "usageRights": {
+      "organic": "오가닉만",
+      "ads_30d": "광고 사용 30일",
+      "ads_90d": "광고 사용 90일",
+      "unlimited": "기간 제한 없음"
+    },
+    "sampleRequiredLong": "샘플 영상 필수"
   },
   "jobList": {
     "title": "공고 찾기",
@@ -278,6 +286,77 @@
       "title": "조건에 맞는 공고가 없어요",
       "description": "필터를 줄이거나 다른 키워드로 검색해 보세요.",
       "reset": "필터 초기화"
+    }
+  },
+  "jobDetail": {
+    "back": "공고 목록",
+    "managerLabel": "담당 매니저",
+    "brief": "브리프",
+    "references": "레퍼런스 영상",
+    "referenceItem": "레퍼런스 {n}",
+    "referenceOpen": "레퍼런스 {n} 새 탭에서 보기 ({platform})",
+    "questions": "지원서 질문 {count}개",
+    "expand": {
+      "more": "더보기",
+      "less": "접기"
+    },
+    "status": {
+      "closed": "마감",
+      "filled": "모집 완료",
+      "draft": "임시저장"
+    },
+    "unverifiedNotice": "미인증 브랜드의 공고예요. 선정 전에 외부 결제나 외부 메신저로 옮기자는 요구를 받으면 <report>신고해 주세요</report>.",
+    "translate": {
+      "show": "번역 보기",
+      "showOriginal": "원문 보기"
+    },
+    "side": {
+      "label": "지원 정보",
+      "applicants": "지원자",
+      "applicantsValue": "{count}명",
+      "timeLeft": "마감까지",
+      "sampleNotice": "지원할 때 이 공고 전용 샘플 영상 링크가 필요해요. 샘플은 이 브랜드와 담당 매니저만 볼 수 있어요."
+    },
+    "actions": {
+      "apply": "지원하기",
+      "loginToApply": "로그인하고 지원하기",
+      "save": "관심 공고 저장",
+      "saved": "저장됨",
+      "saveShort": "저장",
+      "viewApplication": "내 지원서 보기",
+      "reapply": "다시 지원하기",
+      "cannotReapply": "다시 지원할 수 없어요",
+      "closed": "마감된 공고예요",
+      "edit": "수정",
+      "close": "마감",
+      "viewApplicants": "지원자 보기",
+      "adminOpen": "공고 관리에서 열기"
+    },
+    "conditions": {
+      "pay": "보수",
+      "headcount": "모집 인원",
+      "headcountValue": "{count}명",
+      "headcountSelected": "{count}명 · 선정 {selected}",
+      "headcountShort": "모집",
+      "deadline": "마감",
+      "platform": "플랫폼",
+      "video": "영상",
+      "videoSpec": "{seconds}초 이하 · 1인 {count}개",
+      "videosPerCreator": "1인당 영상",
+      "videosPerCreatorValue": "{count}개",
+      "face": "얼굴 노출",
+      "faceValue": {
+        "required": "필수",
+        "any": "무관",
+        "not_allowed": "불가"
+      },
+      "languageCountryLabel": "언어 · 국가",
+      "languageCountry": "{language} · {country} 타겟",
+      "shipping": "제품 배송",
+      "shippingShort": "배송",
+      "yes": "있음",
+      "no": "없음",
+      "usageRights": "사용 권한"
     }
   }
 }

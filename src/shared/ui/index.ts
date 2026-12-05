@@ -7,6 +7,7 @@ export { Card } from './Card';
 export { Checkbox } from './Checkbox';
 export { Chip } from './Chip';
 export { EmptyState } from './EmptyState';
+export { ExpandableText } from './ExpandableText';
 export { Field } from './Field';
 export { FieldGroup } from './FieldGroup';
 export { Input } from './Input';
