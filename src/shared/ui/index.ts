@@ -21,6 +21,7 @@ export { Pagination } from './Pagination';
 export { Radio } from './Radio';
 export { SectionHeading } from './SectionHeading';
 export { Select } from './Select';
+export { StarRating } from './StarRating';
 export { Tag } from './Tag';
 export { Textarea } from './Textarea';
 export { TextDivider } from './TextDivider';
