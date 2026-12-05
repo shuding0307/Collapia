@@ -87,5 +87,93 @@
     "RATE_LIMITED": "요청이 너무 많아요. 잠시 뒤에 다시 시도해 주세요.",
     "TRANSLATION_UNAVAILABLE": "지금은 번역을 쓸 수 없어요. 브라우저의 번역 기능을 써 주세요.",
     "INTERNAL": "문제가 생겼어요. 잠시 뒤에 다시 시도해 주세요."
+  },
+  "job": {
+    "type": {
+      "canvas_ugc": "캔버스 UGC",
+      "single_ugc": "단건 UGC",
+      "review_unboxing": "리뷰 · 언박싱"
+    },
+    "platform": {
+      "tiktok": "TikTok",
+      "instagram": "Instagram",
+      "youtube": "YouTube"
+    },
+    "face": {
+      "required": "얼굴 필수",
+      "any": "얼굴 무관",
+      "not_allowed": "얼굴 불가"
+    },
+    "payType": {
+      "per_video": "영상당",
+      "fixed": "고정"
+    },
+    "videoLength": "{seconds}초 이하",
+    "sampleRequired": "샘플 필수",
+    "productShipping": "제품 배송",
+    "manager": "담당 매니저 {name}",
+    "verified": "인증",
+    "unverified": "미인증 브랜드",
+    "meta": "모집 {headcount}명 · 지원 {applicants}",
+    "deadline": {
+      "rolling": "상시 모집",
+      "today": "오늘 마감",
+      "daysLeft": "마감 D-{days}"
+    }
+  },
+  "jobList": {
+    "title": "공고 찾기",
+    "tabs": {
+      "label": "공고 또는 브랜드",
+      "jobs": "공고",
+      "brands": "브랜드"
+    },
+    "search": {
+      "label": "공고 검색",
+      "placeholder": "브랜드, 앱 이름, 키워드로 검색"
+    },
+    "sort": {
+      "label": "정렬",
+      "latest": "최신순",
+      "pay_desc": "단가 높은순",
+      "deadline": "마감 임박순"
+    },
+    "results": "공고 목록",
+    "count": "공고 {count}개",
+    "filter": {
+      "title": "필터",
+      "reset": "초기화",
+      "open": "필터",
+      "openWithCount": "필터 · {count}",
+      "close": "닫기",
+      "remove": "{label} 필터 빼기",
+      "viewResults": "공고 {count}개 보기",
+      "viewResultsPlain": "공고 보기",
+      "all": "전체",
+      "min": "최소",
+      "max": "최대",
+      "payHint": "달러($) 환산 금액 기준이에요",
+      "sections": {
+        "type": "공고 유형",
+        "platform": "플랫폼",
+        "face": "얼굴 노출",
+        "language": "언어",
+        "country": "국가",
+        "pay": "보수",
+        "other": "기타"
+      },
+      "shipping": "제품 배송 있음",
+      "sampleOptional": "샘플 영상 없이 지원 가능",
+      "verifiedOnly": "인증된 브랜드만",
+      "rollingOnly": "상시 모집만 보기",
+      "payRangeBoth": "${min}–${max}",
+      "payRangeMin": "${min} 이상",
+      "payRangeMax": "${max} 이하"
+    },
+    "empty": {
+      "title": "조건에 맞는 공고가 없어요",
+      "description": "필터를 줄이거나 다른 키워드로 검색해 보세요.",
+      "reset": "필터 초기화"
+    }
   }
 }

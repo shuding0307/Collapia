@@ -87,5 +87,93 @@
     "RATE_LIMITED": "Too many requests. Please try again shortly.",
     "TRANSLATION_UNAVAILABLE": "Translation isn't available right now. Please use your browser's translate feature.",
     "INTERNAL": "Something went wrong. Please try again shortly."
+  },
+  "job": {
+    "type": {
+      "canvas_ugc": "Canvas UGC",
+      "single_ugc": "Single UGC",
+      "review_unboxing": "Review · unboxing"
+    },
+    "platform": {
+      "tiktok": "TikTok",
+      "instagram": "Instagram",
+      "youtube": "YouTube"
+    },
+    "face": {
+      "required": "Face required",
+      "any": "Face optional",
+      "not_allowed": "No face"
+    },
+    "payType": {
+      "per_video": "Per video",
+      "fixed": "Fixed"
+    },
+    "videoLength": "Up to {seconds}s",
+    "sampleRequired": "Sample required",
+    "productShipping": "Product shipped",
+    "manager": "Manager {name}",
+    "verified": "Verified",
+    "unverified": "Unverified brand",
+    "meta": "{headcount, plural, one {# creator} other {# creators}} wanted · {applicants} applied",
+    "deadline": {
+      "rolling": "Open until filled",
+      "today": "Closes today",
+      "daysLeft": "{days, plural, one {Closes in # day} other {Closes in # days}}"
+    }
+  },
+  "jobList": {
+    "title": "Find jobs",
+    "tabs": {
+      "label": "Jobs or brands",
+      "jobs": "Jobs",
+      "brands": "Brands"
+    },
+    "search": {
+      "label": "Search jobs",
+      "placeholder": "Search by brand, app name or keyword"
+    },
+    "sort": {
+      "label": "Sort",
+      "latest": "Newest",
+      "pay_desc": "Highest pay",
+      "deadline": "Closing soon"
+    },
+    "results": "Job list",
+    "count": "{count, plural, one {# job} other {# jobs}}",
+    "filter": {
+      "title": "Filters",
+      "reset": "Reset",
+      "open": "Filters",
+      "openWithCount": "Filters · {count}",
+      "close": "Close",
+      "remove": "Remove filter: {label}",
+      "viewResults": "{count, plural, one {Show # job} other {Show # jobs}}",
+      "viewResultsPlain": "Show jobs",
+      "all": "All",
+      "min": "Min",
+      "max": "Max",
+      "payHint": "Based on the US dollar equivalent",
+      "sections": {
+        "type": "Job type",
+        "platform": "Platform",
+        "face": "Face on camera",
+        "language": "Language",
+        "country": "Country",
+        "pay": "Pay",
+        "other": "More"
+      },
+      "shipping": "Product shipped",
+      "sampleOptional": "Apply without a sample video",
+      "verifiedOnly": "Verified brands only",
+      "rollingOnly": "Open-ended jobs only",
+      "payRangeBoth": "${min}–${max}",
+      "payRangeMin": "From ${min}",
+      "payRangeMax": "Up to ${max}"
+    },
+    "empty": {
+      "title": "No jobs match these filters",
+      "description": "Remove a filter or try a different keyword.",
+      "reset": "Reset filters"
+    }
   }
 }
