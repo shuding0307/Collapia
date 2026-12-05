@@ -31,7 +31,7 @@ export function CreatorSummaryCard({ creator, trailing }: Props) {
       <Avatar name={creator.name} size="lg" />
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         <p className="font-semibold text-neutral-900">{creator.name}</p>
-        <p className="text-sm text-neutral-600">{parts.join(' · ')}</p>
+        <p className="text-sm break-keep text-neutral-600">{parts.join(' · ')}</p>
       </div>
       {trailing}
     </div>
