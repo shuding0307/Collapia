@@ -1,0 +1,69 @@
+import { PROFILE_COUNTRY_OPTIONS, PROFILE_LANGUAGE_OPTIONS } from '@/entities/creator';
+
+import {
+  INDUSTRY_KEYS,
+  ONBOARDING_LIMITS,
+  type CompanyInfoInput,
+  type CreatorInfoInput,
+  type ManagerInfoInput,
+} from './types';
+
+export interface Issue {
+  code: 'required' | 'tooLong' | 'invalidUrl' | 'unknownOption' | 'brandNameTaken';
+  params?: Record<string, number>;
+}
+export type Issues = Record<string, Issue>;
+
+function checkText(issues: Issues, field: string, value: string, max: number, required: boolean) {
+  const text = value.trim();
+  if (required && text === '') issues[field] = { code: 'required' };
+  else if (text.length > max) issues[field] = { code: 'tooLong', params: { max } };
+}
+
+function checkCountry(issues: Issues, country: string) {
+  if (!(PROFILE_COUNTRY_OPTIONS as readonly string[]).includes(country))
+    issues.country = { code: 'required' };
+}
+
+export function validateCreatorInfo(input: CreatorInfoInput): Issues {
+  const issues: Issues = {};
+  checkText(issues, 'displayName', input.displayName, ONBOARDING_LIMITS.displayName, true);
+  checkCountry(issues, input.country);
+  return issues;
+}
+
+export function validateCompanyInfo(input: CompanyInfoInput): Issues {
+  const issues: Issues = {};
+  checkText(issues, 'contactName', input.contactName, ONBOARDING_LIMITS.personName, true);
+  checkText(issues, 'brandName', input.brandName, ONBOARDING_LIMITS.brandName, true);
+  const website = input.website.trim();
+  if (website === '') issues.website = { code: 'required' };
+  else {
+    try {
+      if (new URL(website).protocol !== 'https:') issues.website = { code: 'invalidUrl' };
+    } catch {
+      issues.website = { code: 'invalidUrl' };
+    }
+  }
+  if (!(INDUSTRY_KEYS as readonly string[]).includes(input.industry))
+    issues.industry = { code: 'required' };
+  checkCountry(issues, input.country);
+  return issues;
+}
+
+export function validateManagerInfo(input: ManagerInfoInput): Issues {
+  const issues: Issues = {};
+  checkText(issues, 'name', input.name, ONBOARDING_LIMITS.personName, true);
+  checkText(issues, 'agencyName', input.agencyName, ONBOARDING_LIMITS.agencyName, false);
+  checkText(issues, 'brandQuery', input.brandQuery, ONBOARDING_LIMITS.brandQuery, false);
+  if (input.type !== 'individual' && input.type !== 'agency')
+    issues.type = { code: 'unknownOption' };
+  checkCountry(issues, input.country);
+  if (input.languages.length === 0) issues.languages = { code: 'required' };
+  else if (
+    input.languages.some((code) => !(PROFILE_LANGUAGE_OPTIONS as readonly string[]).includes(code))
+  ) {
+    issues.languages = { code: 'unknownOption' };
+  }
+  return issues;
+}

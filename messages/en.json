@@ -175,6 +175,151 @@
       "secondary": "Browse jobs"
     }
   },
+  "signup": {
+    "page": {
+      "title": "Create your account",
+      "subtitle": "Sign up to connect brands and creators.",
+      "kakao": "Continue with Kakao",
+      "orEmail": "Or sign up with email",
+      "hasAccount": "Already have an account?",
+      "login": "Log in"
+    },
+    "form": {
+      "email": "Email",
+      "password": "Password",
+      "passwordConfirm": "Confirm password",
+      "passwordPlaceholder": "At least {min} characters",
+      "submit": "Sign up",
+      "submitting": "Signing up…"
+    },
+    "consents": {
+      "legend": "Agreements",
+      "all": "Agree to all (including optional)",
+      "required": "Required",
+      "optional": "Optional",
+      "view": "View",
+      "items": {
+        "age14": {
+          "label": "I am 14 or older"
+        },
+        "terms": {
+          "label": "I agree to the Terms of Service"
+        },
+        "privacy": {
+          "label": "I agree to the collection and use of personal information"
+        },
+        "overseasTransfer": {
+          "label": "I agree to the transfer of personal information overseas"
+        },
+        "jobInfoEmail": {
+          "label": "Receive job and application updates by email",
+          "hint": "Get updates such as new applicants and selection results by email. We don't send ads."
+        },
+        "marketingUse": {
+          "label": "I agree to marketing use of my information"
+        }
+      }
+    },
+    "errors": {
+      "required": "This field is required.",
+      "invalidEmail": "Enter a valid email address.",
+      "passwordTooShort": "Password must be at least {min} characters.",
+      "passwordMismatch": "The passwords don't match.",
+      "consentRequired": "Please agree to this required item."
+    }
+  },
+  "onboarding": {
+    "steps": {
+      "label": "Sign-up steps",
+      "account": "Account",
+      "role": "Role",
+      "info": "Info",
+      "verify": "Verify"
+    },
+    "role": {
+      "title": "How will you use COLLAPIA?",
+      "subtitle": "We'll take you to the screens that fit your role.",
+      "notice": "You can't change your role once you pick it. To use another role, create a new account.",
+      "options": {
+        "creator": {
+          "title": "Creator",
+          "description": "Apply to jobs and collaborate with brands."
+        },
+        "company": {
+          "title": "Company / brand",
+          "description": "Post jobs and find creators."
+        },
+        "manager": {
+          "title": "Manager / agency",
+          "description": "Manage jobs and applicants on behalf of brands."
+        }
+      }
+    },
+    "creator": {
+      "title": "Creator basics",
+      "subtitle": "You'll fill in the rest of your profile next.",
+      "displayName": "Display name",
+      "displayNameHint": "Your profile address is created from this name. You can change it later in profile settings.",
+      "country": "Country of residence",
+      "submit": "Next",
+      "submitting": "Saving…"
+    },
+    "company": {
+      "title": "Company / brand info",
+      "subtitle": "This is the brand info shown on your jobs. You can edit it later.",
+      "contactName": "Contact name",
+      "brandName": "Company / brand name",
+      "brandNameHint": "You can't use the name of an already verified brand.",
+      "website": "Website",
+      "websiteHint": "Enter an address that starts with https.",
+      "industry": "Industry",
+      "industryPlaceholder": "Choose an industry",
+      "country": "Country",
+      "logo": "Logo (optional)",
+      "logoHint": "PNG, JPG or WebP. You can add it later.",
+      "toVerify": "Continue to brand verification",
+      "submitting": "Saving…",
+      "skipVerify": "Skip verification and start now",
+      "skipHint": "Without verification you can have up to 3 jobs open at once."
+    },
+    "manager": {
+      "title": "Manager / agency info",
+      "subtitle": "You'll connect brands next. Verification is optional.",
+      "name": "Name",
+      "type": "Type",
+      "types": {
+        "individual": "Individual",
+        "agency": "Agency"
+      },
+      "agencyName": "Agency (optional)",
+      "agencyNameHint": "Enter your agency if you belong to one.",
+      "country": "Country",
+      "languages": "Languages",
+      "languagesHint": "Pick every language you can use with brands and creators.",
+      "brandQuery": "Brands you represent (optional)",
+      "brandQueryHint": "Enter a brand name to request a connection on the next screen.",
+      "submit": "Next",
+      "submitting": "Saving…"
+    },
+    "industries": {
+      "beauty": "Beauty",
+      "app": "App / service",
+      "food": "Food & beverage",
+      "fashion": "Fashion",
+      "game": "Game",
+      "education": "Education",
+      "health": "Health & wellness",
+      "travel": "Travel & leisure",
+      "other": "Other"
+    },
+    "errors": {
+      "required": "This field is required.",
+      "tooLong": "Up to {max} characters.",
+      "invalidUrl": "Enter an address that starts with https.",
+      "unknownOption": "Choose a value from the list.",
+      "brandNameTaken": "This matches an already verified brand. Please use a different name."
+    }
+  },
   "errors": {
     "VALIDATION_FAILED": "Please check what you entered.",
     "UNAUTHENTICATED": "Please log in.",
