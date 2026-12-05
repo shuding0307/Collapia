@@ -6,9 +6,13 @@
   --font-sans:
     'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 
-  --color-accent: #3563eb;
-  --color-accent-hover: #2a52cc;
-  --color-accent-subtle: #eef3fe;
+  --color-accent: #6d42f5;
+  --color-accent-hover: #5a2fe0;
+  --color-accent-subtle: #f3effe;
+
+  /* 로고 전용 (워드마크 두 원의 밝은 쪽 · 겹친 부분). UI 에는 쓰지 않는다. */
+  --color-brand-light: #c3b1fc;
+  --color-brand-deep: #4520c2;
 
   --color-neutral-0: #ffffff;
   --color-neutral-50: #f7f8fa;
