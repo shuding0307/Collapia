@@ -553,6 +553,50 @@
       "brandNameTaken": "This matches an already verified brand. Search for it and send a connection request instead."
     }
   },
+  "creatorSearch": {
+    "title": "Find creators",
+    "intro": "Only verified companies and managers can see this. You can request a chat or propose a job from a profile.",
+    "results": "Creators",
+    "count": "{count} creators",
+    "countHint": "Open a card to see the profile",
+    "perPage": "{count} creators per page.",
+    "search": {
+      "label": "Search creators",
+      "placeholder": "Search by name or keyword"
+    },
+    "filter": {
+      "title": "Filters",
+      "reset": "Reset",
+      "open": "Filters",
+      "openWithCount": "Filters · {count}",
+      "close": "Close",
+      "remove": "Remove {label} filter",
+      "viewResults": "View {count} creators",
+      "viewResultsPlain": "View creators",
+      "all": "All",
+      "sections": {
+        "category": "Category",
+        "platform": "Platform account",
+        "country": "Country",
+        "language": "Language",
+        "face": "Face on camera"
+      },
+      "face": {
+        "yes": "Yes",
+        "no": "No"
+      }
+    },
+    "empty": {
+      "title": "No creators match",
+      "description": "Try fewer filters or another keyword.",
+      "reset": "Reset filters"
+    },
+    "gate": {
+      "title": "Available after verification",
+      "body": "Finding creators is only for verified companies and managers. Apply for a verified badge to use it. Posting jobs, managing applicants and chatting work without verification.",
+      "apply": "Apply for a verified badge"
+    }
+  },
   "errors": {
     "VALIDATION_FAILED": "Please check what you entered.",
     "UNAUTHENTICATED": "Please log in.",
