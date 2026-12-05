@@ -98,5 +98,5 @@
 - 글자: Pretendard ExtraBold 를 외곽선(path)으로 바꿨다. 3장의 굵기 규칙(600 이하)은 UI 텍스트 규칙이라 로고에는 적용하지 않는다.
 - 색: 글자는 1차 텍스트색(900, 어두운 배경에서는 흰색), 원은 `accent` · `brand-light` · `brand-deep`.
 - 코드: `src/widgets/site-shell/ui/LogoWordmark.tsx` (글자는 `currentColor`). 파일: `public/brand/` (워드마크 밝은·어두운 배경용, 심볼, 앱 아이콘), 파비콘은 `app/icon.svg` · `app/favicon.ico` · `app/apple-icon.png`.
-- 앱 아이콘 · 파비콘: 바이올렛 바탕에 워드마크 앞 두 글자 `C` + 두 원(O)을 흰색으로 둔 모노그램 (2026-12-06, 원만 있던 시안에서 변경). 심볼(`collapia-symbol.svg`)은 두 원만 쓴다.
+- 앱 아이콘 · 파비콘: 흰 바탕에 워드마크 앞 두 글자 `C` + 두 원(O)을 둔 모노그램. `C` 는 워드마크 글자색(`#12161D`), 왼쪽 원 `#6D42F5`, 오른쪽 원 `#C3B1FC`, 겹친 부분 `#4520C2` (2026-12-06 수현 선택, 바이올렛 바탕 시안에서 변경). 심볼(`collapia-symbol.svg`)은 두 원만 쓴다.
 - 로고 주변에 원 지름의 절반 이상 여백을 둔다. 늘리거나 기울이거나 색을 바꾸지 않는다.
