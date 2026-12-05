@@ -136,7 +136,7 @@ app → pages → widgets → features → entities → shared
 | enum 값 | 문자열 유니온 (TS `enum` 지양) | `type JobStatus = 'draft' \| 'open'` |
 | 라우트 (URL) | kebab-case, 복수형 | `/jobs/[id]`, `/studio/jobs/[id]/applicants` |
 | DB 테이블 / 컬럼 | snake_case, 테이블 복수형 | `applications.creator_id` |
-| 환경변수 | UPPER_SNAKE, 클라이언트용만 `NEXT_PUBLIC_` | `SUPABASE_SERVICE_ROLE_KEY` |
+| 환경변수 | UPPER_SNAKE, 클라이언트용만 `NEXT_PUBLIC_` | `SUPABASE_SECRET_KEY` |
 
 DB snake_case ↔ 코드 camelCase 변환은 `entities/*/api` 에서 한 번만 한다 (`mapJobRow`).
 

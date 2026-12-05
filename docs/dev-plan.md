@@ -250,7 +250,7 @@ ARCHITECTURE 13장의 순서(공고 → 지원 → 지원자 → 채팅 → 인�
 - [ ] Vercel 사용량 화면(Usage)을 주 1회 확인하거나 사용량 알림 설정 (Hobby 한도 초과 시 사이트가 멈추므로)
 - [ ] (애드센스를 붙일 때) Vercel Pro 전환, CSP 에 애드센스 도메인 추가 (SECURITY 9장), 개인정보처리방침에 광고 쿠키 고지
 - [ ] Supabase 프로젝트를 **서울(`ap-northeast-2`)** 리전으로 만들기 (staging·production 2개), `vercel.json` 의 `icn1` 이 쓰는 요금제에서 적용되는지 배포 로그로 확인
-- [ ] 환경변수 등록: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_EMAILS` (`.env.example`)
+- [ ] 환경변수 등록: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `ADMIN_EMAILS` (`.env.example`)
 - [ ] Supabase 버킷별 파일 크기·형식 제한 설정 (이미지·PDF, 영상 MIME 없음)
 - [ ] Supabase Auth 메일 발송을 Resend SMTP 로 연결 (기본 발송기는 개발용으로 알고 있음)
 - [ ] 웹 푸시 VAPID 키 생성·환경변수 등록

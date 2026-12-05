@@ -142,7 +142,7 @@ MVP 는 영상을 업로드받지 않는다 (ADR-0011). 영상은 SNS·구글 �
 ## 9. 비밀값 · 인프라 · 운영
 
 - `.env*` 는 git 제외, 값은 Vercel 환경변수로. `NEXT_PUBLIC_` 접두사는 공개돼도 되는 값(anon key, URL)에만.
-- `SUPABASE_SERVICE_ROLE_KEY`, DB 비밀번호, 웹훅 시크릿은 **production / staging 분리**, 유출 의심 시 즉시 교체.
+- `SUPABASE_SECRET_KEY`, DB 비밀번호, 웹훅 시크릿은 **production / staging 분리**, 유출 의심 시 즉시 교체.
 - Git 저장소에 시크릿 스캔(GitHub secret scanning / gitleaks) 켜기.
 - **보안 헤더** (`next.config` headers):
   - `Content-Security-Policy`: nonce 없이 `next.config.ts` 에서 정적으로 (`script-src 'self' 'unsafe-inline'`, 영상 플레이어 `frame-src`, Supabase `connect-src`). nonce 는 모든 페이지를 요청마다 렌더링하게 만들어 공개 페이지 캐시와 맞지 않음 ([ADR-0019](../adr/0019-static-csp-without-nonce.md)). 애드센스 도입 시 해당 도메인 추가

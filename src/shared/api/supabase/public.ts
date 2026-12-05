@@ -5,7 +5,11 @@ import { publicEnv } from '@/shared/config/env';
 // 쿠키를 읽지 않는 익명 클라이언트. 공개 캐시 화면(공고 상세, 브랜드 페이지 등)에서 공개 데이터만 읽는다.
 // 쿠키를 읽으면 화면 전체가 요청마다 렌더링돼 캐시가 깨진다 (ARCHITECTURE 4-1장).
 export function createSupabasePublicClient() {
-  return createClient(publicEnv.NEXT_PUBLIC_SUPABASE_URL, publicEnv.NEXT_PUBLIC_SUPABASE_ANON_KEY, {
-    auth: { persistSession: false, autoRefreshToken: false },
-  });
+  return createClient(
+    publicEnv.NEXT_PUBLIC_SUPABASE_URL,
+    publicEnv.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+    {
+      auth: { persistSession: false, autoRefreshToken: false },
+    },
+  );
 }
