@@ -134,15 +134,6 @@ export function ApplicantCard({ applicant, onOpen, onStatusChanged, isFull, vari
           </span>
           {applicant.reapplied && <Badge>{t('reapplied')}</Badge>}
         </span>
-        {applicant.reapplied && (
-          <span className="text-xs text-neutral-600 underline underline-offset-2">
-            {t('previous', {
-              count: applicant.reapplied.previousCount,
-              date: formatDay(applicant.reapplied.lastEndedOn),
-              ended: t(`ended.${applicant.reapplied.lastEnded}`),
-            })}
-          </span>
-        )}
         <span className="text-sm text-neutral-600">{meta}</span>
         {applicant.status === 'selected' && applicant.selectedOn && (
           <span className="text-sm text-neutral-600">

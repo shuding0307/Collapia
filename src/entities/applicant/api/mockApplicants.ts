@@ -20,7 +20,7 @@ function base(
     creator,
     status,
     appliedOn,
-    reapplied: null,
+    reapplied: false,
     samples: [],
     requirements: { failed: [] },
     answers: [
@@ -60,7 +60,7 @@ const JOB_001: Applicant[] = [
     'applied',
     '2026-12-05',
     {
-      reapplied: { previousCount: 1, lastEndedOn: '2026-12-01', lastEnded: 'withdrawn' },
+      reapplied: true,
       samples: [
         {
           url: 'https://drive.google.com/file/d/sample101/view',

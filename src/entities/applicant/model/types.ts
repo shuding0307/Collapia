@@ -58,12 +58,8 @@ export interface Applicant {
   status: ApplicantStatus;
   /** "YYYY-MM-DD" */
   appliedOn: string;
-  /** 같은 공고에 지원 취소·만료 뒤 다시 지원한 사람 */
-  reapplied: {
-    previousCount: number;
-    lastEndedOn: string;
-    lastEnded: 'withdrawn' | 'expired';
-  } | null;
+  /** 같은 공고에 지원 취소·만료 뒤 다시 지원한 사람 (불합격한 사람은 다시 지원할 수 없다) */
+  reapplied: boolean;
   samples: ApplicantSample[];
   /** 공고의 필수 조건 충족 여부. 충족하지 못한 항목이 있으면 그 이름이 들어 있다. */
   requirements: { failed: ('language' | 'country' | 'face' | 'question')[] };
