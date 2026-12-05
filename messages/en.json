@@ -953,6 +953,7 @@
     "tabs": {
       "label": "Stage",
       "all": "All",
+      "agreement": "Awaiting agreement",
       "warmup": "Warm-up",
       "review": "Awaiting review",
       "active": "Active",
@@ -968,6 +969,7 @@
     },
     "empty": {
       "all": "You haven't selected anyone yet.",
+      "agreement": "No collaborations awaiting agreement.",
       "warmup": "No collaborations in warm-up.",
       "review": "Nothing awaiting review.",
       "active": "No active collaborations.",
@@ -1002,7 +1004,8 @@
       "end": "End collaboration",
       "endTitle": "End this collaboration?",
       "endBody": "An ended collaboration can't be reopened; start a new job to work together again. Reviews can be written for 14 days after it ends.",
-      "close": "Close"
+      "close": "Close",
+      "agreement": "Agreement"
     },
     "detail": {
       "close": "Close",
@@ -1012,7 +1015,8 @@
         "warmup": "Warm-up",
         "review": "Company review",
         "active": "Active",
-        "ended": "Ended"
+        "ended": "Ended",
+        "agreement": "Agreement"
       },
       "checklist": "Checklist",
       "approvedCount": "{approved} / {total} approved",
@@ -1024,7 +1028,25 @@
       "photos": "{count} photos",
       "photo": "Photo",
       "revisionReason": "Changes requested: {reason}",
-      "reviewed": "Review submitted"
+      "reviewed": "Review submitted",
+      "agreement": {
+        "title": "Terms",
+        "status": {
+          "pending": "Awaiting",
+          "accepted": "Agreed",
+          "declined": "Declined",
+          "expired": "Expired"
+        },
+        "waiting": "Waiting for the creator's agreement until {date}.",
+        "respondedOn": "Responded on {date}.",
+        "view": "View terms",
+        "dialogTitle": "Collaboration terms"
+      },
+      "endedReason": {
+        "agreement_declined": "The creator didn't agree to the terms, so the collaboration ended.",
+        "agreement_expired": "No response before the deadline, so the collaboration ended."
+      },
+      "report": "Report a problem"
     },
     "step": {
       "status": {
@@ -1093,6 +1115,166 @@
     "errors": {
       "reasonRequired": "Enter a reason.",
       "reasonTooLong": "Up to {max} characters."
+    }
+  },
+  "agreementTerms": {
+    "partyNotice": "COLLAPIA is not a party to this agreement. It is made directly between the brand and the creator, who set the terms and pay. COLLAPIA only provides the form and keeps the consent record, and is not responsible for payment.",
+    "identity": {
+      "title": "Brand details",
+      "kind": "Type",
+      "kinds": {
+        "business": "Business",
+        "individual": "Individual"
+      },
+      "name": "Name",
+      "representative": "Representative",
+      "address": "Address",
+      "phone": "Phone",
+      "registrationNumber": "Business registration no."
+    },
+    "terms": {
+      "title": "Terms",
+      "pay": "Pay",
+      "videos": "Videos",
+      "videosValue": "{count}",
+      "length": "Length",
+      "platforms": "Platforms",
+      "usage": "Usage rights",
+      "shipping": "Product shipping",
+      "shippingYes": "Yes",
+      "shippingNo": "No",
+      "adNotice": "Ad disclosure",
+      "adNoticeValue": "Required · every collaboration post must clearly be marked as an ad",
+      "additional": "Brand's extra terms",
+      "noAdditional": "None"
+    },
+    "standard": {
+      "title": "Standard terms (summary)",
+      "items": {
+        "adNotice": "Ad disclosure: every post must be clearly marked as an ad as required by law and platform rules. The brand can't ask you to remove it.",
+        "revisions": "Up to 2 revision requests per video are included in the pay. New requests outside the brief need extra pay.",
+        "payment": "Pay is made directly between you within 14 days of video approval (or posting).",
+        "rights": "You keep the copyright; the brand may only use the video within the agreed usage rights.",
+        "honest": "No bots, fake engagement or account trading, and no claims about experiences you haven't had.",
+        "dispute": "Try to resolve it in chat first; if that fails you can file a dispute with COLLAPIA."
+      },
+      "note": "The wording is a draft under review before launch."
+    }
+  },
+  "myCollabs": {
+    "list": {
+      "title": "My collaborations",
+      "tabs": {
+        "label": "Collaboration filter",
+        "active": "In progress",
+        "ended": "Ended"
+      },
+      "todo": {
+        "title": "To do",
+        "agreement": "Review terms · {job}",
+        "status": {
+          "pending": "Awaiting you",
+          "todo": "Not submitted",
+          "revision": "Changes requested"
+        }
+      },
+      "empty": {
+        "active": "Nothing in progress. Collaborations appear here once you're selected.",
+        "ended": "No ended collaborations."
+      },
+      "verified": "Verified",
+      "unverified": "Unverified brand",
+      "brandPage": "Brand page",
+      "startedOn": "Started {date}",
+      "notStarted": "Not started",
+      "noAccount": "No account",
+      "accountNotYet": "Account not yet",
+      "detail": "Details",
+      "chat": "Chat",
+      "note": "Grouped by brand and visible only to you. Ended collaborations keep \"Write review\" for 14 days. Agreements, account registration, warm-up submissions and change requests are collected at the top."
+    },
+    "detail": {
+      "back": "My collaborations",
+      "verified": "Verified",
+      "manager": "manager {name}",
+      "formBadge": "{form} collaboration",
+      "progress": {
+        "agreement": "Agreement",
+        "warmup": "Warm-up",
+        "review": "Company review",
+        "active": "Active",
+        "ended": "Ended"
+      },
+      "summary": {
+        "agreement": "Current: agreement · starts once you agree to the standard terms",
+        "long": "Current: {stage} · {approved} of {total} approved · {revisions} changes requested",
+        "single": "Current: {stage}"
+      },
+      "endedReason": {
+        "agreement_declined": "You declined the terms, so the collaboration ended. Your application stays \"selected\".",
+        "agreement_expired": "The collaboration ended because you didn't agree in time."
+      },
+      "steps": "Steps",
+      "waitingReview": "All steps are in. Waiting for the company's review.",
+      "activeStarted": "The official activity has started · {date}",
+      "companyNote": "Company note:",
+      "requires": "Submission",
+      "revisionTitle": "Changes requested",
+      "singleNote": "Single collaborations have no steps. Use chat and reviews while active; it ends when the company ends it.",
+      "guide": {
+        "title": "How it works",
+        "agreement": "Read the standard terms and agree to start. If you don't respond within 7 days, the collaboration ends.",
+        "warmup": "Once every step is in, it shows \"waiting for review\"; when the company starts the activity, it becomes official.",
+        "review": "The company is reviewing. If changes are requested, read the reason and resubmit.",
+        "active": "The collaboration is active. Ask questions in chat and leave a review when you're done.",
+        "ended": "The collaboration has ended. You can write a review for 14 days."
+      },
+      "openChat": "Open chat",
+      "chatWaiting": "Chat opens after the company starts a conversation.",
+      "brandPage": "Brand page",
+      "reviewed": "Review submitted",
+      "review": "Write review",
+      "reviewHint": "You can write a review while active or within 14 days after it ends.",
+      "report": "Report a problem"
+    },
+    "agreement": {
+      "title": "Review the terms",
+      "intro": "Read the standard terms and agree. If you don't respond by {date}, the collaboration ends.",
+      "acknowledge": "I will clearly mark every collaboration post as an ad",
+      "accept": "Agree and start",
+      "decline": "Decline",
+      "declineTitle": "Decline the terms?",
+      "declineBody": "The collaboration ends and can't be reopened. Your application stays \"selected\".",
+      "close": "Close",
+      "errors": {
+        "adAck": "Please confirm the ad disclosure."
+      }
+    },
+    "step": {
+      "link": "Account link",
+      "addToProfile": "Also add to my profile's account links",
+      "photos": "Verification photos",
+      "photosMax": "(up to {max})",
+      "removePhoto": "Remove",
+      "addPhoto": "+ Add",
+      "photoHint": "Show only the account screen and hide other personal info. Only this brand and you can see it; it's deleted 90 days after the collaboration ends.",
+      "note": "Note",
+      "noteCount": "{count} / {max}",
+      "notePlaceholder": "Describe what you did",
+      "submit": "Submit",
+      "resubmit": "Resubmit",
+      "submitting": "Submitting…",
+      "errors": {
+        "agreementFirst": "Agree to the terms first.",
+        "linkRequired": "Enter the account link.",
+        "linkInvalid": "Enter an https link from TikTok, Instagram or YouTube.",
+        "photoRequired": "Add a verification photo.",
+        "photoTooMany": "Up to {max} photos.",
+        "photoType": "Only JPEG, PNG or WebP images.",
+        "photoSize": "Photos can be up to {mb}MB.",
+        "noteRequired": "Enter a note.",
+        "noteTooLong": "Up to {max} characters."
+      }
     }
   },
   "studioJobs": {
