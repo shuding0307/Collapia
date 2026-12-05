@@ -1,10 +1,11 @@
 -- 가입 트리거 · 온보딩 · 브랜드 생성
 begin;
-select plan(9);
+select plan(11);
 
 select tests.create_user('new_creator');
 select tests.create_user('new_company');
 select tests.create_user('unverified_email', false);
+select tests.create_user('auto_handle');
 
 select ok(exists (select 1 from public.profiles where id = tests.uid('new_creator') and onboarded_at is null),
   '가입하면 빈 프로필이 생긴다');
@@ -31,6 +32,13 @@ select lives_ok($$ select public.complete_onboarding('company', 'Kim', 'KR', arr
                      p_org_name => 'Acme Korea', p_org_website => 'https://acme.example') $$, '회사 온보딩');
 select is((select m.role::text || '/' || o.slug from public.org_members m join public.organizations o on o.id = m.org_id
            where m.profile_id = tests.uid('new_company')), 'owner/acme-korea', '회사는 브랜드 owner 가 된다');
+
+-- handle 을 넣지 않으면 활동명으로 만든다 (영문 외 글자는 빼고, 너무 짧으면 creator)
+select tests.authenticate_as('auto_handle');
+select lives_ok($$ select public.complete_onboarding('creator', '하나', 'KR', array['ko'],
+                     '{"age_14":true,"terms":true,"privacy":true,"overseas_transfer":true}', 'v1') $$, 'handle 없이 크리에이터 온보딩');
+select matches((select handle from public.creator_profiles where profile_id = tests.uid('auto_handle')), '^creator(_[0-9a-f]{6})?$',
+  '한글 활동명이면 creator 로 시작하는 handle 이 자동으로 생긴다');
 
 select * from finish();
 rollback;

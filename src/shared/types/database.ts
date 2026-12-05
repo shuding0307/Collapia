@@ -1037,6 +1037,7 @@ export type Database = {
           job_type: Database['public']['Enums']['job_type'] | null;
           languages: string[];
           org_id: string;
+          other_platforms: string[];
           pay_amount: number | null;
           pay_type: Database['public']['Enums']['pay_type'] | null;
           pay_usd_equiv: number | null;
@@ -1073,6 +1074,7 @@ export type Database = {
           job_type?: Database['public']['Enums']['job_type'] | null;
           languages?: string[];
           org_id: string;
+          other_platforms?: string[];
           pay_amount?: number | null;
           pay_type?: Database['public']['Enums']['pay_type'] | null;
           pay_usd_equiv?: number | null;
@@ -1108,6 +1110,7 @@ export type Database = {
           job_type?: Database['public']['Enums']['job_type'] | null;
           languages?: string[];
           org_id?: string;
+          other_platforms?: string[];
           pay_amount?: number | null;
           pay_type?: Database['public']['Enums']['pay_type'] | null;
           pay_usd_equiv?: number | null;
@@ -2605,7 +2608,7 @@ export type Database = {
       outbox_status: 'pending' | 'processing' | 'sent' | 'failed' | 'skipped';
       pay_type: 'per_video' | 'fixed';
       payment_received: 'received' | 'not_yet' | 'not_received';
-      platform: 'tiktok' | 'instagram' | 'youtube' | 'facebook' | 'naver_clip';
+      platform: 'tiktok' | 'instagram' | 'youtube';
       portfolio_kind: 'upload' | 'link';
       portfolio_visibility: 'public' | 'private';
       profile_status: 'active' | 'suspended';
@@ -2786,7 +2789,7 @@ export const Constants = {
       outbox_status: ['pending', 'processing', 'sent', 'failed', 'skipped'],
       pay_type: ['per_video', 'fixed'],
       payment_received: ['received', 'not_yet', 'not_received'],
-      platform: ['tiktok', 'instagram', 'youtube', 'facebook', 'naver_clip'],
+      platform: ['tiktok', 'instagram', 'youtube'],
       portfolio_kind: ['upload', 'link'],
       portfolio_visibility: ['public', 'private'],
       profile_status: ['active', 'suspended'],

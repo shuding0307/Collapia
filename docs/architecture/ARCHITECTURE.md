@@ -219,7 +219,7 @@ conversations (org ↔ creator 하나, ADR-0015) 1─N messages, conversation_re
 
 ### 주요 테이블
 
-공통 enum `platform` = `tiktok | instagram | youtube | facebook | naver_clip` (화면 표기: TikTok, Instagram Reels, YouTube Shorts, Facebook Reels, 네이버 클립). 공고 플랫폼, 크리에이터 플랫폼·SNS 계정, 포트폴리오 링크, 검색 필터가 모두 이 하나를 쓴다. 플랫폼 추가는 enum 값 + 링크 허용 도메인만 늘리면 된다.
+공통 enum `platform` = `tiktok | instagram | youtube` (화면 표기: TikTok, Instagram Reels, YouTube Shorts. 2026-12-05 Facebook·네이버 클립 제외). 공고는 그 밖의 플랫폼을 `jobs.other_platforms text[]` 에 직접 입력한다. 공고 플랫폼, 크리에이터 플랫폼·SNS 계정, 포트폴리오 링크, 검색 필터가 모두 이 하나를 쓴다. 플랫폼 추가는 enum 값 + 링크 허용 도메인만 늘리면 된다.
 
 **profiles** — 모든 사용자 공통
 `id (=auth.users.id)`, `account_type` enum(creator | company | manager, 가입 유형 기록용), `display_name`, `avatar_path`, `country` (거주 국가, 필수. 활동 국가는 MVP 이후), `languages text[]`, `status` (active | suspended), `locale` (ko | en, 화면·알림 언어, ADR-0016), `onboarded_at`, `created_at`
@@ -260,7 +260,7 @@ conversations (org ↔ creator 하나, ADR-0015) 1─N messages, conversation_re
 **jobs** — 공고
 `id`, `org_id`, `posted_by`, `title`, `job_type` (canvas_ugc | single_ugc | review_unboxing), `brief`, `content_lang` (ko | en, 제목·브리프 원문 언어, 저장 때 한글 포함 여부로 판단), `template_steps jsonb`, `reference_video_urls text[]`, `attachment_paths text[]`, `status` enum(draft | open | closed | filled),
 `headcount`, `pay_type` (per_video | fixed), `pay_amount` (최소 단위 정수), `currency`, `pay_usd_equiv` (정렬·금액 필터용 USD cent 환산값, 게시·수정 때 `currency_rates` 로 계산),
-`face_requirement` enum(required | not_allowed | any), `languages text[]`, `countries text[]`, `platforms platform[]`,
+`face_requirement` enum(required | not_allowed | any), `languages text[]`, `countries text[]`, `platforms platform[]`, `other_platforms text[]` (기타 플랫폼 직접 입력, ≤3개·각 30자),
 `video_length_sec` (최대 길이 1~90), `video_count`, `is_rolling bool` (상시모집), `deadline` (상시모집이면 null, check: `is_rolling or deadline is not null`), `product_shipping bool`,
 `usage_rights` enum(organic | ads_30d | ads_90d | unlimited) + `usage_rights_detail jsonb` (nullable), `sample_required bool`, `auto_reject_on_knockout bool`, `published_at`
 → 검색: 제목·브랜드명에 `pg_trgm` GIN 인덱스 + `ILIKE` (한국어 형태소 분석이 없어 tsvector 대신, dev-plan 1-7)

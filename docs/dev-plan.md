@@ -107,7 +107,7 @@ API 8장 목록에 아래를 추가한다.
 - [x] `jobs.usage_rights`: enum 4종(`organic | ads_30d | ads_90d | unlimited`) + 상세용 nullable jsonb
 - [x] `profiles.status` (`active | suspended`) — SECURITY 7장에서 참조
 - [x] 지원서 질문: `job_questions` · `application_answers` · `question_presets` (API 반영 완료). 캔버스 UGC 자동 질문도 여기로
-- [x] `jobs.is_rolling` (상시모집, deadline null), 플랫폼 enum 5개 (`tiktok | instagram | youtube | facebook | naver_clip`)
+- [x] `jobs.is_rolling` (상시모집, deadline null), 플랫폼 enum 5개 (`tiktok | instagram | youtube | facebook | naver_clip`) (→ 12-05 3개로 축소, policy/README 결정 기록)
 - [x] `social_accounts.label`·`description`, `experiences` + `experience_social_accounts` (경험에 SNS 계정 연결)
 - [x] 조회수 컬럼은 **두지 않는다** (2026-12-05, 조회수 전부 삭제)
 - [x] `applications.status` 에 `expired` 추가 (상시모집 90일 무응답), `application_samples` (드라이브 링크 `url`, `delete_after`. 샘플 보관 규칙, API 5장), `push_subscriptions` (웹 푸시, NOTIFICATIONS 1-1장)
