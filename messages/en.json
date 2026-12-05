@@ -597,6 +597,86 @@
       "apply": "Apply for a verified badge"
     }
   },
+  "creatorPublic": {
+    "back": "Creators",
+    "bio": "About",
+    "accounts": {
+      "title": "Account links"
+    },
+    "portfolio": {
+      "title": "Portfolio videos",
+      "count": "{count}",
+      "play": "Video"
+    },
+    "experiences": {
+      "title": "Experience",
+      "present": "present",
+      "months": "{count} months",
+      "linked": "Linked account · {handle}"
+    },
+    "reviews": {
+      "title": "Brand reviews",
+      "count": "{count} reviews",
+      "empty": "No reviews yet.",
+      "needMore": "The average rating shows once there are 3 or more reviews.",
+      "ratingLabel": "Rated {rating} out of 5"
+    },
+    "privacyNote": "Email, phone number and external messenger IDs are not shown to companies. Private samples attached to applications don't appear here either.",
+    "report": "Report",
+    "locked": {
+      "guest": "The full profile is only visible to verified companies and managers. Without logging in you can see the basic info only.",
+      "other": "The full profile is only visible to verified companies and managers. You can see the basic info for now.",
+      "unverified": "The full profile is only visible to verified companies and managers. Apply for a verified badge to see account links, experience and portfolio.",
+      "apply": "You can post jobs, manage applicants and chat without verifying. Verifying lets you see full creator profiles and request chats.",
+      "applyButton": "Apply for a verified badge"
+    },
+    "self": {
+      "title": "My profile",
+      "body": "Companies and managers see this page as is, without your contact info. Chat, offer and report buttons only show for other people.",
+      "edit": "Edit profile"
+    },
+    "admin": {
+      "title": "Admin view",
+      "body": "Sign-up info, verification, report history and warn/suspend actions are handled in member management."
+    },
+    "chat": {
+      "title": "Request a chat",
+      "job": "Related job (optional)",
+      "noJob": "Chat without a job",
+      "message": "First message",
+      "messagePlaceholder": "Tell them what you'd like to work on together.",
+      "messageCount": "{count} / {max}",
+      "submit": "Send chat request",
+      "sending": "Sending…",
+      "note": "The chat room opens when the creator accepts. It closes automatically after 14 days without a reply.",
+      "requestedBody": "Chat request sent. The room opens when the creator accepts.",
+      "roomBody": "You already have a chat room with this creator.",
+      "openRoom": "Open chat",
+      "errors": {
+        "required": "Enter a first message.",
+        "tooLong": "Up to {max} characters."
+      }
+    },
+    "offer": {
+      "title": "Propose a job",
+      "body": "Ask them to apply to your job. It shows under their \"Offers received\".",
+      "open": "Choose a job to propose",
+      "noJobs": "No open jobs · Post a job",
+      "job": "Job",
+      "jobPlaceholder": "Choose a job",
+      "message": "Message with the offer (optional)",
+      "messagePlaceholder": "Shown on the offer card. It doesn't open a chat.",
+      "messageCount": "{count} / {max}",
+      "cancel": "Close",
+      "submit": "Send offer",
+      "sending": "Sending…",
+      "sent": "Offered \"{title}\".",
+      "errors": {
+        "jobRequired": "Choose a job to offer.",
+        "tooLong": "Up to {max} characters."
+      }
+    }
+  },
   "errors": {
     "VALIDATION_FAILED": "Please check what you entered.",
     "UNAUTHENTICATED": "Please log in.",
