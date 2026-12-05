@@ -908,5 +908,50 @@
       "unknownOption": "고를 수 없는 값이에요.",
       "orgPostLimit": "미인증 브랜드는 동시에 {limit}개까지 게시할 수 있어요. 기존 공고를 마감하거나 인증 배지를 신청해 주세요."
     }
+  },
+  "manager": {
+    "label": "매니저 프로필 요약",
+    "typeLabel": "유형",
+    "type": {
+      "individual": "개인 매니저",
+      "individualWithAgency": "개인 매니저 (에이전시 소속)",
+      "agency": "에이전시"
+    },
+    "regionLanguage": "활동 국가 · 언어",
+    "specialties": "전문 분야",
+    "specialty": {
+      "beauty": "뷰티",
+      "app": "앱",
+      "food": "푸드",
+      "fashion": "패션",
+      "game": "게임",
+      "education": "교육",
+      "health": "헬스",
+      "travel": "여행"
+    }
+  },
+  "managerPage": {
+    "editProfile": "프로필 편집",
+    "brands": {
+      "title": "대행 중인 브랜드",
+      "empty": "연결된 브랜드가 없어요.",
+      "requestedLine": "내가 보낸 연결 요청 · {name} 확인 대기",
+      "connectedVerified": "연결됨 · 바로 공고 게시 가능 · 인증된 브랜드",
+      "connectedUnverified": "연결됨 · 바로 공고 게시 가능 · 미인증 브랜드 (게시 중 {count}/{limit})",
+      "status": {
+        "requested": "연결 요청 중",
+        "connected": "연결됨"
+      },
+      "connectBrand": "+ 브랜드 연결 · 새 브랜드 등록",
+      "applyVerification": "인증 배지 신청 (선택)"
+    },
+    "jobs": {
+      "title": "내 공고",
+      "empty": "아직 올린 공고가 없어요.",
+      "status": {
+        "draft": "임시저장",
+        "open": "게시 중"
+      }
+    }
   }
 }
