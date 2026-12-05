@@ -1,6 +1,6 @@
 -- 지원 · 샘플 · 팀 메모 · 상태 전이 · 재지원
 begin;
-select plan(21);
+select plan(22);
 select tests.create_fixtures();
 
 -- 지원하면 지원서 + 샘플 + 답변 + 채팅방 + 시스템 메시지 + 브랜드 알림이 한 번에 생긴다
@@ -49,6 +49,8 @@ select throws_ok($$ select public.apply_to_job(tests.uid('job_canvas'), '{}', ar
 select tests.authenticate_as('owner_u');
 select throws_ok($$ select public.change_application_status((select id from app), 'withdrawn') $$, 'P0001', 'INVALID_TRANSITION',
   '브랜드가 withdrawn 으로 변경 → INVALID_TRANSITION');
+select throws_ok($$ select public.change_application_status((select id from app), 'rejected', 'chose_other') $$, '22P02', null,
+  '삭제된 불합격 사유(chose_other)는 받지 않는다');
 select lives_ok($$ select public.change_application_status((select id from app), 'rejected', 'not_matching') $$, '불합격 처리');
 select ok((select delete_after is not null from public.application_samples where application_id = (select id from app)),
   '불합격하면 샘플 링크 삭제 예정일이 잡힌다');

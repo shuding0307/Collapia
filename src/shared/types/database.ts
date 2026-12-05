@@ -2614,8 +2614,7 @@ export type Database = {
       profile_status: 'active' | 'suspended';
       question_kind:
         'yes_no' | 'single_choice' | 'multi_choice' | 'number' | 'short_text' | 'long_text' | 'url';
-      rejection_reason_code:
-        'not_matching' | 'sample_mismatch' | 'headcount_filled' | 'chose_other' | 'other';
+      rejection_reason_code: 'not_matching' | 'sample_mismatch' | 'headcount_filled' | 'other';
       report_reason:
         | 'scam'
         | 'external_contact'
@@ -2802,13 +2801,7 @@ export const Constants = {
         'long_text',
         'url',
       ],
-      rejection_reason_code: [
-        'not_matching',
-        'sample_mismatch',
-        'headcount_filled',
-        'chose_other',
-        'other',
-      ],
+      rejection_reason_code: ['not_matching', 'sample_mismatch', 'headcount_filled', 'other'],
       report_reason: [
         'scam',
         'external_contact',
