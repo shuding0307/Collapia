@@ -13,4 +13,6 @@ export {
   type SocialAccount,
   type SocialPlatform,
 } from './model/types';
+export { toSocialHandle } from './lib/socialHandle';
+export { CreatorProfileCard } from './ui/CreatorProfileCard';
 export { CreatorSummaryCard } from './ui/CreatorSummaryCard';
