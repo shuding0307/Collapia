@@ -118,8 +118,16 @@
     "deadline": {
       "rolling": "Open until filled",
       "today": "Closes today",
-      "daysLeft": "{days, plural, one {Closes in # day} other {Closes in # days}}"
-    }
+      "daysLeft": "{days, plural, one {Closes in # day} other {Closes in # days}}",
+      "todayShort": "Today"
+    },
+    "usageRights": {
+      "organic": "Organic only",
+      "ads_30d": "Ads for 30 days",
+      "ads_90d": "Ads for 90 days",
+      "unlimited": "No time limit"
+    },
+    "sampleRequiredLong": "Sample video required"
   },
   "jobList": {
     "title": "Find jobs",
@@ -174,6 +182,77 @@
       "title": "No jobs match these filters",
       "description": "Remove a filter or try a different keyword.",
       "reset": "Reset filters"
+    }
+  },
+  "jobDetail": {
+    "back": "Back to jobs",
+    "managerLabel": "Manager",
+    "brief": "Brief",
+    "references": "Reference videos",
+    "referenceItem": "Reference {n}",
+    "referenceOpen": "Open reference {n} in a new tab ({platform})",
+    "questions": "{count, plural, one {# application question} other {# application questions}}",
+    "expand": {
+      "more": "Show more",
+      "less": "Show less"
+    },
+    "status": {
+      "closed": "Closed",
+      "filled": "Filled",
+      "draft": "Draft"
+    },
+    "unverifiedNotice": "This job is from an unverified brand. If anyone asks you to pay or chat outside COLLAPIA before selection, <report>report it</report>.",
+    "translate": {
+      "show": "Translate",
+      "showOriginal": "Show original"
+    },
+    "side": {
+      "label": "Application info",
+      "applicants": "Applicants",
+      "applicantsValue": "{count}",
+      "timeLeft": "Time left",
+      "sampleNotice": "You need a link to a sample video made for this job when you apply. Only this brand and its manager can see it."
+    },
+    "actions": {
+      "apply": "Apply",
+      "loginToApply": "Log in to apply",
+      "save": "Save job",
+      "saved": "Saved",
+      "saveShort": "Save",
+      "viewApplication": "View my application",
+      "reapply": "Apply again",
+      "cannotReapply": "You can’t apply again",
+      "closed": "This job is closed",
+      "edit": "Edit",
+      "close": "Close",
+      "viewApplicants": "View applicants",
+      "adminOpen": "Open in job management"
+    },
+    "conditions": {
+      "pay": "Pay",
+      "headcount": "Creators wanted",
+      "headcountValue": "{count, plural, one {# creator} other {# creators}}",
+      "headcountSelected": "{count} wanted · {selected} selected",
+      "headcountShort": "Wanted",
+      "deadline": "Deadline",
+      "platform": "Platform",
+      "video": "Video",
+      "videoSpec": "Up to {seconds}s · {count} per creator",
+      "videosPerCreator": "Videos per creator",
+      "videosPerCreatorValue": "{count}",
+      "face": "Face on camera",
+      "faceValue": {
+        "required": "Required",
+        "any": "Optional",
+        "not_allowed": "Not allowed"
+      },
+      "languageCountryLabel": "Language · country",
+      "languageCountry": "{language} · targeting {country}",
+      "shipping": "Product shipping",
+      "shippingShort": "Shipping",
+      "yes": "Yes",
+      "no": "No",
+      "usageRights": "Usage rights"
     }
   }
 }

@@ -1,3 +1,4 @@
+export { getJobById, listMockJobIds } from './api/getJobById.query';
 export { getJobs, type JobListResult } from './api/getJobs.query';
 export {
   countActiveFilters,
@@ -17,9 +18,14 @@ export {
   JOB_TYPES,
   PAY_TYPES,
   type FaceRequirement,
+  type JobDetail,
   type JobPlatform,
+  type JobStatus,
   type JobSummary,
   type JobType,
   type PayType,
 } from './model/types';
+export { formatDeadlineDate } from './lib/jobFacts';
 export { JobCard } from './ui/JobCard';
+export { JobConditionGrid, JobSummaryList } from './ui/JobConditions';
+export { ReferenceVideos } from './ui/ReferenceVideos';

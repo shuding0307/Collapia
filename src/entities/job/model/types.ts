@@ -7,6 +7,8 @@ export type JobPlatform = Enums['platform'];
 export type FaceRequirement = Enums['face_requirement'];
 export type PayType = Enums['pay_type'];
 export type CurrencyCode = Enums['currency_code'];
+export type UsageRights = Enums['usage_rights'];
+export type JobStatus = Enums['job_status'];
 
 export const JOB_TYPES: readonly JobType[] = ['canvas_ugc', 'single_ugc', 'review_unboxing'];
 export const JOB_PLATFORMS: readonly JobPlatform[] = ['tiktok', 'instagram', 'youtube'];
@@ -40,4 +42,28 @@ export interface JobSummary {
   productShipping: boolean;
   sampleRequired: boolean;
   createdAt: string;
+}
+
+export interface ReferenceVideo {
+  platform: JobPlatform;
+  url: string;
+}
+
+// 09 공고 상세에 필요한 값. 카드(JobSummary)에 상세 정보를 더한다.
+export interface JobDetail extends JobSummary {
+  status: JobStatus;
+  /** 제목·브리프가 쓰인 언어 (화면 언어와 다르면 "번역 보기") */
+  contentLang: 'ko' | 'en';
+  brief: string;
+  /** 목업용 번역문. 실제로는 translateText (ADR-0017) 로 만든다. */
+  translation: { title: string; brief: string } | null;
+  referenceVideos: ReferenceVideo[];
+  usageRights: UsageRights;
+  videosPerCreator: number;
+  /** 마감일 (상시모집은 null) */
+  deadline: string | null;
+  selectedCount: number;
+  managerId: string | null;
+  /** 지원서 질문 제목 (자동 불합격 조건은 크리에이터에게 보이지 않는다) */
+  questions: string[];
 }
