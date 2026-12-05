@@ -863,11 +863,6 @@
     "card": {
       "startReview": "검토 시작",
       "reapplied": "재지원",
-      "previous": "이전 지원 {count}건 · {date} {ended} →",
-      "ended": {
-        "withdrawn": "지원 취소",
-        "expired": "만료"
-      },
       "selectedOn": "선정 {date}",
       "failed": "조건 불일치 ({items})",
       "failedItem": {
@@ -946,6 +941,37 @@
         "required": "메모를 입력해 주세요.",
         "tooLong": "{max}자까지 쓸 수 있어요."
       }
+    },
+    "backToJobs": "내 공고"
+  },
+  "studioJobs": {
+    "title": "내 공고",
+    "intro": "연결된 브랜드의 공고예요. 공고를 골라 지원자를 관리해요.",
+    "post": "공고 등록",
+    "tabs": {
+      "label": "공고 구분",
+      "all": "전체",
+      "open": "게시 중",
+      "draft": "임시저장"
+    },
+    "empty": {
+      "all": "올린 공고가 없어요. 공고를 등록하면 지원자를 여기서 관리할 수 있어요.",
+      "open": "게시 중인 공고가 없어요.",
+      "draft": "임시저장한 공고가 없어요."
+    },
+    "row": {
+      "status": {
+        "open": "게시 중",
+        "draft": "임시저장"
+      },
+      "orgWithManager": "{org} · 담당 매니저 {name}",
+      "applicants": "지원자 {count}명",
+      "selected": "선정 {selected} / {headcount}",
+      "deadline": "마감 {date}",
+      "rolling": "상시 모집",
+      "view": "공고 보기",
+      "manage": "지원자 관리",
+      "continue": "이어서 작성"
     }
   },
   "errors": {

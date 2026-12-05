@@ -863,11 +863,6 @@
     "card": {
       "startReview": "Start review",
       "reapplied": "Reapplied",
-      "previous": "{count} earlier · {date} {ended} →",
-      "ended": {
-        "withdrawn": "withdrawn",
-        "expired": "expired"
-      },
       "selectedOn": "Selected {date}",
       "failed": "Not met ({items})",
       "failedItem": {
@@ -946,6 +941,37 @@
         "required": "Enter a note.",
         "tooLong": "Up to {max} characters."
       }
+    },
+    "backToJobs": "My jobs"
+  },
+  "studioJobs": {
+    "title": "My jobs",
+    "intro": "Jobs of the brands you're connected to. Pick one to manage its applicants.",
+    "post": "Post a job",
+    "tabs": {
+      "label": "Job filter",
+      "all": "All",
+      "open": "Open",
+      "draft": "Drafts"
+    },
+    "empty": {
+      "all": "You have no jobs. Post one to manage applicants here.",
+      "open": "No open jobs.",
+      "draft": "No drafts."
+    },
+    "row": {
+      "status": {
+        "open": "Open",
+        "draft": "Draft"
+      },
+      "orgWithManager": "{org} · manager {name}",
+      "applicants": "{count} applicants",
+      "selected": "{selected} / {headcount} selected",
+      "deadline": "Closes {date}",
+      "rolling": "Rolling",
+      "view": "View job",
+      "manage": "Manage applicants",
+      "continue": "Continue editing"
     }
   },
   "errors": {

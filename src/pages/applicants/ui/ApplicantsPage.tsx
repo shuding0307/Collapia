@@ -1,3 +1,4 @@
+import { ArrowLeft } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 
@@ -47,6 +48,13 @@ export async function ApplicantsPage({ params }: Props) {
 
   return (
     <PageContainer className="flex flex-col gap-6">
+      <Link
+        href="/studio/jobs"
+        className="inline-flex w-fit items-center gap-1 text-sm text-neutral-600 underline underline-offset-4 hover:text-neutral-900"
+      >
+        <ArrowLeft aria-hidden size={14} strokeWidth={1.5} />
+        {t('backToJobs')}
+      </Link>
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div className="flex flex-col gap-1">
           <p className="text-sm text-neutral-600">
