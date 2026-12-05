@@ -317,6 +317,90 @@
       "tooMany": "You can pick up to {max}."
     }
   },
+  "verify": {
+    "title": "Apply for a verified badge",
+    "optional": "Optional",
+    "intro": "You can post jobs, manage applicants and chat without verifying. A verified brand gets a ✓ badge on its page and jobs, and the limit of 3 open jobs for unverified brands is lifted. A company-domain email is approved right away if it passes the checks; other methods are reviewed by our team (usually 1 business day).",
+    "steps": {
+      "label": "Verification steps",
+      "write": "Write request",
+      "review": "Admin review",
+      "approved": "Approved · badge shown"
+    },
+    "brand": {
+      "title": "Which brand are you verifying for?",
+      "name": "Brand / company name",
+      "website": "Brand website",
+      "role": "My role",
+      "roles": {
+        "employee": "Employee of this company",
+        "external": "External manager / agency"
+      }
+    },
+    "methods": {
+      "title": "Choose how to verify",
+      "hint": "(at least one)",
+      "domain": {
+        "title": "Company domain email",
+        "description": "Get a code at an email on the same domain as the brand website. If it passes the checks the badge is added right away (e.g. \"fitplan.app domain verified\").",
+        "emailLabel": "Company domain email",
+        "sendCode": "Get code",
+        "resend": "Resend",
+        "codeSent": "We sent a 6-digit code. Enter it below.",
+        "codeLabel": "Verification code",
+        "confirm": "Confirm",
+        "confirmed": "Domain email confirmed"
+      },
+      "license": {
+        "title": "Business registration certificate",
+        "description": "For company staff or agency businesses. PDF or image."
+      },
+      "invite": {
+        "title": "Get invited by a brand",
+        "description": "Send a connection request to an already verified brand. If accepted, its badge also appears on your jobs.",
+        "link": "Check invitations · request a brand →"
+      },
+      "other": {
+        "title": "Other proof (admin review)",
+        "description": "Authorization contract, screenshot of work email with a brand contact, etc.",
+        "noteLabel": "Describe your proof",
+        "noteCount": "{count} / {max}",
+        "notePlaceholder": "Tell us what the files are and how you relate to the brand."
+      }
+    },
+    "files": {
+      "drop": "Drag a file here or click to upload",
+      "dropMany": "Attach files · drag or click (PDF or image, several allowed, up to {mb}MB each)",
+      "remove": "Remove {name}"
+    },
+    "later": "Do this later",
+    "submit": "Submit request",
+    "submitting": "Submitting…",
+    "afterNote": "After you submit: under review → approved / rejected (with a reason, you can apply again). You can keep posting jobs, managing applicants and chatting during review. Managers can apply any time from their profile.",
+    "status": {
+      "approvedTitle": "Your badge is on",
+      "approvedBody": "Approved right away by confirming {domain}. The badge shows on your brand page and jobs, and the open-job limit is lifted. Our team may double-check later.",
+      "pendingTitle": "Under review",
+      "pendingBody": "Our team will review it and notify you of the result (usually 1 business day). You can keep posting jobs, managing applicants and chatting meanwhile.",
+      "pendingDomainCheck": "Your domain email is confirmed, but a verified brand with the same domain or name already exists, so our team will check once more (usually 1 business day). You can keep posting jobs, managing applicants and chatting meanwhile.",
+      "nextCompany": "Post a job",
+      "nextManager": "Connect a brand"
+    },
+    "errors": {
+      "required": "This field is required.",
+      "fileRequired": "Please upload a file.",
+      "tooLong": "Up to {max} characters.",
+      "invalidUrl": "Enter an address that starts with https.",
+      "invalidEmail": "Enter a valid email address.",
+      "domainMismatch": "The email must be on the same domain as the brand website.",
+      "freeMail": "Free email like Gmail can't be used. Enter a company domain email.",
+      "codeNotConfirmed": "Press Get code and confirm the code you received.",
+      "invalidCode": "Enter the 6-digit code.",
+      "fileType": "Only PDF or images (PNG, JPG, WebP) are allowed.",
+      "fileTooLarge": "Files can be up to {mb}MB.",
+      "tooManyFiles": "Up to {max} files."
+    }
+  },
   "errors": {
     "VALIDATION_FAILED": "Please check what you entered.",
     "UNAUTHENTICATED": "Please log in.",
