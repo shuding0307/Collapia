@@ -121,7 +121,8 @@ DB 함수(④)는 오류를 낼 때 `message` 에 위 코드를 담는다 (예: 
 | `/studio/jobs` | 내/브랜드 공고 목록 | 🏢 | SSR | `listMyJobs` |
 | `/studio/jobs/new` · `/studio/jobs/[id]/edit` | 07 공고 등록·수정 | 🏢 | SSR | `listMyOrgsForPosting`, `getJobForEdit` |
 | `/studio/jobs/[id]/applicants` | 13 지원자 관리 | 🏢 | SSR | `listApplicants`, `getJobStats` |
-| `/studio/brands/[orgId]/settings` | 브랜드 정보·매니저 관리·기본 웜업 템플릿 | 👑 | SSR | `getOrganization`, `listOrgMembers`, `getWarmupTemplate` |
+| `/studio/brands/[orgId]/managers` | 05-1 담당 매니저 관리 (초대·연결 요청·담당 매니저) | 👑 | SSR | `listOrgMembers`, `listOrgInvites` |
+| `/studio/brands/[orgId]/settings` | 브랜드 정보·기본 웜업 템플릿 | 👑 | SSR | `getOrganization`, `listOrgMembers`, `getWarmupTemplate` |
 | `/messages` · `/messages/[conversationId]` | 11 채팅 | 👤 (참여자) | SSR + Realtime | `listConversations`, `getConversation`, `listMessages` |
 | `/notifications` | 알림 | 👤 | SSR + Realtime | `listNotifications` |
 | `/me/settings/notifications` | 알림·수신 동의 설정 | 👤 | SSR | `getNotificationSettings`, `getMyConsents` |
