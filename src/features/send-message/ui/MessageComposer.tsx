@@ -1,0 +1,141 @@
+'use client';
+
+import { Paperclip, X } from 'lucide-react';
+import { useTranslations } from 'next-intl';
+import { useRef, useState, useTransition } from 'react';
+
+import {
+  CHAT_ATTACHMENT_TYPES,
+  MESSAGE_MAX,
+  type ChatAttachment,
+  type UserMessage,
+} from '@/entities/chat';
+import { Button, Textarea } from '@/shared/ui';
+
+import { sendMessage } from '../api/sendMessage.action';
+
+interface Props {
+  conversationId: string;
+  /** 보낼 수 없는 이유 (차단·수락 전). 있으면 입력칸이 잠긴다 */
+  lockedReason?: string;
+  onSent: (message: UserMessage) => void;
+}
+
+// 메시지 입력: 글, 파일 첨부(이미지·PDF), 보내기. Enter 로 보내고 Shift+Enter 로 줄을 바꾼다. 영상은 구글 드라이브 링크로 보낸다.
+export function MessageComposer({ conversationId, lockedReason, onSent }: Props) {
+  const t = useTranslations('chat.composer');
+  const [body, setBody] = useState('');
+  const [files, setFiles] = useState<ChatAttachment[]>([]);
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [message, setMessage] = useState('');
+  const [isPending, startTransition] = useTransition();
+  const fileInput = useRef<HTMLInputElement>(null);
+  const isLocked = Boolean(lockedReason);
+
+  function send() {
+    if (isPending || isLocked) return;
+    startTransition(async () => {
+      const result = await sendMessage(conversationId, body, files);
+      if (result.ok) {
+        onSent(result.data);
+        setBody('');
+        setFiles([]);
+        setErrors({});
+        setMessage('');
+      } else {
+        setErrors(result.fieldErrors ?? {});
+        setMessage(result.fieldErrors ? '' : result.message);
+      }
+    });
+  }
+
+  const error = errors.body ?? errors.attachments ?? message;
+
+  return (
+    <form
+      noValidate
+      onSubmit={(event) => {
+        event.preventDefault();
+        send();
+      }}
+      className="flex flex-col gap-2 border-t border-neutral-200 p-3"
+    >
+      {files.length > 0 && (
+        <ul className="flex flex-wrap gap-2">
+          {files.map((file, index) => (
+            <li
+              key={`${file.name}-${index}`}
+              className="inline-flex items-center gap-1.5 rounded-control border border-neutral-200 bg-neutral-50 px-2.5 py-1 text-xs text-neutral-900"
+            >
+              {file.name}
+              <button
+                type="button"
+                aria-label={t('removeFile', { name: file.name })}
+                className="text-neutral-500 hover:text-neutral-900"
+                onClick={() => setFiles((current) => current.filter((_, i) => i !== index))}
+              >
+                <X aria-hidden size={12} strokeWidth={1.5} />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {error && (
+        <p role="alert" className="text-xs text-danger">
+          {error}
+        </p>
+      )}
+      {lockedReason && <p className="text-sm text-neutral-600">{lockedReason}</p>}
+      <div className="flex items-end gap-2">
+        <input
+          ref={fileInput}
+          type="file"
+          multiple
+          hidden
+          accept={CHAT_ATTACHMENT_TYPES.join(',')}
+          onChange={(event) => {
+            const picked = Array.from(event.target.files ?? []).map((file) => ({
+              name: file.name,
+              size: file.size,
+              type: file.type,
+            }));
+            setFiles((current) => [...current, ...picked]);
+            setErrors({});
+            event.target.value = '';
+          }}
+        />
+        <Button
+          aria-label={t('attach')}
+          title={t('attachHint')}
+          disabled={isLocked}
+          onClick={() => fileInput.current?.click()}
+          className="px-3"
+        >
+          <Paperclip aria-hidden size={18} strokeWidth={1.5} />
+        </Button>
+        <Textarea
+          aria-label={t('label')}
+          rows={1}
+          value={body}
+          disabled={isLocked}
+          maxLength={MESSAGE_MAX}
+          placeholder={t('placeholder')}
+          className="max-h-32 min-h-11 resize-none"
+          onChange={(event) => {
+            setBody(event.target.value);
+            setErrors({});
+          }}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
+              event.preventDefault();
+              send();
+            }
+          }}
+        />
+        <Button type="submit" variant="primary" disabled={isLocked || isPending}>
+          {t('send')}
+        </Button>
+      </div>
+    </form>
+  );
+}
