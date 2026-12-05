@@ -953,6 +953,7 @@
     "tabs": {
       "label": "협업 단계",
       "all": "전체",
+      "agreement": "조건 확인 중",
       "warmup": "웜업 중",
       "review": "확인 대기",
       "active": "활동 중",
@@ -968,6 +969,7 @@
     },
     "empty": {
       "all": "아직 선정한 크리에이터가 없어요.",
+      "agreement": "조건 확인을 기다리는 협업이 없어요.",
       "warmup": "웜업 중인 협업이 없어요.",
       "review": "확인을 기다리는 협업이 없어요.",
       "active": "활동 중인 협업이 없어요.",
@@ -1002,7 +1004,8 @@
       "end": "협업 종료",
       "endTitle": "협업을 종료할까요?",
       "endBody": "종료한 협업은 다시 열 수 없어요. 다시 함께하려면 새 공고로 진행해요. 종료 후 14일 안에는 후기를 쓸 수 있어요.",
-      "close": "닫기"
+      "close": "닫기",
+      "agreement": "조건 확인"
     },
     "detail": {
       "close": "닫기",
@@ -1012,7 +1015,8 @@
         "warmup": "웜업",
         "review": "회사 확인",
         "active": "활동 중",
-        "ended": "종료"
+        "ended": "종료",
+        "agreement": "조건 확인"
       },
       "checklist": "체크리스트",
       "approvedCount": "{approved} / {total} 승인",
@@ -1024,7 +1028,25 @@
       "photos": "인증 사진 {count}장",
       "photo": "사진",
       "revisionReason": "보완 요청: {reason}",
-      "reviewed": "후기를 남겼어요"
+      "reviewed": "후기를 남겼어요",
+      "agreement": {
+        "title": "협업 조건",
+        "status": {
+          "pending": "동의 대기",
+          "accepted": "동의함",
+          "declined": "거절함",
+          "expired": "기한 지남"
+        },
+        "waiting": "{date} 까지 크리에이터의 동의를 기다리고 있어요.",
+        "respondedOn": "{date} 에 응답했어요.",
+        "view": "조건서 보기",
+        "dialogTitle": "협업 조건서"
+      },
+      "endedReason": {
+        "agreement_declined": "크리에이터가 조건에 동의하지 않아 협업이 종료됐어요.",
+        "agreement_expired": "기한 안에 응답이 없어 협업이 종료됐어요."
+      },
+      "report": "문제 신고"
     },
     "step": {
       "status": {
@@ -1093,6 +1115,166 @@
     "errors": {
       "reasonRequired": "보완 요청 사유를 적어 주세요.",
       "reasonTooLong": "{max}자까지 쓸 수 있어요."
+    }
+  },
+  "agreementTerms": {
+    "partyNotice": "COLLAPIA 는 이 계약의 당사자가 아니에요. 브랜드와 크리에이터가 직접 맺는 계약이고, 계약 내용과 보수는 두 분이 정해요. COLLAPIA 는 양식과 동의 기록만 제공하고 보수 지급을 책임지지 않아요.",
+    "identity": {
+      "title": "브랜드 신원정보",
+      "kind": "구분",
+      "kinds": {
+        "business": "사업자",
+        "individual": "개인"
+      },
+      "name": "상호 · 이름",
+      "representative": "대표자",
+      "address": "주소",
+      "phone": "연락처",
+      "registrationNumber": "사업자등록번호"
+    },
+    "terms": {
+      "title": "협업 조건",
+      "pay": "보수",
+      "videos": "영상 수",
+      "videosValue": "{count}개",
+      "length": "영상 길이",
+      "platforms": "플랫폼",
+      "usage": "사용 권한",
+      "shipping": "제품 배송",
+      "shippingYes": "있음",
+      "shippingNo": "없음",
+      "adNotice": "광고 표기",
+      "adNoticeValue": "필수 · 협업 게시물마다 광고임을 분명히 표기해요",
+      "additional": "회사 추가 조건",
+      "noAdditional": "없음"
+    },
+    "standard": {
+      "title": "표준 조항 요약",
+      "items": {
+        "adNotice": "광고 표기: 모든 게시물에 게시 국가의 법령과 플랫폼 규칙에 맞게 광고임을 분명히 표기해요. 회사는 표기를 빼라고 요구할 수 없어요.",
+        "revisions": "수정 요청은 영상당 2회까지 보수 안에 포함돼요. 브리프에 없던 새 요구는 추가 보수로 합의해요.",
+        "payment": "보수는 영상 승인(또는 게시) 뒤 14일 안에 당사자끼리 직접 지급해요.",
+        "rights": "영상의 저작권은 크리에이터에게 있고, 회사는 조건서의 사용 권한 범위 안에서만 써요.",
+        "honest": "봇·가짜 참여·계정 거래는 금지이고, 실제로 써 보지 않은 경험을 사실처럼 말하지 않아요.",
+        "dispute": "먼저 채팅으로 풀고, 풀리지 않으면 COLLAPIA 에 분쟁을 접수할 수 있어요."
+      },
+      "note": "조항 문구는 출시 전 검토 중인 초안이에요."
+    }
+  },
+  "myCollabs": {
+    "list": {
+      "title": "내 협업",
+      "tabs": {
+        "label": "협업 구분",
+        "active": "진행 중",
+        "ended": "종료"
+      },
+      "todo": {
+        "title": "해야 할 일",
+        "agreement": "조건 확인 · {job}",
+        "status": {
+          "pending": "동의 대기",
+          "todo": "제출 전",
+          "revision": "보완 요청"
+        }
+      },
+      "empty": {
+        "active": "진행 중인 협업이 없어요. 공고에 지원해 선정되면 여기에 나타나요.",
+        "ended": "종료된 협업이 없어요."
+      },
+      "verified": "인증",
+      "unverified": "미인증 브랜드",
+      "brandPage": "브랜드 페이지",
+      "startedOn": "활동 시작 {date}",
+      "notStarted": "활동 시작 전",
+      "noAccount": "계정 등록 없음",
+      "accountNotYet": "계정 등록 전",
+      "detail": "협업 상세",
+      "chat": "채팅",
+      "note": "브랜드별로 묶어서 보여줘요. 본인만 볼 수 있어요. 종료 탭의 협업은 종료 후 14일까지 \"후기 쓰기\"가 남아 있어요. 조건 확인, 활동 계정 등록, 웜업 제출, 보완 요청은 맨 위에 모아요."
+    },
+    "detail": {
+      "back": "내 협업",
+      "verified": "인증",
+      "manager": "담당 매니저 {name}",
+      "formBadge": "{form} 협업",
+      "progress": {
+        "agreement": "조건 확인",
+        "warmup": "웜업",
+        "review": "회사 확인",
+        "active": "활동 중",
+        "ended": "종료"
+      },
+      "summary": {
+        "agreement": "지금 단계: 조건 확인 · 표준 협업 조건에 동의하면 시작돼요",
+        "long": "지금 단계: {stage} · {total}단계 중 {approved}개 승인 · 보완 요청 {revisions}",
+        "single": "지금 단계: {stage}"
+      },
+      "endedReason": {
+        "agreement_declined": "조건에 동의하지 않아 협업이 종료됐어요. 지원 상태는 \"선정\"으로 남아요.",
+        "agreement_expired": "기한 안에 동의하지 않아 협업이 종료됐어요."
+      },
+      "steps": "해야 할 단계",
+      "waitingReview": "모든 단계를 냈어요. 회사 확인을 기다리고 있어요.",
+      "activeStarted": "정식 활동이 시작됐어요 · 시작일 {date}",
+      "companyNote": "회사 설명:",
+      "requires": "제출물",
+      "revisionTitle": "보완 요청",
+      "singleNote": "단건 협업은 단계 목록이 없어요. 활동 중에는 채팅과 후기만 쓰고, 회사가 종료하면 끝나요.",
+      "guide": {
+        "title": "진행 안내",
+        "agreement": "표준 협업 조건을 읽고 동의하면 시작돼요. 7일 안에 응답하지 않으면 협업이 종료돼요.",
+        "warmup": "모든 단계를 내면 \"회사 확인을 기다리고 있어요\"로 바뀌고, 회사가 활동 시작을 누르면 정식 활동이 시작돼요.",
+        "review": "회사가 제출물을 확인하고 있어요. 보완 요청이 오면 사유를 보고 다시 내요.",
+        "active": "정식 활동 중이에요. 궁금한 점은 채팅으로 물어보고, 일이 끝나면 후기를 남겨요.",
+        "ended": "협업이 끝났어요. 종료 후 14일까지 후기를 쓸 수 있어요."
+      },
+      "openChat": "채팅 열기",
+      "chatWaiting": "채팅은 회사가 먼저 걸어 방이 열린 뒤에 쓸 수 있어요.",
+      "brandPage": "브랜드 페이지",
+      "reviewed": "후기를 남겼어요",
+      "review": "후기 쓰기",
+      "reviewHint": "후기는 활동 중이거나 종료 후 14일 안에 쓸 수 있어요.",
+      "report": "문제 신고"
+    },
+    "agreement": {
+      "title": "조건 확인",
+      "intro": "표준 협업 조건을 읽고 동의해 주세요. {date} 까지 응답하지 않으면 협업이 종료돼요.",
+      "acknowledge": "협업 게시물마다 광고임을 분명히 표기합니다",
+      "accept": "동의하고 시작",
+      "decline": "거절",
+      "declineTitle": "조건을 거절할까요?",
+      "declineBody": "거절하면 이 협업은 종료되고 다시 열 수 없어요. 지원 상태는 \"선정\"으로 남아요.",
+      "close": "닫기",
+      "errors": {
+        "adAck": "광고 표기에 동의해 주세요."
+      }
+    },
+    "step": {
+      "link": "계정 링크",
+      "addToProfile": "내 프로필 계정 링크에도 추가",
+      "photos": "인증 사진",
+      "photosMax": "(최대 {max}장)",
+      "removePhoto": "지우기",
+      "addPhoto": "+ 추가",
+      "photoHint": "계정 화면만 담고, 전화번호·메시지 같은 다른 개인정보는 가려 주세요. 이 브랜드와 본인만 보고, 협업이 끝나고 90일 뒤 삭제돼요.",
+      "note": "설명",
+      "noteCount": "{count} / {max}자",
+      "notePlaceholder": "무엇을 했는지 적어 주세요",
+      "submit": "제출",
+      "resubmit": "다시 제출",
+      "submitting": "제출하는 중…",
+      "errors": {
+        "agreementFirst": "조건에 먼저 동의해 주세요.",
+        "linkRequired": "계정 링크를 입력해 주세요.",
+        "linkInvalid": "TikTok · Instagram · YouTube 의 https 주소를 입력해 주세요.",
+        "photoRequired": "인증 사진을 올려 주세요.",
+        "photoTooMany": "사진은 {max}장까지 올릴 수 있어요.",
+        "photoType": "JPEG · PNG · WebP 이미지만 올릴 수 있어요.",
+        "photoSize": "사진은 {mb}MB 까지 올릴 수 있어요.",
+        "noteRequired": "설명을 적어 주세요.",
+        "noteTooLong": "{max}자까지 쓸 수 있어요."
+      }
     }
   },
   "studioJobs": {

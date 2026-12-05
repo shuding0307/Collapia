@@ -4,6 +4,7 @@ import type { CollaborationStage } from '@/entities/collaboration';
 import { Badge, type BadgeTone } from '@/shared/ui';
 
 const TONE: Record<CollaborationStage, BadgeTone> = {
+  agreement: 'neutral',
   warmup: 'neutral',
   review: 'accent',
   active: 'success',
