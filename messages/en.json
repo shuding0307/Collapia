@@ -423,8 +423,7 @@
       "title": "Message to the brand",
       "label": "Message to the brand",
       "optional": "Optional",
-      "placeholder": "Your experience, when you’re available, and so on",
-      "prefill": "Pre-fill my answers next time I apply"
+      "placeholder": "Your experience, when you’re available, and so on"
     },
     "actions": {
       "cancel": "Cancel",

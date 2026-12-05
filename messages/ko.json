@@ -423,8 +423,7 @@
       "title": "회사에 남길 말",
       "label": "회사에 남길 말",
       "optional": "선택",
-      "placeholder": "경험, 가능한 일정 등",
-      "prefill": "답변을 다음 지원에 미리 채워 넣기"
+      "placeholder": "경험, 가능한 일정 등"
     },
     "actions": {
       "cancel": "취소",

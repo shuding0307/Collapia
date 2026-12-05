@@ -13,7 +13,6 @@ export interface ApplicationInput {
   /** 질문 id → 고른·적은 값 (여러 개 선택은 여러 값) */
   answers: Record<string, string[]>;
   message: string;
-  prefill: boolean;
 }
 
 export type ApplicationErrorCode =
@@ -29,7 +28,6 @@ export const EMPTY_APPLICATION_INPUT: ApplicationInput = {
   sampleUrl: '',
   answers: {},
   message: '',
-  prefill: false,
 };
 
 export const ANSWER_FIELD_PREFIX = 'answer.';
@@ -57,7 +55,6 @@ export function parseApplicationForm(
     sampleUrl: textField.parse(formData.get('sampleUrl') ?? ''),
     answers,
     message: textField.parse(formData.get('message') ?? ''),
-    prefill: formData.get('prefill') === 'on',
   };
 }
 
