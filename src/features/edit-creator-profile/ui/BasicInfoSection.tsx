@@ -11,7 +11,7 @@ import {
   type FaceVisibility,
 } from '@/entities/creator';
 import { toMajorUnits, type CurrencyCode } from '@/shared/lib';
-import { Avatar, Chip, Field, FieldGroup, Input, Select } from '@/shared/ui';
+import { Avatar, Chip, Field, FieldGroup, Input, Select, Textarea } from '@/shared/ui';
 
 import { saveBasicInfo } from '../api/updateCreatorProfile.action';
 import { useSectionSave } from '../model/useSectionSave';
@@ -41,6 +41,7 @@ export function BasicInfoSection({ profile }: Props) {
   const [photoUrl, setPhotoUrl] = useState<string | null>(null);
   const [displayName, setDisplayName] = useState(profile.displayName);
   const [headline, setHeadline] = useState(profile.headline);
+  const [bio, setBio] = useState(profile.bio);
   const [country, setCountry] = useState(profile.country);
   const [languages, setLanguages] = useState<string[]>(profile.languages);
   const [face, setFace] = useState<FaceVisibility>(profile.faceVisibility);
@@ -55,6 +56,7 @@ export function BasicInfoSection({ profile }: Props) {
     saveBasicInfo({
       displayName,
       headline,
+      bio,
       country,
       languages,
       faceVisibility: face,
@@ -136,6 +138,25 @@ export function BasicInfoSection({ profile }: Props) {
             maxLength={LIMITS.headline}
             onChange={(event) => {
               setHeadline(event.target.value);
+              form.reset();
+            }}
+          />
+        </Field>
+        <Field
+          label={t('bio')}
+          htmlFor="basic-bio"
+          error={errors.bio}
+          hint={t('bioCount', { count: bio.length, max: LIMITS.bio })}
+          className="md:col-span-2"
+        >
+          <Textarea
+            id="basic-bio"
+            rows={4}
+            value={bio}
+            maxLength={LIMITS.bio}
+            placeholder={t('bioPlaceholder')}
+            onChange={(event) => {
+              setBio(event.target.value);
               form.reset();
             }}
           />

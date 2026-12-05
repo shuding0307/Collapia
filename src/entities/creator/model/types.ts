@@ -51,6 +51,8 @@ export interface CreatorProfile {
   handleChangedAt: string | null;
   displayName: string;
   headline: string;
+  /** 소개 (최대 300자) */
+  bio: string;
   country: string;
   languages: string[];
   faceVisibility: FaceVisibility;

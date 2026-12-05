@@ -46,6 +46,7 @@ export function CreatorProfileCard({ profile, footer }: Props) {
           <p className="text-xl font-semibold text-neutral-900">{profile.displayName}</p>
           {profile.headline && <p className="text-sm text-neutral-600">{profile.headline}</p>}
         </div>
+        {profile.bio && <p className="text-sm leading-relaxed text-neutral-700">{profile.bio}</p>}
       </div>
 
       <dl className="flex flex-col divide-y divide-neutral-200 text-sm">
