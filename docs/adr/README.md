@@ -21,5 +21,6 @@
 | [0017](./0017-user-content-translation.md) | 채팅·공고 본문 번역은 Chrome 내장 번역 + Azure 무료 구간 | 승인 |
 | [0018](./0018-collaboration-warmup-stage.md) | 선정 이후는 협업 단계로 분리, 웜업을 거쳐 활동 시작 임명 | 승인 |
 | [0019](./0019-static-csp-without-nonce.md) | CSP 는 nonce 없이 정적 헤더로 (공개 페이지 캐시 유지) | 승인 |
+| [0020](./0020-chat-only-when-brand-starts.md) | 채팅은 회사가 직접 걸었을 때만 열림 (지원·제안은 방을 열지 않음) | 승인 |
 
 새 ADR 은 [0000-template.md](./0000-template.md) 복사해서 다음 번호로.
