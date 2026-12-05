@@ -946,6 +946,155 @@
     "backToJobs": "Job page",
     "readOnlyNotice": "Admins can view only. Private sample videos and team notes aren't shown."
   },
+  "collabs": {
+    "title": "Creator management",
+    "intro": "Manage the creators you selected in one place",
+    "note": "The collaboration form follows the job type. Canvas UGC is long-term (account registration, warm-up, then you start the activity); single UGC and reviews are active right after selection. Requesting changes needs a reason, and anyone connected to the brand can start or end a collaboration.",
+    "tabs": {
+      "label": "Stage",
+      "all": "All",
+      "warmup": "Warm-up",
+      "review": "Awaiting review",
+      "active": "Active",
+      "ended": "Ended"
+    },
+    "filter": {
+      "brand": "Brand",
+      "allBrands": "All brands",
+      "job": "Job",
+      "allJobs": "All jobs",
+      "form": "Form",
+      "allForms": "All forms"
+    },
+    "empty": {
+      "all": "You haven't selected anyone yet.",
+      "warmup": "No collaborations in warm-up.",
+      "review": "Nothing awaiting review.",
+      "active": "No active collaborations.",
+      "ended": "No ended collaborations."
+    },
+    "table": {
+      "creator": "Creator",
+      "job": "Job",
+      "form": "Form",
+      "stage": "Stage",
+      "progress": "Progress",
+      "account": "Account",
+      "start": "Started",
+      "actions": "Actions",
+      "detail": "Details",
+      "noAccount": "Not yet",
+      "progressValue": "{approved}/{total} approved",
+      "startedOn": "Started {date}"
+    },
+    "form": {
+      "long": "Long-term",
+      "single": "Single"
+    },
+    "stage": {
+      "warmup": "Warm-up",
+      "review": "Awaiting review",
+      "active": "Active",
+      "ended": "Ended",
+      "start": "Start activity",
+      "startTitle": "Start the official activity?",
+      "startBody": "The creator is notified and the official activity begins. Who did it is recorded.",
+      "end": "End collaboration",
+      "endTitle": "End this collaboration?",
+      "endBody": "An ended collaboration can't be reopened; start a new job to work together again. Reviews can be written for 14 days after it ends.",
+      "close": "Close"
+    },
+    "detail": {
+      "close": "Close",
+      "profile": "Profile",
+      "selectedOn": "Selected {date}",
+      "progress": {
+        "warmup": "Warm-up",
+        "review": "Company review",
+        "active": "Active",
+        "ended": "Ended"
+      },
+      "checklist": "Checklist",
+      "approvedCount": "{approved} / {total} approved",
+      "startHint": "Turns on when every step is approved. You'll be asked to confirm before it starts.",
+      "reviewDisabled": "Write review",
+      "notes": "Team notes",
+      "requires": "Submission",
+      "submittedOn": "Submitted {date}",
+      "photos": "{count} photos",
+      "photo": "Photo",
+      "revisionReason": "Changes requested: {reason}",
+      "reviewed": "Review submitted"
+    },
+    "step": {
+      "status": {
+        "todo": "Not submitted",
+        "submitted": "Awaiting review",
+        "approved": "Approved",
+        "revision": "Changes requested"
+      },
+      "requires": {
+        "link": "Account link",
+        "photo": "Photos",
+        "note": "Note"
+      }
+    },
+    "review": {
+      "approve": "Approve",
+      "revision": "Request changes",
+      "reasonLabel": "Reason for changes (required)",
+      "reasonPlaceholder": "Tell them what to fix.",
+      "reasonCount": "{count} / {max}",
+      "sendRevision": "Send request",
+      "cancel": "Cancel"
+    },
+    "chat": {
+      "button": "Chat",
+      "open": "Open chat",
+      "title": "Chat with {name}",
+      "intro": "The creator is already selected, so no acceptance is needed. The room opens when you send the first message.",
+      "message": "First message",
+      "count": "{count} / {max}",
+      "send": "Send and open chat",
+      "sending": "Sending…",
+      "close": "Close",
+      "errors": {
+        "required": "Enter a first message.",
+        "tooLong": "Up to {max} characters."
+      }
+    },
+    "reviewForm": {
+      "button": "Write review",
+      "title": "Review {name}",
+      "intro": "Reviews are written blind and published together. You can edit until it's published.",
+      "rating": "Rating",
+      "ratingOption": "{value} stars",
+      "body": "Review (optional)",
+      "placeholder": "Describe working together. Don't include contact info.",
+      "count": "{count} / {max}",
+      "payment": {
+        "label": "Did you receive the agreed payment?",
+        "hint": "Not shown publicly; only our team sees it.",
+        "received": "Received",
+        "pending": "Not yet",
+        "not_received": "Not received"
+      },
+      "submit": "Submit review",
+      "submitting": "Submitting…",
+      "close": "Close",
+      "done": "Review submitted. You can edit it until it's published.",
+      "errors": {
+        "closed": "Reviews can only be written while active or within 14 days after it ends.",
+        "ratingRequired": "Choose a rating.",
+        "tooLong": "Up to {max} characters.",
+        "paymentRequired": "Choose whether you received payment."
+      }
+    },
+    "errors": {
+      "reasonRequired": "Enter a reason.",
+      "reasonTooLong": "Up to {max} characters."
+    }
+  },
   "studioJobs": {
     "title": "My jobs",
     "intro": "Jobs of the brands you're connected to. Open a job to manage its applicants on the job page.",
