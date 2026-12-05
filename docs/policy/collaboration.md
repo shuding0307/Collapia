@@ -36,7 +36,7 @@
 
 | 제출물 | 규칙 |
 |---|---|
-| 계정 링크 | 허용 SNS(TikTok·Instagram·YouTube·Facebook·네이버 클립)의 https 링크. 제출하면서 "내 프로필 계정 링크에도 추가"를 고를 수 있어요 |
+| 계정 링크 | 허용 SNS(TikTok·Instagram·YouTube)의 https 링크. 제출하면서 "내 프로필 계정 링크에도 추가"를 고를 수 있어요 |
 | 인증 사진 | 이미지(JPEG·PNG·WebP) 단계당 최대 3장 (초안). 그 브랜드와 크리에이터 본인만 봐요 |
 | 설명 | 최대 500자 (초안) |
 
