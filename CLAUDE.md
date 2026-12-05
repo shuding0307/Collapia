@@ -34,6 +34,11 @@
   - **작업 시작 순서**: ① 이전 작업의 PR 이 머지됐는지 확인 → ② `git switch dev && git pull --ff-only origin dev` 로 `dev` 를 최신으로 → ③ 최신 `dev` 에서 새 작업 브랜치를 딴다.
   - **머지된 브랜치는 바로 지운다**: PR 이 머지된 걸 확인하면 그 작업 브랜치를 **원격과 로컬 모두** 지운다 (`git push origin --delete <브랜치>`, `git branch -d <브랜치>`). worktree 를 쓰고 있으면 먼저 `git worktree remove`. 머지 안 된 브랜치와 열린 PR 의 브랜치는 지우지 않는다. 작업 시작 때 `git fetch --prune` 으로 원격에서 사라진 브랜치도 정리한다.
   - 다음 작업이 머지 안 된 PR 의 변경에 의존하면 사용자에게 먼저 머지를 요청하고 기다린다. 머지 전에 꼭 이어서 해야 하면 이전 작업 브랜치 위에 쌓고, PR 본문에 의존하는 PR 번호를 적는다.
+  - **충돌 줄이기** (상세: `docs/CONVENTIONS.md` 8-7)
+    - 항상: PR 을 올리기 전과 앞 PR 이 머지된 뒤에 `git fetch && git merge origin/dev` 로 최신 `dev` 를 합친다. `dev` 와 충돌하는 PR 은 CI 가 돌지 않는다.
+    - 항상: `docs/worklog.md` 는 **줄 추가만** 한다. 기존 줄은 고치지 않고, 바뀐 내용은 새 줄에 "변경"으로 적는다 (`.gitattributes` 의 `merge=union` 이 양쪽 추가를 모두 남긴다).
+    - 항상: 생성 파일 `src/shared/types/database.ts` 가 충돌하면 손으로 합치지 말고 `npm run db:types` 로 다시 만든다.
+    - **여러 세션·브랜치가 동시에 열려 있을 때만**: 공용 파일(`src/shared/**`, 슬라이스 `index.ts`)을 바꾸는 변경은 화면 PR 에 섞지 말고 `feat(shared-ui)` 같은 작은 PR 로 **먼저 머지**한 뒤, 화면 브랜치를 그 위에서 시작한다. DB 마이그레이션 PR 도 동시에 둘 이상 열지 않는다. 한 세션이 PR 을 순서대로 쌓는 경우에는 쌓기만으로 충분하다.
   - **커밋은 원자적으로** 나눈다 (되돌려도 앞뒤가 멀쩡한 변경 하나). 메시지는 Conventional Commits + 한국어 요약.
   - 커밋한 뒤 **작업 브랜치는 원격에 push 한다** (요청을 기다리지 않는다). `dev` · `main` 에는 push 하지 않는다.
   - 작업이 끝나면 **`dev` 로 향하는 PR** 을 만든다. merge 는 일반 merge(squash 금지, 원자적 커밋 이력 보존). PR 을 머지하는 것과 `dev` → `main` 배포 PR 은 사용자가 요청할 때만 한다.

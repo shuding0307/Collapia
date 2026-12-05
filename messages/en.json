@@ -729,7 +729,7 @@
       "applyVerification": "Apply for verification"
     },
     "managers": {
-      "invite": "+ Invite a manager",
+      "invite": "+ Invite managers · manage requests",
       "pendingRequests": "{count, plural, one {# connection request} other {# connection requests}}",
       "viewRequests": "Review"
     }
@@ -1049,6 +1049,51 @@
       "notAllowedDomain": "Only TikTok, Instagram, YouTube and Google Drive links are accepted.",
       "unknownOption": "That value isn’t available.",
       "orgPostLimit": "An unverified brand can have {limit} jobs open at a time. Close an existing job or apply for verification."
+    }
+  },
+  "manager": {
+    "label": "Manager profile summary",
+    "typeLabel": "Type",
+    "type": {
+      "individual": "Individual manager",
+      "individualWithAgency": "Individual manager (agency member)",
+      "agency": "Agency"
+    },
+    "regionLanguage": "Countries · languages",
+    "specialties": "Specialties",
+    "specialty": {
+      "beauty": "Beauty",
+      "app": "Apps",
+      "food": "Food",
+      "fashion": "Fashion",
+      "game": "Games",
+      "education": "Education",
+      "health": "Health",
+      "travel": "Travel"
+    }
+  },
+  "managerPage": {
+    "editProfile": "Edit profile",
+    "brands": {
+      "title": "Brands you work for",
+      "empty": "No brands are connected.",
+      "requestedLine": "Connection request you sent · waiting for {name}",
+      "connectedVerified": "Connected · can post jobs right away · verified brand",
+      "connectedUnverified": "Connected · can post jobs right away · unverified brand ({count}/{limit} open)",
+      "status": {
+        "requested": "Request sent",
+        "connected": "Connected"
+      },
+      "connectBrand": "+ Connect a brand · register a new one",
+      "applyVerification": "Apply for verification (optional)"
+    },
+    "jobs": {
+      "title": "My jobs",
+      "empty": "You haven’t posted any jobs yet.",
+      "status": {
+        "draft": "Draft",
+        "open": "Open"
+      }
     }
   }
 }
