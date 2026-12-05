@@ -118,11 +118,11 @@ COLLAPIA/
 │  │  ├─ jobs/[id]/page.tsx      #   → src/pages/job-detail
 │  │  ├─ creators/page.tsx       # 크리에이터 찾기 (인증 회사·매니저만)
 │  │  ├─ creators/[handle]/page.tsx
-│  │  ├─ brands/[slug]/page.tsx
+│  │  ├─ brands/page.tsx · brands/[slug]/page.tsx
 │  │  └─ managers/[id]/page.tsx
 │  ├─ (auth)/login · signup · onboarding · verify-email
 │  ├─ (app)/                     # 로그인 필요 (middleware 보호)
-│  │  ├─ me/profile · me/applications · me/saved · me/verify · me/feedback · me/settings/notifications
+│  │  ├─ me/profile · me/applications · me/collaborations · me/collaborations/[id] · me/saved · me/verify · me/feedback · me/settings/notifications
 │  │  ├─ studio/jobs · studio/jobs/new · studio/jobs/[id]/edit · studio/jobs/[id]/applicants · studio/brands/[orgId]/settings
 │  │  ├─ messages · messages/[conversationId]
 │  │  └─ notifications
@@ -169,6 +169,7 @@ SEO 와 첫 로딩 속도를 위해 **"공개 화면은 HTML 을 미리 만들�
 | 랜딩, 소개, UGC 가이드/블로그 | **SSG** (빌드 시 생성) | 배포 시 | 메타태그 + OG 이미지 |
 | 공고 상세 `/jobs/[id]` | **ISR** (처음 요청 때 생성 후 캐시) | 공고 수정·마감 시 `revalidateTag('job:{id}')` 로 즉시 갱신 | 메타태그, JobPosting 구조화 데이터(JSON-LD), sitemap |
 | 크리에이터 공개 프로필 | 기본 정보만 **ISR**, 계정 링크·경험·포트폴리오는 본인·인증된 회사·매니저·관리자에게만 요청 시 채움 | 프로필 수정 시 revalidate | 기본 정보만 메타태그·sitemap 노출, 크리에이터가 검색 노출을 끄면 `noindex`·sitemap 제외 ([ADR-0010](../adr/0010-crawling-scope.md)) |
+| 브랜드 둘러보기 `/brands` | 필터 없는 1페이지 **ISR**(짧은 주기), 필터·2페이지 이후 **SSR** | — | 1페이지만 색인 |
 | 브랜드 페이지 | **ISR** | 브랜드 수정·인증 시 revalidate | 메타태그, sitemap |
 | 매니저 프로필 | **ISR** | 프로필 수정 시 revalidate | `noindex`, sitemap 제외 |
 | 공고 목록 `/jobs` | 필터 없는 1페이지는 **ISR**(짧은 주기, 예: 60초), 필터 조합·2페이지 이후(`?page=`)는 **SSR**. 페이지 번호 방식(API 1-4) | — | 기본 1페이지만 색인, 필터 URL 은 canonical 처리, 2페이지 이후는 `noindex, follow` (공고 상세는 sitemap 으로 색인) |
@@ -290,8 +291,8 @@ conversations (org ↔ creator 하나, ADR-0015) 1─N messages, conversation_re
 **협업 · 웜업** (2026-12-05, [ADR-0018](../adr/0018-collaboration-warmup-stage.md), [policy/collaboration](../policy/collaboration.md))
 - **warmup_templates**: `org_id`, `steps jsonb` (브랜드 기본 웜업 템플릿, 단계 배열), `updated_by`, `updated_at`
 - **job_warmup_steps**: `id`, `job_id`, `sort_order`, `title`, `description`, `platform` (null 가능), `require_account_link bool`, `require_photo bool`, `require_note bool` — 공고별 웜업 단계 (최대 10개)
-- **collaborations**: `id`, `application_id` (unique), `job_id`, `org_id`, `creator_id`, `stage` enum(warmup | review | active | ended), `activated_at`, `activated_by`, `ended_at`, `ended_by`, `review_opens_at` (종료 시각 또는 활동 시작 + 30일), `created_at` — 선정되면 `change_application_status` 가 만든다
-- **collaboration_steps**: `id`, `collaboration_id`, `sort_order`, `title`, `description`, `platform`, `require_*` (공고 단계에서 복사), `status` (todo | submitted | approved | needs_revision), `account_url`, `photo_paths text[]` (≤3), `note` (≤500자), `submitted_at`, `reviewed_by`, `review_note`, `reviewed_at`
+- **collaborations**: `id`, `application_id` (unique), `job_id`, `org_id`, `creator_id`, `kind` enum(long_term | single, 공고 유형으로 정함: canvas_ugc → long_term, 나머지 → single), `stage` enum(warmup | review | active | ended), `activated_at`, `activated_by` (단건은 선정 시각·null), `ended_at`, `ended_by`, `created_at` — 선정되면 `change_application_status` 가 만든다. 단건은 바로 `active`, 장기는 `warmup`
+- **collaboration_steps** (장기만): `id`, `collaboration_id`, `kind` (activity_account | warmup), `sort_order`, `title`, `description`, `platform`, `require_*` (공고 단계에서 복사), `status` (todo | submitted | approved | needs_revision), `account_url`, `photo_paths text[]` (≤3), `note` (≤500자), `submitted_at`, `reviewed_by`, `review_note`, `reviewed_at`
 
 **피드백·후기** (2026-12-05, [policy/feedback-and-reviews](../policy/feedback-and-reviews.md))
 - `applications` 에 추가: `rejection_reason_code` enum(not_matching | sample_mismatch | headcount_filled | chose_other | other), `rejection_reason` (≤300자)
