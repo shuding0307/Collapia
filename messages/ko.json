@@ -3,10 +3,70 @@
     "title": "COLLAPIA",
     "description": "브랜드와 UGC 크리에이터를 연결하는 공고·지원 플랫폼"
   },
+  "common": {
+    "brand": "COLLAPIA",
+    "pagination": "페이지",
+    "previous": "이전",
+    "next": "다음",
+    "required": "필수",
+    "optional": "선택"
+  },
+  "nav": {
+    "label": "주 메뉴",
+    "jobs": "공고 찾기",
+    "myApplications": "내 지원",
+    "myCollaborations": "내 협업",
+    "messages": "채팅",
+    "postJob": "공고 등록",
+    "applicants": "지원자 관리",
+    "creatorManagement": "크리에이터 관리",
+    "creatorSearch": "크리에이터 찾기",
+    "adminDashboard": "대시보드",
+    "adminVerifications": "인증 요청",
+    "adminJobs": "공고 관리",
+    "adminUsers": "회원",
+    "adminReports": "신고",
+    "adminStats": "통계",
+    "adminSuffix": "관리자",
+    "browseJobs": "공고 둘러보기",
+    "login": "로그인",
+    "signup": "회원가입",
+    "home": "COLLAPIA 홈"
+  },
+  "profileMenu": {
+    "open": "프로필 메뉴 열기",
+    "myProfile": "내 프로필",
+    "companyPage": "회사 페이지",
+    "settings": "설정",
+    "feedback": "의견 보내기 · 내가 보낸 의견",
+    "signOut": "로그아웃"
+  },
+  "locale": {
+    "switchTo": "English",
+    "label": "언어 바꾸기"
+  },
+  "footer": {
+    "terms": "이용약관",
+    "privacy": "개인정보처리방침",
+    "language": "언어",
+    "copyright": "© 2026 COLLAPIA"
+  },
+  "feedback": {
+    "fab": "의견 보내기"
+  },
+  "previewRole": {
+    "label": "미리보기 역할",
+    "guest": "비로그인",
+    "creator": "크리에이터",
+    "company": "회사",
+    "manager": "매니저",
+    "admin": "관리자"
+  },
   "landing": {
     "title": "브랜드와 UGC 크리에이터를 잇는 곳",
     "description": "공고를 올리고, 지원을 받고, 채팅으로 조율해 선정하세요.",
-    "switchLanguage": "English"
+    "browseJobs": "공고 둘러보기",
+    "browseBrands": "브랜드 둘러보기"
   },
   "errors": {
     "VALIDATION_FAILED": "입력한 내용을 다시 확인해 주세요.",

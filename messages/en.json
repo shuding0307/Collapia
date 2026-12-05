@@ -3,10 +3,70 @@
     "title": "COLLAPIA",
     "description": "Where brands post UGC jobs and creators apply"
   },
+  "common": {
+    "brand": "COLLAPIA",
+    "pagination": "Pages",
+    "previous": "Previous",
+    "next": "Next",
+    "required": "Required",
+    "optional": "Optional"
+  },
+  "nav": {
+    "label": "Main menu",
+    "jobs": "Find jobs",
+    "myApplications": "My applications",
+    "myCollaborations": "My collaborations",
+    "messages": "Messages",
+    "postJob": "Post a job",
+    "applicants": "Applicants",
+    "creatorManagement": "Creator management",
+    "creatorSearch": "Find creators",
+    "adminDashboard": "Dashboard",
+    "adminVerifications": "Verifications",
+    "adminJobs": "Jobs",
+    "adminUsers": "Members",
+    "adminReports": "Reports",
+    "adminStats": "Stats",
+    "adminSuffix": "Admin",
+    "browseJobs": "Browse jobs",
+    "login": "Log in",
+    "signup": "Sign up",
+    "home": "COLLAPIA home"
+  },
+  "profileMenu": {
+    "open": "Open profile menu",
+    "myProfile": "My profile",
+    "companyPage": "Company page",
+    "settings": "Settings",
+    "feedback": "Send feedback · My feedback",
+    "signOut": "Log out"
+  },
+  "locale": {
+    "switchTo": "한국어",
+    "label": "Change language"
+  },
+  "footer": {
+    "terms": "Terms of service",
+    "privacy": "Privacy policy",
+    "language": "Language",
+    "copyright": "© 2026 COLLAPIA"
+  },
+  "feedback": {
+    "fab": "Send feedback"
+  },
+  "previewRole": {
+    "label": "Preview role",
+    "guest": "Signed out",
+    "creator": "Creator",
+    "company": "Company",
+    "manager": "Manager",
+    "admin": "Admin"
+  },
   "landing": {
     "title": "Connecting brands with UGC creators",
     "description": "Post a job, receive applications, and pick creators through chat.",
-    "switchLanguage": "한국어"
+    "browseJobs": "Browse jobs",
+    "browseBrands": "Browse brands"
   },
   "errors": {
     "VALIDATION_FAILED": "Please check what you entered.",
