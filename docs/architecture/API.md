@@ -242,7 +242,7 @@ DB 함수(④)는 오류를 낼 때 `message` 에 위 코드를 담는다 (예: 
 | ② | `listApplicants` | 🏢 | jobId, view(board\|list), faceVisibility?, language?, hasSample?, meetsRequirements?, answerFilters?[] | 연락처 제외, 샘플은 드라이브 링크(이 공고 브랜드 멤버에게만 반환), 질문 답변과 조건 충족 여부 포함 |
 | ② | `getJobStats` | 🏢 | jobId | 선정 n / 모집 m, 상태별 수 |
 | ③ | `changeApplicationStatus` | 🏢 | applicationId, toStatus(reviewing\|selected\|rejected), rejectionReasonCode?(not_matching\|sample_mismatch\|headcount_filled\|other, other 는 직접 쓴 사유), rejectionReason?(≤300자) | ④ `change_application_status`. 시스템 메시지 + 알림. 선정 = 모집 인원이면 마감 안내. 불합격 사유는 선택 (policy/feedback-and-reviews) |
-| ③ | `sendOffer` | 🏢✅ | jobId, creatorId, message | 제안 + 브랜드와의 채팅방 열기·재사용(ADR-0015), 채팅방에 공고 이름이 붙은 제안 카드. 차단된 방이면 `FORBIDDEN`. 하루 30건 제한 |
+| ③ | `sendOffer` | 🏢✅ | jobId, creatorId, message | 제안 저장 + 알림. **채팅방은 열지 않는다**(ADR-0020). 방이 이미 있으면 거기에 공고 이름이 붙은 제안 카드를 넣고, 차단된 방이면 `FORBIDDEN`. 하루 30건 제한 |
 | ③ | `respondToOffer` | 🎨 | offerId, action(accept_and_apply\|decline) | 수락 시 지원서 작성 화면으로 → `applyToJob` 에 offerId 연결 (④ `apply_to_job` 의 `p_offer_id`). 거절은 ④ `decline_offer` |
 | ② | `listMyOffers` | 🎨 | — | "받은 제안" 탭 |
 | ④ | `apply_to_job(...)` | | | 한 트랜잭션: application + videos + conversation + participants + system message |

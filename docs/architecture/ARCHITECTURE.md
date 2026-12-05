@@ -277,7 +277,7 @@ conversations (org ↔ creator 하나, ADR-0015) 1─N messages, conversation_re
 
 **offers** — 회사가 공고로 먼저 보내는 제안 (MVP 포함)
 `id`, `job_id`, `creator_id`, `sent_by`, `message`, `status` (pending | accepted | declined | expired), `conversation_id`, `created_at`, unique(`job_id`, `creator_id`)
-→ 제안을 보내면 그 브랜드와 크리에이터의 채팅방이 열리고(이미 있으면 이어서), 크리에이터가 수락해 지원해도 같은 방을 쓴다 (ADR-0015)
+→ 제안은 채팅방을 열지 않는다 (ADR-0020). `conversation_id` 는 방이 이미 있을 때만 채운다. 제안에 붙인 `message` 는 제안 카드의 글이다
 
 **applications** — 지원
 `id`, `job_id`, `creator_id`, `offer_id` (제안으로 시작했으면), `cover_note`, `status` enum(applied | reviewing | selected | rejected | withdrawn | expired), `meets_requirements bool` (질문 조건 충족 여부), `created_at`, 부분 유니크 인덱스 `(job_id, creator_id) where status not in ('withdrawn','expired')` (취소·만료 후 재지원 허용, 불합격 후 재지원 차단은 `apply_to_job` 에서 확인)
@@ -419,7 +419,7 @@ conversations (org ↔ creator 하나, ADR-0015) 1─N messages, conversation_re
 ## 8. 채팅 (Realtime)
 
 - 채팅방은 **브랜드(org) ↔ 크리에이터 단위로 하나** ([ADR-0015](../adr/0015-chat-room-per-brand-creator.md)). 같은 브랜드의 여러 공고 이야기가 한 방에 이어지고, 시스템·제안·브랜드 의견 메시지에 `job_id` 를 붙인다.
-- 대화방은 세 경우에만 서버(DB 함수)에서 열린다 → 그 외 연락 불가를 DB 로 강제. 이미 방이 있으면 새로 만들지 않고 이어서 쓴다.
+- 대화방은 회사가 직접 건 채팅(수락된 채팅 요청)일 때만 서버(DB 함수)에서 열린다 → 그 외 연락 불가를 DB 로 강제 (ADR-0020). 지원·제안은 방을 열지 않는다. 이미 방이 있으면 이어서 쓴다.
   1. 크리에이터가 그 브랜드 공고에 **지원**할 때 → `active` (거절·만료된 방이면 다시 `active`)
   2. 회사가 공고로 **제안**할 때 → `active`
   3. 인증된 회사·매니저가 **프로필에서 채팅 걸기** (방이 없거나 거절·만료일 때만) → `pending`, 회사의 첫 메시지 1개만 보임. 크리에이터가 수락해야 `active`, 거절하면 `declined`, **14일** 무응답이면 `expired` (수락 필요·14일 만료 2026-12-05 확정)
