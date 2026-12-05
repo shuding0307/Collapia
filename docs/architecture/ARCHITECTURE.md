@@ -480,7 +480,17 @@ MVP 부터 도메인 이메일은 **자동 승인 + 관리자 사후 확인** (2
 
 ## 12. 환경 · 배포
 
-- 환경: `local` (Supabase CLI 로 로컬 DB, Postgres 17) → `staging` → `production` (Supabase 프로젝트 2개)
+- 환경 (2026-12-05 확정): 브랜치마다 환경이 하나씩
+
+  | 브랜치 | 환경 | Supabase | Vercel |
+  |---|---|---|---|
+  | (내 컴퓨터) | 로컬 | Docker 로컬 DB (Supabase CLI, Postgres 17). 마이그레이션 작성·권한 테스트 | `npm run dev` |
+  | `dev` | 개발 | 클라우드 `collapia-dev` (서울) | Preview 배포, `dev` 브랜치 전용 환경변수 |
+  | `main` | 운영 | 클라우드 `collapia-prod` (서울) | Production 배포 |
+
+  - 무료 요금제는 활성 프로젝트 2개까지라 개발·운영 두 개만 둔다. 개발용은 1주일 미사용 시 일시정지될 수 있다
+  - 환경변수(`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`)는 Vercel 에서 Production(=main) 과 Preview·`dev` 브랜치에 각각 그 환경의 값을 넣는다
+- DB 변경 흐름: 로컬 DB 에서 마이그레이션 작성·pgTAP 테스트 → `dev` 로 PR (CI 가 로컬 DB 로 테스트) → 머지 후 `collapia-dev` 에 적용 → `dev` → `main` PR → `collapia-prod` 에 적용. 클라우드 적용은 `supabase db push` (2단계에서 GitHub Actions 로 자동화 검토)
 - 서버 위치: **서울** — Supabase `ap-northeast-2`, Vercel 함수 `icn1` (`vercel.json`). 사용자는 한국인이 대부분이고 회사는 외국 기업이 많아, 글로벌 확장 때 리전을 다시 검토한다 (2026-12-05)
 - 배포: Next.js → Vercel, DB 변경은 `supabase/migrations` SQL 로만 (대시보드에서 직접 수정 금지)
 - 비밀값: `.env.local` (git 제외). `SUPABASE_SECRET_KEY` 는 절대 클라이언트 번들에 넣지 않음.
