@@ -1,3 +1,4 @@
+export { searchBrandDirectory, type BrandSearchPage } from './api/searchBrands.query';
 export { getMyBrandLinks, searchBrandsByName } from './api/brandLinks.query';
 export { hasVerifiedOrgWithDomain } from './api/findVerifiedOrgByDomain.query';
 export { isVerifiedOrgName } from './api/findVerifiedOrgByName.query';
@@ -23,6 +24,18 @@ export {
   type OrgConnections,
   type SentInvite,
 } from './model/connections';
+export {
+  BRAND_COUNTRY_OPTIONS,
+  BRAND_SORTS,
+  BRANDS_PER_PAGE,
+  DEFAULT_BRAND_FILTERS,
+  isUnfilteredBrandQuery,
+  parseBrandFilters,
+  serializeBrandFilters,
+  type BrandCard,
+  type BrandFilters,
+  type BrandSort,
+} from './model/brandDirectory';
 export { INDUSTRY_KEYS, type IndustryKey } from './model/industries';
 export {
   MIN_REVIEWS_FOR_AVERAGE,
@@ -31,6 +44,7 @@ export {
   type OrgReview,
   type OrgReviewSummary,
 } from './model/types';
+export { BrandCardItem } from './ui/BrandCardItem';
 export { OrgManagersCard } from './ui/OrgManagersCard';
 export { OrgProfileHeader } from './ui/OrgProfileHeader';
 export { OrgReviews } from './ui/OrgReviews';

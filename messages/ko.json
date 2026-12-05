@@ -1420,6 +1420,38 @@
       "reset": "필터 초기화"
     }
   },
+  "brandList": {
+    "metaTitle": "브랜드 둘러보기",
+    "metaDescription": "UGC 크리에이터를 찾는 브랜드를 업종·국가별로 둘러보세요.",
+    "search": {
+      "label": "브랜드 검색",
+      "placeholder": "브랜드 이름으로 검색"
+    },
+    "sort": {
+      "label": "정렬",
+      "jobs": "진행 중 공고 많은 순",
+      "recent": "최근 공고순"
+    },
+    "filter": {
+      "industry": "업종",
+      "allIndustries": "업종 전체",
+      "country": "국가",
+      "allCountries": "국가 전체",
+      "verifiedOnly": "인증된 브랜드만",
+      "hasJobsOnly": "진행 중 공고가 있는 브랜드만"
+    },
+    "count": "브랜드 {count}개",
+    "card": {
+      "openJobs": "진행 중 공고 {count}",
+      "reviews": "후기 {count}개",
+      "noReviews": "후기 없음"
+    },
+    "empty": {
+      "title": "조건에 맞는 브랜드가 없어요",
+      "description": "필터를 줄이거나 다른 이름으로 검색해 보세요.",
+      "reset": "필터 초기화"
+    }
+  },
   "jobDetail": {
     "back": "공고 목록",
     "managerLabel": "담당 매니저",
