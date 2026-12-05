@@ -323,7 +323,7 @@
       "save": "관심 공고 저장",
       "saved": "저장됨",
       "saveShort": "저장",
-      "viewApplication": "내 지원서 보기",
+      "viewApplication": "지원 현황 보기",
       "reapply": "다시 지원하기",
       "cannotReapply": "다시 지원할 수 없어요",
       "closed": "마감된 공고예요",
@@ -498,16 +498,13 @@
       "label": "회사가 남긴 사유:",
       "not_matching": "이번 공고의 조건과 맞지 않았어요.",
       "sample_mismatch": "샘플이 브리프와 조금 달랐어요.",
-      "headcount_filled": "모집 인원이 마감됐어요.",
-      "chose_other": "다른 지원자와 진행하기로 했어요.",
-      "other": "기타"
+      "headcount_filled": "모집 인원이 마감됐어요."
     },
     "actions": {
       "openChat": "채팅 열기",
       "openChatShort": "채팅",
       "viewJob": "공고 보기",
       "viewJobShort": "공고",
-      "myApplication": "내 지원서",
       "collaboration": "협업 상세 · 웜업 진행",
       "reapply": "다시 지원하기",
       "chatHistory": "채팅 기록 보기",

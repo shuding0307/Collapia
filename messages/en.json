@@ -323,7 +323,7 @@
       "save": "Save job",
       "saved": "Saved",
       "saveShort": "Save",
-      "viewApplication": "View my application",
+      "viewApplication": "View application status",
       "reapply": "Apply again",
       "cannotReapply": "You can’t apply again",
       "closed": "This job is closed",
@@ -498,16 +498,13 @@
       "label": "Reason from the brand:",
       "not_matching": "Your profile didn’t match this job’s requirements.",
       "sample_mismatch": "The sample was a bit different from the brief.",
-      "headcount_filled": "All spots have been filled.",
-      "chose_other": "They chose to move forward with other applicants.",
-      "other": "Other"
+      "headcount_filled": "All spots have been filled."
     },
     "actions": {
       "openChat": "Open chat",
       "openChatShort": "Chat",
       "viewJob": "View job",
       "viewJobShort": "Job",
-      "myApplication": "My application",
       "collaboration": "Collaboration · warm-up",
       "reapply": "Apply again",
       "chatHistory": "View chat history",

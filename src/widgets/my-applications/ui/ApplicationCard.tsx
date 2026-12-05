@@ -72,7 +72,12 @@ function ApplicationNote({ card }: { card: MyApplicationItem }) {
         {card.rejection && (
           <p>
             {tReason('label')}{' '}
-            {[tReason(card.rejection.code), card.rejection.note].filter(Boolean).join(' · ')}
+            {[
+              card.rejection.code === 'other' ? null : tReason(card.rejection.code),
+              card.rejection.note,
+            ]
+              .filter(Boolean)
+              .join(' · ')}
           </p>
         )}
       </div>
@@ -102,12 +107,6 @@ function ApplicationActions({
         </Link>
         <Link href={job} className={secondary}>
           <Label long={t('viewJob')} short={t('viewJobShort')} />
-        </Link>
-        <Link
-          href={`/me/applications/${card.id}`}
-          className={buttonStyles({ variant: 'ghost', size: 'sm', className: 'md:h-11 md:px-4' })}
-        >
-          {t('myApplication')}
         </Link>
         <WithdrawApplicationButton
           applicationId={card.id}
