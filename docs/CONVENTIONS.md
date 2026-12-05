@@ -173,8 +173,8 @@ DB snake_case ↔ 코드 camelCase 변환은 `entities/*/api` 에서 한 번만 
 
 | 브랜치 | 역할 |
 |---|---|
-| `main` | **배포용.** 항상 배포 가능한 상태. 직접 push 하지 않는다. |
-| `dev` | **테스트용 통합 브랜치.** 작업이 끝날 때마다 여기로 모아서 확인한다. 직접 push 하지 않는다. |
+| `main` | **운영(production) 배포용.** 항상 배포 가능한 상태. Supabase `collapia-prod`, Vercel Production 과 연결. 직접 push 하지 않는다. |
+| `dev` | **개발 환경 통합 브랜치.** 작업이 끝날 때마다 여기로 모아서 확인한다. Supabase `collapia-dev`, Vercel Preview(`dev` 브랜치)와 연결. 직접 push 하지 않는다. |
 | 작업 브랜치 | 기능·수정 하나마다 `dev` 에서 따서 만든다 (이름은 8-2). |
 
 흐름:
