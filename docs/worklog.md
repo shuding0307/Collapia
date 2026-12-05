@@ -36,12 +36,14 @@
 - `CLAUDE.md` 작성 (문서 위치, 디자인·Git 작업 규칙).
 - 사이드 비즈니스 메모를 [business/side-business.md](./business/side-business.md) 로 정리.
 - 지금까지의 docs 를 [사업계획서 초안](./business/business-plan.md) 으로 정리. 시장 규모·경쟁사·수익 모델 확정안·팀·재무는 근거가 없어 `[작성 필요]` 로 남김.
+- 사업계획서를 줄인 [원페이저](./business/one-pager.md) 와 투자용 슬라이드 [ir-deck.html](./business/ir-deck.html)(12장) 작성. 두 곳 모두 근거 없는 항목은 `[작성 필요]` 로 표시.
 
 ### 논의 · 확인 필요
 
 - 메인 컬러 후보 비교(파랑 `#3563EB` / 보라 `#7655E8` / 주황 `#F47738` / 분홍): 보라는 AI 느낌의 대표 색이라 제외하고, 주황은 흰 배경 대비가 약 2.8:1 이라 흰 글자 버튼에 못 쓰는 점을 확인한 뒤 파랑으로 확정.
 - 사업자 등록 없이 무료로 모으는 단계: 애드센스(수익), 카카오 로그인 이메일 동의항목의 비즈 앱 요건, Vercel Hobby 의 비상업 조건을 출시 전에 확인.
 - 웹 푸시: iPhone 은 홈 화면 앱에서만 받음. Safari 가 아닌 브라우저와 최신 iOS 동작은 실기기로 확인 ([NOTIFICATIONS 1-2장](./architecture/NOTIFICATIONS.md)).
+- 슬라이드를 claude.ai Artifact 로 올리는 것은 이 세션의 인증 방식(`ANTHROPIC_AUTH_TOKEN`) 때문에 막혀서, 저장소의 HTML 파일로 만듦.
 - 테스트 형식(pgTAP · Vitest · Testing Library · Playwright) 안은 제안만 했고 문서에는 아직 없음.
 
 ---

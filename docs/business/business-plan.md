@@ -173,6 +173,7 @@
 - 구조·API·보안·알림: [architecture/](../architecture/ARCHITECTURE.md) · 기술 결정: [adr/](../adr/README.md)
 - 개발 순서: [dev-plan](../dev-plan.md) · 날짜별 기록: [worklog](../worklog.md)
 - 사이드 비즈니스: [side-business](./side-business.md)
+- 요약본: [원페이저](./one-pager.md) · 투자용 슬라이드 [ir-deck.html](./ir-deck.html) (브라우저로 열고, 인쇄에서 PDF 로 저장)
 
 ### 채워야 할 것 요약
 
