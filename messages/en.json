@@ -1420,6 +1420,38 @@
       "reset": "Reset filters"
     }
   },
+  "brandList": {
+    "metaTitle": "Browse brands",
+    "metaDescription": "Browse brands looking for UGC creators by industry and country.",
+    "search": {
+      "label": "Search brands",
+      "placeholder": "Search by brand name"
+    },
+    "sort": {
+      "label": "Sort",
+      "jobs": "Most open jobs",
+      "recent": "Recently posted"
+    },
+    "filter": {
+      "industry": "Industry",
+      "allIndustries": "All industries",
+      "country": "Country",
+      "allCountries": "All countries",
+      "verifiedOnly": "Verified brands only",
+      "hasJobsOnly": "Brands with open jobs only"
+    },
+    "count": "{count} brands",
+    "card": {
+      "openJobs": "{count} open jobs",
+      "reviews": "{count} reviews",
+      "noReviews": "No reviews"
+    },
+    "empty": {
+      "title": "No brands match",
+      "description": "Try fewer filters or another name.",
+      "reset": "Reset filters"
+    }
+  },
   "jobDetail": {
     "back": "Back to jobs",
     "managerLabel": "Manager",
