@@ -1,0 +1,162 @@
+'use client';
+
+import { useTranslations } from 'next-intl';
+import { useState, useTransition } from 'react';
+
+import { Link } from '@/shared/i18n';
+import { buttonStyles, Notice } from '@/shared/ui';
+
+import { publishJob, saveJobDraft } from '../api/jobDraft.action';
+import {
+  EMPTY_JOB_DRAFT,
+  UNVERIFIED_POST_LIMIT,
+  type JobDraft,
+  type PostingOrg,
+} from '../model/draft';
+
+import { BasicSection } from './BasicSection';
+import { ConditionsSection } from './ConditionsSection';
+import { JobPreview } from './JobPreview';
+import { ProductionSection } from './ProductionSection';
+import { QuestionsSection } from './QuestionsSection';
+import { RecruitSection } from './RecruitSection';
+import { WarmupSection } from './WarmupSection';
+
+interface Props {
+  orgs: PostingOrg[];
+  managerName: string | null;
+}
+
+type Status =
+  | { kind: 'idle' }
+  | { kind: 'draftSaved' }
+  | { kind: 'published' }
+  | { kind: 'error'; message: string };
+
+// 07 공고 등록. 임시저장은 형식만, 게시는 모든 필수 항목과 미인증 동시 게시 한도를 서버가 다시 확인한다.
+export function JobCreateForm({ orgs, managerName }: Props) {
+  const t = useTranslations('jobCreate');
+  const [draft, setDraft] = useState<JobDraft>({
+    ...EMPTY_JOB_DRAFT,
+    orgId: orgs.length === 1 ? (orgs[0]?.id ?? '') : '',
+  });
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [status, setStatus] = useState<Status>({ kind: 'idle' });
+  const [isPending, startTransition] = useTransition();
+  const org = orgs.find((item) => item.id === draft.orgId);
+
+  function change(patch: Partial<JobDraft>) {
+    setDraft((prev) => ({ ...prev, ...patch }));
+    // 고친 칸의 오류 문구는 바로 지운다 (다음 저장 때 다시 확인한다)
+    const keys = Object.keys(patch);
+    setErrors((prev) =>
+      Object.fromEntries(
+        Object.entries(prev).filter(
+          ([field]) => !keys.some((key) => field === key || field.startsWith(`${key}.`)),
+        ),
+      ),
+    );
+    if (status.kind !== 'idle') setStatus({ kind: 'idle' });
+  }
+
+  function submit(mode: 'draft' | 'publish') {
+    startTransition(async () => {
+      const result = await (mode === 'publish' ? publishJob(draft) : saveJobDraft(draft));
+      if (result.ok) {
+        setErrors({});
+        setStatus({ kind: mode === 'publish' ? 'published' : 'draftSaved' });
+      } else {
+        setErrors(result.fieldErrors ?? {});
+        setStatus({ kind: 'error', message: result.message });
+      }
+    });
+  }
+
+  const sectionProps = { draft, errors, onChange: change };
+  const isCanvas = draft.jobType === 'canvas_ugc';
+
+  return (
+    <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <form
+        noValidate
+        onSubmit={(event) => event.preventDefault()}
+        className="flex min-w-0 flex-col gap-4 md:gap-6"
+      >
+        {status.kind === 'error' && <Notice tone="warning">{status.message}</Notice>}
+        {status.kind === 'draftSaved' && <Notice>{t('status.draftSaved')}</Notice>}
+        {status.kind === 'published' && (
+          <Notice title={t('status.publishedTitle')}>
+            {t('status.publishedBody')}{' '}
+            <Link href="/studio/jobs" className="text-neutral-900 underline underline-offset-2">
+              {t('status.viewMyJobs')}
+            </Link>
+          </Notice>
+        )}
+
+        <BasicSection {...sectionProps} orgs={orgs} managerName={managerName} />
+        <RecruitSection {...sectionProps} />
+        <ConditionsSection {...sectionProps} />
+        <ProductionSection {...sectionProps} />
+        <QuestionsSection {...sectionProps} />
+        {isCanvas && <WarmupSection {...sectionProps} />}
+
+        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+          <p className="text-sm text-neutral-600">
+            {org && !org.isVerified ? (
+              <>
+                {t('footer.unverified', { name: org.name })} ·{' '}
+                {t('footer.postCount', { count: org.openJobCount, limit: UNVERIFIED_POST_LIMIT })} ·{' '}
+                <Link href="/me/verify" className="text-neutral-900 underline underline-offset-2">
+                  {t('footer.applyVerification')}
+                </Link>
+              </>
+            ) : (
+              t('footer.note')
+            )}
+          </p>
+          <div className="hidden gap-2 md:flex">
+            <button
+              type="button"
+              disabled={isPending}
+              onClick={() => submit('draft')}
+              className={buttonStyles()}
+            >
+              {t('actions.saveDraft')}
+            </button>
+            <button
+              type="button"
+              disabled={isPending || status.kind === 'published'}
+              onClick={() => submit('publish')}
+              className={buttonStyles({ variant: 'primary' })}
+            >
+              {isPending ? t('actions.saving') : t('actions.publish')}
+            </button>
+          </div>
+        </div>
+
+        <div className="fixed inset-x-0 bottom-0 z-30 flex gap-2 border-t border-neutral-200 bg-neutral-0 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
+          <button
+            type="button"
+            disabled={isPending}
+            onClick={() => submit('draft')}
+            className={buttonStyles({ className: 'flex-1' })}
+          >
+            {t('actions.saveDraft')}
+          </button>
+          <button
+            type="button"
+            disabled={isPending || status.kind === 'published'}
+            onClick={() => submit('publish')}
+            className={buttonStyles({ variant: 'primary', className: 'flex-[2]' })}
+          >
+            {isPending ? t('actions.saving') : t('actions.publish')}
+          </button>
+        </div>
+      </form>
+
+      <div className="lg:sticky lg:top-24">
+        <JobPreview draft={draft} org={org} managerName={managerName} />
+      </div>
+    </div>
+  );
+}

@@ -29,6 +29,7 @@ const MOCK_VIEWERS: Record<ViewerRole, Viewer> = {
     orgs: [
       { slug: 'fitplan', role: 'manager' },
       { slug: 'glowlab', role: 'manager' },
+      { slug: 'mosaic', role: 'manager' },
     ],
   },
   admin: { id: 'a-1', name: '운영팀', role: 'admin', profileHref: null, orgs: [] },
