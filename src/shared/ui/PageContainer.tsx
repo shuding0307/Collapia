@@ -14,5 +14,7 @@ const SIZE_CLASS = {
 
 // 페이지 본문 폭. PC 기준 넓은 화면은 1152px(6xl)까지만 늘어난다.
 export function PageContainer({ size = 'wide', className, children }: Props) {
-  return <div className={cn('mx-auto w-full px-8', SIZE_CLASS[size], className)}>{children}</div>;
+  return (
+    <div className={cn('mx-auto w-full px-4 md:px-8', SIZE_CLASS[size], className)}>{children}</div>
+  );
 }

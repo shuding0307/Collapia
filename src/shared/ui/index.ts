@@ -1,5 +1,6 @@
 export { Avatar } from './Avatar';
 export { Badge, type BadgeTone } from './Badge';
+export { BottomSheet } from './BottomSheet';
 export { Button } from './Button';
 export { buttonStyles, type ButtonSize, type ButtonVariant } from './button-styles';
 export { Card } from './Card';
