@@ -10,6 +10,8 @@ import { SiteHeader } from './SiteHeader';
 
 interface Props {
   variant?: 'full' | 'minimal';
+  /** 본문 위아래 여백 없이 섹션이 화면 가로 끝까지 닿게 (랜딩) */
+  isFlush?: boolean;
   children: React.ReactNode;
 }
 
@@ -30,13 +32,15 @@ async function ViewerChrome({ variant }: { variant: 'full' | 'minimal' }) {
   );
 }
 
-export function SiteShell({ variant = 'full', children }: Props) {
+export function SiteShell({ variant = 'full', isFlush = false, children }: Props) {
   return (
     <div className="flex min-h-screen flex-col">
       <Suspense fallback={<SiteHeader variant={variant} />}>
         <ViewerChrome variant={variant} />
       </Suspense>
-      <main className="flex-1 py-6 pb-24 md:py-10">{children}</main>
+      <main className={isFlush ? 'flex-1 pb-14 md:pb-0' : 'flex-1 py-6 pb-24 md:py-10'}>
+        {children}
+      </main>
       <SiteFooter />
     </div>
   );

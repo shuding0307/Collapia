@@ -66,10 +66,114 @@
     "admin": "Admin"
   },
   "landing": {
-    "title": "Connecting brands with UGC creators",
-    "description": "Post a job, receive applications, and pick creators through chat.",
-    "browseJobs": "Browse jobs",
-    "browseBrands": "Browse brands"
+    "hero": {
+      "title": "A job board that connects brands and UGC creators",
+      "description": "Brands post a job with clear terms. Creators apply with a portfolio and a sample video. Applying opens a chat with the brand.",
+      "primary": "Browse jobs",
+      "secondary": "Post a job",
+      "factsLabel": "Service summary",
+      "factPlatforms": "Jobs for TikTok, Instagram and YouTube",
+      "factLanguages": "Korean and English",
+      "factFree": "Free for now",
+      "previewLabel": "Recently posted jobs"
+    },
+    "flow": {
+      "title": "From posting a job to choosing a creator",
+      "creator": {
+        "label": "Creators",
+        "cta": "Start as a creator",
+        "step1": {
+          "title": "Build your profile",
+          "description": "Add your account links, portfolio videos and past work."
+        },
+        "step2": {
+          "title": "Find a job",
+          "description": "Filter by platform, language, country and pay."
+        },
+        "step3": {
+          "title": "Apply",
+          "description": "Send your portfolio and a sample made for that job."
+        },
+        "step4": {
+          "title": "Chat and get selected",
+          "description": "Track the result on your applications page."
+        }
+      },
+      "brand": {
+        "label": "Brands and managers",
+        "cta": "Start as a brand",
+        "step1": {
+          "title": "Create a brand page",
+          "description": "Add a logo, an intro and your website. Invite a manager if you work with one."
+        },
+        "step2": {
+          "title": "Post a job",
+          "description": "Set the pay, platforms, deadline and your own application questions."
+        },
+        "step3": {
+          "title": "Review applicants",
+          "description": "Move each applicant between reviewing, selected and not selected on a board."
+        },
+        "step4": {
+          "title": "Chat and start working",
+          "description": "Keep talking with selected creators in the same chat room."
+        }
+      }
+    },
+    "conditions": {
+      "title": "Every job lists its terms",
+      "description": "Pay, deadline, platform, video length, face on camera, language, country and product shipping are set on each job. Check the terms before you apply, and use filters to see only the jobs that fit.",
+      "cta": "Try the job filters",
+      "listLabel": "Example job terms",
+      "pay": "Pay",
+      "headcount": "Creators wanted",
+      "deadline": "Deadline",
+      "platform": "Platform",
+      "length": "Video length",
+      "face": "Face on camera",
+      "language": "Language",
+      "country": "Country",
+      "shipping": "Product shipping",
+      "yes": "Yes",
+      "no": "No",
+      "headcountValue": "{count, plural, one {# creator} other {# creators}}"
+    },
+    "board": {
+      "title": "Choose applicants on a board",
+      "description": "See application answers and sample videos on one screen, then move cards to change status.",
+      "point1": "Status changes show up right away on the creator's applications page.",
+      "point2": "A reason for not selecting is optional. Creators see it in gentle wording.",
+      "point3": "Internal team notes are never shown to creators.",
+      "boardLabel": "Example applicant board",
+      "applied": "Applied",
+      "reviewing": "Reviewing",
+      "selected": "Selected",
+      "rejected": "Not selected"
+    },
+    "trust": {
+      "title": "How you can check who you work with",
+      "badge": {
+        "title": "Verification is optional",
+        "description": "Only brands confirmed by a company email domain or a business registration get a badge. You can post jobs without it."
+      },
+      "unverified": {
+        "title": "Unverified brands stay marked",
+        "description": "Their jobs show \"Unverified brand\", and they can have 3 jobs open at a time. Report anyone who asks for outside payment or contact before selection."
+      },
+      "sample": {
+        "title": "Samples stay with one job",
+        "description": "A sample you send is visible only to that brand and its manager, and cannot be used in ads before selection and a contract."
+      },
+      "review": {
+        "title": "Reviews are written blind",
+        "description": "When a selected collaboration ends, both sides write a review separately and they are published together."
+      }
+    },
+    "cta": {
+      "title": "Post your first job or send your first application",
+      "primary": "Sign up",
+      "secondary": "Browse jobs"
+    }
   },
   "errors": {
     "VALIDATION_FAILED": "Please check what you entered.",

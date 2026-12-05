@@ -10,7 +10,7 @@ export async function SiteFooter() {
 
   return (
     <footer className="border-t border-neutral-200 bg-neutral-0">
-      <div className="mx-auto flex w-full max-w-6xl items-center gap-6 px-8 py-8 text-sm">
+      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-6 gap-y-3 px-4 py-8 text-sm md:px-8">
         <span className="font-semibold text-neutral-900">COLLAPIA</span>
         <Link href="/terms" className={linkClass}>
           {t('terms')}
@@ -41,7 +41,7 @@ export async function SiteFooter() {
             English
           </Link>
         </nav>
-        <span className="ml-auto text-neutral-500">{t('copyright')}</span>
+        <span className="w-full text-neutral-500 md:ml-auto md:w-auto">{t('copyright')}</span>
       </div>
     </footer>
   );
