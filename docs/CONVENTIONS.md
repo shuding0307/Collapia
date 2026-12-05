@@ -251,6 +251,7 @@ chore(deps): next 15.x 로 업데이트
 - **merge 방식은 일반 merge(merge commit)** 로 한다. Squash 를 쓰면 원자적 커밋이 한 덩어리로 합쳐져 이력이 사라지고, `dev` 와 `main` 의 이력도 어긋난다.
 - PR 본문: 무엇을 · 왜 · 확인 방법(화면이면 스크린샷). 크기는 한눈에 확인할 수 있는 수준(변경 400줄 안팎)으로.
 - 머지 조건: CI(lint · typecheck · test) 통과. 리뷰 승인은 필수가 아니다(1인 개발). 팀원이 늘면 이 항목을 다시 정한다.
+- **머지된 브랜치는 바로 지운다.** 원격은 `git push origin --delete <브랜치>` (GitHub 의 "머지 후 브랜치 자동 삭제" 설정을 켜도 된다), 로컬은 `git branch -d <브랜치>`. worktree 를 쓰고 있으면 먼저 `git worktree remove`. 머지 안 된 브랜치와 열린 PR 의 브랜치는 지우지 않는다. 쌓은 PR(앞 PR 위에 쌓은 뒤 PR)은 앞 PR 이 머지돼 `dev` 를 합친 뒤 차례로 머지하고 그때마다 지운다. 작업 시작 때 `git fetch --prune` 으로 원격에서 사라진 브랜치 참조도 정리한다.
 
 ### 8-6. DB 변경
 
