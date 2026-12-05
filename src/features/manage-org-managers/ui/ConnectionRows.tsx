@@ -10,7 +10,7 @@ import {
   type SentInvite,
 } from '@/entities/org';
 import { Link } from '@/shared/i18n';
-import { Avatar, Badge, Button, buttonStyles } from '@/shared/ui';
+import { Avatar, Badge, Button, buttonStyles, ConfirmActionButton } from '@/shared/ui';
 
 import {
   cancelInvite,
@@ -18,8 +18,6 @@ import {
   respondToManagerRequest,
   resendInvite,
 } from '../api/manageManagers.action';
-
-import { ConfirmActionButton } from './ConfirmActionButton';
 
 function monthDay(date: string, locale: string) {
   return new Intl.DateTimeFormat(locale, {
@@ -86,6 +84,7 @@ export function RequestRow({ orgId, request, onResolved }: RequestProps) {
         {t('viewProfile')}
       </Link>
       <ConfirmActionButton
+        size="sm"
         label={t('decline')}
         title={t('declineTitle', { name: request.name })}
         description={t('declineBody')}
@@ -152,6 +151,7 @@ export function InviteRow({ orgId, invite, onResent, onCancelled }: InviteProps)
         {t('resend')}
       </Button>
       <ConfirmActionButton
+        size="sm"
         label={t('cancel')}
         title={t('cancelTitle', { to: invite.to })}
         confirmLabel={t('cancel')}
@@ -187,6 +187,7 @@ export function ManagerRow({ orgId, orgName, manager, onRemoved }: ManagerProps)
         {t('viewProfile')}
       </Link>
       <ConfirmActionButton
+        size="sm"
         label={t('remove')}
         title={t('removeTitle', { name: manager.name })}
         description={t('removeBody', { brand: orgName })}

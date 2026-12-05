@@ -2,8 +2,11 @@
 
 import { useState, useTransition } from 'react';
 
-import type { ActionResult } from '@/shared/lib';
-import { Button, ConfirmDialog, type ButtonVariant } from '@/shared/ui';
+import type { ActionResult } from '../lib';
+
+import { Button } from './Button';
+import type { ButtonSize, ButtonVariant } from './button-styles';
+import { ConfirmDialog } from './ConfirmDialog';
 
 interface Props {
   label: string;
@@ -12,12 +15,13 @@ interface Props {
   confirmLabel: string;
   cancelLabel: string;
   variant?: ButtonVariant;
+  size?: ButtonSize;
   onConfirm: () => Promise<ActionResult<unknown>>;
   /** 서버 액션이 성공했을 때 목록을 바꾼다 */
   onDone: () => void;
 }
 
-// 되돌리기 어려운 동작(요청 거절, 초대 취소, 담당 해제)을 한 번 더 묻고 실행한다.
+// 요청 거절·초대 취소·담당 해제처럼 되돌리기 어려운 동작을 한 번 더 묻고 서버 액션을 실행한다.
 export function ConfirmActionButton({
   label,
   title,
@@ -25,6 +29,7 @@ export function ConfirmActionButton({
   confirmLabel,
   cancelLabel,
   variant,
+  size,
   onConfirm,
   onDone,
 }: Props) {
@@ -45,7 +50,7 @@ export function ConfirmActionButton({
   return (
     <>
       <Button
-        size="sm"
+        size={size}
         variant={variant}
         onClick={() => {
           setError('');

@@ -4,6 +4,7 @@ export { BottomSheet } from './BottomSheet';
 export { Button } from './Button';
 export { buttonStyles, type ButtonSize, type ButtonVariant } from './button-styles';
 export { Card } from './Card';
+export { ConfirmActionButton } from './ConfirmActionButton';
 export { ConfirmDialog } from './ConfirmDialog';
 export { Checkbox } from './Checkbox';
 export { Chip } from './Chip';
