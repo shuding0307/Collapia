@@ -35,7 +35,8 @@
     "myProfile": "My profile",
     "companyPage": "Company page",
     "myJobs": "My jobs",
-    "adminFeedback": "Feedback"
+    "adminFeedback": "Feedback",
+    "notifications": "Notifications"
   },
   "profileMenu": {
     "open": "Open profile menu",
@@ -3255,6 +3256,38 @@
     "language": {
       "title": "Language",
       "description": "Change the display language. You'll stay on this page in the other language."
+    }
+  },
+  "notifications": {
+    "bellLabel": "Notifications",
+    "bellLabelUnread": "Notifications ({count} unread)",
+    "title": "Notifications",
+    "subtitle": "Updates on collaborations, applications and chats in one place.",
+    "markAllRead": "Mark all as read",
+    "viewAll": "View all notifications",
+    "empty": "No new notifications",
+    "emptyDescription": "News such as application results and chat requests will show up here.",
+    "tabs": {
+      "label": "Filter notifications",
+      "all": "All",
+      "unread": "Unread"
+    },
+    "emptyUnread": "No unread notifications",
+    "settings": "Notification settings",
+    "types": {
+      "unread": "Unread",
+      "applicationSelected": "{brand} selected you for \"{job}\". Start your collaboration.",
+      "applicationStatusChanged": "The status of your application to \"{job}\" changed.",
+      "applicationRejected": "Your application result for \"{job}\" is in.",
+      "applicationReceived": "A new application came in for \"{job}\".",
+      "offerReceived": "{name} sent you a collaboration offer.",
+      "chatRequestReceived": "{brand} requested a chat.",
+      "agreementChangeProposed": "A change to the collaboration terms was proposed. Please respond within 3 days.",
+      "warmupRevisionRequested": "{brand} asked for a warm-up revision.",
+      "verificationApproved": "{brand} was verified.",
+      "orgInviteReceived": "{brand} invited you to join their team.",
+      "feedbackReplied": "The team replied to the feedback you sent.",
+      "jobDeadlineSoon": "\"{job}\" closes in one day."
     }
   }
 }

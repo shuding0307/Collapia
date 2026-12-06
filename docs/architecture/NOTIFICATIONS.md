@@ -271,7 +271,7 @@ RLS: 알림 관련 테이블 모두 **본인 것만 읽기**. 쓰기는 `notify(
 | `entities/notification` | 타입, `NotificationItem` 표시 컴포넌트, `listNotifications.query.ts` |
 | `features/mark-notification-read` | 읽음 처리 Server Action |
 | `features/manage-notification-settings` | 설정 화면 폼 (동의 포함) |
-| `widgets/notification-bell` | 헤더의 종 아이콘 + 안 읽은 수 + 드롭다운 |
+| `widgets/site-shell` 의 `NotificationBell` | 헤더의 종 아이콘 + 안 읽은 수 + 드롭다운 (widgets 끼리는 가져다 쓸 수 없어 헤더 위젯 안에 둠) |
 
 - 목록·안 읽은 수는 **TanStack Query** 로 캐시, Realtime 으로 새 알림이 오면 `invalidateQueries` 로 갱신.
 - 알림 클릭 → 읽음 처리 → `link` 로 이동.
