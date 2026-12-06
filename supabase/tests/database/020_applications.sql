@@ -1,17 +1,17 @@
 -- 지원 · 샘플 · 팀 메모 · 상태 전이 · 재지원
 begin;
-select plan(22);
+select plan(24);
 select tests.create_fixtures();
 
--- 지원하면 지원서 + 샘플 + 답변 + 채팅방 + 시스템 메시지 + 브랜드 알림이 한 번에 생긴다
+-- 지원하면 지원서 + 샘플 + 답변 + 브랜드 알림이 한 번에 생긴다 (채팅방은 열리지 않는다, ADR-0020)
 create temp table app as select tests.apply_canvas_as_creator_a() as id;
 grant select on app to authenticated, anon;
 
 select is((select status::text from public.applications where id = (select id from app)), 'applied', '지원 상태 applied');
 select is((select count(*)::int from public.application_samples where application_id = (select id from app)), 1, '샘플 링크 저장');
-select is((select count(*)::int from public.conversations where org_id = tests.uid('org_u') and creator_id = tests.uid('creator_a') and status = 'active'),
-  1, '브랜드와의 채팅방이 열린다');
-select is((select count(*)::int from public.messages where application_id = (select id from app) and kind = 'system'), 1, '시스템 메시지');
+select is((select count(*)::int from public.conversations where org_id = tests.uid('org_u') and creator_id = tests.uid('creator_a')),
+  0, '지원해도 채팅방이 열리지 않는다');
+select is((select count(*)::int from public.messages where application_id = (select id from app) and kind = 'system'), 0, '방이 없으면 지원 카드도 없다');
 select is((select count(*)::int from public.notifications where user_id = tests.uid('owner_u') and type = 'application.received'), 1,
   '공고 담당자에게 알림');
 
@@ -61,13 +61,25 @@ select throws_ok($$ select public.apply_to_job(tests.uid('job_canvas'), '{}', ar
                     jsonb_build_array(jsonb_build_object('questionId', tests.uid('q_dedicated'), 'value', true))) $$,
   'P0001', 'CONFLICT', '불합격된 공고에 재지원 → CONFLICT');
 
--- 취소한 공고는 재지원 가능 (같은 채팅방을 이어서 쓴다)
+-- 취소한 공고는 재지원 가능
 select tests.authenticate_as('creator_b');
 create temp table app_b as select public.apply_to_job(tests.uid('job_single'), '{}', '{}', '[]') as id;
 select public.withdraw_application((select id from app_b));
 select lives_ok($$ select public.apply_to_job(tests.uid('job_single'), '{}', '{}', '[]') $$, '취소 뒤 재지원 가능');
 select tests.as_postgres();
-select is((select count(*)::int from public.conversations where creator_id = tests.uid('creator_b')), 1, '재지원해도 채팅방은 하나');
+select is((select count(*)::int from public.conversations where creator_id = tests.uid('creator_b')), 0, '재지원해도 채팅방은 열리지 않는다');
+
+-- 이미 열린 방이 있으면 지원 카드(시스템 메시지)가 그 방에 들어간다
+insert into public.conversations (org_id, creator_id, origin, status)
+select org_id, tests.uid('creator_b'), 'direct_request', 'active' from public.jobs where id = tests.uid('job_single');
+select tests.authenticate_as('creator_b');
+select public.withdraw_application((select id from public.applications where creator_id = tests.uid('creator_b') and status = 'applied' limit 1));
+select lives_ok($$ select public.apply_to_job(tests.uid('job_single'), '{}', '{}', '[]') $$, '방이 있는 브랜드에 다시 지원');
+select tests.as_postgres();
+select ok(exists (
+  select 1 from public.messages m join public.conversations c on c.id = m.conversation_id
+  where c.creator_id = tests.uid('creator_b') and m.kind = 'system' and m.application_id is not null
+), '이미 열린 방에는 지원 카드가 들어간다');
 
 select * from finish();
 rollback;
