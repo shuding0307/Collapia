@@ -97,3 +97,37 @@ export function validateApplication(
   }
   return errors;
 }
+
+// 질문 종류에 맞춰 폼 값을 DB 가 받는 값으로 바꾼다 (apply_to_job 의 p_answers). 선택형은 글자가 아니라 선택지 id 로 보낸다.
+export interface RawQuestion {
+  id: string;
+  kind: string;
+  options: { id: string; label: string }[] | null;
+}
+
+export function toRpcAnswers(questions: RawQuestion[], answers: Record<string, string[]>) {
+  return questions.flatMap((question) => {
+    const values = answers[question.id] ?? [];
+    if (values.length === 0) return [];
+    const optionId = (label: string) =>
+      question.options?.find((option) => option.label === label)?.id ?? label;
+    let value: string | number | boolean | string[];
+    switch (question.kind) {
+      case 'yes_no':
+        value = values[0] === 'yes';
+        break;
+      case 'single_choice':
+        value = optionId(values[0] ?? '');
+        break;
+      case 'multi_choice':
+        value = values.map(optionId);
+        break;
+      case 'number':
+        value = Number(values[0]);
+        break;
+      default:
+        value = values[0] ?? '';
+    }
+    return [{ questionId: question.id, value }];
+  });
+}

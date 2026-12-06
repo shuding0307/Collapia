@@ -2,21 +2,26 @@
 
 import { getLocale, getTranslations } from 'next-intl/server';
 
-import { getMyApplicationForJob } from '@/entities/application';
+import { getMyApplicationForJob } from '@/entities/application/server';
 import { getJobById } from '@/entities/job/server';
 import { getViewer } from '@/entities/viewer';
 import { redirect, type Locale } from '@/shared/i18n';
-import { fail } from '@/shared/lib';
+import { createSupabaseServerClient } from '@/shared/api/supabase/server';
+import { ERROR_CODES, fail, isUuid, type ErrorCode } from '@/shared/lib';
 
 import type { ApplyFormState } from '../model/apply-form-state';
 import {
+  ANSWER_FIELD_PREFIX,
   EMPTY_APPLICATION_INPUT,
   parseApplicationForm,
+  toRpcAnswers,
   validateApplication,
+  type RawQuestion,
 } from '../model/application-input';
 
-// 지원서 제출 (API 3-6 applyToJob). 목업이라 저장은 하지 않고 검증까지만 한다.
-// TODO(6단계): apply_to_job RPC (지원 + 샘플 + 답변 + 채팅방 생성) 를 부르고 revalidateTag 를 건다.
+// 지원서 제출 (API 3-6 applyToJob). 실제 계정·실제 공고는 apply_to_job RPC 가 지원 + 첨부 + 샘플 + 답변 + 상태 이력 + 알림을 한 번에 저장하고 (지원은 채팅방을 열지 않는다, ADR-0020),
+// 미리보기 역할·목업 공고는 검증까지만 하는 목업이다.
+// TODO(5단계 후반): 공개 공고 페이지를 캐시하게 되면 revalidateTag.
 export async function applyToJob(
   _previous: ApplyFormState,
   formData: FormData,
@@ -43,7 +48,7 @@ export async function applyToJob(
   if (job.status !== 'open') return failure('JOB_CLOSED', input);
 
   // 진행 중이거나 불합격한 지원이 있으면 다시 지원할 수 없다 (취소·만료는 가능).
-  const existing = await getMyApplicationForJob(job.id);
+  const existing = await getMyApplicationForJob(viewer.id, job.id);
   if (existing && ['applied', 'reviewing', 'selected', 'rejected'].includes(existing.status)) {
     return failure('CONFLICT', input);
   }
@@ -57,6 +62,47 @@ export async function applyToJob(
       ...fail('VALIDATION_FAILED', tErrors('VALIDATION_FAILED'), fieldErrors),
       values: input,
     } as NonNullable<ApplyFormState>;
+  }
+
+  if (isUuid(viewer.id) && isUuid(job.id)) {
+    const supabase = await createSupabaseServerClient();
+    const { data: questions } = await supabase
+      .from('job_questions')
+      .select('id, kind, options')
+      .eq('job_id', job.id);
+    const { error } = await supabase.rpc('apply_to_job', {
+      p_job_id: job.id,
+      p_portfolio_item_ids: input.portfolioIds,
+      p_sample_urls: input.sampleUrl ? [input.sampleUrl] : [],
+      p_answers: toRpcAnswers((questions ?? []) as unknown as RawQuestion[], input.answers),
+      p_cover_note: input.message || undefined,
+    });
+    if (error) {
+      if (error.message === 'VALIDATION_FAILED') {
+        // 검사에 걸린 칸을 알려 준다 (details: sample_urls · portfolio_item_ids · answer:{질문 id})
+        const detail = error.details ?? '';
+        const field = detail.startsWith('answer:')
+          ? `${ANSWER_FIELD_PREFIX}${detail.slice('answer:'.length)}`
+          : detail === 'sample_urls'
+            ? 'sampleUrl'
+            : detail === 'portfolio_item_ids'
+              ? 'portfolio'
+              : null;
+        const code = detail.startsWith('answer:') ? 'answerInvalid' : 'sampleInvalid';
+        return {
+          ...fail(
+            'VALIDATION_FAILED',
+            tErrors('VALIDATION_FAILED'),
+            field ? { [field]: t(code) } : undefined,
+          ),
+          values: input,
+        } as NonNullable<ApplyFormState>;
+      }
+      const code: ErrorCode = (ERROR_CODES as readonly string[]).includes(error.message)
+        ? (error.message as ErrorCode)
+        : 'INTERNAL';
+      return failure(code, input);
+    }
   }
 
   redirect({ href: '/me/applications', locale: locale as Locale });
