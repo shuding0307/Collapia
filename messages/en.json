@@ -219,7 +219,8 @@
         "marketingUse": {
           "label": "I agree to marketing use of my information"
         }
-      }
+      },
+      "partyNotice": "COLLAPIA is a platform that connects brands and creators and is not a party to collaboration agreements."
     },
     "errors": {
       "required": "This field is required.",
@@ -315,7 +316,8 @@
       "invalidUrl": "Enter an address that starts with https.",
       "unknownOption": "Choose a value from the list.",
       "brandNameTaken": "This matches an already verified brand. Please use a different name.",
-      "tooMany": "You can pick up to {max}."
+      "tooMany": "You can pick up to {max}.",
+      "adAckRequired": "Please agree to follow ad disclosure and the standard collaboration terms."
     }
   },
   "verify": {
@@ -2160,6 +2162,78 @@
       "replyTooLong": "Up to {max} characters.",
       "noteTooLong": "Up to {max} characters."
     }
+  },
+  "login": {
+    "page": {
+      "title": "Log in",
+      "subtitle": "Welcome back.",
+      "kakao": "Continue with Kakao",
+      "orEmail": "or with email",
+      "noAccount": "Don't have an account?",
+      "signup": "Sign up"
+    },
+    "form": {
+      "email": "Email",
+      "password": "Password",
+      "submit": "Log in",
+      "submitting": "Logging in..."
+    },
+    "errors": {
+      "required": "This field is required.",
+      "invalidEmail": "That doesn't look like an email address."
+    }
+  },
+  "adDisclosure": {
+    "notice": {
+      "title": "To work with creators on COLLAPIA, ad disclosure and a written agreement are required",
+      "body": "Every post made through COLLAPIA must be clearly disclosed as an ad, following the laws of the country where it is posted and each platform's rules. Brands may not ask creators to remove or hide disclosures, and every collaboration starts with both sides accepting COLLAPIA's standard collaboration terms. The agreement is between the brand and the creator; COLLAPIA is not a party. The brand is responsible for the agreement's content and performance and for making sure disclosures are followed. Violations can lead to jobs being hidden or accounts suspended.",
+      "bodyShort": "All posts from COLLAPIA collaborations must be disclosed as ads, and brands may not ask to remove disclosures. The agreement is between the brand and the creator; COLLAPIA is not a party.",
+      "guideLink": "Learn more"
+    },
+    "ack": {
+      "onboarding": "We will follow ad disclosure rules and the standard collaboration terms",
+      "publish": "Our brand is responsible for this job's agreement and ad disclosure obligations"
+    }
+  },
+  "adGuide": {
+    "title": "Ad disclosure and collaboration agreements (for brands)",
+    "lead": "To work with creators on COLLAPIA, ad disclosure and a written agreement are required. Here are the rules in one place.",
+    "sections": {
+      "rule": {
+        "title": "The basics",
+        "items": [
+          "Every post from a COLLAPIA collaboration is an ad, whether the creator is paid or only receives product.",
+          "It makes no difference whose account it is or whether a face appears. Each post is disclosed.",
+          "How to disclose follows the law of the country where it is posted and each platform's rules. COLLAPIA doesn't prescribe a method."
+        ]
+      },
+      "responsibility": {
+        "title": "Who is responsible for what",
+        "items": [
+          "Creators disclose each post clearly and do not remove or hide it afterward.",
+          "Brands are solely responsible for the agreement's content, conclusion and performance, including pay, content rights and disclosure. They never ask to remove disclosures and don't approve posts without one.",
+          "COLLAPIA is not a party to or agent of the agreement and does not guarantee creators' performance or brands' payment."
+        ]
+      },
+      "whatWeDo": {
+        "title": "What COLLAPIA does",
+        "items": [
+          "\"Ad disclosure required\" is added to every job automatically and cannot be turned off.",
+          "When you select a creator, a standard agreement is generated and the collaboration starts only after the creator accepts. Acceptance is recorded.",
+          "We handle reports for missing disclosure or requests to remove it, and accept dispute filings."
+        ]
+      },
+      "violation": {
+        "title": "If rules are broken",
+        "items": [
+          "If a creator misses a disclosure for the first time, we ask for a fix within 24 hours or the post must come down.",
+          "Repeat violations lead to warnings; three warnings trigger a suspension review.",
+          "If a brand is found to have asked for a disclosure to be removed or hidden, it is warned; repeated or serious cases lead to hidden jobs or suspension."
+        ]
+      }
+    },
+    "disclaimer": "This is not legal advice. Laws and platform rules vary by country and change over time.",
+    "cta": "Sign up as a brand"
   },
   "jobDetail": {
     "back": "Back to jobs",
