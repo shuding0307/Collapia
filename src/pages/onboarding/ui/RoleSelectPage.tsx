@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { OnboardingStepper, RoleCards } from '@/features/onboarding';
+import { requireOnboardingAccess } from '../lib/requireOnboardingAccess';
 import type { Locale } from '@/shared/i18n';
 import { Notice, PageContainer } from '@/shared/ui';
 
@@ -12,6 +13,7 @@ interface Props {
 export async function RoleSelectPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale as Locale);
+  await requireOnboardingAccess(locale as Locale, '/onboarding');
   const t = await getTranslations('onboarding.role');
 
   return (
