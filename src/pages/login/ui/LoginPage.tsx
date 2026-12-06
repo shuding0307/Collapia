@@ -1,9 +1,9 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { getAuthUser, getViewer } from '@/entities/viewer';
-import { KakaoLoginButton, LoginForm, safeNextPath } from '@/features/log-in';
+import { LoginForm, safeNextPath } from '@/features/log-in';
 import { Link, redirect, type Locale } from '@/shared/i18n';
-import { Notice, PageContainer, TextDivider } from '@/shared/ui';
+import { Notice, PageContainer } from '@/shared/ui';
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -28,8 +28,7 @@ export async function LoginPage({ params, searchParams }: Props) {
         <h1 className="text-2xl font-semibold text-neutral-900">{t('title')}</h1>
         <p className="text-sm text-neutral-600">{t('subtitle')}</p>
       </div>
-      <KakaoLoginButton next={next} />
-      <TextDivider>{t('orEmail')}</TextDivider>
+      {/* 카카오로 로그인 버튼은 잠시 숨김 (수현, 2026-12-06). 다시 켤 때 KakaoLoginButton 을 되살린다. */}
       {query.reset === '1' && <Notice>{t('resetDone')}</Notice>}
       {query.error === 'link' && <Notice tone="warning">{t('linkExpired')}</Notice>}
       <LoginForm next={next} />
