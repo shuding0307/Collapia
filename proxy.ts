@@ -33,6 +33,8 @@ export default async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // API, Next 내부 파일, 확장자가 있는 정적 파일은 제외
-  matcher: ['/((?!api|_next|_vercel|.*\\..*).*)'],
+  // API, Next 내부 파일, 정적 파일(알려진 확장자)은 제외. 프로필 주소에 점(.)이 들어갈 수 있어서 "점이 있으면 제외"로 하지 않는다.
+  matcher: [
+    '/((?!api|_next|_vercel|.*\\.(?:ico|png|jpe?g|gif|webp|avif|svg|txt|xml|json|webmanifest|js|css|map|woff2?|mp4|webm|pdf)$).*)',
+  ],
 };
