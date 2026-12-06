@@ -2,7 +2,6 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { LoginForm, safeNextPath } from '@/features/log-in';
 import { Link, type Locale } from '@/shared/i18n';
-import { MOCK_ACCOUNTS, MOCK_PASSWORD } from '@/entities/viewer';
 import { buttonStyles, Notice, PageContainer, TextDivider } from '@/shared/ui';
 
 interface Props {
@@ -30,6 +29,7 @@ export async function LoginPage({ params, searchParams }: Props) {
       </Link>
       <TextDivider>{t('orEmail')}</TextDivider>
       {query.reset === '1' && <Notice>{t('resetDone')}</Notice>}
+      {query.error === 'link' && <Notice tone="warning">{t('linkExpired')}</Notice>}
       <LoginForm next={next} />
       <p className="text-center text-sm">
         <Link
@@ -39,11 +39,6 @@ export async function LoginPage({ params, searchParams }: Props) {
           {t('forgot')}
         </Link>
       </p>
-      {process.env.NODE_ENV !== 'production' && (
-        <Notice title={t('devHintTitle')}>
-          {MOCK_ACCOUNTS.map((account) => account.email).join(' · ')} / {MOCK_PASSWORD}
-        </Notice>
-      )}
       <p className="text-center text-sm text-neutral-600">
         {t('noAccount')}{' '}
         <Link href="/signup" className="font-medium text-neutral-900 underline underline-offset-4">
