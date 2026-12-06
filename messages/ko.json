@@ -1981,6 +1981,114 @@
       }
     }
   },
+  "adminStats": {
+    "title": "통계",
+    "period": "{from} ~ {to}",
+    "export": "CSV 내보내기",
+    "range": {
+      "label": "기간",
+      "7d": "최근 7일",
+      "30d": "최근 30일",
+      "90d": "최근 90일",
+      "custom": "기간 직접 선택",
+      "from": "시작일",
+      "to": "끝일",
+      "apply": "적용",
+      "invalid": "시작일이 끝일보다 늦을 수 없어요."
+    },
+    "csv": {
+      "date": "날짜",
+      "creators": "크리에이터 가입",
+      "companies": "회사 가입",
+      "managers": "매니저 가입",
+      "jobs": "새 공고",
+      "applications": "지원",
+      "selections": "선정",
+      "verifiedBrands": "인증 브랜드(누적)"
+    },
+    "kpi": {
+      "label": "{from} ~ {to} 요약",
+      "members": "전체 회원",
+      "membersNote": "기간 중 +{count}",
+      "jobs": "게시된 공고",
+      "jobsNote": "상시 모집 {count} 포함",
+      "applications": "지원",
+      "applicationsNote": "공고당 평균 {average}",
+      "selectionRate": "선정률",
+      "selectionRateNote": "선정 {selected} / 지원 {applied}"
+    },
+    "funnel": {
+      "title": "크리에이터 전환 흐름",
+      "signups": "가입",
+      "profileCompleted": "프로필 완성",
+      "firstApplication": "첫 지원",
+      "firstSelection": "첫 선정",
+      "reselected": "재선정"
+    },
+    "charts": {
+      "table": "표로 보기",
+      "date": "날짜",
+      "signups": {
+        "title": "일별 가입 (역할별)",
+        "summary": "날짜별 가입자 수를 크리에이터·회사·매니저로 나눠 쌓은 막대 차트",
+        "creators": "크리에이터",
+        "companies": "회사",
+        "managers": "매니저",
+        "paths": "가입 경로: 카카오 {kakao} · 이메일 {email}"
+      },
+      "verified": {
+        "title": "인증 브랜드 수 추이",
+        "summary": "날짜별 누적 인증 브랜드 수를 보여주는 선 차트",
+        "label": "인증 브랜드 (누적)"
+      },
+      "flow": {
+        "title": "일별 공고 · 지원 · 선정",
+        "jobs": "새 공고",
+        "applications": "지원",
+        "selections": "선정",
+        "jobsSummary": "날짜별 새 공고 수 선 차트",
+        "applicationsSummary": "날짜별 지원 수 선 차트",
+        "selectionsSummary": "날짜별 선정 수 선 차트",
+        "firstResponse": "지원 후 첫 응답까지 평균 {days}일"
+      }
+    },
+    "breakdown": {
+      "categories": "카테고리별 공고",
+      "platforms": "플랫폼별 공고",
+      "countries": "국가별 크리에이터",
+      "otherCountries": "기타",
+      "platformNames": {
+        "tiktok": "TikTok",
+        "instagram": "Instagram",
+        "youtube": "YouTube",
+        "naverClip": "네이버 클립",
+        "other": "기타"
+      }
+    },
+    "ops": {
+      "title": "채팅 · 운영",
+      "openChatRooms": "열린 채팅방",
+      "offerAcceptRate": "회사가 건 대화 요청 수락률",
+      "reports": "신고 접수 · 처리",
+      "reportsValue": "{received} · {handled}",
+      "verificationDays": "인증 승인까지 평균",
+      "days": "{days}일",
+      "consentTitle": "알림 수신 동의",
+      "activityEmail": "공고 · 지원 소식 이메일",
+      "promoEmail": "광고 · 이벤트 이메일",
+      "marketingData": "마케팅 목적 개인정보 이용"
+    },
+    "topJobs": {
+      "title": "공고 성과 상위",
+      "job": "공고",
+      "brand": "브랜드",
+      "views": "조회",
+      "applications": "지원",
+      "conversion": "지원 전환",
+      "selections": "선정"
+    },
+    "note": "모든 수치는 기간 선택을 따르고, 개인을 알아볼 수 있는 정보는 보여주지 않아요."
+  },
   "jobDetail": {
     "back": "공고 목록",
     "managerLabel": "담당 매니저",
