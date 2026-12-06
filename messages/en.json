@@ -444,7 +444,8 @@
     "errors": {
       "required": "Enter the manager's email or COLLAPIA ID.",
       "invalid": "Use an email address or an ID of 3–30 letters, digits or underscores.",
-      "alreadyInvited": "You've already sent this invite. You can resend it under Invites sent."
+      "alreadyInvited": "You've already sent this invite. You can resend it under Invites sent.",
+      "emailOnly": "For now you can only invite by email. Enter the email the person signed up with."
     },
     "invite": {
       "title": "Invite a manager",
