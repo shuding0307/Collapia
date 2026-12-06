@@ -2235,6 +2235,47 @@
     "disclaimer": "이 안내는 법률 자문이 아니에요. 게시 국가의 법령과 플랫폼 규칙은 달라질 수 있어요.",
     "cta": "회사로 가입하기"
   },
+  "reportDialog": {
+    "title": "신고하기",
+    "disputeTitle": "문제 신고",
+    "intro": "신고는 운영팀만 확인하고 상대에게는 알리지 않아요. 확인한 뒤 결과를 알려 드려요.",
+    "disputeIntro": "협업 조건과 관련한 문제를 운영팀에 접수해요. 먼저 상대와 채팅으로 풀어 보고, 풀리지 않을 때 접수해 주세요. 접수 확인은 3영업일 안에, 결과는 접수 14일 안에 알려 드려요. COLLAPIA 는 보수나 배상액을 정하거나 대신 지급하지 않아요.",
+    "reasonLabel": "사유",
+    "reasons": {
+      "fraud": "사기",
+      "externalContact": "외부 연락 요구",
+      "externalPayment": "외부 결제 요구",
+      "inappropriate": "부적절한 내용",
+      "impersonation": "사칭",
+      "adMissing": "광고 표기 없음",
+      "adRemoval": "광고 표기 삭제 요구",
+      "other": "기타",
+      "unpaid": "보수를 받지 못했어요",
+      "termsMismatch": "조건과 다른 요구를 받았어요",
+      "contentMisuse": "콘텐츠를 무단으로 사용했어요"
+    },
+    "detailsLabel": "자세한 내용",
+    "detailsHint": "{count}/{max}",
+    "detailsPlaceholder": "무슨 일이 있었는지 알려 주세요 (선택, 기타는 필수)",
+    "disputePlaceholder": "언제 어떤 일이 있었는지, 합의한 조건과 무엇이 다른지 적어 주세요",
+    "privacy": "연락처나 비밀번호 같은 개인정보는 적지 말아 주세요.",
+    "cancel": "취소",
+    "submit": "신고하기",
+    "submitDispute": "접수하기",
+    "submitting": "보내는 중...",
+    "close": "닫기",
+    "confirm": "확인",
+    "login": "로그인하기",
+    "done": "신고를 접수했어요",
+    "doneBody": "운영팀이 확인하고 결과를 알려 드릴게요. 신고한 사실은 상대에게 알리지 않아요.",
+    "doneDispute": "분쟁을 접수했어요",
+    "doneDisputeBody": "3영업일 안에 접수를 확인하고 양쪽에 알려요. 결과는 {date}까지 알려 드려요. 늦어지면 이유와 일정을 안내해요.",
+    "errors": {
+      "reasonRequired": "사유를 골라 주세요.",
+      "detailsRequired": "자세한 내용을 적어 주세요.",
+      "detailsTooLong": "{max}자까지 적을 수 있어요."
+    }
+  },
   "jobDetail": {
     "back": "공고 목록",
     "managerLabel": "담당 매니저",
