@@ -3046,7 +3046,9 @@
       "required": "입력해 주세요.",
       "tooLong": "{max}자까지 쓸 수 있어요.",
       "invalidRegistrationNumber": "000-00-00000 형식으로 입력해 주세요."
-    }
+    },
+    "save": "저장",
+    "saved": "저장했어요. 다음 선정부터는 다시 묻지 않아요."
   },
   "resetPassword": {
     "forgot": {
@@ -3134,6 +3136,36 @@
     "empty": {
       "title": "보낸 의견이 없어요",
       "description": "불편한 점이나 바라는 점이 있으면 의견 보내기로 알려 주세요."
+    }
+  },
+  "brandSettings": {
+    "title": "브랜드 설정",
+    "back": "{brand} 페이지로",
+    "profile": {
+      "title": "기본 정보",
+      "description": "소개",
+      "readOnly": "기본 정보는 owner · admin 만 고칠 수 있어요.",
+      "name": "브랜드 이름",
+      "nameLocked": "인증된 브랜드의 이름은 바꿀 수 없어요. 바꿔야 하면 문의해 주세요.",
+      "descriptionHint": "{count}/{max}",
+      "website": "웹사이트",
+      "industry": "업종",
+      "industryPlaceholder": "업종을 골라 주세요",
+      "country": "국가",
+      "save": "저장",
+      "saving": "저장 중...",
+      "saved": "저장했어요",
+      "errors": {
+        "required": "입력해 주세요.",
+        "tooLong": "{max}자까지 쓸 수 있어요.",
+        "invalidUrl": "https 로 시작하는 주소를 입력해 주세요.",
+        "brandNameTaken": "이미 인증된 브랜드와 같은 이름이에요. 다른 이름을 써 주세요.",
+        "nameLocked": "인증된 브랜드의 이름은 바꿀 수 없어요."
+      }
+    },
+    "identity": {
+      "title": "신원정보",
+      "description": "크리에이터를 선정하려면 필요해요. 선정한 크리에이터가 협업 조건에 동의하기 전에 이 정보를 봐요. 미리 입력해 두면 선정할 때 다시 묻지 않아요. 브랜드 멤버 누구나 입력할 수 있어요."
     }
   }
 }
