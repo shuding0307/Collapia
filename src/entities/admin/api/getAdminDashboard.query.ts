@@ -1,5 +1,6 @@
 import { ADMIN_MOCK_TODAY, daysBetween } from '../model/verification';
 import { needsReview } from '../model/jobModeration';
+import { listAdminReports } from './listAdminReports.query';
 import { needsSuspensionReview } from '../model/users';
 import { listAdminUsers } from './listAdminUsers.query';
 import { listAdminJobs } from './listAdminJobs.query';
@@ -13,26 +14,7 @@ import type {
 } from '../model/dashboard';
 
 // TODO(6단계): 인증·신고·공고 테이블 집계와 admin_audit_logs 로 바꾼다. 지금은 화면 퍼블리싱용 목업이다.
-const TODOS: AdminTodo[] = [
-  {
-    id: 't-4',
-    kind: 'report',
-    reason: 'externalContact',
-    target: 'Mark Lee',
-    href: '/admin/reports',
-    isNewToday: true,
-  },
-  {
-    id: 't-5',
-    kind: 'report',
-    reason: 'spam',
-    target: 'spam_user02',
-    href: '/admin/reports',
-  },
-  { id: 't-6', kind: 'hideRequest', target: '글로우랩', href: '/admin/reports' },
-  { id: 't-7', kind: 'unpaid', brand: '스트라이드웨어', creator: 'Emma', href: '/admin/reports' },
-  { id: 't-10', kind: 'feedback', count: 3, href: '/admin/feedback' },
-];
+const TODOS: AdminTodo[] = [{ id: 't-10', kind: 'feedback', count: 3, href: '/admin/feedback' }];
 
 const FLOWS: Record<DashboardRange, DashboardFlow> = {
   today: {
@@ -117,6 +99,34 @@ async function jobTodos(): Promise<AdminTodo[]> {
   }));
 }
 
+// 처리할 신고·숨김 요청·분쟁은 A5 목록에서 가져온다.
+async function reportTodos(): Promise<AdminTodo[]> {
+  const reports = (await listAdminReports()).filter((report) => report.status === 'open');
+  return reports.map<AdminTodo>((report) => {
+    const href = '/admin/reports';
+    if (report.targetType === 'review') {
+      return { id: `r-${report.id}`, kind: 'hideRequest', target: report.reporter.name, href };
+    }
+    if (report.kind === 'dispute' && report.reason === 'unpaid') {
+      return {
+        id: `r-${report.id}`,
+        kind: 'unpaid',
+        brand: report.target.name,
+        creator: report.reporter.name,
+        href,
+      };
+    }
+    return {
+      id: `r-${report.id}`,
+      kind: 'report',
+      reason: report.reason,
+      target: report.target.name,
+      href,
+      isNewToday: report.reportedOn === ADMIN_MOCK_TODAY,
+    };
+  });
+}
+
 // 경고가 쌓여 정지 검토가 필요한 회원은 A4 목록에서 가져온다.
 async function memberTodos(): Promise<AdminTodo[]> {
   const users = await listAdminUsers();
@@ -136,13 +146,14 @@ const TODO_ORDER: AdminTodo['kind'][] = [
 ];
 
 export async function getAdminDashboard(range: DashboardRange): Promise<AdminDashboard> {
-  const [fromVerifications, fromJobs, fromMembers, jobs] = await Promise.all([
+  const [fromVerifications, fromJobs, fromMembers, fromReports, jobs] = await Promise.all([
     verificationTodos(),
     jobTodos(),
     memberTodos(),
+    reportTodos(),
     listAdminJobs(),
   ]);
-  const todos = [...fromVerifications, ...fromJobs, ...fromMembers, ...TODOS].sort(
+  const todos = [...fromVerifications, ...fromJobs, ...fromMembers, ...fromReports, ...TODOS].sort(
     (a, b) => TODO_ORDER.indexOf(a.kind) - TODO_ORDER.indexOf(b.kind),
   );
   const verifications = todos.filter((todo) => todo.kind === 'verification');

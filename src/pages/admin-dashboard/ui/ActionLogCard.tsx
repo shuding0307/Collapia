@@ -17,14 +17,18 @@ function formatLogTime(iso: string, locale: string) {
 }
 
 export async function ActionLogCard({ actions }: { actions: AdminActionLog[] }) {
-  const [t, locale] = await Promise.all([getTranslations('adminDashboard'), getLocale()]);
+  const [t, tReason, locale] = await Promise.all([
+    getTranslations('adminDashboard'),
+    getTranslations('adminReports.reasons'),
+    getLocale(),
+  ]);
 
   function text(action: AdminActionLog) {
     switch (action.kind) {
       case 'warn':
-        return t('log.warn', { target: action.target, reason: t(`reasons.${action.reason}`) });
+        return t('log.warn', { target: action.target, reason: tReason(action.reason) });
       case 'suspend':
-        return t('log.suspend', { target: action.target, reason: t(`reasons.${action.reason}`) });
+        return t('log.suspend', { target: action.target, reason: tReason(action.reason) });
       case 'approveVerification':
         return t('log.approveVerification', {
           target: action.target,

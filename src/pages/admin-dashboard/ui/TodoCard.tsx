@@ -5,15 +5,16 @@ import { Link } from '@/shared/i18n';
 import { Badge, Card, EmptyState, SectionHeading } from '@/shared/ui';
 
 type Translator = Awaited<ReturnType<typeof getTranslations<'adminDashboard'>>>;
+type ReasonTranslator = Awaited<ReturnType<typeof getTranslations<'adminReports.reasons'>>>;
 
-function todoText(t: Translator, todo: AdminTodo) {
+function todoText(t: Translator, tReason: ReasonTranslator, todo: AdminTodo) {
   switch (todo.kind) {
     case 'verification':
       return t('todo.verification', { name: todo.name, brand: todo.brand });
     case 'autoApproval':
       return t('todo.autoApproval', { brand: todo.brand });
     case 'report':
-      return t('todo.report', { reason: t(`reasons.${todo.reason}`), target: todo.target });
+      return t('todo.report', { reason: tReason(todo.reason), target: todo.target });
     case 'hideRequest':
       return t('todo.hideRequest', { target: todo.target });
     case 'unpaid':
@@ -29,7 +30,10 @@ function todoText(t: Translator, todo: AdminTodo) {
 
 // 오늘 처리할 일: 운영자 1~2명 기준이라 대시보드에서 가장 위에 둔다.
 export async function TodoCard({ todos }: { todos: AdminTodo[] }) {
-  const t = await getTranslations('adminDashboard');
+  const [t, tReason] = await Promise.all([
+    getTranslations('adminDashboard'),
+    getTranslations('adminReports.reasons'),
+  ]);
   return (
     <Card as="section" aria-labelledby="admin-todo" className="flex flex-col gap-2">
       <SectionHeading
@@ -46,7 +50,7 @@ export async function TodoCard({ todos }: { todos: AdminTodo[] }) {
                 href={todo.href}
                 className="flex items-center justify-between gap-4 py-3.5 text-sm text-neutral-900 transition-colors hover:text-accent"
               >
-                <span className="min-w-0">{todoText(t, todo)}</span>
+                <span className="min-w-0">{todoText(t, tReason, todo)}</span>
                 <Badge>{t(`area.${todoArea(todo)}`)}</Badge>
               </Link>
             </li>
