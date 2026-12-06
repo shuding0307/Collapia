@@ -44,6 +44,8 @@ export function JobCreateForm({ orgs, managerName }: Props) {
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
+  // 한 번 저장하면 생기는 공고 id. 이어서 저장하면 같은 공고를 고친다 (새 공고를 또 만들지 않는다).
+  const [jobId, setJobId] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
   const org = orgs.find((item) => item.id === draft.orgId);
 
@@ -63,12 +65,18 @@ export function JobCreateForm({ orgs, managerName }: Props) {
 
   function submit(mode: 'draft' | 'publish') {
     startTransition(async () => {
-      const result = await (mode === 'publish' ? publishJob(draft) : saveJobDraft(draft));
+      const result = await (mode === 'publish'
+        ? publishJob(draft, jobId)
+        : saveJobDraft(draft, jobId));
       if (result.ok) {
+        setJobId(result.data.jobId);
         setErrors({});
         setStatus({ kind: mode === 'publish' ? 'published' : 'draftSaved' });
       } else {
-        setErrors(result.fieldErrors ?? {});
+        // 서버가 임시저장은 해 두고 게시만 막혔을 때 공고 id 를 같이 알려 준다
+        const { jobId: savedJobId, ...fieldErrors } = result.fieldErrors ?? {};
+        if (savedJobId) setJobId(savedJobId);
+        setErrors(fieldErrors);
         setStatus({ kind: 'error', message: result.message });
       }
     });

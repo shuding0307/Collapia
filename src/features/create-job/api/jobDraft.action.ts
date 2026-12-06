@@ -2,16 +2,18 @@
 
 import { getTranslations } from 'next-intl/server';
 
-import { listOrgJobs } from '@/entities/job';
+import { listOrgJobs } from '@/entities/job/server';
 import { getOrganizationBySlug } from '@/entities/org/server';
 import { getViewer } from '@/entities/viewer';
-import { fail, ok, type ActionResult } from '@/shared/lib';
+import { fail, isUuid, ok, type ActionResult } from '@/shared/lib';
 
 import type { JobDraft, PostingOrg } from '../model/draft';
 import { validateJobDraft, type Issues } from '../model/validate';
 
-// 공고 임시저장·게시 (API 3-5 saveJobDraft, publishJob). 목업이라 저장은 하지 않고 검증까지만 한다.
-// TODO(5단계): save_job_draft / publish_job RPC (미인증 동시 게시 3개 제한은 DB 가 org 행을 잠그고 다시 확인) + revalidateTag.
+import { MAX_CUSTOM_QUESTIONS_CANVAS, publishJobDb, saveJobDraftDb } from './jobDb';
+
+// 공고 임시저장·게시 (API 3-5 saveJobDraft, publishJob). 게시는 publish_job RPC 가 필수 항목과 미인증 동시 게시 3개 제한을 DB 에서 다시 확인한다.
+// TODO(5단계 후반): revalidateTag — 공개 공고 페이지를 캐시하게 되면 건다.
 
 async function guard(orgId: string) {
   const [tErrors, viewer] = await Promise.all([getTranslations('errors'), getViewer()]);
@@ -33,7 +35,7 @@ async function guard(orgId: string) {
     }
   }
   if (orgId !== '' && !org) return { failure: fail('FORBIDDEN' as const, tErrors('FORBIDDEN')) };
-  return { tErrors, org };
+  return { tErrors, org, viewer };
 }
 
 async function toResult(issues: Issues, tErrors: Awaited<ReturnType<typeof getTranslations>>) {
@@ -50,22 +52,50 @@ async function toResult(issues: Issues, tErrors: Awaited<ReturnType<typeof getTr
   );
 }
 
-export async function saveJobDraft(draft: JobDraft): Promise<ActionResult<null>> {
+type JobSaved = { jobId: string | null };
+
+// 실제 로그인 계정이면 DB 에 저장하고, 미리보기 역할(가짜 id)은 검증까지만 하는 목업이다.
+// 저장은 했는데 게시가 막힌 경우에도 임시저장된 공고 id 를 fieldErrors.jobId 로 알려서, 다음 저장이 새 공고를 또 만들지 않게 한다.
+async function run(
+  draft: JobDraft,
+  jobId: string | null,
+  mode: 'draft' | 'publish',
+): Promise<ActionResult<JobSaved>> {
   const checked = await guard(draft.orgId);
   if (checked.failure) return checked.failure;
   const today = new Date().toISOString().slice(0, 10);
-  return toResult(
-    validateJobDraft(draft, { mode: 'draft', today, org: checked.org }),
-    checked.tErrors,
-  );
+  const issues = validateJobDraft(draft, { mode, today, org: checked.org });
+  if (draft.jobType === 'canvas_ugc' && draft.questions.length > MAX_CUSTOM_QUESTIONS_CANVAS) {
+    issues.questions = { code: 'tooMany', params: { max: MAX_CUSTOM_QUESTIONS_CANVAS } };
+  }
+  const invalid = await toResult(issues, checked.tErrors);
+  if (!invalid.ok) return invalid;
+  if (!isUuid(checked.viewer.id)) return ok({ jobId: null });
+
+  const saved = await saveJobDraftDb(checked.viewer.id, draft, jobId);
+  if (saved.error || !saved.jobId) {
+    const code = saved.error ?? 'INTERNAL';
+    return fail(code, checked.tErrors(code), saved.jobId ? { jobId: saved.jobId } : undefined);
+  }
+  if (mode === 'publish') {
+    const published = await publishJobDb(saved.jobId);
+    if (published.error) {
+      return fail(published.error, checked.tErrors(published.error), { jobId: saved.jobId });
+    }
+  }
+  return ok({ jobId: saved.jobId });
 }
 
-export async function publishJob(draft: JobDraft): Promise<ActionResult<null>> {
-  const checked = await guard(draft.orgId);
-  if (checked.failure) return checked.failure;
-  const today = new Date().toISOString().slice(0, 10);
-  return toResult(
-    validateJobDraft(draft, { mode: 'publish', today, org: checked.org }),
-    checked.tErrors,
-  );
+export async function saveJobDraft(
+  draft: JobDraft,
+  jobId: string | null,
+): Promise<ActionResult<JobSaved>> {
+  return run(draft, jobId, 'draft');
+}
+
+export async function publishJob(
+  draft: JobDraft,
+  jobId: string | null,
+): Promise<ActionResult<JobSaved>> {
+  return run(draft, jobId, 'publish');
 }
