@@ -2221,7 +2221,7 @@
       "whatWeDo": {
         "title": "What COLLAPIA does",
         "items": [
-          "\"Ad disclosure required\" is added to every job automatically and cannot be turned off.",
+          "COLLAPIA doesn't add or edit ad disclosures for you, and doesn't add them to jobs. We state the rules clearly at sign-up, when posting a job and in the agreement.",
           "When you select a creator, a standard agreement is generated and the collaboration starts only after the creator accepts. Acceptance is recorded.",
           "We handle reports for missing disclosure or requests to remove it, and accept dispute filings."
         ]
@@ -2410,10 +2410,7 @@
       "shippingShort": "Shipping",
       "yes": "Yes",
       "no": "No",
-      "usageRights": "Usage rights",
-      "adNotice": "Ad disclosure",
-      "adNoticeValue": "Required · every post is clearly disclosed as an ad",
-      "adNoticeValueShort": "Required"
+      "usageRights": "Usage rights"
     },
     "partyNotice": "COLLAPIA connects brands and creators and is not a party to collaboration agreements. When you are selected, both sides must accept the standard collaboration terms before the collaboration starts."
   },
@@ -2821,10 +2818,7 @@
       },
       "languages": "Languages (choose any)",
       "countries": "Countries (choose any)",
-      "anyCountry": "Any",
-      "adNotice": "Ad disclosure required",
-      "adNoticeAuto": "Always included",
-      "adNoticeHint": "Every post from a COLLAPIA collaboration is disclosed as an ad under local law and platform rules. It is added to every job and can't be turned off."
+      "anyCountry": "Any"
     },
     "production": {
       "title": "Production and rights",
