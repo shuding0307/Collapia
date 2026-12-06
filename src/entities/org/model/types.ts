@@ -14,6 +14,8 @@ export interface OrgProfile {
   /** 인증된 브랜드만 배지가 붙는다. 도메인 메일로 인증했으면 확인된 도메인을 함께 보여준다 (policy/brand-verification). */
   verification: { isVerified: boolean; domain: string | null };
   industry: string;
+  /** 업종을 키로 저장한 브랜드(DB)의 키. 목업은 없다. */
+  industryKey?: string;
   country: string;
   website: string | null;
   description: string;

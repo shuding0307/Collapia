@@ -16,7 +16,7 @@ import {
 } from '@/entities/creator';
 import { getCreatorByHandle } from '@/entities/creator/server';
 import { listOrgJobs } from '@/entities/job';
-import { getOrganizationBySlug } from '@/entities/org';
+import { getOrganizationBySlug } from '@/entities/org/server';
 import { getViewer } from '@/entities/viewer';
 import { Link, type Locale } from '@/shared/i18n';
 import { buttonStyles, Card, Notice, PageContainer } from '@/shared/ui';

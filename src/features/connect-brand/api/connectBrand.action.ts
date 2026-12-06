@@ -5,13 +5,13 @@ import { getTranslations } from 'next-intl/server';
 import {
   daysUntil,
   getMyBrandLinks,
-  getOrganizationById,
   MOCK_TODAY,
   REREQUEST_WAIT_DAYS,
   searchBrandsByName,
   type BrandSearchResult,
   type SentRequest,
 } from '@/entities/org';
+import { getOrganizationById } from '@/entities/org/server';
 import { getViewer } from '@/entities/viewer';
 import { fail, ok, type ActionResult } from '@/shared/lib';
 
