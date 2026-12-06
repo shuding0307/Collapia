@@ -1179,7 +1179,8 @@
           "pending": "동의 대기",
           "todo": "제출 전",
           "revision": "보완 요청"
-        }
+        },
+        "agreementChange": "조건 변경안 · {job}"
       },
       "empty": {
         "active": "진행 중인 협업이 없어요. 공고에 지원해 선정되면 여기에 나타나요.",
@@ -2274,6 +2275,69 @@
       "reasonRequired": "사유를 골라 주세요.",
       "detailsRequired": "자세한 내용을 적어 주세요.",
       "detailsTooLong": "{max}자까지 적을 수 있어요."
+    }
+  },
+  "agreementChange": {
+    "title": "조건 변경",
+    "version": "조건서 v{version}",
+    "none": "지금 상대의 응답을 기다리는 변경안이 없어요. 동의한 조건을 바꾸려면 변경안을 내고 상대가 다시 동의해야 해요.",
+    "pending": {
+      "mine": "내가 낸 변경안 · 상대의 동의를 기다리고 있어요",
+      "theirs": "{name} 님이 변경안을 냈어요"
+    },
+    "accept": "동의",
+    "acceptHint": "동의하면 조건서가 바뀌어요. 이전 조건서와 이 기록은 지워지지 않아요.",
+    "decline": {
+      "label": "거절",
+      "title": "변경안을 거절할까요?",
+      "body": "지금 조건이 그대로 유지돼요."
+    },
+    "withdraw": {
+      "label": "변경안 거두기",
+      "title": "변경안을 거둘까요?",
+      "body": "상대가 아직 응답하지 않은 변경안을 취소해요."
+    },
+    "close": "닫기",
+    "history": "지난 변경안 {count}건",
+    "historyLine": "{name} · {date}",
+    "statuses": {
+      "pending": "응답 대기",
+      "accepted": "동의",
+      "declined": "거절",
+      "withdrawn": "거둠"
+    },
+    "propose": {
+      "open": "조건 변경 제안",
+      "title": "조건 변경 제안",
+      "intro": "바꾸고 싶은 조건만 고치고 이유를 적어 보내요. 상대가 동의해야 적용돼요.",
+      "payType": "보수 방식",
+      "payAmount": "보수 금액 ({currency})",
+      "videoCount": "영상 수",
+      "maxLength": "영상 최대 길이 (초)",
+      "usageRights": "사용 권한",
+      "usageHint": "범위를 넓힐 때는 보수도 함께 합의해 주세요.",
+      "productShipping": "제품을 보내 줘요",
+      "additional": "추가 조건",
+      "additionalHint": "{count}/{max}",
+      "fixedHint": "플랫폼과 통화는 공고 조건이고 광고 표기 조항은 표준 조항이라 바꿀 수 없어요.",
+      "note": "변경하려는 이유",
+      "noteHint": "{count}/{max} · 상대에게 그대로 보여요",
+      "notePlaceholder": "예: 일정이 겹쳐서 영상 수를 줄이고 싶어요",
+      "cancel": "취소",
+      "send": "변경안 보내기",
+      "sending": "보내는 중...",
+      "close": "닫기"
+    },
+    "errors": {
+      "unavailable": "지금은 변경안을 낼 수 없어요. 상대가 응답하지 않은 변경안이 있거나 협업이 끝났어요.",
+      "closed": "이미 처리된 변경안이에요. 화면을 새로고침해 주세요.",
+      "invalidPay": "보수는 0보다 커야 해요.",
+      "invalidVideos": "영상 수는 1~100 사이 정수로 적어 주세요.",
+      "invalidLength": "영상 길이는 5~600초 사이 정수로 적어 주세요.",
+      "additionalTooLong": "추가 조건은 {max}자까지 적을 수 있어요.",
+      "noteRequired": "변경하려는 이유를 적어 주세요.",
+      "noteTooLong": "{max}자까지 적을 수 있어요.",
+      "nothingChanged": "바꾼 조건이 없어요. 바꾸고 싶은 조건을 고쳐 주세요."
     }
   },
   "jobDetail": {

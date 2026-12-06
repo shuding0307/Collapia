@@ -14,6 +14,7 @@ import {
   type CollaborationStep,
 } from '@/entities/collaboration';
 import { toSocialHandle } from '@/entities/creator';
+import { AgreementChangeSection } from '@/features/change-agreement-terms';
 import { ReportButton } from '@/features/report-content';
 import { AgreementCard } from '@/features/respond-to-agreement';
 import { StepSubmitForm, type WarmupSubmission } from '@/features/submit-warmup-step';
@@ -168,6 +169,18 @@ export function CollaborationWorkspace({ initial }: Props) {
             agreement={collaboration.agreement}
             onAccepted={handleAccepted}
             onDeclined={handleDeclined}
+          />
+        )}
+
+        {!isPendingAgreement && !isClosedByAgreement && (
+          <AgreementChangeSection
+            collaborationId={collaboration.id}
+            stage={collaboration.stage}
+            agreement={collaboration.agreement}
+            side="creator"
+            onAgreementChange={(agreement) =>
+              setCollaboration((current) => ({ ...current, agreement }))
+            }
           />
         )}
 

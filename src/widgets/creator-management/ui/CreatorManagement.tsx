@@ -345,6 +345,7 @@ export function CreatorManagement({ initial }: Props) {
               }))
             }
             onReviewed={() => update(open.id, (item) => ({ ...item, reviewed: true }))}
+            onAgreementChange={(agreement) => update(open.id, (item) => ({ ...item, agreement }))}
             onNoteAdded={(note) =>
               update(open.id, (item) => ({ ...item, notes: [...item.notes, note] }))
             }

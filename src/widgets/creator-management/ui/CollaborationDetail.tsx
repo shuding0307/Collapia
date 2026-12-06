@@ -19,6 +19,7 @@ import {
   StepReviewActions,
 } from '@/features/manage-collaboration';
 import { TeamNotes } from '@/features/manage-team-notes';
+import { AgreementChangeSection } from '@/features/change-agreement-terms';
 import { ReportButton } from '@/features/report-content';
 import { StartChatButton } from '@/features/start-chat-with-creator';
 import { WriteReviewButton } from '@/features/write-review';
@@ -36,6 +37,7 @@ interface Props {
   onReviewed: () => void;
   onNoteAdded: (note: Collaboration['notes'][number]) => void;
   onNoteDeleted: (noteId: string) => void;
+  onAgreementChange: (next: Collaboration['agreement']) => void;
 }
 
 const STAGE_SEGMENTS: Record<Collaboration['stage'], number> = {
@@ -151,6 +153,7 @@ export function CollaborationDetail({
   onReviewed,
   onNoteAdded,
   onNoteDeleted,
+  onAgreementChange,
 }: Props) {
   const t = useTranslations('collabs.detail');
   const tForm = useTranslations('collabs.form');
@@ -251,6 +254,14 @@ export function CollaborationDetail({
           {t('agreement.view')}
         </Button>
       </section>
+
+      <AgreementChangeSection
+        collaborationId={collaboration.id}
+        stage={collaboration.stage}
+        agreement={collaboration.agreement}
+        side="brand"
+        onAgreementChange={onAgreementChange}
+      />
 
       {isLong && !isPendingAgreement && (
         <section className="flex flex-col gap-3">

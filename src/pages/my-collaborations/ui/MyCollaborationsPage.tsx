@@ -117,7 +117,7 @@ export async function MyCollaborationsPage({ params, searchParams }: Props) {
               const item = all.find((collab) => collab.id === todo.collaborationId);
               return (
                 <li
-                  key={`${todo.collaborationId}-${todo.stepId ?? 'agreement'}`}
+                  key={`${todo.collaborationId}-${todo.stepId ?? todo.kind}`}
                   className="py-3 first:pt-0 last:pb-0"
                 >
                   <Link
@@ -128,7 +128,9 @@ export async function MyCollaborationsPage({ params, searchParams }: Props) {
                       {item?.org.name} ·{' '}
                       {todo.kind === 'agreement'
                         ? t('todo.agreement', { job: todo.title })
-                        : todo.title}
+                        : todo.kind === 'agreementChange'
+                          ? t('todo.agreementChange', { job: todo.title })
+                          : todo.title}
                     </span>
                     <Badge tone={todo.status === 'revision' ? 'warning' : 'neutral'}>
                       {t(`todo.status.${todo.status}`)}

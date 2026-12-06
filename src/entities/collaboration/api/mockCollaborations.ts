@@ -1,7 +1,7 @@
-import type { Collaboration } from '../model/types';
+import type { AgreementChange, Collaboration } from '../model/types';
 
 // 화면 목업용 협업. 앞의 9건은 회사·매니저 화면(14)용, 뒤의 4건은 크리에이터 김하늘 화면(15·16)용. 5단계에서 listCollaborations (Supabase) 로 바꾸고 지운다.
-export const MOCK_COLLABORATIONS: Collaboration[] = [
+const RAW_COLLABORATIONS: Collaboration[] = [
   {
     id: 'col-1',
     applicationId: 'a-104',
@@ -25,6 +25,8 @@ export const MOCK_COLLABORATIONS: Collaboration[] = [
     form: 'long',
     stage: 'review',
     agreement: {
+      version: 1,
+      changes: [],
       status: 'accepted',
       expiresOn: null,
       respondedOn: '2026-12-03',
@@ -143,6 +145,8 @@ export const MOCK_COLLABORATIONS: Collaboration[] = [
     form: 'long',
     stage: 'warmup',
     agreement: {
+      version: 1,
+      changes: [],
       status: 'accepted',
       expiresOn: null,
       respondedOn: '2026-12-04',
@@ -251,6 +255,8 @@ export const MOCK_COLLABORATIONS: Collaboration[] = [
     form: 'long',
     stage: 'agreement',
     agreement: {
+      version: 1,
+      changes: [],
       status: 'pending',
       expiresOn: '2026-12-12',
       respondedOn: null,
@@ -349,6 +355,8 @@ export const MOCK_COLLABORATIONS: Collaboration[] = [
     form: 'long',
     stage: 'active',
     agreement: {
+      version: 1,
+      changes: [],
       status: 'accepted',
       expiresOn: null,
       respondedOn: '2026-11-25',
@@ -474,6 +482,8 @@ export const MOCK_COLLABORATIONS: Collaboration[] = [
     form: 'single',
     stage: 'active',
     agreement: {
+      version: 1,
+      changes: [],
       status: 'accepted',
       expiresOn: null,
       respondedOn: '2026-12-02',
@@ -530,6 +540,8 @@ export const MOCK_COLLABORATIONS: Collaboration[] = [
     form: 'single',
     stage: 'ended',
     agreement: {
+      version: 1,
+      changes: [],
       status: 'accepted',
       expiresOn: null,
       respondedOn: '2026-11-01',
@@ -586,6 +598,8 @@ export const MOCK_COLLABORATIONS: Collaboration[] = [
     form: 'long',
     stage: 'warmup',
     agreement: {
+      version: 1,
+      changes: [],
       status: 'accepted',
       expiresOn: null,
       respondedOn: '2026-12-02',
@@ -699,6 +713,8 @@ export const MOCK_COLLABORATIONS: Collaboration[] = [
     form: 'long',
     stage: 'review',
     agreement: {
+      version: 1,
+      changes: [],
       status: 'accepted',
       expiresOn: null,
       respondedOn: '2026-12-01',
@@ -817,6 +833,8 @@ export const MOCK_COLLABORATIONS: Collaboration[] = [
     form: 'long',
     stage: 'active',
     agreement: {
+      version: 1,
+      changes: [],
       status: 'accepted',
       expiresOn: null,
       respondedOn: '2026-11-20',
@@ -935,6 +953,8 @@ export const MOCK_COLLABORATIONS: Collaboration[] = [
     form: 'single',
     stage: 'active',
     agreement: {
+      version: 1,
+      changes: [],
       status: 'accepted',
       expiresOn: null,
       respondedOn: '2026-11-26',
@@ -991,6 +1011,8 @@ export const MOCK_COLLABORATIONS: Collaboration[] = [
     form: 'long',
     stage: 'agreement',
     agreement: {
+      version: 1,
+      changes: [],
       status: 'pending',
       expiresOn: '2026-12-12',
       respondedOn: null,
@@ -1089,6 +1111,8 @@ export const MOCK_COLLABORATIONS: Collaboration[] = [
     form: 'long',
     stage: 'warmup',
     agreement: {
+      version: 1,
+      changes: [],
       status: 'accepted',
       expiresOn: null,
       respondedOn: '2026-11-30',
@@ -1202,6 +1226,8 @@ export const MOCK_COLLABORATIONS: Collaboration[] = [
     form: 'single',
     stage: 'ended',
     agreement: {
+      version: 1,
+      changes: [],
       status: 'accepted',
       expiresOn: null,
       respondedOn: '2026-11-10',
@@ -1236,6 +1262,60 @@ export const MOCK_COLLABORATIONS: Collaboration[] = [
     reviewed: false,
   },
 ];
+
+// 조건 변경안 예시 (동의 뒤 한쪽이 낸 변경안). 5단계에서 agreement_changes 조회로 바꾸고 지운다.
+const SAMPLE_CHANGES: Record<string, (c: Collaboration) => AgreementChange[]> = {
+  'col-2': (c) => [
+    {
+      id: 'chg-col-2-1',
+      proposedBy: 'creator',
+      proposerName: c.creator.name,
+      proposedOn: '2026-12-05',
+      note: '일정이 겹쳐서 영상 수를 20개로 줄이고 싶어요.',
+      baseTerms: c.agreement.terms,
+      terms: { ...c.agreement.terms, videoCount: 20 },
+      status: 'pending',
+      respondedOn: null,
+    },
+  ],
+  'collab-h3': (c) => [
+    {
+      id: 'chg-h3-1',
+      proposedBy: 'creator',
+      proposerName: c.creator.name,
+      proposedOn: '2026-12-02',
+      note: '영상 길이를 45초까지 늘려도 보수를 올려 주세요.',
+      baseTerms: c.agreement.terms,
+      terms: { ...c.agreement.terms, maxLengthSec: 45, payAmount: 2500 },
+      status: 'declined',
+      respondedOn: '2026-12-03',
+    },
+    {
+      id: 'chg-h3-2',
+      proposedBy: 'brand',
+      proposerName: c.managerName ?? c.org.name,
+      proposedOn: '2026-12-05',
+      note: '광고 집행을 90일로 늘리는 대신 보수를 올려요.',
+      baseTerms: c.agreement.terms,
+      terms: { ...c.agreement.terms, payAmount: 2500, usageRights: 'ads_90d' },
+      status: 'pending',
+      respondedOn: null,
+    },
+  ],
+};
+
+export const MOCK_COLLABORATIONS: Collaboration[] = RAW_COLLABORATIONS.map((collaboration) => {
+  const changes = SAMPLE_CHANGES[collaboration.id]?.(collaboration);
+  if (!changes) return collaboration;
+  return {
+    ...collaboration,
+    agreement: {
+      ...collaboration.agreement,
+      changes,
+      version: 1 + changes.filter((change) => change.status === 'accepted').length,
+    },
+  };
+});
 
 export async function listCollaborations(orgSlugs: string[]): Promise<Collaboration[]> {
   return MOCK_COLLABORATIONS.filter(

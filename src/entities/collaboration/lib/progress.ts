@@ -42,7 +42,7 @@ export function canWriteReview(collaboration: Collaboration) {
 // 크리에이터가 해야 할 일: 조건 동의, 활동 계정 등록·웜업 제출, 보완 요청 (16 "해야 할 일")
 export interface CreatorTodo {
   collaborationId: string;
-  kind: 'agreement' | 'step';
+  kind: 'agreement' | 'agreementChange' | 'step';
   stepId: string | null;
   title: string;
   status: 'pending' | 'todo' | 'revision';
@@ -50,6 +50,24 @@ export interface CreatorTodo {
 
 export function creatorTodos(collaboration: Collaboration): CreatorTodo[] {
   if (collaboration.stage === 'ended') return [];
+  const change = collaboration.agreement.changes.find(
+    (item) => item.status === 'pending' && item.proposedBy === 'brand',
+  );
+  const changeTodos: CreatorTodo[] = change
+    ? [
+        {
+          collaborationId: collaboration.id,
+          kind: 'agreementChange',
+          stepId: null,
+          title: collaboration.jobTitle,
+          status: 'pending',
+        },
+      ]
+    : [];
+  return [...changeTodos, ...stepTodos(collaboration)];
+}
+
+function stepTodos(collaboration: Collaboration): CreatorTodo[] {
   if (collaboration.agreement.status === 'pending') {
     return [
       {

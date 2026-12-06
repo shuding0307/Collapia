@@ -12,14 +12,27 @@ export {
   deriveStage,
   type CreatorTodo,
 } from './lib/progress';
+export {
+  applyAcceptedChange,
+  canProposeChange,
+  CHANGEABLE_TERMS,
+  diffTerms,
+  pendingChange,
+  updateChangeStatus,
+  type ChangeableTerm,
+} from './lib/agreementChange';
+export { AgreementTermsDiff } from './ui/AgreementTermsDiff';
 export { AgreementTermsView } from './ui/AgreementTermsView';
 export {
+  AGREEMENT_ADDITIONAL_MAX,
+  AGREEMENT_NOTE_MAX,
   AGREEMENT_RESPONSE_DAYS,
   COLLABORATION_MOCK_DAY,
   COLLABORATION_TABS,
   REVIEW_WINDOW_DAYS,
   stageOfTab,
   type Agreement,
+  type AgreementChange,
   type AgreementTerms,
   type BrandIdentity,
   type Collaboration,

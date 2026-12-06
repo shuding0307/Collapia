@@ -1179,7 +1179,8 @@
           "pending": "Awaiting you",
           "todo": "Not submitted",
           "revision": "Changes requested"
-        }
+        },
+        "agreementChange": "Terms change · {job}"
       },
       "empty": {
         "active": "Nothing in progress. Collaborations appear here once you're selected.",
@@ -2274,6 +2275,69 @@
       "reasonRequired": "Please choose a reason.",
       "detailsRequired": "Please describe what happened.",
       "detailsTooLong": "Up to {max} characters."
+    }
+  },
+  "agreementChange": {
+    "title": "Change terms",
+    "version": "Terms v{version}",
+    "none": "No change is waiting for a response. To change the agreed terms, send a proposal and the other side must agree again.",
+    "pending": {
+      "mine": "Your proposal · waiting for the other side",
+      "theirs": "{name} proposed a change"
+    },
+    "accept": "Agree",
+    "acceptHint": "If you agree, the terms change. The previous version and this record are kept.",
+    "decline": {
+      "label": "Decline",
+      "title": "Decline this change?",
+      "body": "The current terms stay in place."
+    },
+    "withdraw": {
+      "label": "Withdraw",
+      "title": "Withdraw this proposal?",
+      "body": "This cancels the proposal the other side hasn't answered yet."
+    },
+    "close": "Close",
+    "history": "Past proposals ({count})",
+    "historyLine": "{name} · {date}",
+    "statuses": {
+      "pending": "Waiting",
+      "accepted": "Agreed",
+      "declined": "Declined",
+      "withdrawn": "Withdrawn"
+    },
+    "propose": {
+      "open": "Propose a change",
+      "title": "Propose a change",
+      "intro": "Edit only what you want to change and explain why. It applies only if the other side agrees.",
+      "payType": "Pay type",
+      "payAmount": "Pay amount ({currency})",
+      "videoCount": "Number of videos",
+      "maxLength": "Max video length (seconds)",
+      "usageRights": "Usage rights",
+      "usageHint": "If you widen the scope, agree on pay as well.",
+      "productShipping": "Product is shipped",
+      "additional": "Additional terms",
+      "additionalHint": "{count}/{max}",
+      "fixedHint": "Platforms and currency come from the job, and the ad disclosure clause is standard, so they can't be changed.",
+      "note": "Why you want this change",
+      "noteHint": "{count}/{max} · shown to the other side",
+      "notePlaceholder": "e.g. My schedule changed, so I'd like fewer videos",
+      "cancel": "Cancel",
+      "send": "Send proposal",
+      "sending": "Sending...",
+      "close": "Close"
+    },
+    "errors": {
+      "unavailable": "You can't propose a change right now: a proposal is still waiting or the collaboration has ended.",
+      "closed": "This proposal was already handled. Please refresh.",
+      "invalidPay": "Pay must be greater than zero.",
+      "invalidVideos": "Enter a whole number between 1 and 100.",
+      "invalidLength": "Enter a whole number of seconds between 5 and 600.",
+      "additionalTooLong": "Additional terms can be up to {max} characters.",
+      "noteRequired": "Please explain the change.",
+      "noteTooLong": "Up to {max} characters.",
+      "nothingChanged": "Nothing has changed. Edit the terms you want to change."
     }
   },
   "jobDetail": {
