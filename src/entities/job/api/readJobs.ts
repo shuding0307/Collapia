@@ -232,9 +232,11 @@ export async function readStudioJobs(orgIds: string[]): Promise<StudioJobRow[]> 
     .from('jobs')
     .select(SUMMARY_SELECT + ', status')
     .in('org_id', orgIds)
-    .in('status', ['open', 'draft'])
+    .in('status', ['open', 'draft', 'closed', 'filled'])
     .order('created_at', { ascending: false });
-  const rows = (data ?? []) as unknown as (SummaryRow & { status: 'open' | 'draft' })[];
+  const rows = (data ?? []) as unknown as (SummaryRow & {
+    status: 'open' | 'draft' | 'closed' | 'filled';
+  })[];
   const counts = await countApplications(rows.map((row) => row.id));
   return rows.map((row) => ({
     id: row.id,
@@ -243,7 +245,7 @@ export async function readStudioJobs(orgIds: string[]): Promise<StudioJobRow[]> 
     orgName: row.organizations.name,
     managerName:
       row.profiles?.account_type === 'manager' ? (row.profiles.display_name ?? null) : null,
-    status: row.status,
+    status: row.status === 'filled' ? 'closed' : row.status,
     headcount: row.headcount ?? 0,
     selectedCount: counts.selected.get(row.id) ?? 0,
     applicantCount: counts.applicants.get(row.id) ?? 0,

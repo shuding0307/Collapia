@@ -30,15 +30,14 @@ export async function listOrgJobs(orgId: string): Promise<JobSummary[]> {
   return readOpenJobs({ orgId });
 }
 
-// 내 브랜드들의 공고 (게시 중 먼저, 임시저장은 뒤)
+// 내 브랜드들의 공고 (게시 중, 임시저장, 마감 순)
 export async function listStudioJobs(orgIds: string[]): Promise<StudioJobRow[]> {
   const mock = await listMockStudioJobs(orgIds.filter((id) => !isUuid(id)));
   const real = await readStudioJobs(orgIds.filter(isUuid));
   const rows = [...real, ...mock];
-  return [
-    ...rows.filter((row) => row.status === 'open'),
-    ...rows.filter((row) => row.status === 'draft'),
-  ];
+  return (['open', 'draft', 'closed'] as const).flatMap((status) =>
+    rows.filter((row) => row.status === status),
+  );
 }
 
 // 검색엔진용 메타데이터. 쿠키를 읽지 않는다.

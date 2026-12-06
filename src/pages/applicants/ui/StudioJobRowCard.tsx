@@ -1,6 +1,8 @@
 import { useLocale, useTranslations } from 'next-intl';
 
 import type { StudioJobRow } from '@/entities/job';
+import { CloseJobButton } from '@/features/close-job';
+import { isUuid } from '@/shared/lib';
 import { Link } from '@/shared/i18n';
 import { Badge, buttonStyles, Card } from '@/shared/ui';
 
@@ -13,6 +15,7 @@ export function StudioJobRowCard({ job }: Props) {
   const t = useTranslations('studioJobs.row');
   const locale = useLocale();
   const isOpen = job.status === 'open';
+  const showsCounts = job.status !== 'draft';
   const deadline = job.deadline
     ? t('deadline', {
         date: new Intl.DateTimeFormat(locale, {
@@ -35,7 +38,7 @@ export function StudioJobRowCard({ job }: Props) {
           </span>
         </div>
         <h2 className="text-base font-semibold text-neutral-900">{job.title}</h2>
-        {isOpen && (
+        {showsCounts && (
           <p className="text-sm text-neutral-600 tabular-nums">
             {t('applicants', { count: job.applicantCount })} ·{' '}
             {t('selected', { selected: job.selectedCount, headcount: job.headcount })} · {deadline}
@@ -43,14 +46,23 @@ export function StudioJobRowCard({ job }: Props) {
         )}
       </div>
       <div className="flex flex-wrap gap-2">
-        {isOpen ? (
-          <Link href={`/jobs/${job.id}`} className={buttonStyles({ variant: 'primary' })}>
-            {t('view')}
-          </Link>
-        ) : (
-          <Link href="/studio/jobs/new" className={buttonStyles()}>
+        {job.status === 'draft' ? (
+          <Link
+            href={isUuid(job.id) ? `/studio/jobs/new?draft=${job.id}` : '/studio/jobs/new'}
+            className={buttonStyles()}
+          >
             {t('continue')}
           </Link>
+        ) : (
+          <>
+            {isOpen && <CloseJobButton jobId={job.id} title={job.title} />}
+            <Link
+              href={`/jobs/${job.id}`}
+              className={buttonStyles({ variant: isOpen ? 'primary' : 'secondary' })}
+            >
+              {t('view')}
+            </Link>
+          </>
         )}
       </div>
     </Card>

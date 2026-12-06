@@ -1313,17 +1313,20 @@
       "label": "공고 구분",
       "all": "전체",
       "open": "게시 중",
-      "draft": "임시저장"
+      "draft": "임시저장",
+      "closed": "마감"
     },
     "empty": {
       "all": "올린 공고가 없어요. 공고를 등록하면 지원자를 여기서 관리할 수 있어요.",
       "open": "게시 중인 공고가 없어요.",
-      "draft": "임시저장한 공고가 없어요."
+      "draft": "임시저장한 공고가 없어요.",
+      "closed": "마감한 공고가 없어요."
     },
     "row": {
       "status": {
         "open": "게시 중",
-        "draft": "임시저장"
+        "draft": "임시저장",
+        "closed": "마감"
       },
       "orgWithManager": "{org} · 담당 매니저 {name}",
       "applicants": "지원자 {count}명",
@@ -3308,5 +3311,12 @@
       "feedbackReplied": "보낸 의견에 운영팀이 답변했어요.",
       "jobDeadlineSoon": "\"{job}\" 공고 마감이 하루 남았어요."
     }
+  },
+  "closeJob": {
+    "button": "마감하기",
+    "title": "\"{job}\" 공고를 마감할까요?",
+    "description": "마감하면 새 지원을 받지 않아요. 진행 중인 지원자에게는 마감 안내가 가고, 이미 선정한 크리에이터와의 협업은 그대로예요.",
+    "confirm": "마감하기",
+    "cancel": "취소"
   }
 }
