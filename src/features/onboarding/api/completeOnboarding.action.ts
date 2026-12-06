@@ -22,7 +22,7 @@ import {
 } from '../model/validate';
 
 // 온보딩 마무리 (API 3-1 completeOnboarding): `complete_onboarding` RPC 한 번에 역할 저장, 역할별 프로필·브랜드 행 생성, 동의 기록 저장이 같이 된다.
-// 가입 화면에서 받은 동의는 계정 메타데이터(consents)에 실려 있고, 그걸 그대로 RPC 에 넘긴다. 크리에이터의 프로필 주소(handle)는 DB 가 활동명으로 만든다.
+// 가입 화면에서 받은 동의는 계정 메타데이터(consents)에 실려 있고, 그걸 그대로 RPC 에 넘긴다. 크리에이터의 프로필 주소(handle)는 DB 가 임의로 만든다.
 
 async function failure(issues: Issues) {
   const [tErrors, t] = await Promise.all([
@@ -99,7 +99,7 @@ async function saveOnboarding(params: RpcParams, nextHref: string): Promise<Acti
   return go(nextHref);
 }
 
-// 크리에이터: 프로필 주소(handle)는 묻지 않고 DB 가 활동명으로 만든다. 다음은 프로필 작성(02).
+// 크리에이터: 프로필 주소(handle)는 묻지 않고 DB 가 임의로 만든다 (나중에 프로필 편집에서 바꾼다). 다음은 프로필 작성(02).
 export async function completeCreatorOnboarding(
   input: CreatorInfoInput,
 ): Promise<ActionResult<null>> {

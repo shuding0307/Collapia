@@ -274,7 +274,7 @@
       "title": "크리에이터 기본 정보",
       "subtitle": "나머지 프로필은 다음 화면에서 채워요.",
       "displayName": "활동명",
-      "displayNameHint": "프로필 주소는 활동명으로 자동으로 만들어져요. 프로필 편집에서 바꿀 수 있어요.",
+      "displayNameHint": "프로필 주소는 임의로 만들어져요. 프로필 편집에서 원하는 주소로 바꿀 수 있어요.",
       "country": "거주 국가",
       "submit": "다음",
       "submitting": "저장하는 중…",

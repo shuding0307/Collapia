@@ -33,12 +33,12 @@ select lives_ok($$ select public.complete_onboarding('company', 'Kim', 'KR', arr
 select is((select m.role::text || '/' || o.slug from public.org_members m join public.organizations o on o.id = m.org_id
            where m.profile_id = tests.uid('new_company')), 'owner/acme-korea', '회사는 브랜드 owner 가 된다');
 
--- handle 을 넣지 않으면 활동명으로 만든다 (영문 외 글자는 빼고, 너무 짧으면 creator)
+-- handle 을 넣지 않으면 활동명과 상관없이 임의로 만든다 (creator_ + 임의 문자 10자)
 select tests.authenticate_as('auto_handle');
 select lives_ok($$ select public.complete_onboarding('creator', '하나', 'KR', array['ko'],
                      '{"age_14":true,"terms":true,"privacy":true,"overseas_transfer":true}', 'v1') $$, 'handle 없이 크리에이터 온보딩');
-select matches((select handle from public.creator_profiles where profile_id = tests.uid('auto_handle')), '^creator(_[0-9a-f]{6})?$',
-  '한글 활동명이면 creator 로 시작하는 handle 이 자동으로 생긴다');
+select matches((select handle from public.creator_profiles where profile_id = tests.uid('auto_handle')), '^creator_[0-9a-f]{10}$',
+  '활동명과 상관없이 creator_ 뒤에 임의 문자가 붙은 handle 이 자동으로 생긴다');
 
 select * from finish();
 rollback;

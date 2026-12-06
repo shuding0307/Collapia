@@ -23,7 +23,7 @@ function toggle(list: string[], item: string) {
   return list.includes(item) ? list.filter((value) => value !== item) : [...list, item];
 }
 
-// 01-2 크리에이터 기본 정보. 프로필 주소는 묻지 않고 활동명으로 만든다.
+// 01-2 크리에이터 기본 정보. 프로필 주소는 묻지 않고 임의로 만든다.
 export function CreatorInfoForm({ defaultCountry, defaultLanguage }: Props) {
   const t = useTranslations('onboarding.creator');
   const tCategory = useTranslations('editProfile.categories');
