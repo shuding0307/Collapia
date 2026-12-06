@@ -11,8 +11,9 @@ import {
   PortfolioPicker,
   SampleLinkField,
 } from '@/features/apply-to-job';
-import { getMyApplicationForJob } from '@/entities/application';
-import { CreatorSummaryCard, getMyCreatorSummary, getMyPortfolioItems } from '@/entities/creator';
+import { getMyApplicationForJob } from '@/entities/application/server';
+import { CreatorSummaryCard } from '@/entities/creator';
+import { getMyCreatorSummary, getMyPortfolioItems } from '@/entities/creator/server';
 import { getJobById } from '@/entities/job/server';
 import { getViewer } from '@/entities/viewer';
 import { Link, redirect, type Locale } from '@/shared/i18n';
@@ -37,7 +38,7 @@ export async function JobApplyPage({ params }: Props) {
   if (!job) notFound();
   if (job.status !== 'open') redirect({ href: jobHref, locale: typedLocale });
 
-  const application = await getMyApplicationForJob(id);
+  const application = await getMyApplicationForJob(viewer?.id ?? '', id);
   if (application && ['applied', 'reviewing', 'selected'].includes(application.status)) {
     redirect({ href: '/me/applications', locale: typedLocale });
   }
@@ -45,8 +46,8 @@ export async function JobApplyPage({ params }: Props) {
 
   const [t, creator, portfolio] = await Promise.all([
     getTranslations('apply'),
-    getMyCreatorSummary(),
-    getMyPortfolioItems(),
+    getMyCreatorSummary(viewer?.id ?? ''),
+    getMyPortfolioItems(viewer?.id ?? ''),
   ]);
   // 샘플 섹션은 공고가 샘플을 필수로 정했을 때만 있어서 뒤 번호가 하나씩 당겨진다.
   const questionsNumber = job.sampleRequired ? 4 : 3;

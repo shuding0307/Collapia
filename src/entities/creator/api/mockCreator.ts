@@ -74,7 +74,7 @@ export async function getMockCreatorProfile(): Promise<CreatorProfile> {
   return MOCK_PROFILE;
 }
 
-export async function getMyCreatorSummary(): Promise<CreatorSummary> {
+export async function getMockCreatorSummary(): Promise<CreatorSummary> {
   return {
     name: MOCK_PROFILE.displayName,
     country: MOCK_PROFILE.country,
@@ -84,6 +84,6 @@ export async function getMyCreatorSummary(): Promise<CreatorSummary> {
   };
 }
 
-export async function getMyPortfolioItems(): Promise<PortfolioItem[]> {
+export async function getMockPortfolioItems(): Promise<PortfolioItem[]> {
   return MOCK_PROFILE.portfolio;
 }

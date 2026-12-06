@@ -1,11 +1,8 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { MyApplicationsBoard } from '@/widgets/my-applications';
-import {
-  listMyApplications,
-  MY_APPLICATION_TABS,
-  type MyApplicationTab,
-} from '@/entities/application';
+import { MY_APPLICATION_TABS, type MyApplicationTab } from '@/entities/application';
+import { listMyApplications } from '@/entities/application/server';
 import { getViewer } from '@/entities/viewer';
 import { redirect, type Locale } from '@/shared/i18n';
 import { PageContainer } from '@/shared/ui';
@@ -29,7 +26,10 @@ export async function MyApplicationsPage({ params, searchParams }: Props) {
   if (!viewer) redirect({ href: '/login', locale: locale as Locale });
   if (viewer?.role !== 'creator') redirect({ href: '/', locale: locale as Locale });
 
-  const [t, cards] = await Promise.all([getTranslations('myApplications'), listMyApplications()]);
+  const [t, cards] = await Promise.all([
+    getTranslations('myApplications'),
+    listMyApplications(viewer?.id ?? ''),
+  ]);
 
   return (
     <PageContainer size="medium" className="flex flex-col gap-6">

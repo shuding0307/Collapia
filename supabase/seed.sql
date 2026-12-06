@@ -130,7 +130,7 @@ begin
   perform pg_temp.act_as('startup@collapia.local');
   perform public.publish_job(tiny_job);
 
-  -- 지원 → 채팅방 + 메시지
+  -- 지원 → (회사가 채팅을 걸어) 채팅방 + 메시지
   perform pg_temp.act_as('creator1@collapia.local');
   application := public.apply_to_job(
     canvas_job,
@@ -139,7 +139,8 @@ begin
     jsonb_build_array(jsonb_build_object('questionId', q_dedicated, 'value', true)),
     '스킨케어 계정을 운영해 본 경험이 있어요.'
   );
-  select id into conversation from public.conversations where org_id = glow;
+  -- 지원은 방을 열지 않는다 (ADR-0020). 시드에서는 회사가 채팅을 걸어 방이 열린 것으로 만든다
+  conversation := private.open_conversation(glow, (select id from auth.users where email = 'creator1@collapia.local'), 'direct_request');
   perform public.send_message(conversation, '안녕하세요! 지원했어요.');
   perform pg_temp.act_as('brand@collapia.local');
   perform public.change_application_status(application, 'reviewing');

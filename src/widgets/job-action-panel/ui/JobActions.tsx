@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 
 import { SaveJobButton } from '@/features/save-job';
-import { getMyApplicationForJob } from '@/entities/application';
+import { getMyApplicationForJob } from '@/entities/application/server';
 import { getViewer } from '@/entities/viewer';
 import { Link } from '@/shared/i18n';
 import { buttonStyles } from '@/shared/ui';
@@ -69,7 +69,7 @@ export async function JobActions({ jobId, orgSlug, jobStatus, variant }: Props) 
     );
   }
 
-  const application = viewer ? await getMyApplicationForJob(jobId) : null;
+  const application = viewer ? await getMyApplicationForJob(viewer.id, jobId) : null;
   const status = application?.status;
   const isClosed = jobStatus !== 'open';
 
