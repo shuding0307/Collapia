@@ -21,7 +21,10 @@ export async function ManagerBrandsPage({ params }: Props) {
   if (!viewer) redirect({ href: '/login', locale: typedLocale });
   if (viewer?.role !== 'manager') redirect({ href: '/', locale: typedLocale });
 
-  const [t, links] = await Promise.all([getTranslations('brandLinks'), getMyBrandLinks()]);
+  const [t, links] = await Promise.all([
+    getTranslations('brandLinks'),
+    getMyBrandLinks(viewer?.id ?? ''),
+  ]);
 
   return (
     <PageContainer size="medium" className="flex flex-col gap-6">
