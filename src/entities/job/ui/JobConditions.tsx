@@ -66,6 +66,10 @@ export function JobConditionGrid({ job }: Props) {
           <dd className="font-medium text-neutral-900 tabular-nums">{value}</dd>
         </div>
       ))}
+      <div className="col-span-3 flex items-center gap-4 border-t border-neutral-200 p-4">
+        <dt className="text-sm text-neutral-500">{t('adNotice')}</dt>
+        <dd className="font-medium text-neutral-900">{t('adNoticeValue')}</dd>
+      </div>
     </dl>
   );
 }
@@ -80,6 +84,7 @@ export function JobSummaryList({ job }: Props) {
     [t('videosPerCreator'), values.videosPerCreator],
     [t('usageRights'), values.usageRights],
     [t('shippingShort'), values.shipping],
+    [t('adNotice'), t('adNoticeValueShort')],
   ];
 
   return (

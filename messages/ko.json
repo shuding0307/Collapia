@@ -795,7 +795,8 @@
       "rejectedNotice": "불합격으로 바꾸면 그 공고에는 다시 지원할 수 없다는 안내가 함께 가요.",
       "errors": {
         "unknownReason": "목록에 있는 사유를 골라 주세요.",
-        "noteTooLong": "{max}자까지 쓸 수 있어요."
+        "noteTooLong": "{max}자까지 쓸 수 있어요.",
+        "identityRequired": "선정하려면 브랜드 신원정보가 필요해요."
       }
     },
     "errors": {
@@ -911,7 +912,8 @@
         "reopen": "검토 중으로 되돌리기",
         "cannotReopen": "불합격은 24시간 안에만 되돌릴 수 있어요.",
         "toManagement": "크리에이터 관리에서 보기",
-        "full": "선정 인원이 다 차서 더 선정할 수 없어요."
+        "full": "선정 인원이 다 차서 더 선정할 수 없어요.",
+        "selectedNotice": "선정했어요. 크리에이터에게 협업 조건서가 갔고, 7일 안에 동의하면 협업이 시작돼요."
       },
       "feedback": "의견 보내기",
       "notes": "팀 메모",
@@ -2408,8 +2410,12 @@
       "shippingShort": "배송",
       "yes": "있음",
       "no": "없음",
-      "usageRights": "사용 권한"
-    }
+      "usageRights": "사용 권한",
+      "adNotice": "광고 표기",
+      "adNoticeValue": "필수 · 모든 게시물에 광고임을 분명히 표기해요",
+      "adNoticeValueShort": "필수"
+    },
+    "partyNotice": "COLLAPIA 는 브랜드와 크리에이터를 연결하는 중개 플랫폼이며 협업 계약의 당사자가 아니에요. 선정되면 회사와 크리에이터가 표준 협업 조건에 동의해야 협업이 시작돼요."
   },
   "creator": {
     "face": {
@@ -2502,7 +2508,8 @@
       "answerRequired": "필수 질문이에요. 답을 입력해 주세요.",
       "answerInvalid": "답변 형식을 확인해 주세요.",
       "messageTooLong": "1,000자 이하로 적어 주세요."
-    }
+    },
+    "partyNotice": "COLLAPIA 는 중개 플랫폼이며 협업 계약의 당사자가 아니에요. 선정되면 회사가 낸 조건과 브랜드 정보를 확인하고 동의한 뒤에 협업이 시작돼요."
   },
   "application": {
     "status": {
@@ -2814,7 +2821,10 @@
       },
       "languages": "언어 (여러 개)",
       "countries": "국가 (여러 개)",
-      "anyCountry": "무관"
+      "anyCountry": "무관",
+      "adNotice": "광고 표기 필수",
+      "adNoticeAuto": "자동 포함",
+      "adNoticeHint": "COLLAPIA 협업으로 올리는 모든 게시물은 게시 국가의 법령과 플랫폼 규칙에 맞게 광고로 표기돼요. 모든 공고에 자동으로 들어가고 끌 수 없어요."
     },
     "production": {
       "title": "제작 · 권리",
@@ -2957,7 +2967,11 @@
       "invalidUrl": "https 로 시작하는 주소를 입력해 주세요.",
       "notAllowedDomain": "TikTok·Instagram·YouTube·구글 드라이브 링크만 받아요.",
       "unknownOption": "고를 수 없는 값이에요.",
-      "orgPostLimit": "미인증 브랜드는 동시에 {limit}개까지 게시할 수 있어요. 기존 공고를 마감하거나 인증 배지를 신청해 주세요."
+      "orgPostLimit": "미인증 브랜드는 동시에 {limit}개까지 게시할 수 있어요. 기존 공고를 마감하거나 인증 배지를 신청해 주세요.",
+      "adAckRequired": "게시하려면 광고 표기와 계약 책임에 동의해 주세요."
+    },
+    "adNotice": {
+      "label": "광고 표기·계약 고지"
     }
   },
   "manager": {
@@ -3003,6 +3017,32 @@
         "draft": "임시저장",
         "open": "게시 중"
       }
+    }
+  },
+  "brandIdentity": {
+    "title": "브랜드 신원정보 입력",
+    "intro": "선정하려면 브랜드 신원정보가 필요해요. 크리에이터가 협업 조건에 동의하기 전에 이 정보를 보고, 한 번 입력하면 다음 선정부터는 다시 묻지 않아요.",
+    "kind": "유형",
+    "kinds": {
+      "business": "사업자",
+      "individual": "개인 (사업자 아님)"
+    },
+    "companyName": "상호",
+    "personName": "이름",
+    "representative": "대표자",
+    "address": "주소",
+    "phone": "전화번호",
+    "registrationNumber": "사업자등록번호",
+    "registrationHint": "예: 000-00-00000",
+    "shownToCreator": "입력한 정보는 선정한 크리에이터에게 조건서와 함께 보여요.",
+    "cancel": "취소",
+    "saveAndContinue": "저장하고 선정하기",
+    "saving": "저장 중...",
+    "close": "닫기",
+    "errors": {
+      "required": "입력해 주세요.",
+      "tooLong": "{max}자까지 쓸 수 있어요.",
+      "invalidRegistrationNumber": "000-00-00000 형식으로 입력해 주세요."
     }
   }
 }

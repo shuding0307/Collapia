@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 
 import { listApplicants } from '@/entities/applicant';
 import { getJobById, listOrgJobs } from '@/entities/job';
+import { getBrandIdentity } from '@/entities/collaboration';
 import { getOrganizationBySlug } from '@/entities/org';
 import { getViewer } from '@/entities/viewer';
 import { ApplicantJobSelect } from '@/features/filter-applicants';
@@ -37,8 +38,9 @@ export async function ApplicantsPage({ params }: Props) {
   }
 
   const orgs = await Promise.all(viewer.orgs.map((item) => getOrganizationBySlug(item.slug)));
-  const [t, applicants, jobLists] = await Promise.all([
+  const [t, identity, applicants, jobLists] = await Promise.all([
     getTranslations('applicants'),
+    getBrandIdentity(job.org.slug),
     listApplicants(job.id),
     Promise.all(orgs.map((org) => (org ? listOrgJobs(org.id) : []))),
   ]);
@@ -85,6 +87,7 @@ export async function ApplicantsPage({ params }: Props) {
         deadline={job.deadline}
         initialApplicants={applicants}
         readOnly={isAdmin}
+        org={{ slug: job.org.slug, name: job.org.name, hasIdentity: identity !== null }}
       />
     </PageContainer>
   );

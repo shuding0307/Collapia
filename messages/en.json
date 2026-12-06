@@ -795,7 +795,8 @@
       "rejectedNotice": "If you mark it as rejected, the creator is told they can't apply to this job again.",
       "errors": {
         "unknownReason": "Choose a reason from the list.",
-        "noteTooLong": "Up to {max} characters."
+        "noteTooLong": "Up to {max} characters.",
+        "identityRequired": "Brand details are required to select a creator."
       }
     },
     "errors": {
@@ -911,7 +912,8 @@
         "reopen": "Move back to review",
         "cannotReopen": "A rejection can only be undone within 24 hours.",
         "toManagement": "View in creator management",
-        "full": "All spots are filled, so you can't select more."
+        "full": "All spots are filled, so you can't select more.",
+        "selectedNotice": "Selected. The creator has received the collaboration terms; the collaboration starts once they agree within 7 days."
       },
       "feedback": "Send feedback",
       "notes": "Team notes",
@@ -2408,8 +2410,12 @@
       "shippingShort": "Shipping",
       "yes": "Yes",
       "no": "No",
-      "usageRights": "Usage rights"
-    }
+      "usageRights": "Usage rights",
+      "adNotice": "Ad disclosure",
+      "adNoticeValue": "Required · every post is clearly disclosed as an ad",
+      "adNoticeValueShort": "Required"
+    },
+    "partyNotice": "COLLAPIA connects brands and creators and is not a party to collaboration agreements. When you are selected, both sides must accept the standard collaboration terms before the collaboration starts."
   },
   "creator": {
     "face": {
@@ -2502,7 +2508,8 @@
       "answerRequired": "This question is required. Please answer it.",
       "answerInvalid": "Check the format of your answer.",
       "messageTooLong": "Keep it to 1,000 characters or fewer."
-    }
+    },
+    "partyNotice": "COLLAPIA is a platform and not a party to collaboration agreements. If you are selected, you review the brand's terms and details and agree before the collaboration starts."
   },
   "application": {
     "status": {
@@ -2814,7 +2821,10 @@
       },
       "languages": "Languages (choose any)",
       "countries": "Countries (choose any)",
-      "anyCountry": "Any"
+      "anyCountry": "Any",
+      "adNotice": "Ad disclosure required",
+      "adNoticeAuto": "Always included",
+      "adNoticeHint": "Every post from a COLLAPIA collaboration is disclosed as an ad under local law and platform rules. It is added to every job and can't be turned off."
     },
     "production": {
       "title": "Production and rights",
@@ -2957,7 +2967,11 @@
       "invalidUrl": "Enter an address that starts with https.",
       "notAllowedDomain": "Only TikTok, Instagram, YouTube and Google Drive links are accepted.",
       "unknownOption": "That value isn’t available.",
-      "orgPostLimit": "An unverified brand can have {limit} jobs open at a time. Close an existing job or apply for verification."
+      "orgPostLimit": "An unverified brand can have {limit} jobs open at a time. Close an existing job or apply for verification.",
+      "adAckRequired": "To publish, please accept responsibility for the agreement and ad disclosure."
+    },
+    "adNotice": {
+      "label": "Ad disclosure and agreement notice"
     }
   },
   "manager": {
@@ -3003,6 +3017,32 @@
         "draft": "Draft",
         "open": "Open"
       }
+    }
+  },
+  "brandIdentity": {
+    "title": "Enter brand details",
+    "intro": "Brand details are needed to select a creator. Creators see them before agreeing to the terms. You only enter them once.",
+    "kind": "Type",
+    "kinds": {
+      "business": "Business",
+      "individual": "Individual (not a business)"
+    },
+    "companyName": "Business name",
+    "personName": "Name",
+    "representative": "Representative",
+    "address": "Address",
+    "phone": "Phone",
+    "registrationNumber": "Business registration number",
+    "registrationHint": "e.g. 000-00-00000",
+    "shownToCreator": "These details are shown to the creators you select, together with the terms.",
+    "cancel": "Cancel",
+    "saveAndContinue": "Save and select",
+    "saving": "Saving...",
+    "close": "Close",
+    "errors": {
+      "required": "This field is required.",
+      "tooLong": "Up to {max} characters.",
+      "invalidRegistrationNumber": "Use the format 000-00-00000."
     }
   }
 }

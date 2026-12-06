@@ -81,6 +81,8 @@ export function ApplyForm({ jobId, backHref, stepOne, stepTwo }: Props) {
         </div>
       </ApplyFormContext>
 
+      <Notice>{t('partyNotice')}</Notice>
+
       <div className="hidden justify-end gap-2 md:flex">
         <Link href={backHref} className={buttonStyles()}>
           {t('actions.cancel')}

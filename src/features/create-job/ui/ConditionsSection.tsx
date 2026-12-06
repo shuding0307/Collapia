@@ -8,7 +8,7 @@ import {
   JOB_LANGUAGE_OPTIONS,
   JOB_PLATFORMS,
 } from '@/entities/job';
-import { Button, Chip, FieldGroup, Input } from '@/shared/ui';
+import { Badge, Button, Chip, FieldGroup, Input } from '@/shared/ui';
 
 import { JOB_LIMITS } from '../model/draft';
 
@@ -29,6 +29,11 @@ export function ConditionsSection({ draft, errors, onChange }: SectionProps) {
 
   return (
     <FormSection id="job-conditions" number={3} title={t('title')}>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-card border border-neutral-200 bg-neutral-50 p-4">
+        <span className="text-sm font-medium text-neutral-900">{t('adNotice')}</span>
+        <Badge>{t('adNoticeAuto')}</Badge>
+        <p className="w-full text-sm text-neutral-600">{t('adNoticeHint')}</p>
+      </div>
       <FieldGroup legend={t('platforms')} hint={t('platformsHint')}>
         <div className="flex flex-wrap gap-2">
           {JOB_PLATFORMS.map((platform) => (

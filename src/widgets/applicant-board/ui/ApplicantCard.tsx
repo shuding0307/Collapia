@@ -19,6 +19,9 @@ interface Props {
   readOnly: boolean;
   /** 목록 보기의 한 줄 모양 */
   variant: 'card' | 'row';
+  /** 브랜드 신원정보가 등록돼 있는지 · 선정 전 관문 (신원정보가 없으면 입력 창이 먼저 뜬다) */
+  identityRegistered: boolean;
+  requestSelect: (proceed: () => void) => void;
 }
 
 // 지원자 카드: 사진·이름·재지원, 국가·언어·얼굴 노출, 필수 조건, 샘플, 다음 단계 버튼. 선정 전에는 채팅 버튼이 없다 (선정하면 14 크리에이터 관리에서 채팅).
@@ -29,6 +32,8 @@ export function ApplicantCard({
   isFull,
   readOnly,
   variant,
+  identityRegistered,
+  requestSelect,
 }: Props) {
   const t = useTranslations('applicants.card');
   const tStatus = useTranslations('application.status');
@@ -50,10 +55,13 @@ export function ApplicantCard({
   const failed = applicant.requirements.failed;
 
   function change(next: ApplicantStatus, from: ApplicantStatus = applicant.status) {
-    startTransition(async () => {
-      const result = await changeApplicationStatus(applicant.id, from, next, null);
-      if (result.ok) onStatusChanged(applicant, next);
-    });
+    const run = (registered: boolean) =>
+      startTransition(async () => {
+        const result = await changeApplicationStatus(applicant.id, from, next, null, registered);
+        if (result.ok) onStatusChanged(applicant, next);
+      });
+    if (next === 'selected') requestSelect(() => run(true));
+    else run(identityRegistered);
   }
 
   const canReopen =

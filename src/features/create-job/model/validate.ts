@@ -5,6 +5,7 @@ import { JOB_LIMITS, type JobDraft, type PostingOrg, UNVERIFIED_POST_LIMIT } fro
 export interface Issue {
   code:
     | 'required'
+    | 'adAckRequired'
     | 'tooLong'
     | 'range'
     | 'invalidNumber'
@@ -43,6 +44,7 @@ export function validateJobDraft(
   };
 
   need('orgId', !draft.orgId);
+  if (isPublish && !draft.adAck) issues.adAck = { code: 'adAckRequired' };
   const title = draft.title.trim();
   need('title', title === '');
   const titleLong = tooLong(title, JOB_LIMITS.title);
