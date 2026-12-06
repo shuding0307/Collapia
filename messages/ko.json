@@ -2173,7 +2173,8 @@
       "kakao": "카카오로 로그인",
       "orEmail": "또는 이메일로",
       "noAccount": "아직 계정이 없나요?",
-      "signup": "가입하기"
+      "signup": "가입하기",
+      "devHintTitle": "개발용 테스트 계정 (이메일 / 비밀번호)"
     },
     "form": {
       "email": "이메일",
@@ -2183,7 +2184,9 @@
     },
     "errors": {
       "required": "입력해 주세요.",
-      "invalidEmail": "이메일 형식이 맞지 않아요."
+      "invalidEmail": "이메일 형식이 맞지 않아요.",
+      "unknownEmail": "가입되지 않은 이메일이에요.",
+      "wrongPassword": "비밀번호가 맞지 않아요."
     }
   },
   "adDisclosure": {

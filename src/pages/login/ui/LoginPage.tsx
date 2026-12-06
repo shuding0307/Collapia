@@ -2,7 +2,8 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { LoginForm, safeNextPath } from '@/features/log-in';
 import { Link, type Locale } from '@/shared/i18n';
-import { buttonStyles, PageContainer, TextDivider } from '@/shared/ui';
+import { MOCK_ACCOUNTS, MOCK_PASSWORD } from '@/features/log-in';
+import { buttonStyles, Notice, PageContainer, TextDivider } from '@/shared/ui';
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -29,6 +30,11 @@ export async function LoginPage({ params, searchParams }: Props) {
       </Link>
       <TextDivider>{t('orEmail')}</TextDivider>
       <LoginForm next={next} />
+      {process.env.NODE_ENV !== 'production' && (
+        <Notice title={t('devHintTitle')}>
+          {MOCK_ACCOUNTS.map((account) => account.email).join(' · ')} / {MOCK_PASSWORD}
+        </Notice>
+      )}
       <p className="text-center text-sm text-neutral-600">
         {t('noAccount')}{' '}
         <Link href="/signup" className="font-medium text-neutral-900 underline underline-offset-4">
