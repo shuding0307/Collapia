@@ -10,6 +10,7 @@ import {
   type CreatorProfile,
   type FaceVisibility,
 } from '@/entities/creator';
+import { useRouter } from '@/shared/i18n';
 import { toMajorUnits, type CurrencyCode } from '@/shared/lib';
 import { Avatar, Chip, Field, FieldGroup, Input, Select, Textarea } from '@/shared/ui';
 
@@ -52,19 +53,23 @@ export function BasicInfoSection({ profile }: Props) {
   const [categories, setCategories] = useState<string[]>(profile.categories);
   const [handle, setHandle] = useState(profile.handle);
 
-  const form = useSectionSave(() =>
-    saveBasicInfo({
-      displayName,
-      headline,
-      bio,
-      country,
-      languages,
-      faceVisibility: face,
-      rateAmount,
-      currency,
-      categories,
-      handle,
-    }),
+  const router = useRouter();
+  // 활동명·프로필 주소가 헤더(프로필 메뉴)에도 쓰여서 저장하면 새로 읽는다.
+  const form = useSectionSave(
+    () =>
+      saveBasicInfo({
+        displayName,
+        headline,
+        bio,
+        country,
+        languages,
+        faceVisibility: face,
+        rateAmount,
+        currency,
+        categories,
+        handle,
+      }),
+    () => router.refresh(),
   );
   const errors = form.fieldErrors;
 

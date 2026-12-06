@@ -28,12 +28,21 @@ export function CreatorProfileEditor({ profile }: Props) {
     })),
   );
 
+  // 새 계정을 저장하면 임시 id 가 실제 id 로 바뀌므로, 경험 섹션이 따라 바꿀 수 있게 알려 준다.
+  const [accountIdMap, setAccountIdMap] = useState<Record<string, string>>({});
+
   return (
     <div className="flex flex-col gap-6">
       <PortfolioSection profile={profile} />
-      <ExperiencesSection profile={profile} accounts={accounts} />
+      <ExperiencesSection profile={profile} accounts={accounts} accountIdMap={accountIdMap} />
       <BasicInfoSection profile={profile} />
-      <SocialAccountsSection profile={profile} onAccountsChange={setAccounts} />
+      <SocialAccountsSection
+        profile={profile}
+        onAccountsChange={(next, idMap) => {
+          setAccounts(next);
+          if (idMap) setAccountIdMap(idMap);
+        }}
+      />
       <SearchSettingSection profile={profile} />
     </div>
   );

@@ -20,7 +20,7 @@ import { ProfileSection } from './ProfileSection';
 interface Props {
   profile: CreatorProfile;
   /** 계정이 바뀌면 경험 섹션의 선택지도 바뀌도록 알린다 */
-  onAccountsChange: (accounts: SocialAccountInput[]) => void;
+  onAccountsChange: (accounts: SocialAccountInput[], idMap?: Record<string, string>) => void;
 }
 
 // SNS 계정: 플랫폼마다 여러 개, 계정마다 이름(30자)과 설명(300자). 핸들을 누르면 해당 SNS 로 이동한다.
@@ -37,7 +37,15 @@ export function SocialAccountsSection({ profile, onAccountsChange }: Props) {
     })),
   );
 
-  const form = useSectionSave(() => saveSocialAccounts(accounts));
+  const form = useSectionSave(
+    () => saveSocialAccounts(accounts),
+    ({ idMap }) => {
+      if (Object.keys(idMap).length === 0) return;
+      const next = accounts.map((account) => ({ ...account, id: idMap[account.id] ?? account.id }));
+      setAccounts(next);
+      onAccountsChange(next, idMap);
+    },
+  );
 
   function update(next: SocialAccountInput[]) {
     setAccounts(next);

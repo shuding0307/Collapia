@@ -16,10 +16,12 @@ interface Props {
   profile: CreatorProfile;
   /** 경험에 연결할 수 있는 내 SNS 계정 (계정 섹션에서 고친 내용이 바로 반영된다) */
   accounts: SocialAccountInput[];
+  /** SNS 계정을 저장하면서 새로 생긴 실제 id (임시 id → 실제 id) */
+  accountIdMap: Record<string, string>;
 }
 
 // 경험: 회사, 프로젝트, 기간(월 단위), 설명, 이 경험에 쓴 SNS 계정 연결 (최대 30개).
-export function ExperiencesSection({ profile, accounts }: Props) {
+export function ExperiencesSection({ profile, accounts, accountIdMap }: Props) {
   const t = useTranslations('editProfile.experience');
   const [experiences, setExperiences] = useState<ExperienceInput[]>(
     profile.experiences.map((experience) => ({
@@ -33,7 +35,22 @@ export function ExperiencesSection({ profile, accounts }: Props) {
       socialAccountIds: experience.socialAccountIds,
     })),
   );
-  const form = useSectionSave(() => saveExperiences(experiences));
+  // 계정 섹션에서 임시 id 가 실제 id 로 바뀌면 이미 골라 둔 연결도 따라 바꾼다.
+  const [appliedIdMap, setAppliedIdMap] = useState(accountIdMap);
+  if (appliedIdMap !== accountIdMap) {
+    setAppliedIdMap(accountIdMap);
+    setExperiences((prev) =>
+      prev.map((item) => ({
+        ...item,
+        socialAccountIds: item.socialAccountIds.map((id) => accountIdMap[id] ?? id),
+      })),
+    );
+  }
+  const form = useSectionSave(
+    () => saveExperiences(experiences),
+    ({ idMap }) =>
+      setExperiences((prev) => prev.map((item) => ({ ...item, id: idMap[item.id] ?? item.id }))),
+  );
 
   function patch(id: string, change: Partial<ExperienceInput>) {
     setExperiences((prev) => prev.map((item) => (item.id === id ? { ...item, ...change } : item)));

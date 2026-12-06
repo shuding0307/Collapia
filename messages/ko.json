@@ -2788,7 +2788,9 @@
       "notAllowedDomain": "TikTok·Instagram·YouTube·구글 드라이브 링크만 받아요.",
       "invalidPeriod": "종료는 시작과 같거나 뒤여야 해요.",
       "tooMany": "최대 {max}개까지예요.",
-      "unknownOption": "고를 수 없는 값이에요."
+      "unknownOption": "고를 수 없는 값이에요.",
+      "handleTaken": "이미 쓰고 있는 프로필 주소예요.",
+      "unsavedAccount": "새로 추가한 SNS 계정은 먼저 저장해 주세요."
     }
   },
   "jobCreate": {

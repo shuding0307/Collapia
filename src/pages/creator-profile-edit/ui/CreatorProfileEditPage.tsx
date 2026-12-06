@@ -1,7 +1,8 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { CreatorProfileEditor } from '@/features/edit-creator-profile';
-import { CreatorProfileCard, getMyCreatorProfile } from '@/entities/creator';
+import { CreatorProfileCard } from '@/entities/creator';
+import { getMyCreatorProfile } from '@/entities/creator/server';
 import { getViewer } from '@/entities/viewer';
 import { Link, redirect, type Locale } from '@/shared/i18n';
 import { buttonStyles, PageContainer } from '@/shared/ui';
@@ -19,7 +20,14 @@ export async function CreatorProfileEditPage({ params }: Props) {
   if (!viewer) redirect({ href: '/login', locale: locale as Locale });
   if (viewer?.role !== 'creator') redirect({ href: '/', locale: locale as Locale });
 
-  const [t, profile] = await Promise.all([getTranslations('editProfile'), getMyCreatorProfile()]);
+  if (!viewer) return null;
+
+  const [t, profile] = await Promise.all([
+    getTranslations('editProfile'),
+    getMyCreatorProfile(viewer.id),
+  ]);
+  if (!profile) redirect({ href: '/', locale: locale as Locale });
+  if (!profile) return null;
 
   return (
     <PageContainer className="flex flex-col gap-6">

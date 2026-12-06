@@ -34,13 +34,15 @@ export interface Issue {
     | 'tooLong'
     | 'invalidHandle'
     | 'handleLocked'
+    | 'handleTaken'
     | 'invalidAmount'
     | 'invalidUrl'
     | 'wrongPlatformUrl'
     | 'notAllowedDomain'
     | 'invalidPeriod'
     | 'tooMany'
-    | 'unknownOption';
+    | 'unknownOption'
+    | 'unsavedAccount';
   params?: Record<string, number>;
 }
 export type Issues = Record<string, Issue>;
