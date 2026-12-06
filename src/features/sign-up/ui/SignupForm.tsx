@@ -22,6 +22,7 @@ const NO_CONSENTS: SignupConsents = {
 // 01 이메일 가입. 입력을 서버 액션이 다시 검증하고, 통과하면 온보딩(역할 선택)으로 간다.
 export function SignupForm() {
   const t = useTranslations('signup.form');
+  const tConsents = useTranslations('signup.consents');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [passwordConfirm, setPasswordConfirm] = useState('');
@@ -109,6 +110,7 @@ export function SignupForm() {
           }}
         />
       </Field>
+      <Notice>{tConsents('partyNotice')}</Notice>
       <ConsentChecklist value={consents} onChange={changeConsents} errors={errors} />
       <Button type="submit" variant="primary" disabled={isPending}>
         {isPending ? t('submitting') : t('submit')}

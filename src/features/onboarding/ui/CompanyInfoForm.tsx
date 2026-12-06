@@ -4,8 +4,8 @@ import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import { PROFILE_COUNTRY_OPTIONS } from '@/entities/creator';
-import { INDUSTRY_KEYS } from '@/entities/org';
-import { Button, Field, Input, Notice, Select } from '@/shared/ui';
+import { AdDisclosureNotice, INDUSTRY_KEYS } from '@/entities/org';
+import { Button, Checkbox, Field, Input, Notice, Select } from '@/shared/ui';
 
 import { completeCompanyOnboarding } from '../api/completeOnboarding.action';
 import { ONBOARDING_LIMITS, type CompanyAfter } from '../model/types';
@@ -25,10 +25,14 @@ export function CompanyInfoForm({ defaultCountry }: Props) {
   const [website, setWebsite] = useState('');
   const [industry, setIndustry] = useState('');
   const [country, setCountry] = useState(defaultCountry);
+  const [adAck, setAdAck] = useState(false);
+  const tAd = useTranslations('adDisclosure.ack');
   const form = useOnboardingSubmit();
 
   function send(after: CompanyAfter) {
-    form.submit(() => completeCompanyOnboarding({ brandName, website, industry, country }, after));
+    form.submit(() =>
+      completeCompanyOnboarding({ brandName, website, industry, country, adAck }, after),
+    );
   }
 
   function text(field: string, setter: (value: string) => void) {
@@ -120,6 +124,23 @@ export function CompanyInfoForm({ defaultCountry }: Props) {
             ))}
           </Select>
         </Field>
+      </div>
+      <div className="flex flex-col gap-3">
+        <AdDisclosureNotice />
+        <Checkbox
+          label={tAd('onboarding')}
+          checked={adAck}
+          aria-invalid={form.errors.adAck ? true : undefined}
+          onChange={(event) => {
+            setAdAck(event.target.checked);
+            form.clearError('adAck');
+          }}
+        />
+        {form.errors.adAck && (
+          <p role="alert" className="text-xs text-danger">
+            {form.errors.adAck}
+          </p>
+        )}
       </div>
       <div className="flex flex-col gap-2 pt-1">
         <Button type="submit" variant="primary" disabled={form.isPending}>
