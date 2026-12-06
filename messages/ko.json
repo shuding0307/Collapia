@@ -180,8 +180,6 @@
     "page": {
       "title": "계정 만들기",
       "subtitle": "가입하고 브랜드와 크리에이터를 연결해 보세요.",
-      "kakao": "카카오로 시작하기",
-      "orEmail": "또는 이메일로 가입",
       "hasAccount": "이미 계정이 있나요?",
       "login": "로그인"
     },
@@ -191,7 +189,10 @@
       "passwordConfirm": "비밀번호 확인",
       "passwordPlaceholder": "{min}자 이상",
       "submit": "가입하기",
-      "submitting": "가입하는 중…"
+      "submitting": "가입하는 중…",
+      "kakao": "카카오로 시작하기",
+      "orEmail": "또는 이메일로 가입",
+      "kakaoNeedsConsent": "카카오로 시작하려면 아래 필수 약관에 동의해 주세요."
     },
     "consents": {
       "legend": "약관 동의",
@@ -227,7 +228,19 @@
       "invalidEmail": "이메일 형식이 맞지 않아요.",
       "passwordTooShort": "비밀번호는 {min}자 이상이어야 해요.",
       "passwordMismatch": "비밀번호가 서로 달라요.",
-      "consentRequired": "필수 항목에 동의해 주세요."
+      "consentRequired": "필수 항목에 동의해 주세요.",
+      "emailTaken": "이미 가입된 이메일이에요. 로그인해 주세요.",
+      "kakaoUnavailable": "카카오 가입을 지금은 쓸 수 없어요. 이메일로 가입해 주세요.",
+      "weakPassword": "더 안전한 비밀번호를 써 주세요. 많이 쓰이는 비밀번호는 쓸 수 없어요."
+    },
+    "verify": {
+      "title": "이메일을 확인해 주세요",
+      "sentTitle": "인증 메일을 보냈어요",
+      "sentBody": "{email} 로 보낸 메일의 링크를 누르면 인증이 끝나고 역할 선택으로 넘어가요. 메일이 안 보이면 스팸함도 확인해 주세요.",
+      "resend": "인증 메일 다시 받기",
+      "resending": "보내는 중...",
+      "resent": "인증 메일을 다시 보냈어요.",
+      "wrongEmail": "이메일을 잘못 적었나요? 다시 가입하기"
     }
   },
   "onboarding": {
@@ -2189,7 +2202,8 @@
       "invalidEmail": "이메일 형식이 맞지 않아요.",
       "unknownEmail": "가입되지 않은 이메일이에요.",
       "wrongPassword": "비밀번호가 맞지 않아요.",
-      "emailNotConfirmed": "이메일 인증이 아직이에요. 가입할 때 받은 메일의 링크를 눌러 주세요."
+      "emailNotConfirmed": "이메일 인증이 아직이에요. 가입할 때 받은 메일의 링크를 눌러 주세요.",
+      "kakaoUnavailable": "카카오 로그인을 지금은 쓸 수 없어요. 이메일로 로그인해 주세요."
     }
   },
   "adDisclosure": {

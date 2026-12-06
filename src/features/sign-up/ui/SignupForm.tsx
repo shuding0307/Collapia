@@ -4,9 +4,9 @@ import { useTranslations } from 'next-intl';
 import { useState, useTransition } from 'react';
 
 import { PASSWORD_MIN_LENGTH } from '@/shared/lib';
-import { Button, Field, Input, Notice } from '@/shared/ui';
+import { Button, buttonStyles, Field, Input, Notice, TextDivider } from '@/shared/ui';
 
-import { signUpWithEmail } from '../api/signUp.action';
+import { signUpWithEmail, startKakaoSignup } from '../api/signUp.action';
 import { type SignupConsents } from '../model/validate';
 
 import { ConsentChecklist } from './ConsentChecklist';
@@ -49,6 +49,17 @@ export function SignupForm() {
     );
   }
 
+  function handleKakao() {
+    startTransition(async () => {
+      const result = await startKakaoSignup(consents);
+      // 성공하면 서버가 카카오로 이동시킨다. 여기까지 오면 실패다.
+      if (result && !result.ok) {
+        setErrors(result.fieldErrors ?? {});
+        setMessage(result.fieldErrors ? t('kakaoNeedsConsent') : result.message);
+      }
+    });
+  }
+
   function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
     startTransition(async () => {
@@ -68,6 +79,15 @@ export function SignupForm() {
       className="flex flex-col gap-5 rounded-card border border-neutral-200 bg-neutral-0 p-6"
     >
       {message && <Notice tone="warning">{message}</Notice>}
+      <button
+        type="button"
+        disabled={isPending}
+        onClick={handleKakao}
+        className={buttonStyles({ isFullWidth: true })}
+      >
+        {t('kakao')}
+      </button>
+      <TextDivider>{t('orEmail')}</TextDivider>
       <Field label={t('email')} htmlFor="signup-email" error={errors.email}>
         <Input
           id="signup-email"
