@@ -1,3 +1,4 @@
+export { PASSWORD_MIN_LENGTH } from './password';
 export { cn } from './cn';
 export { getDriveFileId, isDriveLink } from './drive-link';
 export { formatMoney, toMajorUnits, toMinorUnits, type CurrencyCode } from './money';

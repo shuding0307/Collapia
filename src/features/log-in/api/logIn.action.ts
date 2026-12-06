@@ -3,12 +3,11 @@
 import { cookies } from 'next/headers';
 import { getLocale, getTranslations } from 'next-intl/server';
 
-import { PREVIEW_ROLE_COOKIE } from '@/entities/viewer';
+import { checkCredentials, PREVIEW_ROLE_COOKIE } from '@/entities/viewer';
 
 import { redirect, type Locale } from '@/shared/i18n';
 import { fail, type ActionResult } from '@/shared/lib';
 
-import { checkCredentials } from '../model/mockAccounts';
 import { safeNextPath, validateLogin, type LoginInput } from '../model/validate';
 
 // 이메일 로그인 (API 3-1 signInWithEmail). 가입된 이메일인지, 비밀번호가 맞는지를 따로 알려 준다 (수현 결정, 2026-12-06).

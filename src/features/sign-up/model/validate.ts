@@ -1,7 +1,6 @@
 import { z } from 'zod';
 
-// 비밀번호 최소 길이 (policy/accounts: 10자 이상)
-export const PASSWORD_MIN_LENGTH = 10;
+import { PASSWORD_MIN_LENGTH } from '@/shared/lib';
 
 export interface SignupConsents {
   age14: boolean;

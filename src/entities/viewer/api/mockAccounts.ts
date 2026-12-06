@@ -1,6 +1,6 @@
-import type { ViewerRole } from '@/entities/viewer';
+import type { ViewerRole } from '../model/types';
 
-// 목업 계정. 3단계에서 Supabase Auth 로 바꾸고 지운다. 개발 중에 역할별로 로그인해 볼 수 있다.
+// 목업 계정 (로그인·비밀번호 찾기가 같이 쓴다). 3단계에서 Supabase Auth 로 바꾸고 지운다. 개발 중에 역할별로 로그인해 볼 수 있다.
 export const MOCK_PASSWORD = 'password1234';
 
 export const MOCK_ACCOUNTS: Array<{ email: string; role: ViewerRole }> = [
@@ -19,4 +19,9 @@ export function checkCredentials(email: string, password: string): LoginCheck {
   if (!account) return { ok: false, field: 'email' };
   if (password !== MOCK_PASSWORD) return { ok: false, field: 'password' };
   return { ok: true, role: account.role };
+}
+
+// 가입된 이메일인지 (비밀번호 찾기에서 쓴다)
+export function hasMockAccount(email: string) {
+  return MOCK_ACCOUNTS.some((item) => item.email === email.trim().toLowerCase());
 }
