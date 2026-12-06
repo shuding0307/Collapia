@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { SignupForm } from '@/features/sign-up';
 import { OnboardingStepper } from '@/features/onboarding';
 import { Link, type Locale } from '@/shared/i18n';
-import { buttonStyles, PageContainer, TextDivider } from '@/shared/ui';
+import { PageContainer } from '@/shared/ui';
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -22,11 +22,6 @@ export async function SignupPage({ params }: Props) {
         <h1 className="text-2xl font-semibold text-neutral-900">{t('title')}</h1>
         <p className="text-sm text-neutral-600">{t('subtitle')}</p>
       </div>
-      {/* 카카오 로그인은 3단계에서 Supabase Auth 로 붙인다. 지금은 가입을 마친 것으로 보고 역할 선택으로 보낸다. */}
-      <Link href="/onboarding" className={buttonStyles({ isFullWidth: true })}>
-        {t('kakao')}
-      </Link>
-      <TextDivider>{t('orEmail')}</TextDivider>
       <SignupForm />
       <p className="text-center text-sm text-neutral-600">
         {t('hasAccount')}{' '}
