@@ -3,10 +3,11 @@
 import { useTranslations } from 'next-intl';
 import { useState, useTransition } from 'react';
 
+import { PASSWORD_MIN_LENGTH } from '@/shared/lib';
 import { Button, Field, Input, Notice } from '@/shared/ui';
 
 import { signUpWithEmail } from '../api/signUp.action';
-import { PASSWORD_MIN_LENGTH, type SignupConsents } from '../model/validate';
+import { type SignupConsents } from '../model/validate';
 
 import { ConsentChecklist } from './ConsentChecklist';
 
