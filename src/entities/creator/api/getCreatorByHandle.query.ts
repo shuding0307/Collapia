@@ -7,7 +7,7 @@ import {
 import type { CreatorProfile, SocialPlatform } from '../model/types';
 
 import { MOCK_CREATOR_CARDS } from './mockCreatorCards';
-import { getMyCreatorProfile } from './mockCreator';
+import { getMockCreatorProfile } from './mockCreator';
 
 const PLATFORM_URL: Record<SocialPlatform, (handle: string) => string> = {
   tiktok: (handle) => `https://www.tiktok.com/@${handle}`,
@@ -129,10 +129,9 @@ export function listMockCreatorHandles() {
   return ['haneul', ...MOCK_CREATOR_CARDS.map((card) => card.id)];
 }
 
-// 목업: 가짜 데이터에서 찾는다. 5단계에서 getCreatorByHandle (Supabase) 로 바꾼다.
-// 반환값은 전체 정보라서, 보는 사람에 따라 무엇을 보여줄지는 호출하는 쪽(페이지)이 정한다.
-export async function getCreatorByHandle(handle: string): Promise<CreatorProfile | null> {
-  if (handle === 'haneul') return getMyCreatorProfile();
+// 목업 크리에이터(가짜 데이터)에서 찾는다. 실제 DB 조회는 server.ts 의 getCreatorByHandle 이 목업에 없을 때 이어서 한다.
+export async function getMockCreatorByHandle(handle: string): Promise<CreatorProfile | null> {
+  if (handle === 'haneul') return getMockCreatorProfile();
   return fromCard(handle);
 }
 

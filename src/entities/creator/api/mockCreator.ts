@@ -69,7 +69,7 @@ const MOCK_PROFILE: CreatorProfile = {
   ],
 };
 
-export async function getMyCreatorProfile(): Promise<CreatorProfile> {
+export async function getMockCreatorProfile(): Promise<CreatorProfile> {
   return MOCK_PROFILE;
 }
 

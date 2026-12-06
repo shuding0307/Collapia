@@ -2,11 +2,8 @@
 
 import { getTranslations } from 'next-intl/server';
 
-import {
-  getCreatorByHandle,
-  getCreatorContactState,
-  type CreatorContactState,
-} from '@/entities/creator';
+import { getCreatorContactState, type CreatorContactState } from '@/entities/creator';
+import { getCreatorByHandle } from '@/entities/creator/server';
 import { listOrgJobs } from '@/entities/job';
 import { getOrganizationBySlug } from '@/entities/org';
 import { getViewer } from '@/entities/viewer';
