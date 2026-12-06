@@ -7,6 +7,12 @@ const NOW_DAY = APPLICANT_MOCK_NOW.slice(0, 10);
 
 const QUESTION_ACCOUNT = '이 앱 전용 계정을 새로 만들어 운영할 수 있나요?';
 const QUESTION_DAILY = '하루에 올릴 수 있는 영상 수는 몇 개인가요?';
+const QUESTION_IDEA = '이 앱으로 만들고 싶은 영상 아이디어를 짧게 적어 주세요.';
+
+const DEFAULT_ANSWERS: Applicant['answers'] = [
+  { question: QUESTION_ACCOUNT, answer: '예' },
+  { question: QUESTION_DAILY, answer: '2' },
+];
 
 function base(
   id: string,
@@ -23,10 +29,7 @@ function base(
     reapplied: false,
     samples: [],
     requirements: { failed: [] },
-    answers: [
-      { question: QUESTION_ACCOUNT, answer: '예' },
-      { question: QUESTION_DAILY, answer: '2' },
-    ],
+    answers: DEFAULT_ANSWERS,
     portfolio: [
       {
         id: `${id}-pf1`,
@@ -81,6 +84,17 @@ const JOB_001: Applicant[] = [
     },
     'applied',
     '2026-12-04',
+    {
+      answers: [
+        ...DEFAULT_ANSWERS,
+        {
+          question: QUESTION_IDEA,
+          answer:
+            '출근길 5분 홈트 기록을 보여 주면서, 앱이 운동 기록을 자동으로 정리해 주는 장면을 후킹으로 쓰고 싶어요.',
+          lang: 'ko',
+        },
+      ],
+    },
   ),
   base(
     'a-103',
@@ -152,6 +166,15 @@ const JOB_001: Applicant[] = [
     'reviewing',
     '2026-12-02',
     {
+      answers: [
+        ...DEFAULT_ANSWERS,
+        {
+          question: QUESTION_IDEA,
+          answer:
+            'I would open with my real gym log from the week, then show how the app turns it into a clean progress chart in about three seconds.',
+          lang: 'en',
+        },
+      ],
       samples: [
         {
           url: 'https://drive.google.com/file/d/sample105/view',
@@ -179,6 +202,15 @@ const JOB_001: Applicant[] = [
     'selected',
     '2026-11-30',
     {
+      answers: [
+        ...DEFAULT_ANSWERS,
+        {
+          question: QUESTION_IDEA,
+          answer:
+            'A "30 days, one app" story: each day I log a different workout and react to my streak. I can film everything on an iPhone with natural light.',
+          lang: 'en',
+        },
+      ],
       selectedOn: '2026-12-02',
       samples: [
         {

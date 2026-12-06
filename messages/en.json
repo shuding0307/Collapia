@@ -964,7 +964,13 @@
       }
     },
     "backToJobs": "Job page",
-    "readOnlyNotice": "Admins can view only. Private sample videos and team notes aren't shown."
+    "readOnlyNotice": "Admins can view only. Private sample videos and team notes aren't shown.",
+    "translate": {
+      "show": "Translate",
+      "translating": "Translating…",
+      "showOriginal": "Show original",
+      "notice": "Translated · Machine translation may not be accurate."
+    }
   },
   "collabs": {
     "title": "Creator management",

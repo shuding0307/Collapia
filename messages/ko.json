@@ -964,7 +964,13 @@
       }
     },
     "backToJobs": "공고 페이지",
-    "readOnlyNotice": "관리자는 보기만 할 수 있어요. 비공개 샘플 영상과 팀 메모는 보이지 않아요."
+    "readOnlyNotice": "관리자는 보기만 할 수 있어요. 비공개 샘플 영상과 팀 메모는 보이지 않아요.",
+    "translate": {
+      "show": "번역 보기",
+      "translating": "번역하는 중…",
+      "showOriginal": "원문 보기",
+      "notice": "번역됨 · 참고용 번역이라 정확하지 않을 수 있어요."
+    }
   },
   "collabs": {
     "title": "크리에이터 관리",

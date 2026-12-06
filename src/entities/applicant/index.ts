@@ -1,3 +1,4 @@
+export { getMockAnswerTranslations } from './api/mockAnswerTranslations';
 export {
   APPLICANT_MOCK_DAY,
   getApplicantById,
