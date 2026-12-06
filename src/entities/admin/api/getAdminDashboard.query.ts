@@ -1,4 +1,6 @@
 import { ADMIN_MOCK_TODAY, daysBetween } from '../model/verification';
+import { needsReview } from '../model/jobModeration';
+import { listAdminJobs } from './listAdminJobs.query';
 import { listVerificationRequests } from './listVerificationRequests.query';
 import type {
   AdminActionLog,
@@ -27,8 +29,6 @@ const TODOS: AdminTodo[] = [
   },
   { id: 't-6', kind: 'hideRequest', target: '글로우랩', href: '/admin/reports' },
   { id: 't-7', kind: 'unpaid', brand: '스트라이드웨어', creator: 'Emma', href: '/admin/reports' },
-  { id: 't-8', kind: 'job', title: '무료 체험단 모집', href: '/admin/jobs' },
-  { id: 't-9', kind: 'job', title: '리뷰만 올려주세요', href: '/admin/jobs' },
   { id: 't-10', kind: 'feedback', count: 3, href: '/admin/feedback' },
   { id: 't-11', kind: 'member', count: 1, href: '/admin/users' },
 ];
@@ -105,8 +105,37 @@ async function verificationTodos(): Promise<AdminTodo[]> {
   return [...waiting, ...auto];
 }
 
+// 검토가 필요한 공고는 A3 목록에서 가져온다.
+async function jobTodos(): Promise<AdminTodo[]> {
+  const jobs = await listAdminJobs();
+  return jobs.filter(needsReview).map<AdminTodo>((job) => ({
+    id: `j-${job.id}`,
+    kind: 'job',
+    title: job.title,
+    href: '/admin/jobs?tab=review',
+  }));
+}
+
+const TODO_ORDER: AdminTodo['kind'][] = [
+  'verification',
+  'autoApproval',
+  'report',
+  'hideRequest',
+  'unpaid',
+  'job',
+  'feedback',
+  'member',
+];
+
 export async function getAdminDashboard(range: DashboardRange): Promise<AdminDashboard> {
-  const todos = [...(await verificationTodos()), ...TODOS];
+  const [fromVerifications, fromJobs, jobs] = await Promise.all([
+    verificationTodos(),
+    jobTodos(),
+    listAdminJobs(),
+  ]);
+  const todos = [...fromVerifications, ...fromJobs, ...TODOS].sort(
+    (a, b) => TODO_ORDER.indexOf(a.kind) - TODO_ORDER.indexOf(b.kind),
+  );
   const verifications = todos.filter((todo) => todo.kind === 'verification');
   const reports = todos.filter((todo) => todo.kind === 'report');
   return {
@@ -118,9 +147,9 @@ export async function getAdminDashboard(range: DashboardRange): Promise<AdminDas
         : null,
       unhandledReports: reports.length,
       newReportsToday: reports.filter((todo) => todo.isNewToday).length,
-      jobsToReview: todos.filter((todo) => todo.kind === 'job').length,
-      openJobs: 18,
-      draftJobs: 5,
+      jobsToReview: fromJobs.length,
+      openJobs: jobs.filter((job) => job.status === 'open').length,
+      draftJobs: jobs.filter((job) => job.status === 'draft').length,
     },
     todos,
     flow: FLOWS[range],
