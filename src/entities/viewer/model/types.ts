@@ -14,5 +14,7 @@ export interface Viewer {
   role: ViewerRole;
   /** 내 프로필 주소 (크리에이터 06-1 / 회사 03 / 매니저 04). 관리자는 없음. */
   profileHref: string | null;
+  /** 프로필 사진 주소 (없으면 이름 첫 글자) */
+  avatarUrl: string | null;
   orgs: ViewerOrg[];
 }

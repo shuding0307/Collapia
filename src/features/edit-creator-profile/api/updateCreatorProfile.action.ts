@@ -4,6 +4,9 @@ import { getTranslations } from 'next-intl/server';
 
 import { getMyCreatorProfile } from '@/entities/creator/server';
 import { getViewer } from '@/entities/viewer';
+import { createSupabaseServerClient } from '@/shared/api/supabase/server';
+import { getAvatarUrl, isOwnAvatarPath } from '@/shared/api/uploads/avatar';
+import { removeAvatarFile } from '@/shared/api/uploads/avatar.server';
 import { fail, isUuid, ok, type ActionResult } from '@/shared/lib';
 
 import {
@@ -142,4 +145,33 @@ export async function saveSearchSetting(isIndexable: boolean): Promise<ActionRes
     );
   }
   return ok(null);
+}
+
+// 프로필 사진 바꾸기·지우기. 파일은 업로드 파이프라인(/api/uploads/*)이 이미 검증해 두었고, 여기서는 내 경로인지 확인하고 연결만 한다.
+// 이전 사진 파일은 지운다 (실패해도 넘어가고 남은 파일은 정리 작업이 치운다).
+export async function saveAvatar(
+  path: string | null,
+): Promise<ActionResult<{ avatarUrl: string | null }>> {
+  const checked = await guard();
+  if (checked.failure) return checked.failure;
+  if (!checked.isReal) return ok({ avatarUrl: null });
+
+  const userId = checked.viewer.id;
+  if (path !== null && !isOwnAvatarPath(path, userId)) {
+    return fail('VALIDATION_FAILED', checked.tErrors('VALIDATION_FAILED'));
+  }
+
+  const supabase = await createSupabaseServerClient();
+  const { data: current } = await supabase
+    .from('profiles')
+    .select('avatar_path')
+    .eq('id', userId)
+    .maybeSingle();
+  const { error } = await supabase.from('profiles').update({ avatar_path: path }).eq('id', userId);
+  if (error) return fail('INTERNAL', checked.tErrors('INTERNAL'));
+
+  if (current?.avatar_path && current.avatar_path !== path) {
+    await removeAvatarFile(userId, current.avatar_path);
+  }
+  return ok({ avatarUrl: getAvatarUrl(path) });
 }

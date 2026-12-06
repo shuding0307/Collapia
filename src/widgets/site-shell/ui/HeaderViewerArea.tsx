@@ -35,6 +35,7 @@ export async function HeaderViewerArea({ viewer }: Props) {
             {notifications && <NotificationBell notifications={notifications} />}
             <ProfileMenu
               name={viewer.name}
+              avatarUrl={viewer.avatarUrl}
               profileHref={viewer.profileHref}
               isCompany={viewer.role === 'company'}
             />

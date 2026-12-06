@@ -103,6 +103,7 @@ function fromCard(handle: string): CreatorProfile | null {
     handle: card.id,
     handleChangedAt: null,
     displayName: card.displayName,
+    avatarUrl: null,
     headline: card.headline,
     bio: extras?.bio ?? '',
     country: card.country,

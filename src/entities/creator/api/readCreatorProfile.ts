@@ -2,6 +2,7 @@ import 'server-only';
 
 import { createSupabasePublicClient } from '@/shared/api/supabase/public';
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
+import { getAvatarUrl } from '@/shared/api/uploads/avatar';
 import type { CurrencyCode } from '@/shared/lib';
 
 import {
@@ -12,7 +13,7 @@ import {
 } from '../model/types';
 
 const PROFILE_SELECT =
-  'profile_id, handle, handle_changed_at, headline, bio, face_visibility, rate_amount, currency, categories, search_indexable, profiles!creator_profiles_profile_id_fkey!inner(display_name, country, languages)';
+  'profile_id, handle, handle_changed_at, headline, bio, face_visibility, rate_amount, currency, categories, search_indexable, profiles!creator_profiles_profile_id_fkey!inner(display_name, avatar_path, country, languages)';
 
 function isCategory(value: string): value is CreatorCategory {
   return (CREATOR_CATEGORIES as readonly string[]).includes(value);
@@ -61,6 +62,7 @@ async function readCreatorProfile(
     handle: row.handle,
     handleChangedAt: row.handle_changed_at,
     displayName: row.profiles.display_name ?? '',
+    avatarUrl: getAvatarUrl(row.profiles.avatar_path),
     headline: row.headline ?? '',
     bio: row.bio ?? '',
     country: row.profiles.country ?? 'KR',
