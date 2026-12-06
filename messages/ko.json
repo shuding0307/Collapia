@@ -1520,6 +1520,108 @@
       "approveVerification": "{target} 회사 인증 승인 · {method}"
     }
   },
+  "adminVerify": {
+    "title": "인증 요청",
+    "tabsLabel": "상태",
+    "tabs": {
+      "pending": "검토 대기",
+      "auto": "자동 승인 · 확인 필요",
+      "approved": "승인",
+      "rejected": "반려",
+      "all": "전체"
+    },
+    "listLabel": "인증 신청 목록",
+    "empty": "이 상태의 요청이 없어요",
+    "individual": "개인",
+    "columns": {
+      "applicant": "신청자",
+      "type": "유형",
+      "brand": "브랜드",
+      "methods": "인증 방법",
+      "requestedOn": "신청일",
+      "status": "상태"
+    },
+    "types": {
+      "company": "회사",
+      "manager": "매니저"
+    },
+    "methods": {
+      "domainEmail": "도메인 메일",
+      "businessLicense": "사업자등록증",
+      "other": "기타 증빙"
+    },
+    "emailChecked": "✓ 확인됨",
+    "statuses": {
+      "pending": "대기",
+      "info_requested": "자료 요청함",
+      "auto_approved": "확인 필요",
+      "approved": "승인",
+      "rejected": "반려",
+      "revoked": "배지 취소"
+    },
+    "autoBlock": {
+      "freeMail": "무료 메일 도메인이라 자동 승인되지 않았어요.",
+      "domainMismatch": "이메일 도메인이 브랜드 웹사이트({domain})와 달라요.",
+      "duplicateDomain": "같은 도메인을 쓰는 다른 인증 브랜드가 있어요.",
+      "duplicateName": "같은 이름의 다른 인증 브랜드가 있어요."
+    },
+    "detail": {
+      "label": "신청 상세",
+      "title": "{name} · {type}",
+      "close": "닫기",
+      "brand": "브랜드",
+      "email": "회사 이메일",
+      "emailChecked": "코드 확인됨",
+      "emailUnchecked": "코드 미확인",
+      "joinedOn": "가입일",
+      "requestedOn": "신청일",
+      "jobsReports": "게시 중 공고 · 받은 신고",
+      "jobsReportsValue": "{jobs}개 · {reports}건",
+      "autoBlockTitle": "자동 승인이 안 된 이유",
+      "attachments": "첨부 증빙",
+      "noAttachments": "첨부한 증빙이 없어요",
+      "previewLabel": "{name} 미리보기",
+      "image": "이미지"
+    },
+    "review": {
+      "checklist": {
+        "title": "확인 체크리스트",
+        "domain": "도메인이 브랜드 웹사이트와 일치",
+        "document": "증빙 문서의 회사명 일치",
+        "duplicate": "같은 브랜드의 중복 계정 없음"
+      },
+      "messageLabel": "반려 사유 · 추가 자료 요청 내용",
+      "revokeReasonLabel": "배지 취소 사유",
+      "messageHint": "신청자에게 그대로 보여요 · {count}/{max}",
+      "messagePlaceholder": "반려하거나 자료를 요청할 때 적어 주세요",
+      "revokePlaceholder": "배지를 취소하는 사유를 적어 주세요",
+      "approve": "승인",
+      "reject": "반려",
+      "requestInfo": "추가 자료 요청",
+      "confirmAuto": "확인 완료",
+      "revoke": "배지 취소",
+      "autoNotice": "조건을 모두 통과해 배지가 이미 붙은 신청이에요. 사후 확인 뒤 확인 완료를 누르고, 문제가 있으면 배지를 취소해 주세요.",
+      "infoRequested": "추가 자료를 요청했어요",
+      "messageShown": "신청자에게 보인 내용",
+      "revokeConfirm": {
+        "title": "배지를 취소할까요?",
+        "description": "브랜드는 미인증으로 돌아가고 신청자에게 알림이 가요. 감사 로그에 남아요.",
+        "confirm": "배지 취소",
+        "cancel": "돌아가기"
+      },
+      "result": {
+        "approved": "{date}에 승인했어요",
+        "rejected": "{date}에 반려했어요",
+        "revoked": "{date}에 배지를 취소했어요"
+      },
+      "errors": {
+        "checklist": "체크리스트를 모두 확인해 주세요.",
+        "messageRequired": "신청자에게 보일 내용을 적어 주세요.",
+        "messageTooLong": "{max}자까지 적을 수 있어요.",
+        "closed": "이미 처리된 신청이에요. 화면을 새로고침해 주세요."
+      }
+    }
+  },
   "jobDetail": {
     "back": "공고 목록",
     "managerLabel": "담당 매니저",
