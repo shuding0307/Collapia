@@ -3080,5 +3080,60 @@
       "passwordTooShort": "Use at least {min} characters.",
       "passwordMismatch": "The passwords don't match."
     }
+  },
+  "sendFeedback": {
+    "title": "Send feedback",
+    "open": "Send feedback",
+    "kind": "Type",
+    "kinds": {
+      "bug": "Bug",
+      "inconvenience": "Inconvenience",
+      "suggestion": "Suggestion",
+      "other": "Other"
+    },
+    "body": "Message",
+    "bodyHint": "{count}/{max}",
+    "bodyPlaceholder": "Tell us what was hard or what you'd like to see",
+    "screenshots": "Screenshots (optional)",
+    "screenshotsHint": "Up to {max} images, visible to our team only",
+    "autoInfo": "To help us look into it, we also send the page you were on ({page}) and your browser info.",
+    "privacy": "Please don't include contact details or passwords.",
+    "cancel": "Cancel",
+    "submit": "Send",
+    "sending": "Sending...",
+    "close": "Close",
+    "confirm": "OK",
+    "doneTitle": "Thanks for your feedback",
+    "doneBody": "Our team will read it. If we reply, you'll get an in-app notification, and you can see the status and replies under \"My feedback\" in the profile menu.",
+    "errors": {
+      "kindRequired": "Please choose a type.",
+      "bodyRequired": "Please write your message.",
+      "bodyTooLong": "Up to {max} characters.",
+      "tooManyScreenshots": "You can attach up to {max} screenshots."
+    }
+  },
+  "myFeedback": {
+    "title": "My feedback",
+    "subtitle": "See the status of your feedback and replies from our team.",
+    "kinds": {
+      "bug": "Bug",
+      "inconvenience": "Inconvenience",
+      "suggestion": "Suggestion",
+      "other": "Other"
+    },
+    "statuses": {
+      "new": "New",
+      "reviewing": "Reviewing",
+      "planned": "Planned",
+      "done": "Done",
+      "closed": "Closed"
+    },
+    "screenshots": "{count} screenshot(s)",
+    "replyFrom": "Reply from our team · {date}",
+    "noReply": "No reply yet.",
+    "empty": {
+      "title": "You haven't sent any feedback",
+      "description": "If something is hard or missing, tell us with Send feedback."
+    }
   }
 }
