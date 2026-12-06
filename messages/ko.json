@@ -34,7 +34,8 @@
     "tabLabel": "하단 메뉴",
     "myProfile": "내 프로필",
     "companyPage": "회사 페이지",
-    "myJobs": "내 공고"
+    "myJobs": "내 공고",
+    "adminFeedback": "의견함"
   },
   "profileMenu": {
     "open": "프로필 메뉴 열기",
@@ -2088,6 +2089,77 @@
       "selections": "선정"
     },
     "note": "모든 수치는 기간 선택을 따르고, 개인을 알아볼 수 있는 정보는 보여주지 않아요."
+  },
+  "adminFeedback": {
+    "title": "의견함",
+    "tabsLabel": "처리 상태",
+    "tabs": {
+      "new": "새 의견",
+      "reviewing": "확인 중",
+      "planned": "반영 예정",
+      "done": "반영 완료",
+      "closed": "닫음"
+    },
+    "kinds": {
+      "bug": "버그",
+      "inconvenience": "불편한 점",
+      "suggestion": "기능 제안",
+      "other": "기타"
+    },
+    "kindFilter": {
+      "label": "종류",
+      "all": "종류 전체"
+    },
+    "roles": {
+      "creator": "크리에이터",
+      "company": "회사",
+      "manager": "매니저"
+    },
+    "listLabel": "의견 목록",
+    "empty": "이 상태의 의견이 없어요",
+    "columns": {
+      "kind": "종류",
+      "body": "내용",
+      "sender": "보낸 사람",
+      "page": "화면 주소",
+      "date": "날짜"
+    },
+    "detail": {
+      "label": "의견 상세",
+      "close": "닫기",
+      "sender": "보낸 사람",
+      "page": "화면 주소",
+      "browser": "브라우저",
+      "date": "보낸 날",
+      "screenshots": "스크린샷",
+      "noScreenshots": "첨부한 스크린샷이 없어요",
+      "screenshotLabel": "{name} 미리보기"
+    },
+    "panel": {
+      "statusLabel": "처리 상태",
+      "statuses": {
+        "new": "새 의견",
+        "reviewing": "확인 중",
+        "planned": "반영 예정",
+        "done": "반영 완료",
+        "closed": "닫음"
+      },
+      "repliesTitle": "답변",
+      "replyLabel": "답변 쓰기 (보낸 사람에게 서비스 안 알림으로 가요)",
+      "replyHint": "{count}/{max}",
+      "replyPlaceholder": "예: 확인했어요. 고쳐서 알려 드릴게요",
+      "sendReply": "답변 보내기",
+      "noteTitle": "내부 메모",
+      "noteLabel": "팀끼리만 보는 메모",
+      "noteHint": "{count}/{max}",
+      "saveNote": "메모 저장",
+      "noteSaved": "저장했어요"
+    },
+    "errors": {
+      "replyRequired": "답변 내용을 적어 주세요.",
+      "replyTooLong": "{max}자까지 적을 수 있어요.",
+      "noteTooLong": "{max}자까지 적을 수 있어요."
+    }
   },
   "jobDetail": {
     "back": "공고 목록",

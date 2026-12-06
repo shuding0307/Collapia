@@ -34,7 +34,8 @@
     "tabLabel": "Bottom menu",
     "myProfile": "My profile",
     "companyPage": "Company page",
-    "myJobs": "My jobs"
+    "myJobs": "My jobs",
+    "adminFeedback": "Feedback"
   },
   "profileMenu": {
     "open": "Open profile menu",
@@ -2088,6 +2089,77 @@
       "selections": "Selected"
     },
     "note": "Every figure follows the selected period and nothing identifies an individual."
+  },
+  "adminFeedback": {
+    "title": "Feedback inbox",
+    "tabsLabel": "Status",
+    "tabs": {
+      "new": "New",
+      "reviewing": "Reviewing",
+      "planned": "Planned",
+      "done": "Done",
+      "closed": "Closed"
+    },
+    "kinds": {
+      "bug": "Bug",
+      "inconvenience": "Inconvenience",
+      "suggestion": "Suggestion",
+      "other": "Other"
+    },
+    "kindFilter": {
+      "label": "Type",
+      "all": "All types"
+    },
+    "roles": {
+      "creator": "Creator",
+      "company": "Company",
+      "manager": "Manager"
+    },
+    "listLabel": "Feedback list",
+    "empty": "No feedback here",
+    "columns": {
+      "kind": "Type",
+      "body": "Message",
+      "sender": "From",
+      "page": "Page",
+      "date": "Date"
+    },
+    "detail": {
+      "label": "Feedback details",
+      "close": "Close",
+      "sender": "From",
+      "page": "Page",
+      "browser": "Browser",
+      "date": "Sent",
+      "screenshots": "Screenshots",
+      "noScreenshots": "No screenshots attached",
+      "screenshotLabel": "Preview of {name}"
+    },
+    "panel": {
+      "statusLabel": "Status",
+      "statuses": {
+        "new": "New",
+        "reviewing": "Reviewing",
+        "planned": "Planned",
+        "done": "Done",
+        "closed": "Closed"
+      },
+      "repliesTitle": "Replies",
+      "replyLabel": "Write a reply (sent as an in-app notification)",
+      "replyHint": "{count}/{max}",
+      "replyPlaceholder": "e.g. Thanks, we'll fix it and let you know",
+      "sendReply": "Send reply",
+      "noteTitle": "Internal note",
+      "noteLabel": "Visible to the team only",
+      "noteHint": "{count}/{max}",
+      "saveNote": "Save note",
+      "noteSaved": "Saved"
+    },
+    "errors": {
+      "replyRequired": "Please write a reply.",
+      "replyTooLong": "Up to {max} characters.",
+      "noteTooLong": "Up to {max} characters."
+    }
   },
   "jobDetail": {
     "back": "Back to jobs",
