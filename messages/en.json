@@ -1492,10 +1492,6 @@
       "member": "Member",
       "feedback": "Feedback"
     },
-    "reasons": {
-      "externalContact": "Pushing external contact",
-      "spam": "Spam messages"
-    },
     "methods": {
       "businessLicense": "Business license"
     },
@@ -1856,6 +1852,134 @@
       }
     },
     "privacyNote": "Privacy: emails and phone numbers are hidden by default and open only with a recorded reason. Suspended members can still sign in but can't apply, post or chat."
+  },
+  "adminReports": {
+    "title": "Reports",
+    "tabsLabel": "Status",
+    "tabs": {
+      "open": "Open",
+      "resolved": "Resolved",
+      "dismissed": "Dismissed"
+    },
+    "statuses": {
+      "open": "Open",
+      "resolved": "Resolved",
+      "dismissed": "Dismissed"
+    },
+    "listLabel": "Report list",
+    "empty": "No reports here",
+    "dispute": "Dispute",
+    "targets": {
+      "user": "Member",
+      "job": "Job",
+      "message": "Chat",
+      "brand": "Brand",
+      "review": "Review",
+      "application": "Application",
+      "collaboration": "Collaboration"
+    },
+    "summary": "{where} · {reporter} → {target}",
+    "reasons": {
+      "fraud": "Fraud · fake job",
+      "externalContact": "Pushing external contact",
+      "externalPayment": "Asking for outside payment",
+      "inappropriate": "Inappropriate content",
+      "impersonation": "Impersonation",
+      "adMissing": "Missing ad disclosure",
+      "adRemoval": "Asked to remove ad disclosure",
+      "other": "Other",
+      "spam": "Spam messages",
+      "unpaid": "Unpaid",
+      "termsMismatch": "Demands outside the agreed terms",
+      "contentMisuse": "Unauthorized use of content"
+    },
+    "roles": {
+      "creator": "Creator",
+      "company": "Company",
+      "manager": "Manager",
+      "brand": "Brand"
+    },
+    "outcomes": {
+      "dismiss": "Dismissed",
+      "warn": "Warning",
+      "hideJob": "Job hidden",
+      "hideReview": "Review hidden",
+      "suspend": "Suspension"
+    },
+    "detail": {
+      "label": "Report details",
+      "close": "Close",
+      "reporter": "Reporter",
+      "target": "Target",
+      "relatedJob": "Related job",
+      "details": "Details",
+      "warnings": "{count} warning",
+      "dispute": "Dispute",
+      "disputeDue": "Acknowledge and send the result. Due {date} ({days} days left)",
+      "evidenceMessages": "Reported chat (relevant part only)",
+      "evidenceReview": "Reported review · {rating} star",
+      "evidenceText": "What to check",
+      "resolved": "Handled on {date} · {outcome}",
+      "shownToReporter": "Result shown to the reporter"
+    },
+    "review": {
+      "memoLabel": "Note (shown to the reporter as the result)",
+      "memoHint": "{count}/{max}",
+      "memoPlaceholder": "e.g. We suspended the account for violating our policy",
+      "durationLabel": "Suspension length (if suspending)",
+      "durations": {
+        "7": "7 days",
+        "30": "30 days",
+        "indefinite": "Indefinite"
+      },
+      "actions": {
+        "dismiss": "Dismiss",
+        "warn": "Warn",
+        "hideJob": "Hide job",
+        "hideReview": "Hide review",
+        "suspend": "Suspend"
+      },
+      "confirm": {
+        "cancel": "Back",
+        "suspend": {
+          "title": "Suspend this member?",
+          "description": "Writing is blocked and their public profile and jobs are hidden. This is recorded in the audit log."
+        },
+        "hideJob": {
+          "title": "Hide this job?",
+          "description": "It disappears from search and details, and applicants are told the job was taken down. This is recorded in the audit log."
+        },
+        "hideReview": {
+          "title": "Hide this review?",
+          "description": "The review disappears from the brand page and profile and from the average rating. This is recorded in the audit log."
+        }
+      },
+      "errors": {
+        "messageRequired": "Please write the note the reporter will see.",
+        "messageTooLong": "Up to {max} characters.",
+        "closed": "This report was already handled. Please refresh.",
+        "notAllowed": "That action isn't available for this report."
+      }
+    },
+    "sample": {
+      "title": "Private sample video",
+      "description": "Admins can't normally see it. For a reported application, it opens only with a reason. Team notes stay hidden.",
+      "show": "View sample",
+      "dialogTitle": "View sample",
+      "dialogDescription": "Each time, who opened which application, when and why is recorded in the audit log.",
+      "reasonLabel": "Reason",
+      "reasonHint": "{count}/{max}",
+      "reasonPlaceholder": "e.g. Check the reported unauthorized use",
+      "cancel": "Cancel",
+      "confirm": "View sample",
+      "close": "Close",
+      "logged": "Access logged",
+      "open": "Open sample video",
+      "errors": {
+        "reasonRequired": "Please enter a reason.",
+        "reasonTooLong": "Up to {max} characters."
+      }
+    }
   },
   "jobDetail": {
     "back": "Back to jobs",
