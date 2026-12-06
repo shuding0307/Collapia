@@ -4,7 +4,6 @@ export {
   listMockCreatorHandles,
 } from './api/getCreatorByHandle.query';
 export { searchCreators, type CreatorSearchResult } from './api/searchCreators.query';
-export { getMyCreatorSummary, getMyPortfolioItems } from './api/mockCreator';
 export {
   CREATOR_CATEGORIES,
   PROFILE_COUNTRY_OPTIONS,

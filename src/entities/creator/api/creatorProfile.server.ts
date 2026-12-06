@@ -2,10 +2,10 @@ import 'server-only';
 
 import { isUuid } from '@/shared/lib';
 
-import type { CreatorProfile } from '../model/types';
+import type { CreatorProfile, CreatorSummary, PortfolioItem } from '../model/types';
 
 import { getMockCreatorByHandle } from './getCreatorByHandle.query';
-import { getMockCreatorProfile } from './mockCreator';
+import { getMockCreatorProfile, getMockCreatorSummary, getMockPortfolioItems } from './mockCreator';
 import {
   readCreatorMeta,
   readCreatorProfileByHandle,
@@ -34,4 +34,23 @@ export async function getCreatorMeta(handle: string) {
     };
   }
   return readCreatorMeta(handle);
+}
+
+// 지원 화면에 자동으로 붙는 내 프로필 요약 (연락처는 담지 않는다).
+export async function getMyCreatorSummary(viewerId: string): Promise<CreatorSummary> {
+  const profile = isUuid(viewerId) ? await readCreatorProfileById(viewerId) : null;
+  if (!profile) return getMockCreatorSummary();
+  return {
+    name: profile.displayName,
+    country: profile.country,
+    languages: profile.languages,
+    faceVisibility: profile.faceVisibility,
+    rate: profile.rate,
+  };
+}
+
+// 지원서에 첨부할 수 있는 내 포트폴리오 링크
+export async function getMyPortfolioItems(viewerId: string): Promise<PortfolioItem[]> {
+  if (!isUuid(viewerId)) return getMockPortfolioItems();
+  return (await readCreatorProfileById(viewerId))?.portfolio ?? [];
 }
