@@ -1,7 +1,8 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
+import { getAuthUser, getViewer } from '@/entities/viewer';
 import { KakaoLoginButton, LoginForm, safeNextPath } from '@/features/log-in';
-import { Link, type Locale } from '@/shared/i18n';
+import { Link, redirect, type Locale } from '@/shared/i18n';
 import { Notice, PageContainer, TextDivider } from '@/shared/ui';
 
 interface Props {
@@ -13,6 +14,10 @@ interface Props {
 export async function LoginPage({ params, searchParams }: Props) {
   const [{ locale }, query] = await Promise.all([params, searchParams]);
   setRequestLocale(locale as Locale);
+  // 이미 로그인했으면 로그인 화면을 보여주지 않는다: 온보딩 전이면 온보딩으로, 아니면 홈으로.
+  if ((await getAuthUser()) !== null) {
+    redirect({ href: (await getViewer()) ? '/' : '/onboarding', locale: locale as Locale });
+  }
   const t = await getTranslations('login.page');
   const rawNext = query.next;
   const next = safeNextPath(typeof rawNext === 'string' ? rawNext : undefined);

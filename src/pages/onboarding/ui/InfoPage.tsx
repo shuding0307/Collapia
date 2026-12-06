@@ -8,6 +8,7 @@ import {
   OnboardingStepper,
 } from '@/features/onboarding';
 import { redirect, type Locale } from '@/shared/i18n';
+import { requireOnboardingAccess } from '../lib/requireOnboardingAccess';
 import { PageContainer } from '@/shared/ui';
 
 interface Props {
@@ -20,12 +21,13 @@ export async function InfoPage({ params, searchParams }: Props) {
   const [{ locale }, { role }] = await Promise.all([params, searchParams]);
   setRequestLocale(locale as Locale);
   const typedLocale = locale as Locale;
+  await requireOnboardingAccess(typedLocale, '/onboarding');
   const roleValue = Array.isArray(role) ? role[0] : role;
   if (!isOnboardingRole(roleValue)) redirect({ href: '/onboarding', locale: typedLocale });
   if (!isOnboardingRole(roleValue)) return null;
 
   const t = await getTranslations(`onboarding.${roleValue}`);
-  // 화면 언어를 거주 국가·사용 언어의 기본값으로 쓴다. 가입 때 받은 정보는 3단계에서 연결한다.
+  // 화면 언어를 거주 국가·사용 언어의 기본값으로 쓴다.
   const defaultCountry = typedLocale === 'ko' ? 'KR' : 'US';
 
   return (

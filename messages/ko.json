@@ -330,7 +330,8 @@
       "unknownOption": "목록에 있는 값을 골라 주세요.",
       "brandNameTaken": "이미 인증된 브랜드와 같은 이름이에요. 다른 이름을 써 주세요.",
       "tooMany": "{max}개까지 고를 수 있어요.",
-      "adAckRequired": "광고 표기와 표준 협업 조건에 동의해 주세요."
+      "adAckRequired": "광고 표기와 표준 협업 조건에 동의해 주세요.",
+      "consentMissing": "가입할 때 받은 약관 동의 정보를 찾지 못했어요. 로그아웃하고 다시 가입해 주세요."
     }
   },
   "verify": {

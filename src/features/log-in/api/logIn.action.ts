@@ -31,7 +31,7 @@ export async function logInWithEmail(
   }
 
   const supabase = await createSupabaseServerClient();
-  const { error } = await supabase.auth.signInWithPassword({
+  const { data, error } = await supabase.auth.signInWithPassword({
     email: input.email.trim(),
     password: input.password,
   });
@@ -52,6 +52,15 @@ export async function logInWithEmail(
     return fail('INTERNAL', tErrors('INTERNAL'));
   }
 
-  redirect({ href: safeNextPath(next), locale: locale as Locale });
+  // 온보딩을 아직 마치지 않았으면 가려던 곳 대신 온보딩으로 보낸다.
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('onboarded_at')
+    .eq('id', data.user.id)
+    .maybeSingle();
+  redirect({
+    href: profile?.onboarded_at ? safeNextPath(next) : '/onboarding',
+    locale: locale as Locale,
+  });
   return fail('INTERNAL', tErrors('INTERNAL'));
 }
