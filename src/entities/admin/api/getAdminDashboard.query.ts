@@ -1,5 +1,7 @@
 import { ADMIN_MOCK_TODAY, daysBetween } from '../model/verification';
 import { needsReview } from '../model/jobModeration';
+import { needsSuspensionReview } from '../model/users';
+import { listAdminUsers } from './listAdminUsers.query';
 import { listAdminJobs } from './listAdminJobs.query';
 import { listVerificationRequests } from './listVerificationRequests.query';
 import type {
@@ -30,7 +32,6 @@ const TODOS: AdminTodo[] = [
   { id: 't-6', kind: 'hideRequest', target: '글로우랩', href: '/admin/reports' },
   { id: 't-7', kind: 'unpaid', brand: '스트라이드웨어', creator: 'Emma', href: '/admin/reports' },
   { id: 't-10', kind: 'feedback', count: 3, href: '/admin/feedback' },
-  { id: 't-11', kind: 'member', count: 1, href: '/admin/users' },
 ];
 
 const FLOWS: Record<DashboardRange, DashboardFlow> = {
@@ -116,6 +117,13 @@ async function jobTodos(): Promise<AdminTodo[]> {
   }));
 }
 
+// 경고가 쌓여 정지 검토가 필요한 회원은 A4 목록에서 가져온다.
+async function memberTodos(): Promise<AdminTodo[]> {
+  const users = await listAdminUsers();
+  const count = users.filter(needsSuspensionReview).length;
+  return count > 0 ? [{ id: 'm-review', kind: 'member', count, href: '/admin/users' }] : [];
+}
+
 const TODO_ORDER: AdminTodo['kind'][] = [
   'verification',
   'autoApproval',
@@ -128,12 +136,13 @@ const TODO_ORDER: AdminTodo['kind'][] = [
 ];
 
 export async function getAdminDashboard(range: DashboardRange): Promise<AdminDashboard> {
-  const [fromVerifications, fromJobs, jobs] = await Promise.all([
+  const [fromVerifications, fromJobs, fromMembers, jobs] = await Promise.all([
     verificationTodos(),
     jobTodos(),
+    memberTodos(),
     listAdminJobs(),
   ]);
-  const todos = [...fromVerifications, ...fromJobs, ...TODOS].sort(
+  const todos = [...fromVerifications, ...fromJobs, ...fromMembers, ...TODOS].sort(
     (a, b) => TODO_ORDER.indexOf(a.kind) - TODO_ORDER.indexOf(b.kind),
   );
   const verifications = todos.filter((todo) => todo.kind === 'verification');
