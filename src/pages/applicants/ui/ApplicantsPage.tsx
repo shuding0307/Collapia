@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 
 import { listApplicants } from '@/entities/applicant';
-import { getJobById, listOrgJobs } from '@/entities/job';
+import { getJobById, listOrgJobs } from '@/entities/job/server';
 import { getBrandIdentity } from '@/entities/collaboration';
 import { getOrganizationBySlug } from '@/entities/org/server';
 import { getViewer } from '@/entities/viewer';

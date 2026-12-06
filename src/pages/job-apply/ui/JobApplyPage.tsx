@@ -13,7 +13,7 @@ import {
 } from '@/features/apply-to-job';
 import { getMyApplicationForJob } from '@/entities/application';
 import { CreatorSummaryCard, getMyCreatorSummary, getMyPortfolioItems } from '@/entities/creator';
-import { getJobById } from '@/entities/job';
+import { getJobById } from '@/entities/job/server';
 import { getViewer } from '@/entities/viewer';
 import { Link, redirect, type Locale } from '@/shared/i18n';
 import { Badge, PageContainer } from '@/shared/ui';

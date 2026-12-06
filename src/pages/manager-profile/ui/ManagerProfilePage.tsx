@@ -8,7 +8,7 @@ import {
   ManagerJobsSection,
   type ManagerBrandRow,
 } from '@/widgets/manager-workspace';
-import { listOrgJobs } from '@/entities/job';
+import { listOrgJobs } from '@/entities/job/server';
 import { getManagerById, ManagerProfileCard } from '@/entities/manager';
 import { getOrganizationBySlug } from '@/entities/org/server';
 import type { Locale } from '@/shared/i18n';

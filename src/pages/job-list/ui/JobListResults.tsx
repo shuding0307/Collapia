@@ -6,7 +6,8 @@ import {
   JobSortSelect,
   MobileJobFilters,
 } from '@/features/filter-jobs';
-import { getJobs, JobCard, parseJobFilters, serializeJobFilters } from '@/entities/job';
+import { JobCard, parseJobFilters, serializeJobFilters } from '@/entities/job';
+import { searchJobs } from '@/entities/job/server';
 import { Link } from '@/shared/i18n';
 import { buttonStyles, EmptyState, Pagination } from '@/shared/ui';
 
@@ -31,7 +32,7 @@ export async function JobListResults({ searchParams }: Props) {
     searchParams,
   ]);
   const filters = parseJobFilters(toUrlSearchParams(raw));
-  const { items, total, page, totalPages } = await getJobs(filters);
+  const { items, total, page, totalPages } = await searchJobs(filters);
 
   function getPageHref(target: number) {
     const query = serializeJobFilters({ ...filters, page: target }).toString();

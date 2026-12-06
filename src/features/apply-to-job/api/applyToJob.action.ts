@@ -3,7 +3,7 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 
 import { getMyApplicationForJob } from '@/entities/application';
-import { getJobById } from '@/entities/job';
+import { getJobById } from '@/entities/job/server';
 import { getViewer } from '@/entities/viewer';
 import { redirect, type Locale } from '@/shared/i18n';
 import { fail } from '@/shared/lib';

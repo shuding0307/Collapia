@@ -4,7 +4,8 @@ import { notFound } from 'next/navigation';
 
 import { JobActionBar, JobActionCard } from '@/widgets/job-action-panel';
 import { JobTranslationProvider } from '@/features/translate-job-content';
-import { getJobById, JobSummaryList } from '@/entities/job';
+import { JobSummaryList } from '@/entities/job';
+import { getJobById } from '@/entities/job/server';
 import { Link, type Locale } from '@/shared/i18n';
 import { Notice, PageContainer } from '@/shared/ui';
 
