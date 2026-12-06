@@ -260,6 +260,7 @@ ARCHITECTURE 13장의 순서(공고 → 지원 → 지원자 → 채팅 → 인�
 - [ ] 웹 앱 매니페스트(`display: standalone`)·앱 아이콘(180×180 포함) 준비, iPhone 홈 화면 추가 안내 그림 4장 제작 (NOTIFICATIONS 1-2장)
 - [ ] iPhone 실기기로 확인: 홈 화면 추가 → 로그인 → 푸시 허용 → 알림 수신, Safari 가 아닌 브라우저에서의 동작
 - [ ] 카카오 디벨로퍼스·Supabase Auth 에 운영 도메인 리다이렉트 주소 등록
+- [ ] **Supabase Auth > URL Configuration (3단계 로그인에 필요, 2026-12-06)**: Site URL 과 Redirect URLs 에 `http://localhost:3000/api/auth/callback`, 그 프로젝트의 Vercel 주소(`https://<주소>/api/auth/callback`)를 등록한다. 등록하지 않으면 비밀번호 재설정·가입 인증 메일 링크가 로그인으로 돌아오지 못한다. `Confirm email` 은 켠 채로 둔다 (지금 켜져 있음)
 - [ ] Resend 발송 도메인 인증 (SPF·DKIM). 무료는 하루 100통·월 3,000통이라 출시 전 사용량 보고 Pro($20/월, 5만 통) 결정
 - [ ] Azure AI Translator 무료(F0) 리소스 만들기, `AZURE_TRANSLATOR_KEY` 서버 환경변수 등록, 비용 알림 설정
 - [ ] 비용 알림 설정 (Vercel 사용량 알림, Supabase 지출 한도)

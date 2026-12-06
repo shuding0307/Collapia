@@ -2,7 +2,9 @@
 
 import { getLocale, getTranslations } from 'next-intl/server';
 
-import { hasMockAccount } from '@/entities/viewer';
+import { isEmailRegistered } from '@/shared/api/supabase/email-registered';
+import { getRequestOrigin } from '@/shared/api/supabase/request-origin';
+import { createSupabaseServerClient } from '@/shared/api/supabase/server';
 import { redirect, type Locale } from '@/shared/i18n';
 import { fail, ok, type ActionResult } from '@/shared/lib';
 
@@ -20,31 +22,66 @@ async function toFieldErrors(issues: Issues) {
 }
 
 // 비밀번호 재설정 메일 보내기 (API 3-1 requestPasswordReset). 로그인과 같이 가입된 이메일인지 알려 준다 (수현 결정, 2026-12-06).
-// 한도는 IP 당 분당 5회 + 봇 차단(Turnstile). 메일은 Resend(SMTP 로 연결한 Supabase Auth)가 보낸다. 목업이라 보내지 않는다.
-// TODO(3단계): supabase.auth.resetPasswordForEmail + 한도 + Turnstile.
+// 메일은 Supabase Auth 가 보내고(운영은 Resend SMTP), 링크는 /api/auth/callback 으로 돌아와 세션을 만든 뒤 /reset-password 로 간다.
+// 한도는 IP 당 분당 5회 + 봇 차단(Turnstile) — 10단계. 링크 유효 시간은 Supabase Auth 설정(기본 1시간)을 따른다.
 export async function requestPasswordReset(email: string): Promise<ActionResult<null>> {
   const issues = validateEmail(email);
   if (Object.keys(issues).length > 0) return toFieldErrors(issues);
-  if (!hasMockAccount(email)) {
-    const [tErrors, t] = await Promise.all([
-      getTranslations('errors'),
-      getTranslations('resetPassword.errors'),
-    ]);
+
+  const [tErrors, t] = await Promise.all([
+    getTranslations('errors'),
+    getTranslations('resetPassword.errors'),
+  ]);
+  if (!(await isEmailRegistered(email))) {
     return fail('NOT_FOUND', tErrors('NOT_FOUND'), { email: t('unknownEmail') });
+  }
+  const supabase = await createSupabaseServerClient();
+  const origin = await getRequestOrigin();
+  const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+    redirectTo: `${origin}/api/auth/callback?next=${encodeURIComponent('/reset-password')}`,
+  });
+  if (error) {
+    if (error.code === 'over_email_send_rate_limit' || error.status === 429) {
+      return fail('RATE_LIMITED', tErrors('RATE_LIMITED'));
+    }
+    return fail('INTERNAL', tErrors('INTERNAL'));
   }
   return ok(null);
 }
 
-// 새 비밀번호 저장 (API 3-1 updatePassword). 메일 링크로 들어온 사람만 할 수 있고, 저장하면 기존 세션을 모두 로그아웃하고 알림 메일을 보낸다.
-// 목업이라 저장하지 않고 로그인 화면으로 보낸다.
-// TODO(3단계): supabase.auth.updateUser({ password }) + 기존 세션 폐기 + account.security 알림 메일.
+// 새 비밀번호 저장 (API 3-1 updatePassword). 메일 링크로 들어와 세션이 생긴 사람만 할 수 있다. 저장하면 모든 기기에서 로그아웃하고 로그인 화면으로 보낸다.
+// TODO(10단계): 변경 알림 메일(account.security).
 export async function updatePassword(
   password: string,
   passwordConfirm: string,
 ): Promise<ActionResult<null>> {
   const issues = validateNewPassword(password, passwordConfirm);
   if (Object.keys(issues).length > 0) return toFieldErrors(issues);
-  const [tErrors, locale] = await Promise.all([getTranslations('errors'), getLocale()]);
+
+  const [tErrors, t, locale] = await Promise.all([
+    getTranslations('errors'),
+    getTranslations('resetPassword.errors'),
+    getLocale(),
+  ]);
+  const supabase = await createSupabaseServerClient();
+  const { error } = await supabase.auth.updateUser({ password });
+  if (error) {
+    if (error.code === 'same_password') {
+      return fail('VALIDATION_FAILED', tErrors('VALIDATION_FAILED'), {
+        password: t('samePassword'),
+      });
+    }
+    if (error.code === 'weak_password') {
+      return fail('VALIDATION_FAILED', tErrors('VALIDATION_FAILED'), {
+        password: t('weakPassword'),
+      });
+    }
+    if (error.status === 401 || error.code === 'session_not_found') {
+      return fail('UNAUTHENTICATED', tErrors('UNAUTHENTICATED'));
+    }
+    return fail('INTERNAL', tErrors('INTERNAL'));
+  }
+  await supabase.auth.signOut({ scope: 'global' });
   redirect({ href: '/login?reset=1', locale: locale as Locale });
   return fail('INTERNAL', tErrors('INTERNAL'));
 }

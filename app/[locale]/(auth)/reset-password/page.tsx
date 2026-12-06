@@ -5,15 +5,14 @@ import { ResetPasswordPage } from '@/pages/reset-password';
 
 interface Props {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }
 
 export const metadata: Metadata = { robots: { index: false } };
 
-export default function Page({ params, searchParams }: Props) {
+export default function Page({ params }: Props) {
   return (
     <Suspense fallback={null}>
-      <ResetPasswordPage params={params} searchParams={searchParams} />
+      <ResetPasswordPage params={params} />
     </Suspense>
   );
 }

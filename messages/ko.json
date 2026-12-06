@@ -2174,9 +2174,9 @@
       "orEmail": "또는 이메일로",
       "noAccount": "아직 계정이 없나요?",
       "signup": "가입하기",
-      "devHintTitle": "개발용 테스트 계정 (이메일 / 비밀번호)",
       "forgot": "비밀번호를 잊었어요",
-      "resetDone": "비밀번호를 바꿨어요. 새 비밀번호로 로그인해 주세요."
+      "resetDone": "비밀번호를 바꿨어요. 새 비밀번호로 로그인해 주세요.",
+      "linkExpired": "링크가 만료됐거나 이미 사용한 링크예요. 다시 시도해 주세요."
     },
     "form": {
       "email": "이메일",
@@ -2188,7 +2188,8 @@
       "required": "입력해 주세요.",
       "invalidEmail": "이메일 형식이 맞지 않아요.",
       "unknownEmail": "가입되지 않은 이메일이에요.",
-      "wrongPassword": "비밀번호가 맞지 않아요."
+      "wrongPassword": "비밀번호가 맞지 않아요.",
+      "emailNotConfirmed": "이메일 인증이 아직이에요. 가입할 때 받은 메일의 링크를 눌러 주세요."
     }
   },
   "adDisclosure": {
@@ -3080,7 +3081,9 @@
       "invalidEmail": "이메일 형식이 맞지 않아요.",
       "unknownEmail": "가입되지 않은 이메일이에요.",
       "passwordTooShort": "비밀번호는 {min}자 이상이어야 해요.",
-      "passwordMismatch": "비밀번호가 서로 달라요."
+      "passwordMismatch": "비밀번호가 서로 달라요.",
+      "samePassword": "지금 쓰는 비밀번호와 달라야 해요.",
+      "weakPassword": "더 안전한 비밀번호를 써 주세요. 많이 쓰이는 비밀번호는 쓸 수 없어요."
     }
   },
   "sendFeedback": {
