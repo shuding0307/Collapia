@@ -24,6 +24,8 @@ import { Link } from '@/shared/i18n';
 import { getDriveFileId } from '@/shared/lib';
 import { Avatar, Badge, Button, buttonStyles } from '@/shared/ui';
 
+import { ApplicantAnswers } from './ApplicantAnswers';
+
 interface Props {
   applicant: Applicant;
   /** 상태 바꾸기 폼을 처음부터 "불합격"으로 열지 */
@@ -178,14 +180,11 @@ export function ApplicantDetail({
 
       {applicant.answers.length > 0 && (
         <Section title={t('answers')}>
-          <dl className="flex flex-col gap-3">
-            {applicant.answers.map((item) => (
-              <div key={item.question} className="flex flex-col gap-0.5">
-                <dt className="text-xs text-neutral-500">{item.question}</dt>
-                <dd className="text-sm text-neutral-900">{item.answer}</dd>
-              </div>
-            ))}
-          </dl>
+          <ApplicantAnswers
+            key={applicant.id}
+            applicationId={applicant.id}
+            answers={applicant.answers}
+          />
         </Section>
       )}
 

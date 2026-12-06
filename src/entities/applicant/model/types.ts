@@ -63,7 +63,8 @@ export interface Applicant {
   samples: ApplicantSample[];
   /** 공고의 필수 조건 충족 여부. 충족하지 못한 항목이 있으면 그 이름이 들어 있다. */
   requirements: { failed: ('language' | 'country' | 'face' | 'question')[] };
-  answers: { question: string; answer: string }[];
+  /** lang 는 자유 입력 답변이 쓰인 언어 (보는 사람 언어와 다르면 "번역 보기" 대상). 예·아니요·숫자 답변은 없다. */
+  answers: { question: string; answer: string; lang?: 'ko' | 'en' }[];
   portfolio: { id: string; title: string; url: string }[];
   selectedOn: string | null;
   rejection: { code: string; note: string | null; at: string } | null;
