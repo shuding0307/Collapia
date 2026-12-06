@@ -3167,5 +3167,76 @@
       "title": "Brand details",
       "description": "Required to select a creator. Creators see these details before agreeing to the terms. Enter them here once and you won't be asked when selecting. Any brand member can fill them in."
     }
+  },
+  "notificationSettings": {
+    "title": "Settings",
+    "subtitle": "Manage notifications, consents, push notifications and language.",
+    "alwaysOn": "Always on",
+    "consentRecorded": "Changed on {date} · your consent change is recorded",
+    "email": {
+      "title": "Email notifications",
+      "description": "You always get in-app notifications. Here you choose emails.",
+      "service": {
+        "title": "Selection, collaboration progress, verification results",
+        "description": "These are essential, so in-app notifications can't be turned off."
+      },
+      "feedback": {
+        "title": "Emails for brand feedback",
+        "description": "We email you when a brand sends feedback on an application, at most once a day per application."
+      },
+      "security": {
+        "title": "Account and security emails",
+        "description": "Sign-up verification and password reset or change notices can't be turned off."
+      },
+      "jobInfo": {
+        "title": "Job and application emails (optional consent)",
+        "description": "Get updates such as chat requests by email. Turning it on records your consent; turning it off records a withdrawal."
+      },
+      "noPromo": "We don't send promotional emails right now. If we start, we'll ask for your consent separately."
+    },
+    "privacy": {
+      "title": "Personal data",
+      "marketing": {
+        "title": "Use of personal data for marketing (optional consent)",
+        "description": "We use your profile for tailored suggestions and offers. You can use the service without agreeing."
+      }
+    },
+    "push": {
+      "title": "Push notifications (new messages)",
+      "description": "We notify this device about new chat messages, only if you've been away for 10+ minutes, at most once an hour per conversation.",
+      "status": {
+        "unsupported": "Not supported",
+        "needsHomeScreen": "Add to Home Screen",
+        "denied": "Blocked",
+        "default": "Off",
+        "granted": "On"
+      },
+      "help": {
+        "unsupported": "This browser doesn't support push notifications. New messages show as an in-app badge.",
+        "needsHomeScreen": "On iPhone, push notifications only work in an app added to your Home Screen. Add it, open it from the icon, and turn this on.",
+        "denied": "Notifications are blocked in your browser. Allow them in the site settings next to the address bar (or in your device settings).",
+        "default": "Not turned on yet. Your browser will ask for permission.",
+        "granted": "This device receives push notifications for new messages."
+      },
+      "enable": "Turn on push notifications",
+      "showGuide": "See how to add",
+      "close": "Close",
+      "guide": {
+        "title": "Add to your Home Screen to get push notifications",
+        "description": "On iPhone, push notifications only arrive in an app added to the Home Screen.",
+        "steps": {
+          "share": "Open COLLAPIA in Safari and tap the Share button (a square with an arrow).",
+          "add": "Tap \"Add to Home Screen\" in the list.",
+          "confirm": "Tap \"Add\" at the top right.",
+          "open": "Open COLLAPIA from the new Home Screen icon and tap \"Turn on push notifications\" in Settings."
+        },
+        "note": "The Home Screen app keeps its own login, so you may need to log in again the first time.",
+        "later": "Got it"
+      }
+    },
+    "language": {
+      "title": "Language",
+      "description": "Change the display language. You'll stay on this page in the other language."
+    }
   }
 }
