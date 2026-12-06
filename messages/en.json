@@ -1981,6 +1981,114 @@
       }
     }
   },
+  "adminStats": {
+    "title": "Statistics",
+    "period": "{from} – {to}",
+    "export": "Export CSV",
+    "range": {
+      "label": "Period",
+      "7d": "Last 7 days",
+      "30d": "Last 30 days",
+      "90d": "Last 90 days",
+      "custom": "Custom range",
+      "from": "From",
+      "to": "To",
+      "apply": "Apply",
+      "invalid": "The start date can't be after the end date."
+    },
+    "csv": {
+      "date": "Date",
+      "creators": "Creator sign-ups",
+      "companies": "Company sign-ups",
+      "managers": "Manager sign-ups",
+      "jobs": "New jobs",
+      "applications": "Applications",
+      "selections": "Selections",
+      "verifiedBrands": "Verified brands (cumulative)"
+    },
+    "kpi": {
+      "label": "Summary {from} – {to}",
+      "members": "Total members",
+      "membersNote": "+{count} in this period",
+      "jobs": "Jobs posted",
+      "jobsNote": "Includes {count} rolling",
+      "applications": "Applications",
+      "applicationsNote": "{average} per job",
+      "selectionRate": "Selection rate",
+      "selectionRateNote": "{selected} selected / {applied} applied"
+    },
+    "funnel": {
+      "title": "Creator funnel",
+      "signups": "Sign-ups",
+      "profileCompleted": "Profile completed",
+      "firstApplication": "First application",
+      "firstSelection": "First selection",
+      "reselected": "Selected again"
+    },
+    "charts": {
+      "table": "View as table",
+      "date": "Date",
+      "signups": {
+        "title": "Daily sign-ups by role",
+        "summary": "Stacked columns of daily sign-ups by creators, companies and managers",
+        "creators": "Creators",
+        "companies": "Companies",
+        "managers": "Managers",
+        "paths": "Sign-up path: Kakao {kakao} · Email {email}"
+      },
+      "verified": {
+        "title": "Verified brands over time",
+        "summary": "Line chart of cumulative verified brands by day",
+        "label": "Verified brands (cumulative)"
+      },
+      "flow": {
+        "title": "Daily jobs, applications and selections",
+        "jobs": "New jobs",
+        "applications": "Applications",
+        "selections": "Selections",
+        "jobsSummary": "Line chart of new jobs per day",
+        "applicationsSummary": "Line chart of applications per day",
+        "selectionsSummary": "Line chart of selections per day",
+        "firstResponse": "Average {days} days to the first response after applying"
+      }
+    },
+    "breakdown": {
+      "categories": "Jobs by category",
+      "platforms": "Jobs by platform",
+      "countries": "Creators by country",
+      "otherCountries": "Other",
+      "platformNames": {
+        "tiktok": "TikTok",
+        "instagram": "Instagram",
+        "youtube": "YouTube",
+        "naverClip": "Naver Clip",
+        "other": "Other"
+      }
+    },
+    "ops": {
+      "title": "Chat & operations",
+      "openChatRooms": "Open chat rooms",
+      "offerAcceptRate": "Acceptance rate of company chat requests",
+      "reports": "Reports received · handled",
+      "reportsValue": "{received} · {handled}",
+      "verificationDays": "Average time to verification",
+      "days": "{days} days",
+      "consentTitle": "Notification consent",
+      "activityEmail": "Job & application emails",
+      "promoEmail": "Promotional emails",
+      "marketingData": "Personal data for marketing"
+    },
+    "topJobs": {
+      "title": "Top performing jobs",
+      "job": "Job",
+      "brand": "Brand",
+      "views": "Views",
+      "applications": "Applications",
+      "conversion": "Conversion",
+      "selections": "Selected"
+    },
+    "note": "Every figure follows the selected period and nothing identifies an individual."
+  },
   "jobDetail": {
     "back": "Back to jobs",
     "managerLabel": "Manager",

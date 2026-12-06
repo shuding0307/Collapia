@@ -1,6 +1,7 @@
 export { getAdminDashboard } from './api/getAdminDashboard.query';
 export { getAdminUserContact, listAdminUsers } from './api/listAdminUsers.query';
 export { getReportedSampleUrl, listAdminReports } from './api/listAdminReports.query';
+export { getAdminStats } from './api/getAdminStats.query';
 export { listAdminJobs } from './api/listAdminJobs.query';
 export { listVerificationRequests } from './api/listVerificationRequests.query';
 export {
@@ -86,3 +87,18 @@ export {
   type ReportStatus,
   type ReportTargetType,
 } from './model/reports';
+export {
+  parseStatsQuery,
+  STATS_EARLIEST,
+  STATS_LATEST,
+  STATS_RANGES,
+  type AdminStats,
+  type BreakdownRow,
+  type DailyStat,
+  type StatsCategory,
+  type StatsCountry,
+  type StatsPlatform,
+  type StatsQuery,
+  type StatsRange,
+  type TopJob,
+} from './model/stats';

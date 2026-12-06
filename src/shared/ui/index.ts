@@ -31,3 +31,5 @@ export { Textarea } from './Textarea';
 export { TextDivider } from './TextDivider';
 export { ButtonTabs, type ButtonTabItem } from './ButtonTabs';
 export { ListDetail } from './ListDetail';
+export { BarList, type BarListItem } from './chart/BarList';
+export { TimeChart, type ChartCategory, type ChartSeries } from './chart/TimeChart';
