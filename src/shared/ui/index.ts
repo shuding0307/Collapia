@@ -33,3 +33,4 @@ export { ButtonTabs, type ButtonTabItem } from './ButtonTabs';
 export { ListDetail } from './ListDetail';
 export { BarList, type BarListItem } from './chart/BarList';
 export { TimeChart, type ChartCategory, type ChartSeries } from './chart/TimeChart';
+export { Switch } from './Switch';
