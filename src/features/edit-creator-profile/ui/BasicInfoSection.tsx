@@ -12,12 +12,13 @@ import {
 } from '@/entities/creator';
 import { useRouter } from '@/shared/i18n';
 import { toMajorUnits, type CurrencyCode } from '@/shared/lib';
-import { Avatar, Chip, Field, FieldGroup, Input, Select, Textarea } from '@/shared/ui';
+import { Chip, Field, FieldGroup, Input, Select, Textarea } from '@/shared/ui';
 
 import { saveBasicInfo } from '../api/updateCreatorProfile.action';
 import { useSectionSave } from '../model/useSectionSave';
 import { LIMITS } from '../model/validate';
 
+import { AvatarUploader } from './AvatarUploader';
 import { ProfileSection } from './ProfileSection';
 
 interface Props {
@@ -39,7 +40,6 @@ export function BasicInfoSection({ profile }: Props) {
   const languageNames = new Intl.DisplayNames(locale, { type: 'language' });
   const regionNames = new Intl.DisplayNames(locale, { type: 'region' });
 
-  const [photoUrl, setPhotoUrl] = useState<string | null>(null);
   const [displayName, setDisplayName] = useState(profile.displayName);
   const [headline, setHeadline] = useState(profile.headline);
   const [bio, setBio] = useState(profile.bio);
@@ -84,35 +84,7 @@ export function BasicInfoSection({ profile }: Props) {
         message: form.message,
       }}
     >
-      <div className="flex items-center gap-4">
-        {photoUrl ? (
-          <span
-            role="img"
-            aria-label={t('photoPreview')}
-            className="size-20 shrink-0 rounded-full bg-neutral-100 bg-cover bg-center"
-            style={{ backgroundImage: `url(${photoUrl})` }}
-          />
-        ) : (
-          <Avatar name={displayName || profile.displayName} size="xl" />
-        )}
-        <div className="flex flex-col gap-1.5">
-          {/* 업로드는 4단계 업로드 파이프라인에서 붙인다. 지금은 고른 사진을 이 화면에서만 미리 본다. */}
-          <label className="inline-flex h-9 w-fit cursor-pointer items-center rounded-control border border-neutral-200 bg-neutral-0 px-3 text-sm font-medium text-neutral-900 transition-colors hover:border-neutral-300 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent">
-            {t('photoChange')}
-            <input
-              type="file"
-              accept="image/png,image/jpeg,image/webp"
-              className="sr-only"
-              onChange={(event) => {
-                const file = event.target.files?.[0];
-                if (file) setPhotoUrl(URL.createObjectURL(file));
-                form.reset();
-              }}
-            />
-          </label>
-          <p className="text-xs text-neutral-500">{t('photoHint')}</p>
-        </div>
-      </div>
+      <AvatarUploader name={displayName || profile.displayName} avatarUrl={profile.avatarUrl} />
 
       <div className="grid gap-4 md:grid-cols-2">
         <Field

@@ -1,0 +1,104 @@
+'use client';
+
+import { useTranslations } from 'next-intl';
+import { useRef, useState, useTransition } from 'react';
+
+import { useRouter } from '@/shared/i18n';
+import { uploadAvatar } from '@/shared/api/uploads/avatar.client';
+import { Avatar, Button } from '@/shared/ui';
+
+import { saveAvatar } from '../api/updateCreatorProfile.action';
+
+interface Props {
+  name: string;
+  avatarUrl: string | null;
+}
+
+// 프로필 사진: 고르면 바로 올려서 저장한다 (아래 "기본 정보" 저장 버튼과 따로). 서버가 정사각형 webp 로 다시 만들어 EXIF 를 지운다.
+export function AvatarUploader({ name, avatarUrl }: Props) {
+  const t = useTranslations('editProfile.basic');
+  const router = useRouter();
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [url, setUrl] = useState(avatarUrl);
+  const [message, setMessage] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null);
+  const [isPending, startTransition] = useTransition();
+
+  function change(file: File) {
+    setMessage(null);
+    startTransition(async () => {
+      const uploaded = await uploadAvatar(file);
+      if ('error' in uploaded) {
+        setMessage({ tone: 'error', text: t(`photoErrors.${uploaded.error}`) });
+        return;
+      }
+      if ('preview' in uploaded) {
+        // 미리보기 역할: 올리지 않고 이 화면에서만 미리 본다.
+        setUrl(URL.createObjectURL(file));
+        return;
+      }
+      const saved = await saveAvatar(uploaded.path);
+      if (!saved.ok) {
+        setMessage({ tone: 'error', text: saved.message });
+        return;
+      }
+      setUrl(saved.data.avatarUrl);
+      setMessage({ tone: 'ok', text: t('photoSaved') });
+      router.refresh();
+    });
+  }
+
+  function remove() {
+    setMessage(null);
+    startTransition(async () => {
+      const saved = await saveAvatar(null);
+      if (!saved.ok) {
+        setMessage({ tone: 'error', text: saved.message });
+        return;
+      }
+      setUrl(null);
+      setMessage({ tone: 'ok', text: t('photoRemoved') });
+      router.refresh();
+    });
+  }
+
+  return (
+    <div className="flex items-center gap-4">
+      <Avatar name={name} src={url} size="xl" />
+      <div className="flex flex-col gap-1.5">
+        <div className="flex flex-wrap items-center gap-2">
+          <label
+            className={`inline-flex h-9 w-fit cursor-pointer items-center rounded-control border border-neutral-200 bg-neutral-0 px-3 text-sm font-medium text-neutral-900 transition-colors hover:border-neutral-300 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent ${isPending ? 'pointer-events-none opacity-60' : ''}`}
+          >
+            {isPending ? t('photoUploading') : t('photoChange')}
+            <input
+              ref={inputRef}
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              disabled={isPending}
+              className="sr-only"
+              onChange={(event) => {
+                const file = event.target.files?.[0];
+                event.target.value = '';
+                if (file) change(file);
+              }}
+            />
+          </label>
+          {url && (
+            <Button variant="ghost" size="sm" disabled={isPending} onClick={remove}>
+              {t('photoRemove')}
+            </Button>
+          )}
+        </div>
+        <p className="text-xs text-neutral-500">{t('photoHint')}</p>
+        {message && (
+          <p
+            role={message.tone === 'error' ? 'alert' : 'status'}
+            className={`text-xs ${message.tone === 'error' ? 'text-danger' : 'text-success'}`}
+          >
+            {message.text}
+          </p>
+        )}
+      </div>
+    </div>
+  );
+}

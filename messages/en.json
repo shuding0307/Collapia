@@ -2700,7 +2700,7 @@
     "basic": {
       "title": "Basic info",
       "photoChange": "Change photo",
-      "photoHint": "JPG, PNG or WebP image",
+      "photoHint": "JPG, PNG or WebP, up to 5MB. Cropped to a square.",
       "photoPreview": "Preview of the selected profile photo",
       "displayName": "Display name",
       "headline": "One-line intro",
@@ -2721,7 +2721,17 @@
       "handleHint": "Lowercase letters, numbers, _ and . only, {min} to {max} characters. You can change it once every {days} days.",
       "bio": "Intro",
       "bioCount": "{count}/{max}",
-      "bioPlaceholder": "What kind of videos you make and which brands you’d like to work with"
+      "bioPlaceholder": "What kind of videos you make and which brands you’d like to work with",
+      "photoRemove": "Remove photo",
+      "photoUploading": "Uploading…",
+      "photoSaved": "Photo updated.",
+      "photoRemoved": "Photo removed.",
+      "photoErrors": {
+        "INVALID_TYPE": "Only JPG, PNG or WebP images can be uploaded.",
+        "TOO_LARGE": "Images must be 5MB or smaller.",
+        "INVALID_IMAGE": "We couldn’t read that image. Please choose another file.",
+        "FAILED": "We couldn’t upload the photo. Please try again in a moment."
+      }
     },
     "sns": {
       "title": "Social accounts",
