@@ -1483,7 +1483,7 @@
       "unpaid": "\"보수를 못 받았어요\" 응답 · {brand} × {creator}",
       "feedback": "새 의견 {count}건",
       "job": "무보수 공고 \"{title}\" 검토",
-      "member": "경고 2회 누적 회원 {count}명 · 정지 여부 판단"
+      "member": "경고 3회 누적 회원 {count}명 · 정지 여부 판단"
     },
     "area": {
       "verification": "인증",
@@ -1716,6 +1716,146 @@
         "closed": "지금 상태에서는 할 수 없는 처리예요. 화면을 새로고침해 주세요."
       }
     }
+  },
+  "adminUsers": {
+    "title": "회원 관리",
+    "tabsLabel": "회원 유형",
+    "tabs": {
+      "all": "전체",
+      "creator": "크리에이터",
+      "company": "회사 · 브랜드",
+      "manager": "매니저",
+      "suspended": "정지"
+    },
+    "search": {
+      "label": "회원 검색",
+      "placeholder": "이름, 이메일, 회사명 검색"
+    },
+    "filters": {
+      "verification": "인증 상태",
+      "allVerification": "인증 상태 전체",
+      "verificationOptions": {
+        "verified": "인증됨",
+        "reviewing": "검토 중",
+        "none": "인증 없음"
+      },
+      "path": "가입 경로",
+      "allPaths": "가입 경로 전체"
+    },
+    "listLabel": "회원 목록",
+    "empty": "조건에 맞는 회원이 없어요",
+    "columns": {
+      "user": "회원",
+      "kind": "유형",
+      "verification": "인증",
+      "joined": "가입",
+      "activity": "활동",
+      "status": "상태"
+    },
+    "kinds": {
+      "creator": "크리에이터",
+      "company": "회사",
+      "manager": "매니저"
+    },
+    "paths": {
+      "email": "이메일",
+      "google": "Google",
+      "kakao": "카카오"
+    },
+    "methods": {
+      "domainEmail": "도메인 메일",
+      "businessLicense": "사업자등록증",
+      "brandInvite": "브랜드 초대",
+      "other": "기타 증빙"
+    },
+    "verification": {
+      "verified": "{brand} 인증",
+      "reviewing": "검토 중"
+    },
+    "statuses": {
+      "active": "정상",
+      "suspended": "정지",
+      "warned": "경고 {count}"
+    },
+    "activity": {
+      "jobs": "공고 {count}",
+      "drafts": "임시저장 {count}",
+      "applications": "지원 {count}",
+      "selections": "선정 {count}",
+      "chatRooms": "채팅 {count}",
+      "reportsReceived": "신고받음 {count}"
+    },
+    "detail": {
+      "label": "회원 상세",
+      "close": "닫기",
+      "kindWithAffiliation": "{kind} · {affiliation}",
+      "email": "이메일",
+      "signup": "가입 경로 · 가입일",
+      "verification": "인증",
+      "activity": "활동",
+      "history": "처리 이력",
+      "noHistory": "처리 이력이 없어요",
+      "openProfile": "프로필 보기 →"
+    },
+    "history": {
+      "by": "처리: 관리자 {name}",
+      "warn": "경고 · {note}",
+      "suspend": "이용 정지 · {note}",
+      "unsuspend": "정지 해제",
+      "revokeVerification": "인증 취소 · {note}",
+      "verificationApproved": "{brand} 인증 승인 · {method}"
+    },
+    "contact": {
+      "show": "보기",
+      "logged": "열람 기록이 남았어요",
+      "title": "연락처 보기",
+      "description": "연락처는 사유를 남겨야 볼 수 있고, 누가 언제 왜 봤는지 기록돼요.",
+      "reasonLabel": "열람 사유",
+      "reasonHint": "{count}/{max}",
+      "reasonPlaceholder": "예: 신고 처리를 위한 본인 확인",
+      "cancel": "취소",
+      "confirm": "보기",
+      "close": "닫기",
+      "errors": {
+        "reasonRequired": "열람 사유를 적어 주세요.",
+        "reasonTooLong": "{max}자까지 적을 수 있어요."
+      }
+    },
+    "review": {
+      "messageLabel": "처리 사유 (회원에게 알림으로 보임)",
+      "messageHint": "{count}/{max}",
+      "messagePlaceholder": "예: 공고에 외부 연락처를 적지 말아 주세요",
+      "durationLabel": "정지 기간",
+      "durations": {
+        "7": "7일",
+        "30": "30일",
+        "indefinite": "기간 없음"
+      },
+      "warn": "경고",
+      "suspend": "이용 정지",
+      "unsuspend": "정지 해제",
+      "revokeVerification": "인증 취소",
+      "suspensionReview": "경고가 {count}회 쌓였어요. 정지 여부를 판단해 주세요.",
+      "suspendedUntil": "{date}까지 정지 중이에요. 쓰기(공고·지원·메시지)가 막혀 있어요.",
+      "suspendedIndefinitely": "기간 없이 정지 중이에요. 쓰기(공고·지원·메시지)가 막혀 있어요.",
+      "suspendConfirm": {
+        "title": "{name} 님을 정지할까요?",
+        "description": "공고·지원·메시지를 쓸 수 없고 공개 프로필과 공고가 숨겨져요. 사유가 알림으로 가고 감사 로그에 남아요.",
+        "confirm": "이용 정지"
+      },
+      "revokeConfirm": {
+        "title": "인증을 취소할까요?",
+        "description": "브랜드가 미인증으로 돌아가 미인증 게시 제한이 다시 걸려요. 사유가 알림으로 가고 감사 로그에 남아요.",
+        "confirm": "인증 취소"
+      },
+      "confirmCancel": "돌아가기",
+      "errors": {
+        "messageRequired": "회원에게 보일 사유를 적어 주세요.",
+        "messageTooLong": "{max}자까지 적을 수 있어요.",
+        "unavailable": "지금 상태에서는 할 수 없는 처리예요. 화면을 새로고침해 주세요."
+      }
+    },
+    "privacyNote": "개인정보 보호: 이메일·전화번호는 기본으로 가려 보이고, \"보기\"를 누르고 사유를 남겨야 열려요. 정지된 회원은 로그인은 되지만 지원·공고·채팅을 할 수 없어요."
   },
   "jobDetail": {
     "back": "공고 목록",
