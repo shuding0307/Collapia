@@ -1,5 +1,6 @@
 export { getAdminDashboard } from './api/getAdminDashboard.query';
 export { getAdminUserContact, listAdminUsers } from './api/listAdminUsers.query';
+export { getReportedSampleUrl, listAdminReports } from './api/listAdminReports.query';
 export { listAdminJobs } from './api/listAdminJobs.query';
 export { listVerificationRequests } from './api/listVerificationRequests.query';
 export {
@@ -68,3 +69,20 @@ export {
   type UserVerification,
   type UserVerificationFilter,
 } from './model/users';
+export {
+  allowedReportActions,
+  disputeDaysLeft,
+  disputeDueOn,
+  parseReportTab,
+  REPORT_ACTIONS,
+  REPORT_MESSAGE_MAX,
+  REPORT_REASONS,
+  REPORT_STATUSES,
+  SAMPLE_REASON_MAX,
+  type AdminReport,
+  type ReportAction,
+  type ReportEvidence,
+  type ReportReason,
+  type ReportStatus,
+  type ReportTargetType,
+} from './model/reports';

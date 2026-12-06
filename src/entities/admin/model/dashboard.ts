@@ -1,3 +1,5 @@
+import type { ReportReason } from './reports';
+
 // A1 관리자 대시보드: 오늘 처리할 일, 현황 카드, 기간별 흐름, 최근 관리자 처리 기록 (spec/admin.md A1)
 export const DASHBOARD_RANGES = ['today', '7d', '30d'] as const;
 export type DashboardRange = (typeof DASHBOARD_RANGES)[number];
@@ -6,8 +8,6 @@ export const DEFAULT_DASHBOARD_RANGE: DashboardRange = '7d';
 export function parseDashboardRange(value: string | undefined): DashboardRange {
   return DASHBOARD_RANGES.find((range) => range === value) ?? DEFAULT_DASHBOARD_RANGE;
 }
-
-export type ReportReason = 'externalContact' | 'spam';
 
 // 처리할 일은 종류마다 문장 재료가 달라서 합집합 타입으로 둔다. 문장은 화면에서 메시지로 만든다.
 export type AdminTodo = {
