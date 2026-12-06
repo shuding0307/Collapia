@@ -26,6 +26,8 @@ import { WarmupSection } from './WarmupSection';
 interface Props {
   orgs: PostingOrg[];
   managerName: string | null;
+  /** 임시저장을 이어서 작성할 때 불러온 공고 */
+  initial?: { jobId: string; draft: JobDraft };
 }
 
 type Status =
@@ -35,17 +37,19 @@ type Status =
   | { kind: 'error'; message: string };
 
 // 07 공고 등록. 임시저장은 형식만, 게시는 모든 필수 항목과 미인증 동시 게시 한도를 서버가 다시 확인한다.
-export function JobCreateForm({ orgs, managerName }: Props) {
+export function JobCreateForm({ orgs, managerName, initial }: Props) {
   const t = useTranslations('jobCreate');
   const tAd = useTranslations('adDisclosure.ack');
-  const [draft, setDraft] = useState<JobDraft>({
-    ...EMPTY_JOB_DRAFT,
-    orgId: orgs.length === 1 ? (orgs[0]?.id ?? '') : '',
-  });
+  const [draft, setDraft] = useState<JobDraft>(
+    initial?.draft ?? {
+      ...EMPTY_JOB_DRAFT,
+      orgId: orgs.length === 1 ? (orgs[0]?.id ?? '') : '',
+    },
+  );
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
   // 한 번 저장하면 생기는 공고 id. 이어서 저장하면 같은 공고를 고친다 (새 공고를 또 만들지 않는다).
-  const [jobId, setJobId] = useState<string | null>(null);
+  const [jobId, setJobId] = useState<string | null>(initial?.jobId ?? null);
   const [isPending, startTransition] = useTransition();
   const org = orgs.find((item) => item.id === draft.orgId);
 

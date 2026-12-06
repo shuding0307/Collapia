@@ -12,7 +12,7 @@ export interface StudioJobRow {
   orgId: string;
   orgName: string;
   managerName: string | null;
-  status: Extract<JobStatus, 'open' | 'draft'>;
+  status: Extract<JobStatus, 'open' | 'draft'> | 'closed';
   headcount: number;
   selectedCount: number;
   applicantCount: number;

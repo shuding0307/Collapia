@@ -1312,17 +1312,20 @@
       "label": "Job filter",
       "all": "All",
       "open": "Open",
-      "draft": "Drafts"
+      "draft": "Drafts",
+      "closed": "Closed"
     },
     "empty": {
       "all": "You have no jobs. Post one to manage applicants here.",
       "open": "No open jobs.",
-      "draft": "No drafts."
+      "draft": "No drafts.",
+      "closed": "No closed jobs."
     },
     "row": {
       "status": {
         "open": "Open",
-        "draft": "Draft"
+        "draft": "Draft",
+        "closed": "Closed"
       },
       "orgWithManager": "{org} · manager {name}",
       "applicants": "{count} applicants",
@@ -3307,5 +3310,12 @@
       "feedbackReplied": "The team replied to the feedback you sent.",
       "jobDeadlineSoon": "\"{job}\" closes in one day."
     }
+  },
+  "closeJob": {
+    "button": "Close job",
+    "title": "Close \"{job}\"?",
+    "description": "A closed job stops accepting applications. Applicants still in review are notified, and collaborations with creators you already selected continue.",
+    "confirm": "Close job",
+    "cancel": "Cancel"
   }
 }

@@ -8,7 +8,7 @@ import { buttonStyles, EmptyState, LinkTabs, PageContainer } from '@/shared/ui';
 
 import { StudioJobRowCard } from './StudioJobRowCard';
 
-const TABS = ['all', 'open', 'draft'] as const;
+const TABS = ['all', 'open', 'draft', 'closed'] as const;
 type Tab = (typeof TABS)[number];
 
 interface Props {
@@ -49,6 +49,7 @@ export async function StudioJobsPage({ params, searchParams }: Props) {
     all: jobs.length,
     open: jobs.filter((job) => job.status === 'open').length,
     draft: jobs.filter((job) => job.status === 'draft').length,
+    closed: jobs.filter((job) => job.status === 'closed').length,
   };
   const visible = jobs.filter((job) => tab === 'all' || job.status === tab);
 
