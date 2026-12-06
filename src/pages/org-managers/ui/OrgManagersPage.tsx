@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 
 import { MANAGER_TABS, ManagersBoard, type ManagerTab } from '@/features/manage-org-managers';
-import { listOrgConnections } from '@/entities/org';
+import { listOrgConnections } from '@/entities/org/server';
 import { getOrganizationById } from '@/entities/org/server';
 import { getViewer } from '@/entities/viewer';
 import { Link, redirect, type Locale } from '@/shared/i18n';

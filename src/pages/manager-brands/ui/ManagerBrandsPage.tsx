@@ -2,7 +2,7 @@ import { ArrowLeft } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { BrandLinksBoard } from '@/features/connect-brand';
-import { getMyBrandLinks } from '@/entities/org';
+import { getMyBrandLinks } from '@/entities/org/server';
 import { getViewer } from '@/entities/viewer';
 import { Link, redirect, type Locale } from '@/shared/i18n';
 import { PageContainer } from '@/shared/ui';
