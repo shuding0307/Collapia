@@ -261,7 +261,7 @@
       "title": "Creator basics",
       "subtitle": "You'll fill in the rest of your profile next.",
       "displayName": "Display name",
-      "displayNameHint": "Your profile address is created from this name. You can change it later in profile settings.",
+      "displayNameHint": "Your profile address is generated randomly. You can change it to one you like in Edit profile.",
       "country": "Country of residence",
       "submit": "Next",
       "submitting": "Saving…",

@@ -39,7 +39,7 @@ async function go(href: string): Promise<ActionResult<null>> {
   return fail('INTERNAL', tErrors('INTERNAL'));
 }
 
-// 크리에이터는 프로필 주소(handle)를 묻지 않고 활동명으로 자동 생성한다. 다음은 프로필 작성(02).
+// 크리에이터는 프로필 주소(handle)를 묻지 않고 임의로 만든다 (나중에 프로필 편집에서 바꾼다). 다음은 프로필 작성(02).
 export async function completeCreatorOnboarding(
   input: CreatorInfoInput,
 ): Promise<ActionResult<null>> {
