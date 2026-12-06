@@ -2,6 +2,7 @@ export { getAdminDashboard } from './api/getAdminDashboard.query';
 export { getAdminUserContact, listAdminUsers } from './api/listAdminUsers.query';
 export { getReportedSampleUrl, listAdminReports } from './api/listAdminReports.query';
 export { getAdminStats } from './api/getAdminStats.query';
+export { listAdminFeedback } from './api/listAdminFeedback.query';
 export { listAdminJobs } from './api/listAdminJobs.query';
 export { listVerificationRequests } from './api/listVerificationRequests.query';
 export {
@@ -102,3 +103,14 @@ export {
   type StatsRange,
   type TopJob,
 } from './model/stats';
+export {
+  FEEDBACK_KINDS,
+  FEEDBACK_NOTE_MAX,
+  FEEDBACK_REPLY_MAX,
+  FEEDBACK_STATUSES,
+  parseFeedbackTab,
+  type AdminFeedback,
+  type FeedbackKind,
+  type FeedbackReply,
+  type FeedbackStatus,
+} from './model/feedback';
