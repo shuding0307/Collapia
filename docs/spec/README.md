@@ -60,6 +60,7 @@
 | 공통 | 모바일 웹 | [mobile.md](./mobile.md) |
 | 공통 | 피드백 · 후기 (의견 보내기, 후기, 지원자 의견) | [feedback.md](./feedback.md) |
 | 공통 | 신고 · 분쟁 접수 창 | [reports.md](./reports.md) |
+| 공통 | 설정 (알림 · 수신 동의 · 푸시 · 언어) | [settings.md](./settings.md) |
 | 공통 | 언어 전환 (한국어·영어) · 번역 보기 | [language.md](./language.md) |
 | 14 | 크리에이터 관리 (회사·매니저) | [creator-management.md](./creator-management.md) |
 | 15 | 협업 상세 · 웜업 진행 (크리에이터) | [creator-management.md](./creator-management.md) |
