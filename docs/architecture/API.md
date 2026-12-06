@@ -152,7 +152,7 @@ DB 함수(④)는 오류를 낼 때 `message` 에 위 코드를 담는다 (예: 
 | ③ | `signUpWithEmail` | 🌐 | email, password(≥10자) | **로그인 계정만 만든다.** 이메일 인증 메일 발송 → ⑤ 콜백 → `/onboarding`. 트리거가 빈 `profiles`(account_type null) 생성 |
 | ③ | `signIn` | 🌐 | email, password | 실패 메시지 통일 |
 | ③ | `signInWithKakao` | 🌐 | — | 카카오 OAuth → ⑤ 콜백. 처음이면 `/onboarding` 으로, 이미 온보딩했으면 원래 가려던 곳으로 |
-| ③ | `completeOnboarding` | 로그인 + 미완료 | 1단계 accountType(creator\|company\|manager) → 2단계 정보 입력: 공통 displayName, country, email?(카카오가 이메일을 안 준 경우만), consents{ age14, terms, privacy, overseasTransfer (필수) · marketingUse?, jobInfoEmail?, marketingEmail? (선택) } + 역할별: 크리에이터(활동명·언어·카테고리, handle 은 활동명으로 자동 생성) / 회사(회사명·웹사이트·업종·국가) / 매니저(이름·소속 에이전시·유형) | 역할·정보·동의를 한 번에 저장 + `onboarded_at` 기록 + 역할별 레코드 생성. 이메일은 로그인 계정 이메일 자동 사용. **계정 유형은 이후 변경 불가 (MVP 는 한 계정 한 역할)**. 완료 후 이동: 크리에이터 → 프로필 편집 / 회사 → **3단계 인증 화면**(건너뛰기 가능, 미인증이면 동시 게시 3개 제한) / 매니저 → 대행 브랜드 등록 + 인증은 선택 안내 |
+| ③ | `completeOnboarding` | 로그인 + 미완료 | 1단계 accountType(creator\|company\|manager) → 2단계 정보 입력: 공통 displayName, country, email?(카카오가 이메일을 안 준 경우만), consents{ age14, terms, privacy, overseasTransfer (필수) · marketingUse?, jobInfoEmail?, marketingEmail? (선택) } + 역할별: 크리에이터(활동명·언어·카테고리, handle 은 DB 가 임의로 생성(`creator_` + 임의 문자, 프로필 편집에서 변경)) / 회사(회사명·웹사이트·업종·국가) / 매니저(이름·소속 에이전시·유형) | 역할·정보·동의를 한 번에 저장 + `onboarded_at` 기록 + 역할별 레코드 생성. 이메일은 로그인 계정 이메일 자동 사용. **계정 유형은 이후 변경 불가 (MVP 는 한 계정 한 역할)**. 완료 후 이동: 크리에이터 → 프로필 편집 / 회사 → **3단계 인증 화면**(건너뛰기 가능, 미인증이면 동시 게시 3개 제한) / 매니저 → 대행 브랜드 등록 + 인증은 선택 안내 |
 | (나중) | `addRole` | 👤 | role + 역할별 최소 정보 | **MVP 제외, 나중에 확장** (2026-12-05 수현): 한 계정 여러 역할 + 상단 메뉴 역할 전환. 권한을 역할 행 존재로 판단해 두었으므로 이 액션과 화면만 추가하면 됨 |
 | (보류) | `signInWithGoogle` | 🌐 | — | 해외 사용자 늘면 추가 (2026-12-04 보류) |
 | ③ | `signOut` | 👤 | — | |

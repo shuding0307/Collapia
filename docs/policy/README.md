@@ -100,6 +100,7 @@
 | 2026-12-05 | 다크 모드는 MVP 제외 | [DESIGN.md 7장](../DESIGN.md) |
 | 2026-12-05 | 플랫폼은 TikTok · Instagram · YouTube 3개 (Facebook · 네이버 클립 제외). 공고는 그 밖의 플랫폼을 "기타 플랫폼"으로 직접 입력 (최대 3개) | [jobs-and-applications](./jobs-and-applications.md#공고), [content-and-retention](./content-and-retention.md#영상은-링크로-받아요-mvp) |
 | 2026-12-05 | 크리에이터 프로필 주소(handle)는 온보딩 때 활동명으로 자동으로 만들고, 프로필에서 바꿀 수 있음 (30일에 1번) | [accounts](./accounts.md#프로필-주소) |
+| 2026-12-06 | **변경: 크리에이터 프로필 주소(handle)는 활동명과 상관없이 임의로 만듦** (`creator_` + 임의 문자 10자, 수현). 프로필 편집에서 원하는 주소로 바꿀 수 있음(30일에 1번). 활동명이 한글이면 주소가 `creator` 뿐이던 문제도 없어짐 | [accounts](./accounts.md#프로필-주소) |
 | 2026-12-05 | SNS 계정은 프로필 정보에서만 입력, 계정 설명은 최대 300자 | [accounts](./accounts.md#sns-계정) |
 | 2026-12-05 | 인증 배지는 인증된 브랜드에만 붙이고, 사람(매니저·담당자) 이름 옆에는 붙이지 않음. 브랜드 목록에서 미인증 브랜드는 아무 표시 없음 | [brand-verification](./brand-verification.md#인증-배지-선택) |
 | 2026-12-05 | **지원자·샘플에 주는 "브랜드 의견"은 일방 전달**: 회사가 보내면 끝이고 크리에이터가 답하는 기능·채팅은 열리지 않는다 (이어서 이야기하려면 선정 뒤 채팅). 크리에이터에게는 12 내 지원 현황 카드 + 서비스 안 알림 + **이메일 1통** (MVP 이메일 3종 → 4종) | [feedback-and-reviews](./feedback-and-reviews.md#지원자에게-주는-브랜드-의견), [ADR-0012](../adr/0012-mvp-notifications-minimal.md) |
