@@ -14,7 +14,8 @@ export type NavLabelKey =
   | 'adminJobs'
   | 'adminUsers'
   | 'adminReports'
-  | 'adminStats';
+  | 'adminStats'
+  | 'adminFeedback';
 
 export type TabLabelKey = NavLabelKey | 'myProfile' | 'companyPage';
 export type TabIcon =
@@ -65,6 +66,7 @@ export const NAV_BY_ROLE: Record<ViewerRole | 'guest', NavItem[]> = {
     { href: '/admin/users', labelKey: 'adminUsers' },
     { href: '/admin/reports', labelKey: 'adminReports' },
     { href: '/admin/stats', labelKey: 'adminStats' },
+    { href: '/admin/feedback', labelKey: 'adminFeedback' },
   ],
 };
 
