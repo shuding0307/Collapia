@@ -2174,7 +2174,9 @@
       "orEmail": "또는 이메일로",
       "noAccount": "아직 계정이 없나요?",
       "signup": "가입하기",
-      "devHintTitle": "개발용 테스트 계정 (이메일 / 비밀번호)"
+      "devHintTitle": "개발용 테스트 계정 (이메일 / 비밀번호)",
+      "forgot": "비밀번호를 잊었어요",
+      "resetDone": "비밀번호를 바꿨어요. 새 비밀번호로 로그인해 주세요."
     },
     "form": {
       "email": "이메일",
@@ -3044,6 +3046,39 @@
       "required": "입력해 주세요.",
       "tooLong": "{max}자까지 쓸 수 있어요.",
       "invalidRegistrationNumber": "000-00-00000 형식으로 입력해 주세요."
+    }
+  },
+  "resetPassword": {
+    "forgot": {
+      "title": "비밀번호 찾기",
+      "subtitle": "가입한 이메일을 적으면 비밀번호를 다시 정하는 링크를 보내 드려요.",
+      "email": "이메일",
+      "submit": "재설정 메일 받기",
+      "sending": "보내는 중...",
+      "sentTitle": "재설정 메일을 보냈어요",
+      "sentBody": "{email} 로 비밀번호를 다시 정하는 링크를 보냈어요. 링크는 {hours}시간 동안만 쓸 수 있어요. 메일이 안 보이면 스팸함도 확인해 주세요.",
+      "resend": "다른 이메일로 다시 받기",
+      "backToLogin": "로그인으로 돌아가기"
+    },
+    "reset": {
+      "title": "새 비밀번호 정하기",
+      "subtitle": "앞으로 쓸 새 비밀번호를 정해 주세요.",
+      "password": "새 비밀번호",
+      "passwordPlaceholder": "{min}자 이상",
+      "passwordConfirm": "새 비밀번호 확인",
+      "hint": "바꾸면 다른 기기에서는 모두 로그아웃되고, 알림 메일이 가요.",
+      "submit": "비밀번호 바꾸기",
+      "saving": "바꾸는 중...",
+      "invalidTitle": "링크를 쓸 수 없어요",
+      "invalidBody": "링크가 없거나 시간이 지나 만료됐어요. 재설정 메일을 다시 받아 주세요.",
+      "requestAgain": "재설정 메일 다시 받기"
+    },
+    "errors": {
+      "required": "입력해 주세요.",
+      "invalidEmail": "이메일 형식이 맞지 않아요.",
+      "unknownEmail": "가입되지 않은 이메일이에요.",
+      "passwordTooShort": "비밀번호는 {min}자 이상이어야 해요.",
+      "passwordMismatch": "비밀번호가 서로 달라요."
     }
   }
 }

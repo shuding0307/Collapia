@@ -2174,7 +2174,9 @@
       "orEmail": "or with email",
       "noAccount": "Don't have an account?",
       "signup": "Sign up",
-      "devHintTitle": "Test accounts for development (email / password)"
+      "devHintTitle": "Test accounts for development (email / password)",
+      "forgot": "Forgot your password?",
+      "resetDone": "Your password was changed. Please log in with the new one."
     },
     "form": {
       "email": "Email",
@@ -3044,6 +3046,39 @@
       "required": "This field is required.",
       "tooLong": "Up to {max} characters.",
       "invalidRegistrationNumber": "Use the format 000-00-00000."
+    }
+  },
+  "resetPassword": {
+    "forgot": {
+      "title": "Find your password",
+      "subtitle": "Enter your email and we'll send you a link to set a new password.",
+      "email": "Email",
+      "submit": "Send reset email",
+      "sending": "Sending...",
+      "sentTitle": "Reset email sent",
+      "sentBody": "We sent a link to {email}. It works for {hours} hour(s). If you can't find it, check your spam folder.",
+      "resend": "Use a different email",
+      "backToLogin": "Back to log in"
+    },
+    "reset": {
+      "title": "Set a new password",
+      "subtitle": "Choose the password you'll use from now on.",
+      "password": "New password",
+      "passwordPlaceholder": "At least {min} characters",
+      "passwordConfirm": "Confirm new password",
+      "hint": "You'll be logged out on other devices and we'll send a notification email.",
+      "submit": "Change password",
+      "saving": "Changing...",
+      "invalidTitle": "This link can't be used",
+      "invalidBody": "The link is missing or has expired. Please request a new reset email.",
+      "requestAgain": "Request a new email"
+    },
+    "errors": {
+      "required": "This field is required.",
+      "invalidEmail": "That doesn't look like an email address.",
+      "unknownEmail": "No account uses this email.",
+      "passwordTooShort": "Use at least {min} characters.",
+      "passwordMismatch": "The passwords don't match."
     }
   }
 }
