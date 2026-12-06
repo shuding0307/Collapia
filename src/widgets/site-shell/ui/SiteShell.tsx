@@ -23,7 +23,7 @@ async function ViewerChrome({ variant }: { variant: 'full' | 'minimal' }) {
   return (
     <>
       <SiteHeader variant={variant} viewer={viewer} />
-      {variant === 'full' && viewer && <FeedbackFab />}
+      {variant === 'full' && viewer && viewer.role !== 'admin' && <FeedbackFab />}
       {variant === 'full' && <MobileTabBar viewer={viewer} />}
       {IS_PREVIEW && (
         <PreviewRoleSwitch roles={PREVIEW_ROLES} currentRole={viewer?.role ?? 'guest'} />
