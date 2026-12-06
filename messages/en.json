@@ -2173,7 +2173,8 @@
       "kakao": "Continue with Kakao",
       "orEmail": "or with email",
       "noAccount": "Don't have an account?",
-      "signup": "Sign up"
+      "signup": "Sign up",
+      "devHintTitle": "Test accounts for development (email / password)"
     },
     "form": {
       "email": "Email",
@@ -2183,7 +2184,9 @@
     },
     "errors": {
       "required": "This field is required.",
-      "invalidEmail": "That doesn't look like an email address."
+      "invalidEmail": "That doesn't look like an email address.",
+      "unknownEmail": "No account uses this email.",
+      "wrongPassword": "The password is incorrect."
     }
   },
   "adDisclosure": {
