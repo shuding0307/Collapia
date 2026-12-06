@@ -2235,6 +2235,47 @@
     "disclaimer": "This is not legal advice. Laws and platform rules vary by country and change over time.",
     "cta": "Sign up as a brand"
   },
+  "reportDialog": {
+    "title": "Report",
+    "disputeTitle": "Report a problem",
+    "intro": "Only our team sees your report; the other person isn't told. We'll let you know the result.",
+    "disputeIntro": "We take problems with collaboration terms. Try to resolve it with the other side in chat first. We'll confirm within 3 business days and send a result within 14 days. COLLAPIA doesn't decide or pay compensation.",
+    "reasonLabel": "Reason",
+    "reasons": {
+      "fraud": "Fraud",
+      "externalContact": "Pushing external contact",
+      "externalPayment": "Asking for outside payment",
+      "inappropriate": "Inappropriate content",
+      "impersonation": "Impersonation",
+      "adMissing": "Missing ad disclosure",
+      "adRemoval": "Asked to remove ad disclosure",
+      "other": "Other",
+      "unpaid": "I wasn't paid",
+      "termsMismatch": "I was asked for more than agreed",
+      "contentMisuse": "My content was used without permission"
+    },
+    "detailsLabel": "Details",
+    "detailsHint": "{count}/{max}",
+    "detailsPlaceholder": "Tell us what happened (optional; required for Other)",
+    "disputePlaceholder": "Describe what happened and how it differs from the agreed terms",
+    "privacy": "Please don't include contact details or passwords.",
+    "cancel": "Cancel",
+    "submit": "Report",
+    "submitDispute": "Submit",
+    "submitting": "Sending...",
+    "close": "Close",
+    "confirm": "OK",
+    "login": "Log in",
+    "done": "We received your report",
+    "doneBody": "Our team will review it and let you know. The other person isn't told that you reported.",
+    "doneDispute": "We received your dispute",
+    "doneDisputeBody": "We'll confirm within 3 business days and notify both sides. You'll get a result by {date}; if it takes longer we'll explain why.",
+    "errors": {
+      "reasonRequired": "Please choose a reason.",
+      "detailsRequired": "Please describe what happened.",
+      "detailsTooLong": "Up to {max} characters."
+    }
+  },
   "jobDetail": {
     "back": "Back to jobs",
     "managerLabel": "Manager",

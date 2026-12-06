@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 
 import { ChatRequestForm, OfferForm } from '@/features/contact-creator';
+import { ReportButton } from '@/features/report-content';
 import {
   CreatorAccounts,
   CreatorBio,
@@ -113,9 +114,12 @@ export async function CreatorPublicPage({ params }: Props) {
                 initialStates={Object.fromEntries(contactStates)}
               />
               <OfferForm handle={profile.handle} brands={verifiedBrands} jobs={jobs} />
-              <Link href="/report" className={buttonStyles({ isFullWidth: true })}>
+              <ReportButton
+                target={{ type: 'user', id: profile.handle }}
+                className={buttonStyles({ isFullWidth: true })}
+              >
                 {t('report')}
-              </Link>
+              </ReportButton>
             </>
           )}
           {isSelf && (

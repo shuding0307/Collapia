@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 
+import { ReportButton } from '@/features/report-content';
 import { OrgManagersAdmin, OrgMemberActions } from '@/widgets/org-members';
 import {
   getOrganizationBySlug,
@@ -26,8 +27,9 @@ export async function BrandPage({ params }: Props) {
   const org = await getOrganizationBySlug(slug);
   if (!org) notFound();
 
-  const [t, jobs, reviews] = await Promise.all([
+  const [t, tReviews, jobs, reviews] = await Promise.all([
     getTranslations('brandPage'),
+    getTranslations('org.reviews'),
     listOrgJobs(org.id),
     listOrgReviews(org.id),
   ]);
@@ -76,7 +78,17 @@ export async function BrandPage({ params }: Props) {
         />
       </div>
 
-      <OrgReviews summary={reviews} />
+      <OrgReviews
+        summary={reviews}
+        renderReport={(reviewId) => (
+          <ReportButton
+            target={{ type: 'review', id: reviewId }}
+            className="self-start text-xs text-neutral-500 underline underline-offset-2 hover:text-neutral-900"
+          >
+            {tReviews('report')}
+          </ReportButton>
+        )}
+      />
     </PageContainer>
   );
 }

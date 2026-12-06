@@ -1,6 +1,7 @@
 import { BadgeCheck } from 'lucide-react';
 import { getLocale, getTranslations } from 'next-intl/server';
 
+import { ReportButton } from '@/features/report-content';
 import { TranslatableText, TranslateToggleButton } from '@/features/translate-job-content';
 import { JobConditionGrid, type JobDetail } from '@/entities/job';
 import { formatMoney } from '@/shared/lib';
@@ -97,12 +98,12 @@ export async function JobHeader({ job }: Props) {
         <Notice tone="warning">
           {t.rich('unverifiedNotice', {
             report: (chunks) => (
-              <Link
-                href={`/report?job=${job.id}`}
+              <ReportButton
+                target={{ type: 'job', id: job.id }}
                 className="text-neutral-900 underline underline-offset-2"
               >
                 {chunks}
-              </Link>
+              </ReportButton>
             ),
           })}
         </Notice>
