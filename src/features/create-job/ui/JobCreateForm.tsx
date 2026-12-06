@@ -3,8 +3,9 @@
 import { useTranslations } from 'next-intl';
 import { useState, useTransition } from 'react';
 
+import { AdDisclosureNotice } from '@/entities/org';
 import { Link } from '@/shared/i18n';
-import { buttonStyles, Notice } from '@/shared/ui';
+import { buttonStyles, Checkbox, Notice } from '@/shared/ui';
 
 import { publishJob, saveJobDraft } from '../api/jobDraft.action';
 import {
@@ -36,6 +37,7 @@ type Status =
 // 07 공고 등록. 임시저장은 형식만, 게시는 모든 필수 항목과 미인증 동시 게시 한도를 서버가 다시 확인한다.
 export function JobCreateForm({ orgs, managerName }: Props) {
   const t = useTranslations('jobCreate');
+  const tAd = useTranslations('adDisclosure.ack');
   const [draft, setDraft] = useState<JobDraft>({
     ...EMPTY_JOB_DRAFT,
     orgId: orgs.length === 1 ? (orgs[0]?.id ?? '') : '',
@@ -99,6 +101,21 @@ export function JobCreateForm({ orgs, managerName }: Props) {
         <ProductionSection {...sectionProps} />
         <QuestionsSection {...sectionProps} />
         {isCanvas && <WarmupSection {...sectionProps} />}
+
+        <section aria-label={t('adNotice.label')} className="flex flex-col gap-3">
+          <AdDisclosureNotice variant="short" />
+          <Checkbox
+            label={tAd('publish')}
+            checked={draft.adAck}
+            aria-invalid={errors.adAck ? true : undefined}
+            onChange={(event) => change({ adAck: event.target.checked })}
+          />
+          {errors.adAck && (
+            <p role="alert" className="text-xs text-danger">
+              {errors.adAck}
+            </p>
+          )}
+        </section>
 
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <p className="text-sm text-neutral-600">

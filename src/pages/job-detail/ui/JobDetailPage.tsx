@@ -6,7 +6,7 @@ import { JobActionBar, JobActionCard } from '@/widgets/job-action-panel';
 import { JobTranslationProvider } from '@/features/translate-job-content';
 import { getJobById, JobSummaryList } from '@/entities/job';
 import { Link, type Locale } from '@/shared/i18n';
-import { PageContainer } from '@/shared/ui';
+import { Notice, PageContainer } from '@/shared/ui';
 
 import { JobBriefCard } from './JobBriefCard';
 import { JobHeader } from './JobHeader';
@@ -38,6 +38,7 @@ export async function JobDetailPage({ params }: Props) {
           <div className="flex min-w-0 flex-col gap-4 md:gap-6">
             <JobHeader job={job} />
             <JobSummaryList job={job} />
+            <Notice>{t('partyNotice')}</Notice>
             <JobBriefCard job={job} />
             <JobQuestionsCard job={job} />
           </div>
