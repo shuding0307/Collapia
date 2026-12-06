@@ -8,6 +8,7 @@ import {
   listConversations,
   type ChatTab,
 } from '@/entities/chat';
+import { getBrandIdentity } from '@/entities/collaboration';
 import { getViewer } from '@/entities/viewer';
 import { redirect, type Locale } from '@/shared/i18n';
 import { PageContainer } from '@/shared/ui';
@@ -44,6 +45,7 @@ export async function ChatPage({ params, searchParams }: Props) {
     id ? getConversation(id, context) : null,
   ]);
   if (id && !active) notFound();
+  const hasIdentity = active ? (await getBrandIdentity(active.brand.slug)) !== null : false;
 
   const requestExpiry: Record<string, string> = {};
   if (active?.request) requestExpiry[active.id] = active.request.expiresOn;
@@ -69,7 +71,12 @@ export async function ChatPage({ params, searchParams }: Props) {
         />
       </div>
       {active ? (
-        <ChatRoom key={active.id} conversation={active} viewerSide={context.side} />
+        <ChatRoom
+          key={active.id}
+          conversation={active}
+          viewerSide={context.side}
+          brandHasIdentity={hasIdentity}
+        />
       ) : (
         <div className="hidden items-center justify-center rounded-card border border-dashed border-neutral-300 p-10 text-sm text-neutral-500 md:flex">
           {t('room.select')}
