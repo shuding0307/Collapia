@@ -43,6 +43,15 @@ const CANVAS_QUESTIONS: JobQuestion[] = [
   DEVICE_QUESTION,
 ];
 
+// 지원서 질문 제목의 목업 번역문 (질문 id 기준). 실제로는 공고 본문과 함께 translateText 로 만든다.
+const QUESTION_TRANSLATIONS: Record<string, string> = {
+  'q-account': 'Can you set up and run a new account dedicated to this app?',
+  'q-daily': 'How many videos can you upload per day?',
+  'q-device': 'Which devices can you film with?',
+  'q-domestic': 'Is your address for receiving the product in Korea?',
+  'q-skin': 'Select your skin type',
+};
+
 const EXTRAS: Record<string, Extra> = {
   'job-001': {
     brief:
@@ -125,7 +134,9 @@ export function toMockJobDetail(job: JobSummary): JobDetail {
     status: extra?.status ?? 'open',
     contentLang: 'ko',
     brief: extra?.brief ?? buildDefaultBrief(job),
-    translation: extra?.translation ?? null,
+    translation: extra?.translation
+      ? { ...extra.translation, questions: QUESTION_TRANSLATIONS }
+      : null,
     referenceVideos: buildReferences(job),
     usageRights: extra?.usageRights ?? 'ads_30d',
     videosPerCreator: extra?.videosPerCreator ?? 1,

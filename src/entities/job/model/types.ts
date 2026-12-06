@@ -68,7 +68,7 @@ export interface JobDetail extends JobSummary {
   contentLang: 'ko' | 'en';
   brief: string;
   /** 목업용 번역문. 실제로는 translateText (ADR-0017) 로 만든다. */
-  translation: { title: string; brief: string } | null;
+  translation: { title: string; brief: string; questions: Record<string, string> } | null;
   referenceVideos: ReferenceVideo[];
   usageRights: UsageRights;
   videosPerCreator: number;
