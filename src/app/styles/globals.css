@@ -28,6 +28,11 @@
   --color-warning: #a15c07;
   --color-danger: #c2332d;
 
+  /* 차트 색 (카테고리 순서 고정: 보라 → 주황 → 청록). 색각 이상 구분 검증 통과, 청록은 표 보기·범례로 보완한다. */
+  --color-chart-1: #6d42f5;
+  --color-chart-2: #eb6834;
+  --color-chart-3: #1baf7a;
+
   --radius-control: 8px;
   --radius-card: 12px;
 }
