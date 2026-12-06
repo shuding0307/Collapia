@@ -1622,6 +1622,101 @@
       }
     }
   },
+  "adminJobs": {
+    "title": "공고 관리",
+    "tabsLabel": "상태",
+    "tabs": {
+      "open": "게시 중",
+      "draft": "임시저장",
+      "closed": "마감",
+      "hidden": "숨김",
+      "review": "검토 필요"
+    },
+    "statuses": {
+      "open": "게시 중",
+      "draft": "임시저장",
+      "closed": "마감",
+      "hidden": "숨김",
+      "review": "검토 필요"
+    },
+    "search": {
+      "label": "공고 검색",
+      "placeholder": "공고 제목, 브랜드, 매니저 이름 검색"
+    },
+    "type": {
+      "label": "유형",
+      "all": "유형 전체"
+    },
+    "sort": {
+      "label": "정렬",
+      "recent": "최신 등록순",
+      "deadline": "마감 임박순",
+      "applicants": "지원 많은 순"
+    },
+    "listLabel": "공고 목록",
+    "empty": "이 상태의 공고가 없어요",
+    "columns": {
+      "job": "공고",
+      "brand": "브랜드 · 등록자",
+      "pay": "보수",
+      "applicants": "지원",
+      "deadline": "마감",
+      "status": "상태"
+    },
+    "createdLine": "{type} · {date} 등록",
+    "noDeadline": "상시",
+    "pay": {
+      "per_video": "영상당 {amount}",
+      "fixed": "고정 {amount}"
+    },
+    "roles": {
+      "company": "회사",
+      "manager": "매니저"
+    },
+    "flags": {
+      "phone": "브리프에 전화번호",
+      "email": "브리프에 이메일",
+      "messenger": "브리프에 메신저 아이디",
+      "zeroPay": "보수 0원",
+      "reported": "신고 {count}건"
+    },
+    "detail": {
+      "label": "공고 상세",
+      "close": "닫기",
+      "brand": "브랜드",
+      "verified": "인증됨",
+      "registrant": "등록자",
+      "pay": "보수",
+      "detected": "검토 사유",
+      "brief": "브리프 미리보기",
+      "openPage": "공고 페이지로 이동 →"
+    },
+    "review": {
+      "messageLabel": "처리 사유 (등록자에게 보임)",
+      "messageHint": "{count}/{max}",
+      "messagePlaceholder": "예: 외부 연락처 기재는 허용되지 않아요",
+      "deleteReasonLabel": "삭제 사유 (등록자에게 보임)",
+      "clear": "문제 없음",
+      "requestEdit": "수정 요청",
+      "hide": "숨김",
+      "unhide": "숨김 해제",
+      "delete": "삭제",
+      "draftNotice": "임시저장 공고는 아직 게시 전이라 처리할 수 없어요.",
+      "hiddenTitle": "{date}에 숨겼어요",
+      "editRequestedTitle": "수정을 요청했어요",
+      "deleteConfirm": {
+        "title": "공고를 삭제할까요?",
+        "description": "공고와 지원 내역이 사라지고 등록자·지원자에게 알림이 가요. 감사 로그에 남아요.",
+        "confirm": "삭제",
+        "cancel": "돌아가기"
+      },
+      "errors": {
+        "messageRequired": "등록자에게 보일 사유를 적어 주세요.",
+        "messageTooLong": "{max}자까지 적을 수 있어요.",
+        "closed": "지금 상태에서는 할 수 없는 처리예요. 화면을 새로고침해 주세요."
+      }
+    }
+  },
   "jobDetail": {
     "back": "공고 목록",
     "managerLabel": "담당 매니저",
