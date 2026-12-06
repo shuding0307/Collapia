@@ -58,9 +58,31 @@ export interface BrandIdentity {
   registrationNumber: string | null;
 }
 
+// 동의 뒤 조건을 바꾸려는 변경안. 한쪽이 내고 다른 쪽이 다시 동의해야 적용되고, 이전 버전은 지우지 않는다 (policy/collaboration-agreement 흐름 5).
+export interface AgreementChange {
+  id: string;
+  proposedBy: 'brand' | 'creator';
+  proposerName: string;
+  /** "YYYY-MM-DD" */
+  proposedOn: string;
+  /** 바꾸려는 이유 (필수, 최대 500자) */
+  note: string;
+  /** 변경안을 낼 때 적용 중이던 조건서 (이전 버전) */
+  baseTerms: AgreementTerms;
+  /** 변경안이 적용되면 되는 조건서 전체 */
+  terms: AgreementTerms;
+  /** pending: 상대 동의 대기 / accepted / declined / withdrawn(제안한 쪽이 거둠) */
+  status: 'pending' | 'accepted' | 'declined' | 'withdrawn';
+  respondedOn: string | null;
+}
+
 export interface Agreement {
   /** pending: 크리에이터 동의 대기 / accepted / declined / expired(7일 무응답) */
   status: 'pending' | 'accepted' | 'declined' | 'expired';
+  /** 조건서 버전 (처음 1, 변경안에 동의할 때마다 +1) */
+  version: number;
+  /** 변경안 기록 (최신이 마지막) */
+  changes: AgreementChange[];
   /** 동의 기한 ("YYYY-MM-DD") */
   expiresOn: string | null;
   respondedOn: string | null;
@@ -123,3 +145,6 @@ export const AGREEMENT_RESPONSE_DAYS = 7;
 export function stageOfTab(tab: CollaborationTab): CollaborationStage | null {
   return tab === 'all' ? null : tab;
 }
+
+export const AGREEMENT_NOTE_MAX = 500;
+export const AGREEMENT_ADDITIONAL_MAX = 2000;
