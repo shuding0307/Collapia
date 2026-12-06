@@ -1520,6 +1520,108 @@
       "approveVerification": "{target} verification approved · {method}"
     }
   },
+  "adminVerify": {
+    "title": "Verification requests",
+    "tabsLabel": "Status",
+    "tabs": {
+      "pending": "Pending",
+      "auto": "Auto-approved · to check",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "all": "All"
+    },
+    "listLabel": "Verification requests list",
+    "empty": "No requests in this status",
+    "individual": "Individual",
+    "columns": {
+      "applicant": "Applicant",
+      "type": "Type",
+      "brand": "Brand",
+      "methods": "Method",
+      "requestedOn": "Requested",
+      "status": "Status"
+    },
+    "types": {
+      "company": "Company",
+      "manager": "Manager"
+    },
+    "methods": {
+      "domainEmail": "Domain email",
+      "businessLicense": "Business license",
+      "other": "Other proof"
+    },
+    "emailChecked": "✓ verified",
+    "statuses": {
+      "pending": "Pending",
+      "info_requested": "Info requested",
+      "auto_approved": "To check",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "revoked": "Revoked"
+    },
+    "autoBlock": {
+      "freeMail": "Free mail domains are not auto-approved.",
+      "domainMismatch": "The email domain differs from the brand website ({domain}).",
+      "duplicateDomain": "Another verified brand uses the same domain.",
+      "duplicateName": "Another verified brand has the same name."
+    },
+    "detail": {
+      "label": "Request details",
+      "title": "{name} · {type}",
+      "close": "Close",
+      "brand": "Brand",
+      "email": "Company email",
+      "emailChecked": "code verified",
+      "emailUnchecked": "code not verified",
+      "joinedOn": "Joined",
+      "requestedOn": "Requested",
+      "jobsReports": "Live jobs · reports",
+      "jobsReportsValue": "{jobs} · {reports}",
+      "autoBlockTitle": "Why it wasn't auto-approved",
+      "attachments": "Attachments",
+      "noAttachments": "No attachments",
+      "previewLabel": "Preview of {name}",
+      "image": "Image"
+    },
+    "review": {
+      "checklist": {
+        "title": "Checklist",
+        "domain": "Domain matches the brand website",
+        "document": "Company name matches the document",
+        "duplicate": "No duplicate account for the brand"
+      },
+      "messageLabel": "Rejection reason · request for more info",
+      "revokeReasonLabel": "Reason for revoking",
+      "messageHint": "Shown to the applicant as written · {count}/{max}",
+      "messagePlaceholder": "Write this when rejecting or requesting more info",
+      "revokePlaceholder": "Explain why the badge is being revoked",
+      "approve": "Approve",
+      "reject": "Reject",
+      "requestInfo": "Request more info",
+      "confirmAuto": "Confirm",
+      "revoke": "Revoke badge",
+      "autoNotice": "All conditions passed and the badge is already live. Confirm after checking, or revoke the badge if something is wrong.",
+      "infoRequested": "More info requested",
+      "messageShown": "Shown to the applicant",
+      "revokeConfirm": {
+        "title": "Revoke this badge?",
+        "description": "The brand returns to unverified and the applicant is notified. This is recorded in the audit log.",
+        "confirm": "Revoke badge",
+        "cancel": "Back"
+      },
+      "result": {
+        "approved": "Approved on {date}",
+        "rejected": "Rejected on {date}",
+        "revoked": "Badge revoked on {date}"
+      },
+      "errors": {
+        "checklist": "Please check every item.",
+        "messageRequired": "Please write what the applicant will see.",
+        "messageTooLong": "Up to {max} characters.",
+        "closed": "This request was already handled. Please refresh."
+      }
+    }
+  },
   "jobDetail": {
     "back": "Back to jobs",
     "managerLabel": "Manager",

@@ -1,3 +1,5 @@
+import { ADMIN_MOCK_TODAY, daysBetween } from '../model/verification';
+import { listVerificationRequests } from './listVerificationRequests.query';
 import type {
   AdminActionLog,
   AdminDashboard,
@@ -8,28 +10,6 @@ import type {
 
 // TODO(6단계): 인증·신고·공고 테이블 집계와 admin_audit_logs 로 바꾼다. 지금은 화면 퍼블리싱용 목업이다.
 const TODOS: AdminTodo[] = [
-  {
-    id: 't-1',
-    kind: 'verification',
-    name: '박지훈',
-    brand: '핏플랜',
-    href: '/admin/verifications',
-    waitingDays: 2,
-  },
-  {
-    id: 't-2',
-    kind: 'verification',
-    name: '이서연',
-    brand: '모아',
-    href: '/admin/verifications',
-    waitingDays: 1,
-  },
-  {
-    id: 't-3',
-    kind: 'autoApproval',
-    brand: '노드패드',
-    href: '/admin/verifications?tab=auto',
-  },
   {
     id: 't-4',
     kind: 'report',
@@ -101,9 +81,34 @@ const ACTIONS: AdminActionLog[] = [
   },
 ];
 
+// 인증 항목은 A2 목록에서 가져와 두 화면의 숫자가 맞게 한다.
+async function verificationTodos(): Promise<AdminTodo[]> {
+  const requests = await listVerificationRequests();
+  const waiting = requests
+    .filter((item) => item.status === 'pending' || item.status === 'info_requested')
+    .map<AdminTodo>((item) => ({
+      id: `v-${item.id}`,
+      kind: 'verification',
+      name: item.applicantName,
+      brand: item.brandName,
+      href: '/admin/verifications',
+      waitingDays: daysBetween(item.requestedOn, ADMIN_MOCK_TODAY),
+    }));
+  const auto = requests
+    .filter((item) => item.status === 'auto_approved')
+    .map<AdminTodo>((item) => ({
+      id: `a-${item.id}`,
+      kind: 'autoApproval',
+      brand: item.brandName,
+      href: '/admin/verifications?tab=auto',
+    }));
+  return [...waiting, ...auto];
+}
+
 export async function getAdminDashboard(range: DashboardRange): Promise<AdminDashboard> {
-  const verifications = TODOS.filter((todo) => todo.kind === 'verification');
-  const reports = TODOS.filter((todo) => todo.kind === 'report');
+  const todos = [...(await verificationTodos()), ...TODOS];
+  const verifications = todos.filter((todo) => todo.kind === 'verification');
+  const reports = todos.filter((todo) => todo.kind === 'report');
   return {
     range,
     summary: {
@@ -113,11 +118,11 @@ export async function getAdminDashboard(range: DashboardRange): Promise<AdminDas
         : null,
       unhandledReports: reports.length,
       newReportsToday: reports.filter((todo) => todo.isNewToday).length,
-      jobsToReview: TODOS.filter((todo) => todo.kind === 'job').length,
+      jobsToReview: todos.filter((todo) => todo.kind === 'job').length,
       openJobs: 18,
       draftJobs: 5,
     },
-    todos: TODOS,
+    todos,
     flow: FLOWS[range],
     actions: ACTIONS,
   };
