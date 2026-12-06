@@ -330,7 +330,8 @@
       "unknownOption": "Choose a value from the list.",
       "brandNameTaken": "This matches an already verified brand. Please use a different name.",
       "tooMany": "You can pick up to {max}.",
-      "adAckRequired": "Please agree to follow ad disclosure and the standard collaboration terms."
+      "adAckRequired": "Please agree to follow ad disclosure and the standard collaboration terms.",
+      "consentMissing": "We couldn't find the consents from sign-up. Please log out and sign up again."
     }
   },
   "verify": {
