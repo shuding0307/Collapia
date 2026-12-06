@@ -50,6 +50,8 @@ export interface CreatorProfile {
   /** 프로필 주소를 마지막으로 바꾼 시각 (30일에 1번만 바꿀 수 있다) */
   handleChangedAt: string | null;
   displayName: string;
+  /** 프로필 사진 주소 (없으면 이름 첫 글자) */
+  avatarUrl: string | null;
   headline: string;
   /** 소개 (최대 300자) */
   bio: string;

@@ -4,6 +4,7 @@ import { cache } from 'react';
 import { cookies } from 'next/headers';
 
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
+import { getAvatarUrl } from '@/shared/api/uploads/avatar';
 
 import { IS_PREVIEW_ROLE_ENABLED, PREVIEW_ROLE_COOKIE } from '../config/preview';
 import type { Viewer, ViewerRole } from '../model/types';
@@ -16,6 +17,7 @@ const MOCK_VIEWERS: Record<ViewerRole, Viewer> = {
     name: '김하늘',
     role: 'creator',
     profileHref: '/creators/haneul',
+    avatarUrl: null,
     orgs: [],
   },
   company: {
@@ -23,6 +25,7 @@ const MOCK_VIEWERS: Record<ViewerRole, Viewer> = {
     name: '핏플랜',
     role: 'company',
     profileHref: '/brands/fitplan',
+    avatarUrl: null,
     orgs: [{ slug: 'fitplan', role: 'owner' }],
   },
   manager: {
@@ -30,13 +33,14 @@ const MOCK_VIEWERS: Record<ViewerRole, Viewer> = {
     name: '박지훈',
     role: 'manager',
     profileHref: '/managers/m-1',
+    avatarUrl: null,
     orgs: [
       { slug: 'fitplan', role: 'manager' },
       { slug: 'glowlab', role: 'manager' },
       { slug: 'mosaic', role: 'manager' },
     ],
   },
-  admin: { id: 'a-1', name: '운영팀', role: 'admin', profileHref: null, orgs: [] },
+  admin: { id: 'a-1', name: '운영팀', role: 'admin', profileHref: null, avatarUrl: null, orgs: [] },
 };
 
 function isViewerRole(value: string | undefined): value is ViewerRole {
@@ -63,7 +67,7 @@ async function readSessionViewer(user: AuthUser): Promise<Viewer | null> {
   const [profile, admin, creator, memberships] = await Promise.all([
     supabase
       .from('profiles')
-      .select('account_type, display_name, onboarded_at')
+      .select('account_type, display_name, avatar_path, onboarded_at')
       .eq('id', user.id)
       .maybeSingle(),
     supabase.from('admins').select('profile_id').eq('profile_id', user.id).maybeSingle(),
@@ -99,6 +103,7 @@ async function readSessionViewer(user: AuthUser): Promise<Viewer | null> {
     name: profile.data?.display_name ?? user.email ?? '',
     role,
     profileHref,
+    avatarUrl: getAvatarUrl(profile.data?.avatar_path),
     orgs,
   };
 }

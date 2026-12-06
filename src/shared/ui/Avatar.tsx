@@ -2,6 +2,8 @@ import { cn } from '../lib';
 
 interface Props {
   name: string;
+  /** 사진 주소. 없으면 이름 첫 글자 */
+  src?: string | null;
   size?: 'sm' | 'md' | 'lg' | 'xl';
   shape?: 'circle' | 'square';
   className?: string;
@@ -14,8 +16,8 @@ const SIZE_CLASS = {
   xl: 'size-20 text-xl',
 } as const;
 
-// 이미지가 없을 때 이름 첫 글자를 보여준다. 이미지 연결은 업로드 단계에서 붙인다.
-export function Avatar({ name, size = 'md', shape = 'circle', className }: Props) {
+// 사진이 있으면 사진, 없으면 이름 첫 글자를 보여준다. 이름이 옆에 같이 나오는 장식이라 스크린리더는 건너뛴다.
+export function Avatar({ name, src, size = 'md', shape = 'circle', className }: Props) {
   return (
     <span
       aria-hidden
@@ -25,8 +27,17 @@ export function Avatar({ name, size = 'md', shape = 'circle', className }: Props
         SIZE_CLASS[size],
         className,
       )}
+      style={
+        src
+          ? {
+              backgroundImage: `url(${src})`,
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+            }
+          : undefined
+      }
     >
-      {name.trim().charAt(0).toUpperCase()}
+      {src ? null : name.trim().charAt(0).toUpperCase()}
     </span>
   );
 }

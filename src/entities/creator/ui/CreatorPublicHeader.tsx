@@ -27,7 +27,7 @@ export function CreatorPublicHeader({ profile, showRate }: Props) {
 
   return (
     <Card as="section" className="flex flex-col gap-5 p-5 md:flex-row md:items-start md:p-6">
-      <Avatar name={profile.displayName} size="xl" />
+      <Avatar name={profile.displayName} src={profile.avatarUrl} size="xl" />
       <div className="flex min-w-0 flex-1 flex-col gap-2">
         <h1 className="text-2xl font-semibold text-neutral-900">{profile.displayName}</h1>
         {profile.headline && <p className="text-base text-neutral-900">{profile.headline}</p>}

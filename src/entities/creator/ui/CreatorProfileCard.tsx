@@ -41,7 +41,7 @@ export function CreatorProfileCard({ profile, footer }: Props) {
   return (
     <Card as="aside" aria-label={t('label')} className="flex flex-col gap-5 p-6">
       <div className="flex flex-col gap-3">
-        <Avatar name={profile.displayName} size="xl" />
+        <Avatar name={profile.displayName} src={profile.avatarUrl} size="xl" />
         <div className="flex flex-col gap-0.5">
           <p className="text-xl font-semibold text-neutral-900">{profile.displayName}</p>
           {profile.headline && <p className="text-sm text-neutral-600">{profile.headline}</p>}

@@ -10,6 +10,7 @@ import { Avatar } from '@/shared/ui';
 
 interface Props {
   name: string;
+  avatarUrl: string | null;
   profileHref: string | null;
   isCompany: boolean;
 }
@@ -18,7 +19,7 @@ const ITEM_CLASS =
   'flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-left text-sm text-neutral-900 transition-colors hover:bg-neutral-100';
 
 // 상단 오른쪽 프로필 메뉴 (spec/README 계정 유형과 권한).
-export function ProfileMenu({ name, profileHref, isCompany }: Props) {
+export function ProfileMenu({ name, avatarUrl, profileHref, isCompany }: Props) {
   const t = useTranslations('profileMenu');
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -50,7 +51,7 @@ export function ProfileMenu({ name, profileHref, isCompany }: Props) {
         onClick={() => setIsOpen((prev) => !prev)}
         className="flex rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
-        <Avatar name={name} size="sm" />
+        <Avatar name={name} src={avatarUrl} size="sm" />
       </button>
       {isOpen && (
         <div
