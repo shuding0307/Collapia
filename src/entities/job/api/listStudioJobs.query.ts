@@ -27,7 +27,7 @@ const MOCK_DRAFTS: Record<string, { id: string; title: string; orgName: string }
 };
 
 // 내가 속한 브랜드들의 공고를 최신순으로 돌려준다 (게시 중 먼저, 임시저장은 뒤).
-export async function listStudioJobs(orgIds: string[]): Promise<StudioJobRow[]> {
+export async function listMockStudioJobs(orgIds: string[]): Promise<StudioJobRow[]> {
   const open: StudioJobRow[] = getMockJobs()
     .filter((job) => orgIds.includes(job.org.id))
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt))

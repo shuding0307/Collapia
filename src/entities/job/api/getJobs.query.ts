@@ -48,9 +48,9 @@ function compareJobs(sort: JobFilters['sort']) {
   };
 }
 
-// 목업: 가짜 데이터를 거르고 정렬한다. 5단계에서 Supabase 쿼리로 바꾼다 (같은 입력·출력 모양 유지).
-export async function getJobs(filters: JobFilters): Promise<JobListResult> {
-  const matched = getMockJobs().filter((job) => matchesFilters(job, filters));
+// 공고 목록을 거르고 정렬해 한 페이지만 돌려준다 (목업과 DB 공고가 같은 코드를 쓴다).
+export function filterJobs(jobs: JobSummary[], filters: JobFilters): JobListResult {
+  const matched = jobs.filter((job) => matchesFilters(job, filters));
   matched.sort(compareJobs(filters.sort));
 
   const totalPages = Math.max(1, Math.ceil(matched.length / JOBS_PER_PAGE));
@@ -63,4 +63,9 @@ export async function getJobs(filters: JobFilters): Promise<JobListResult> {
     page,
     totalPages,
   };
+}
+
+// 목업 공고만 (랜딩 등 정적 화면). DB 공고까지 보는 목록은 server.ts 의 searchJobs.
+export async function getJobs(filters: JobFilters): Promise<JobListResult> {
+  return filterJobs(getMockJobs(), filters);
 }
