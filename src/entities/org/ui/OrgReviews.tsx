@@ -1,16 +1,17 @@
 import { useLocale, useTranslations } from 'next-intl';
 
-import { Link } from '@/shared/i18n';
 import { Card, StarRating } from '@/shared/ui';
 
 import { MIN_REVIEWS_FOR_AVERAGE, type OrgReviewSummary } from '../model/types';
 
 interface Props {
   summary: OrgReviewSummary;
+  /** 후기마다 붙는 신고 버튼 (신고 창은 상위 화면이 붙인다) */
+  renderReport?: (reviewId: string) => React.ReactNode;
 }
 
 // 크리에이터가 브랜드에게 쓴 공개 후기 (누구나 볼 수 있다, policy/feedback-and-reviews 누가 보나).
-export function OrgReviews({ summary }: Props) {
+export function OrgReviews({ summary, renderReport }: Props) {
   const t = useTranslations('org.reviews');
   const locale = useLocale();
   const formatDate = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' });
@@ -69,12 +70,7 @@ export function OrgReviews({ summary }: Props) {
                 </span>
               </div>
               <p className="leading-relaxed text-neutral-700">{review.body}</p>
-              <Link
-                href={`/report?review=${review.id}`}
-                className="self-start text-xs text-neutral-500 underline underline-offset-2 hover:text-neutral-900"
-              >
-                {t('report')}
-              </Link>
+              {renderReport?.(review.id)}
             </li>
           ))}
         </ul>

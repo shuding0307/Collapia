@@ -14,6 +14,7 @@ import {
   type CollaborationStep,
 } from '@/entities/collaboration';
 import { toSocialHandle } from '@/entities/creator';
+import { ReportButton } from '@/features/report-content';
 import { AgreementCard } from '@/features/respond-to-agreement';
 import { StepSubmitForm, type WarmupSubmission } from '@/features/submit-warmup-step';
 import { WriteReviewButton } from '@/features/write-review';
@@ -304,12 +305,12 @@ export function CollaborationWorkspace({ initial }: Props) {
           </button>
         )}
         <p className="text-xs text-neutral-500">{t('reviewHint')}</p>
-        <Link
-          href={`/report?collaboration=${collaboration.id}`}
+        <ReportButton
+          target={{ type: 'collaboration', id: collaboration.id }}
           className={buttonStyles({ variant: 'ghost', isFullWidth: true })}
         >
           {t('report')}
-        </Link>
+        </ReportButton>
       </aside>
     </div>
   );

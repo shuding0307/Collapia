@@ -19,6 +19,7 @@ import {
   StepReviewActions,
 } from '@/features/manage-collaboration';
 import { TeamNotes } from '@/features/manage-team-notes';
+import { ReportButton } from '@/features/report-content';
 import { StartChatButton } from '@/features/start-chat-with-creator';
 import { WriteReviewButton } from '@/features/write-review';
 import { Link } from '@/shared/i18n';
@@ -306,12 +307,12 @@ export function CollaborationDetail({
             {t('reviewDisabled')}
           </button>
         )}
-        <Link
-          href={`/report?collaboration=${collaboration.id}`}
+        <ReportButton
+          target={{ type: 'collaboration', id: collaboration.id }}
           className={buttonStyles({ variant: 'ghost' })}
         >
           {t('report')}
-        </Link>
+        </ReportButton>
         <EndCollaborationButton
           collaborationId={collaboration.id}
           enabled={collaboration.stage === 'active'}

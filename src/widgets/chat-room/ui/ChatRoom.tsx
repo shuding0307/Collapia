@@ -15,6 +15,7 @@ import {
   type JobThread,
 } from '@/entities/chat';
 import { RoomSafetyActions } from '@/features/block-conversation';
+import { ReportButton } from '@/features/report-content';
 import { ChatRequestBar } from '@/features/respond-chat-request';
 import { MessageComposer } from '@/features/send-message';
 import { TranslateMessage } from '@/features/translate-message';
@@ -271,6 +272,14 @@ export function ChatRoom({ conversation, viewerSide }: Props) {
               setBlockedBy(next);
               setIsMenuOpen(false);
             }}
+            reportSlot={
+              <ReportButton
+                target={{ type: 'message', id: conversation.id }}
+                className={buttonStyles({ isFullWidth: true })}
+              >
+                {t('safety.report')}
+              </ReportButton>
+            }
           />
           <Notice>{t('room.menuHint')}</Notice>
         </div>

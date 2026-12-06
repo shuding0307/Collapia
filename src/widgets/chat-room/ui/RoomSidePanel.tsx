@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 
 import type { ApplicationStatus, ChatSide, ConversationDetail, JobThread } from '@/entities/chat';
 import { RoomSafetyActions } from '@/features/block-conversation';
+import { ReportButton } from '@/features/report-content';
 import { Link } from '@/shared/i18n';
 import { Avatar, buttonStyles, Card } from '@/shared/ui';
 
@@ -28,6 +29,7 @@ export function RoomSidePanel({
   onBlockedChange,
 }: Props) {
   const t = useTranslations('chat.panel');
+  const tSafety = useTranslations('chat.safety');
   const isCreatorView = viewerSide === 'creator';
   const name = isCreatorView ? conversation.brand.name : conversation.creator.name;
   const href = isCreatorView
@@ -59,6 +61,14 @@ export function RoomSidePanel({
         viewerSide={viewerSide}
         blockedBy={blockedBy}
         onBlockedChange={onBlockedChange}
+        reportSlot={
+          <ReportButton
+            target={{ type: 'message', id: conversation.id }}
+            className={buttonStyles({ isFullWidth: true })}
+          >
+            {tSafety('report')}
+          </ReportButton>
+        }
       />
     </aside>
   );
