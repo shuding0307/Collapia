@@ -1483,7 +1483,7 @@
       "unpaid": "\"Haven't been paid\" response · {brand} × {creator}",
       "feedback": "{count} new feedback",
       "job": "Review unpaid job \"{title}\"",
-      "member": "{count} member with 2 warnings · decide on suspension"
+      "member": "{count} member with 3 warnings · decide on suspension"
     },
     "area": {
       "verification": "Verification",
@@ -1716,6 +1716,146 @@
         "closed": "That action isn't available in the current state. Please refresh."
       }
     }
+  },
+  "adminUsers": {
+    "title": "Member management",
+    "tabsLabel": "Member type",
+    "tabs": {
+      "all": "All",
+      "creator": "Creators",
+      "company": "Companies",
+      "manager": "Managers",
+      "suspended": "Suspended"
+    },
+    "search": {
+      "label": "Search members",
+      "placeholder": "Search by name, email or company"
+    },
+    "filters": {
+      "verification": "Verification",
+      "allVerification": "All verification states",
+      "verificationOptions": {
+        "verified": "Verified",
+        "reviewing": "Under review",
+        "none": "Not verified"
+      },
+      "path": "Sign-up path",
+      "allPaths": "All sign-up paths"
+    },
+    "listLabel": "Member list",
+    "empty": "No members match",
+    "columns": {
+      "user": "Member",
+      "kind": "Type",
+      "verification": "Verification",
+      "joined": "Joined",
+      "activity": "Activity",
+      "status": "Status"
+    },
+    "kinds": {
+      "creator": "Creator",
+      "company": "Company",
+      "manager": "Manager"
+    },
+    "paths": {
+      "email": "Email",
+      "google": "Google",
+      "kakao": "Kakao"
+    },
+    "methods": {
+      "domainEmail": "Domain email",
+      "businessLicense": "Business license",
+      "brandInvite": "Brand invite",
+      "other": "Other proof"
+    },
+    "verification": {
+      "verified": "{brand} verified",
+      "reviewing": "Under review"
+    },
+    "statuses": {
+      "active": "Active",
+      "suspended": "Suspended",
+      "warned": "Warned {count}"
+    },
+    "activity": {
+      "jobs": "Jobs {count}",
+      "drafts": "Drafts {count}",
+      "applications": "Applications {count}",
+      "selections": "Selected {count}",
+      "chatRooms": "Chats {count}",
+      "reportsReceived": "Reported {count}"
+    },
+    "detail": {
+      "label": "Member details",
+      "close": "Close",
+      "kindWithAffiliation": "{kind} · {affiliation}",
+      "email": "Email",
+      "signup": "Sign-up · joined",
+      "verification": "Verification",
+      "activity": "Activity",
+      "history": "Moderation history",
+      "noHistory": "No history",
+      "openProfile": "View profile →"
+    },
+    "history": {
+      "by": "By admin {name}",
+      "warn": "Warning · {note}",
+      "suspend": "Suspended · {note}",
+      "unsuspend": "Suspension lifted",
+      "revokeVerification": "Verification revoked · {note}",
+      "verificationApproved": "{brand} verification approved · {method}"
+    },
+    "contact": {
+      "show": "Show",
+      "logged": "Access logged",
+      "title": "View contact details",
+      "description": "A reason is required. Who viewed it, when and why is recorded.",
+      "reasonLabel": "Reason",
+      "reasonHint": "{count}/{max}",
+      "reasonPlaceholder": "e.g. Identity check for a report",
+      "cancel": "Cancel",
+      "confirm": "Show",
+      "close": "Close",
+      "errors": {
+        "reasonRequired": "Please enter a reason.",
+        "reasonTooLong": "Up to {max} characters."
+      }
+    },
+    "review": {
+      "messageLabel": "Reason (sent to the member)",
+      "messageHint": "{count}/{max}",
+      "messagePlaceholder": "e.g. Please don't put external contact details in jobs",
+      "durationLabel": "Suspension length",
+      "durations": {
+        "7": "7 days",
+        "30": "30 days",
+        "indefinite": "Indefinite"
+      },
+      "warn": "Warn",
+      "suspend": "Suspend",
+      "unsuspend": "Lift suspension",
+      "revokeVerification": "Revoke verification",
+      "suspensionReview": "{count} warnings so far. Please decide whether to suspend.",
+      "suspendedUntil": "Suspended until {date}. Writing (jobs, applications, messages) is blocked.",
+      "suspendedIndefinitely": "Suspended with no end date. Writing (jobs, applications, messages) is blocked.",
+      "suspendConfirm": {
+        "title": "Suspend {name}?",
+        "description": "They can't post jobs, apply or send messages, and their public profile and jobs are hidden. The reason is sent to them and recorded in the audit log.",
+        "confirm": "Suspend"
+      },
+      "revokeConfirm": {
+        "title": "Revoke verification?",
+        "description": "The brand returns to unverified and posting limits apply again. The reason is sent and recorded in the audit log.",
+        "confirm": "Revoke"
+      },
+      "confirmCancel": "Back",
+      "errors": {
+        "messageRequired": "Please write the reason the member will see.",
+        "messageTooLong": "Up to {max} characters.",
+        "unavailable": "That action isn't available in the current state. Please refresh."
+      }
+    },
+    "privacyNote": "Privacy: emails and phone numbers are hidden by default and open only with a recorded reason. Suspended members can still sign in but can't apply, post or chat."
   },
   "jobDetail": {
     "back": "Back to jobs",

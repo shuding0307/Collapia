@@ -1,4 +1,5 @@
 export { getAdminDashboard } from './api/getAdminDashboard.query';
+export { getAdminUserContact, listAdminUsers } from './api/listAdminUsers.query';
 export { listAdminJobs } from './api/listAdminJobs.query';
 export { listVerificationRequests } from './api/listVerificationRequests.query';
 export {
@@ -45,3 +46,25 @@ export {
   type AdminJobType,
   type JobReviewFlag,
 } from './model/jobModeration';
+export {
+  ADMIN_USER_KINDS,
+  ADMIN_USER_TABS,
+  CONTACT_REASON_MAX,
+  matchesAdminUserTab,
+  needsSuspensionReview,
+  parseAdminUserTab,
+  SIGNUP_PATHS,
+  SUSPENSION_DURATIONS,
+  USER_ACTION_MESSAGE_MAX,
+  USER_VERIFICATION_FILTERS,
+  WARNINGS_FOR_SUSPENSION_REVIEW,
+  type AdminUser,
+  type AdminUserKind,
+  type AdminUserTab,
+  type ModerationEntry,
+  type SignupPath,
+  type SuspensionDuration,
+  type UserStatus,
+  type UserVerification,
+  type UserVerificationFilter,
+} from './model/users';
