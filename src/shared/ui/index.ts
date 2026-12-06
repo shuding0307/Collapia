@@ -29,3 +29,5 @@ export { StepIndicator } from './StepIndicator';
 export { Tag } from './Tag';
 export { Textarea } from './Textarea';
 export { TextDivider } from './TextDivider';
+export { ButtonTabs, type ButtonTabItem } from './ButtonTabs';
+export { ListDetail } from './ListDetail';
