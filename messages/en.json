@@ -2794,7 +2794,9 @@
       "notAllowedDomain": "Only TikTok, Instagram, YouTube and Google Drive links are accepted.",
       "invalidPeriod": "The end must be the same as or later than the start.",
       "tooMany": "Up to {max}.",
-      "unknownOption": "That value isn’t available."
+      "unknownOption": "That value isn’t available.",
+      "handleTaken": "That profile address is already taken.",
+      "unsavedAccount": "Save the newly added SNS account first."
     }
   },
   "jobCreate": {

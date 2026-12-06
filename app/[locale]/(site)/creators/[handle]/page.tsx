@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 
-import { getCreatorByHandle, listMockCreatorHandles } from '@/entities/creator';
+import { listMockCreatorHandles } from '@/entities/creator';
+import { getCreatorMeta } from '@/entities/creator/server';
 import { CreatorPublicPage, CreatorPublicSkeleton } from '@/pages/creator-public';
 
 interface Props {
@@ -14,7 +15,7 @@ export function generateStaticParams() {
 
 // 검색엔진에는 기본 정보만 보이고, 크리에이터가 검색 노출을 끄면 색인하지 않는다 (ADR-0010).
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const profile = await getCreatorByHandle((await params).handle);
+  const profile = await getCreatorMeta((await params).handle);
   return {
     title: profile?.displayName,
     description: profile?.headline,

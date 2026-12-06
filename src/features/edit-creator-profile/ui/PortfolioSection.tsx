@@ -29,7 +29,11 @@ export function PortfolioSection({ profile }: Props) {
   const [draftUrl, setDraftUrl] = useState('');
   const [draftTitle, setDraftTitle] = useState('');
   const [draftError, setDraftError] = useState('');
-  const form = useSectionSave(() => savePortfolioLinks(items));
+  const form = useSectionSave(
+    () => savePortfolioLinks(items),
+    ({ idMap }) =>
+      setItems((prev) => prev.map((item) => ({ ...item, id: idMap[item.id] ?? item.id }))),
+  );
 
   function platformLabel(url: string) {
     const kind = classifyPortfolioUrl(url);

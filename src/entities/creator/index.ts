@@ -1,11 +1,10 @@
 export {
-  getCreatorByHandle,
   getCreatorContactState,
   listCreatorReviews,
   listMockCreatorHandles,
 } from './api/getCreatorByHandle.query';
 export { searchCreators, type CreatorSearchResult } from './api/searchCreators.query';
-export { getMyCreatorProfile, getMyCreatorSummary, getMyPortfolioItems } from './api/mockCreator';
+export { getMyCreatorSummary, getMyPortfolioItems } from './api/mockCreator';
 export {
   CREATOR_CATEGORIES,
   PROFILE_COUNTRY_OPTIONS,

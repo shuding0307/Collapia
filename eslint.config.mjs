@@ -51,7 +51,14 @@ export default defineConfig([
         {
           patterns: [
             {
-              group: ['@/pages/*/*', '@/widgets/*/*', '@/features/*/*', '@/entities/*/*'],
+              // 서버 전용 조회는 슬라이스의 server.ts 로 가져온다 (클라이언트용 index.ts 와 분리)
+              group: [
+                '@/pages/*/*',
+                '@/widgets/*/*',
+                '@/features/*/*',
+                '@/entities/*/*',
+                '!@/entities/*/server',
+              ],
               message: '슬라이스는 index.ts 로만 import 하세요 (CONVENTIONS 4장).',
             },
           ],
