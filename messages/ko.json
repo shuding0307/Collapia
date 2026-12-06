@@ -3080,5 +3080,60 @@
       "passwordTooShort": "비밀번호는 {min}자 이상이어야 해요.",
       "passwordMismatch": "비밀번호가 서로 달라요."
     }
+  },
+  "sendFeedback": {
+    "title": "의견 보내기",
+    "open": "의견 보내기",
+    "kind": "종류",
+    "kinds": {
+      "bug": "버그",
+      "inconvenience": "불편한 점",
+      "suggestion": "기능 제안",
+      "other": "기타"
+    },
+    "body": "내용",
+    "bodyHint": "{count}/{max}",
+    "bodyPlaceholder": "어떤 점이 불편했는지, 어떻게 되면 좋을지 적어 주세요",
+    "screenshots": "스크린샷 (선택)",
+    "screenshotsHint": "이미지 {max}장까지, 운영팀만 볼 수 있어요",
+    "autoInfo": "문제 확인을 위해 지금 보던 화면 주소({page})와 브라우저 정보를 함께 보내요.",
+    "privacy": "연락처나 비밀번호 같은 개인정보는 적지 말아 주세요.",
+    "cancel": "취소",
+    "submit": "보내기",
+    "sending": "보내는 중...",
+    "close": "닫기",
+    "confirm": "확인",
+    "doneTitle": "의견 고마워요",
+    "doneBody": "운영팀이 읽어 볼게요. 답변이 오면 서비스 안 알림으로 알려 드리고, 프로필 메뉴의 \"내가 보낸 의견\"에서 상태와 답변을 볼 수 있어요.",
+    "errors": {
+      "kindRequired": "종류를 골라 주세요.",
+      "bodyRequired": "내용을 적어 주세요.",
+      "bodyTooLong": "{max}자까지 적을 수 있어요.",
+      "tooManyScreenshots": "스크린샷은 {max}장까지 보낼 수 있어요."
+    }
+  },
+  "myFeedback": {
+    "title": "내가 보낸 의견",
+    "subtitle": "보낸 의견의 처리 상태와 운영팀 답변을 볼 수 있어요.",
+    "kinds": {
+      "bug": "버그",
+      "inconvenience": "불편한 점",
+      "suggestion": "기능 제안",
+      "other": "기타"
+    },
+    "statuses": {
+      "new": "새 의견",
+      "reviewing": "확인 중",
+      "planned": "반영 예정",
+      "done": "반영 완료",
+      "closed": "닫음"
+    },
+    "screenshots": "스크린샷 {count}장",
+    "replyFrom": "운영팀 답변 · {date}",
+    "noReply": "아직 답변이 없어요.",
+    "empty": {
+      "title": "보낸 의견이 없어요",
+      "description": "불편한 점이나 바라는 점이 있으면 의견 보내기로 알려 주세요."
+    }
   }
 }
