@@ -79,9 +79,8 @@ function ProposeForm({ collaborationId, stage, agreement, onProposed, onCancel }
       const result = await proposeAgreementChange(collaborationId, draft, {
         agreementStatus: agreement.status,
         stage,
-        hasPending: agreement.changes.some((item) => item.status === 'pending'),
+        changes: agreement.changes,
         terms: agreement.terms,
-        changeCount: agreement.changes.length,
       });
       if (result.ok) onProposed(result.data);
       else {

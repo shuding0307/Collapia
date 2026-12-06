@@ -2282,10 +2282,11 @@
   "agreementChange": {
     "title": "Change terms",
     "version": "Terms v{version}",
-    "none": "No change is waiting for a response. To change the agreed terms, send a proposal and the other side must agree again.",
+    "none": "No change is waiting for a response. To change the agreed terms, send a proposal and the other side must agree again. A proposal expires if there's no response within 3 days, and a declined proposal can't be sent again unchanged for 7 days (a different proposal is fine).",
     "pending": {
       "mine": "Your proposal · waiting for the other side",
-      "theirs": "{name} proposed a change"
+      "theirs": "{name} proposed a change",
+      "deadline": "Respond by {date} ({days} days). After that it expires and the proposer can send a new one."
     },
     "accept": "Agree",
     "acceptHint": "If you agree, the terms change. The previous version and this record are kept.",
@@ -2306,7 +2307,8 @@
       "pending": "Waiting",
       "accepted": "Agreed",
       "declined": "Declined",
-      "withdrawn": "Withdrawn"
+      "withdrawn": "Withdrawn",
+      "expired": "Expired"
     },
     "propose": {
       "open": "Propose a change",
@@ -2339,7 +2341,9 @@
       "additionalTooLong": "Additional terms can be up to {max} characters.",
       "noteRequired": "Please explain the change.",
       "noteTooLong": "Up to {max} characters.",
-      "nothingChanged": "Nothing has changed. Edit the terms you want to change."
+      "nothingChanged": "Nothing has changed. Edit the terms you want to change.",
+      "expired": "This proposal expired because there was no response in time. The proposer can send a new one.",
+      "repeatBlocked": "The same proposal that was declined can't be sent again for {days} days (from {date}). Change something and it counts as a new proposal."
     }
   },
   "jobDetail": {

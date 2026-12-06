@@ -1,5 +1,7 @@
 import { COLLABORATION_MOCK_DAY, REVIEW_WINDOW_DAYS, type Collaboration } from '../model/types';
 
+import { pendingChange } from './agreementChange';
+
 export function approvedCount(collaboration: Collaboration) {
   return collaboration.steps.filter((step) => step.status === 'approved').length;
 }
@@ -50,20 +52,19 @@ export interface CreatorTodo {
 
 export function creatorTodos(collaboration: Collaboration): CreatorTodo[] {
   if (collaboration.stage === 'ended') return [];
-  const change = collaboration.agreement.changes.find(
-    (item) => item.status === 'pending' && item.proposedBy === 'brand',
-  );
-  const changeTodos: CreatorTodo[] = change
-    ? [
-        {
-          collaborationId: collaboration.id,
-          kind: 'agreementChange',
-          stepId: null,
-          title: collaboration.jobTitle,
-          status: 'pending',
-        },
-      ]
-    : [];
+  const change = pendingChange(collaboration.agreement);
+  const changeTodos: CreatorTodo[] =
+    change?.proposedBy === 'brand'
+      ? [
+          {
+            collaborationId: collaboration.id,
+            kind: 'agreementChange',
+            stepId: null,
+            title: collaboration.jobTitle,
+            status: 'pending',
+          },
+        ]
+      : [];
   return [...changeTodos, ...stepTodos(collaboration)];
 }
 

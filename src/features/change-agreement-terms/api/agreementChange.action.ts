@@ -3,10 +3,14 @@
 import { getTranslations } from 'next-intl/server';
 
 import {
+  AGREEMENT_CHANGE_RETRY_DAYS,
+  changeExpiryFrom,
   COLLABORATION_MOCK_DAY,
   diffTerms,
+  effectiveChangeStatus,
   getCreatorCollaboration,
   listCollaborations,
+  repeatBlockedUntil,
   type AgreementChange,
   type AgreementTerms,
   type Collaboration,
@@ -22,10 +26,10 @@ export type ChangeSide = 'brand' | 'creator';
 export interface ProposeContext {
   agreementStatus: Collaboration['agreement']['status'];
   stage: CollaborationStage;
-  hasPending: boolean;
-  /** 지금 적용 중인 조건서 (목업 서버는 상태를 기억하지 못해 화면이 넘긴다) */
+  /** 지금까지의 변경안 기록 (목업 서버는 상태를 기억하지 못해 화면이 넘긴다) */
+  changes: AgreementChange[];
+  /** 지금 적용 중인 조건서 */
   terms: AgreementTerms;
-  changeCount: number;
 }
 
 // 로그인한 사람이 이 협업의 어느 쪽인지: 크리에이터 본인이면 creator, 그 브랜드의 회사·매니저면 brand.
@@ -60,7 +64,8 @@ export async function proposeAgreementChange(
   if (auth.error) return auth.error;
   const t = await getTranslations('agreementChange.errors');
 
-  if (context.agreementStatus !== 'accepted' || context.stage === 'ended' || context.hasPending) {
+  const hasPending = context.changes.some((item) => effectiveChangeStatus(item) === 'pending');
+  if (context.agreementStatus !== 'accepted' || context.stage === 'ended' || hasPending) {
     return fail('INVALID_TRANSITION', t('unavailable'));
   }
   const parsed = parseDraft(draft, context.terms);
@@ -81,6 +86,16 @@ export async function proposeAgreementChange(
   if (note === '') fieldErrors.note = t('noteRequired');
   else if (note.length > LIMITS.note) fieldErrors.note = t('noteTooLong', { max: LIMITS.note });
   if (diffTerms(context.terms, parsed.terms).length === 0) fieldErrors.form = t('nothingChanged');
+  else {
+    // 거절당한 같은 내용은 7일 동안 다시 제안할 수 없다. 내용이 조금이라도 다르면 새 제안이다.
+    const blockedUntil = repeatBlockedUntil(context.changes, auth.side, parsed.terms);
+    if (blockedUntil) {
+      fieldErrors.form = t('repeatBlocked', {
+        days: AGREEMENT_CHANGE_RETRY_DAYS,
+        date: blockedUntil.replaceAll('-', '.'),
+      });
+    }
+  }
   if (Object.keys(fieldErrors).length > 0) {
     return fail('VALIDATION_FAILED', auth.tErrors('VALIDATION_FAILED'), fieldErrors);
   }
@@ -93,10 +108,11 @@ export async function proposeAgreementChange(
         ? viewer.name
         : collaboration.org.name;
   return ok({
-    id: `chg-${collaboration.id}-${context.changeCount + 1}`,
+    id: `chg-${collaboration.id}-${context.changes.length + 1}`,
     proposedBy: side,
     proposerName,
     proposedOn: COLLABORATION_MOCK_DAY,
+    expiresOn: changeExpiryFrom(COLLABORATION_MOCK_DAY),
     note,
     baseTerms: context.terms,
     terms: parsed.terms,
@@ -108,6 +124,7 @@ export async function proposeAgreementChange(
 export interface ChangeContext {
   status: AgreementChange['status'];
   proposedBy: AgreementChange['proposedBy'];
+  expiresOn: string;
 }
 
 // 변경안에 동의·거절 (API 3-11 respondToAgreementChange). 제안한 쪽의 상대만 할 수 있다. 동의하면 조건서가 바뀌고 버전이 오른다.
@@ -120,6 +137,9 @@ export async function respondToAgreementChange(
   const auth = await resolve(collaborationId);
   if (auth.error) return auth.error;
   const t = await getTranslations('agreementChange.errors');
+  if (effectiveChangeStatus(context) === 'expired') {
+    return fail('INVALID_TRANSITION', t('expired'));
+  }
   if (context.status !== 'pending') return fail('INVALID_TRANSITION', t('closed'));
   if (context.proposedBy === auth.side) return fail('FORBIDDEN', auth.tErrors('FORBIDDEN'));
   if (decision !== 'accept' && decision !== 'decline') {
@@ -136,6 +156,9 @@ export async function withdrawAgreementChange(
   const auth = await resolve(collaborationId);
   if (auth.error) return auth.error;
   const t = await getTranslations('agreementChange.errors');
+  if (effectiveChangeStatus(context) === 'expired') {
+    return fail('INVALID_TRANSITION', t('expired'));
+  }
   if (context.status !== 'pending') return fail('INVALID_TRANSITION', t('closed'));
   if (context.proposedBy !== auth.side) return fail('FORBIDDEN', auth.tErrors('FORBIDDEN'));
   return ok({ respondedOn: COLLABORATION_MOCK_DAY });
