@@ -81,6 +81,6 @@ const MOCK_CONNECTIONS: Record<string, OrgConnections> = {
   },
 };
 
-export async function listOrgConnections(orgId: string): Promise<OrgConnections> {
+export async function listMockOrgConnections(orgId: string): Promise<OrgConnections> {
   return MOCK_CONNECTIONS[orgId] ?? EMPTY;
 }

@@ -51,12 +51,12 @@ const MOCK_LINKS: BrandLinks = {
   ],
 };
 
-export async function getMyBrandLinks(): Promise<BrandLinks> {
+export async function getMockBrandLinks(): Promise<BrandLinks> {
   return MOCK_LINKS;
 }
 
 // 브랜드 이름으로 검색. 목업: 가짜 브랜드에서 이름에 포함된 것을 찾는다 (5단계에서 searchBrands).
-export async function searchBrandsByName(
+export async function searchMockBrandsByName(
   query: string,
   connectedSlugs: string[],
 ): Promise<BrandSearchResult[]> {

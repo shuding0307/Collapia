@@ -5,9 +5,9 @@ import {
   BrandCardItem,
   isUnfilteredBrandQuery,
   parseBrandFilters,
-  searchBrandDirectory,
   serializeBrandFilters,
 } from '@/entities/org';
+import { searchBrandDirectory } from '@/entities/org/server';
 import { Link } from '@/shared/i18n';
 import { buttonStyles, EmptyState, Pagination } from '@/shared/ui';
 
