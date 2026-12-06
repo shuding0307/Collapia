@@ -1,7 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { VerifyForm } from '@/features/verify-brand';
-import { getOrganizationBySlug } from '@/entities/org';
+import { getOrganizationBySlug } from '@/entities/org/server';
 import { getViewer } from '@/entities/viewer';
 import { redirect, type Locale } from '@/shared/i18n';
 import { Badge, PageContainer } from '@/shared/ui';

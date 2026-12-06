@@ -3,7 +3,7 @@
 import { getTranslations } from 'next-intl/server';
 
 import { listOrgJobs } from '@/entities/job';
-import { getOrganizationBySlug } from '@/entities/org';
+import { getOrganizationBySlug } from '@/entities/org/server';
 import { getViewer } from '@/entities/viewer';
 import { fail, ok, type ActionResult } from '@/shared/lib';
 

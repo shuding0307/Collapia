@@ -10,7 +10,7 @@ import {
 } from '@/widgets/manager-workspace';
 import { listOrgJobs } from '@/entities/job';
 import { getManagerById, ManagerProfileCard } from '@/entities/manager';
-import { getOrganizationBySlug } from '@/entities/org';
+import { getOrganizationBySlug } from '@/entities/org/server';
 import type { Locale } from '@/shared/i18n';
 import { PageContainer } from '@/shared/ui';
 

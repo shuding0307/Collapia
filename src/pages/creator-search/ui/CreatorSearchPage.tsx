@@ -12,7 +12,7 @@ import {
   searchCreators,
   serializeCreatorFilters,
 } from '@/entities/creator';
-import { getOrganizationBySlug } from '@/entities/org';
+import { getOrganizationBySlug } from '@/entities/org/server';
 import { getViewer } from '@/entities/viewer';
 import { Link, redirect, type Locale } from '@/shared/i18n';
 import { buttonStyles, Card, EmptyState, PageContainer, Pagination } from '@/shared/ui';

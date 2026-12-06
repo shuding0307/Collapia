@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import { Suspense } from 'react';
 
 import { BrandPage, BrandPageSkeleton } from '@/pages/brand-page';
-import { getOrganizationBySlug, listMockOrgSlugs } from '@/entities/org';
+import { listMockOrgSlugs } from '@/entities/org';
+import { getOrganizationMeta } from '@/entities/org/server';
 
 interface Props {
   params: Promise<{ locale: string; slug: string }>;
@@ -14,7 +15,7 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const org = await getOrganizationBySlug((await params).slug);
+  const org = await getOrganizationMeta((await params).slug);
   return org ? { title: org.name, description: org.description } : {};
 }
 

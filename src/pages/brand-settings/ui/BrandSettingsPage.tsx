@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 
 import { getBrandIdentity } from '@/entities/collaboration';
-import { getOrganizationById } from '@/entities/org';
+import { getOrganizationById } from '@/entities/org/server';
 import { getViewer } from '@/entities/viewer';
 import { BrandProfileForm } from '@/features/edit-brand-profile';
 import { BrandIdentitySettings } from '@/features/register-brand-identity';
@@ -74,7 +74,7 @@ export async function BrandSettingsPage({ params }: Props) {
             name: org.name,
             description: org.description,
             website: org.website ?? '',
-            industry: guessIndustry(org.industry),
+            industry: org.industryKey ?? guessIndustry(org.industry),
             country: org.country,
           }}
         />

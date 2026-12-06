@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation';
 import { listApplicants } from '@/entities/applicant';
 import { getJobById, listOrgJobs } from '@/entities/job';
 import { getBrandIdentity } from '@/entities/collaboration';
-import { getOrganizationBySlug } from '@/entities/org';
+import { getOrganizationBySlug } from '@/entities/org/server';
 import { getViewer } from '@/entities/viewer';
 import { ApplicantJobSelect } from '@/features/filter-applicants';
 import { Link, redirect, type Locale } from '@/shared/i18n';

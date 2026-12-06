@@ -4,12 +4,12 @@ import { getTranslations } from 'next-intl/server';
 
 import {
   addDays,
-  getOrganizationById,
   INVITE_VALID_DAYS,
   listOrgConnections,
   MOCK_TODAY,
   type SentInvite,
 } from '@/entities/org';
+import { getOrganizationById } from '@/entities/org/server';
 import { getViewer } from '@/entities/viewer';
 import { fail, ok, type ActionResult } from '@/shared/lib';
 

@@ -2,9 +2,8 @@ export { searchBrandDirectory, type BrandSearchPage } from './api/searchBrands.q
 export { getMyBrandLinks, searchBrandsByName } from './api/brandLinks.query';
 export { hasVerifiedOrgWithDomain } from './api/findVerifiedOrgByDomain.query';
 export { isVerifiedOrgName } from './api/findVerifiedOrgByName.query';
-export { getOrganizationById, listMockOrgIds } from './api/getOrganizationById.query';
 export { listOrgConnections } from './api/listOrgConnections.query';
-export { getOrganizationBySlug, listMockOrgSlugs } from './api/getOrganizationBySlug.query';
+export { listMockOrgIds, listMockOrgSlugs } from './api/listMockOrgKeys';
 export { listOrgReviews } from './api/listOrgReviews.query';
 export {
   REREQUEST_WAIT_DAYS,
