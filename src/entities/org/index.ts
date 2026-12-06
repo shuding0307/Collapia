@@ -1,4 +1,4 @@
-export { searchBrandDirectory, type BrandSearchPage } from './api/searchBrands.query';
+export type { BrandSearchPage } from './api/searchBrands.query';
 export { getMyBrandLinks, searchBrandsByName } from './api/brandLinks.query';
 export { hasVerifiedOrgWithDomain } from './api/findVerifiedOrgByDomain.query';
 export { isVerifiedOrgName } from './api/findVerifiedOrgByName.query';
