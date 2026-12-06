@@ -1,8 +1,8 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
-import { LoginForm, safeNextPath } from '@/features/log-in';
+import { KakaoLoginButton, LoginForm, safeNextPath } from '@/features/log-in';
 import { Link, type Locale } from '@/shared/i18n';
-import { buttonStyles, Notice, PageContainer, TextDivider } from '@/shared/ui';
+import { Notice, PageContainer, TextDivider } from '@/shared/ui';
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -23,10 +23,7 @@ export async function LoginPage({ params, searchParams }: Props) {
         <h1 className="text-2xl font-semibold text-neutral-900">{t('title')}</h1>
         <p className="text-sm text-neutral-600">{t('subtitle')}</p>
       </div>
-      {/* 카카오 로그인은 3단계에서 Supabase Auth 로 붙인다. 지금은 로그인한 것으로 보고 돌아갈 곳으로 보낸다. */}
-      <Link href={next} className={buttonStyles({ isFullWidth: true })}>
-        {t('kakao')}
-      </Link>
+      <KakaoLoginButton next={next} />
       <TextDivider>{t('orEmail')}</TextDivider>
       {query.reset === '1' && <Notice>{t('resetDone')}</Notice>}
       {query.error === 'link' && <Notice tone="warning">{t('linkExpired')}</Notice>}
