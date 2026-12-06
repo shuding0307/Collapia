@@ -15,7 +15,7 @@ import {
   listCreatorReviews,
 } from '@/entities/creator';
 import { getCreatorByHandle } from '@/entities/creator/server';
-import { listOrgJobs } from '@/entities/job';
+import { listOrgJobs } from '@/entities/job/server';
 import { getOrganizationBySlug } from '@/entities/org/server';
 import { getViewer } from '@/entities/viewer';
 import { Link, type Locale } from '@/shared/i18n';

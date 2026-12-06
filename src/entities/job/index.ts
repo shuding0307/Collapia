@@ -1,7 +1,6 @@
-export { getJobById, listMockJobIds } from './api/getJobById.query';
+export { listMockJobIds } from './api/getJobById.query';
 export { getJobs, type JobListResult } from './api/getJobs.query';
-export { listOrgJobs } from './api/listOrgJobs.query';
-export { listStudioJobs, type StudioJobRow } from './api/listStudioJobs.query';
+export type { StudioJobRow } from './api/listStudioJobs.query';
 export {
   countActiveFilters,
   DEFAULT_JOB_FILTERS,

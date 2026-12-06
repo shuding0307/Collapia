@@ -6,7 +6,8 @@ import { ReportButton } from '@/features/report-content';
 import { OrgManagersAdmin, OrgMemberActions } from '@/widgets/org-members';
 import { listOrgReviews, OrgManagersCard, OrgProfileHeader, OrgReviews } from '@/entities/org';
 import { getOrganizationBySlug } from '@/entities/org/server';
-import { JobListRow, listOrgJobs } from '@/entities/job';
+import { JobListRow } from '@/entities/job';
+import { listOrgJobs } from '@/entities/job/server';
 import type { Locale } from '@/shared/i18n';
 import { Card, PageContainer } from '@/shared/ui';
 

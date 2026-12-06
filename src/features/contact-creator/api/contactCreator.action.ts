@@ -4,7 +4,7 @@ import { getTranslations } from 'next-intl/server';
 
 import { getCreatorContactState, type CreatorContactState } from '@/entities/creator';
 import { getCreatorByHandle } from '@/entities/creator/server';
-import { listOrgJobs } from '@/entities/job';
+import { listOrgJobs } from '@/entities/job/server';
 import { getOrganizationBySlug } from '@/entities/org/server';
 import { getViewer } from '@/entities/viewer';
 import { fail, ok, type ActionResult } from '@/shared/lib';
