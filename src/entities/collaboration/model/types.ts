@@ -71,8 +71,10 @@ export interface AgreementChange {
   baseTerms: AgreementTerms;
   /** 변경안이 적용되면 되는 조건서 전체 */
   terms: AgreementTerms;
-  /** pending: 상대 동의 대기 / accepted / declined / withdrawn(제안한 쪽이 거둠) */
-  status: 'pending' | 'accepted' | 'declined' | 'withdrawn';
+  /** pending: 상대 응답 대기 / accepted / declined / withdrawn(제안한 쪽이 거둠) / expired(응답 기한 3일 안에 응답이 없음) */
+  status: 'pending' | 'accepted' | 'declined' | 'withdrawn' | 'expired';
+  /** 응답 기한 ("YYYY-MM-DD", 제안일 + 3일). 이 날이 지나도 응답이 없으면 만료된다 */
+  expiresOn: string;
   respondedOn: string | null;
 }
 
@@ -145,6 +147,10 @@ export const AGREEMENT_RESPONSE_DAYS = 7;
 export function stageOfTab(tab: CollaborationTab): CollaborationStage | null {
   return tab === 'all' ? null : tab;
 }
+
+// 변경안에 상대가 응답해야 하는 기한과, 거절당한 같은 내용을 다시 제안할 수 없는 기간 (policy/collaboration-agreement 흐름 5)
+export const AGREEMENT_CHANGE_RESPONSE_DAYS = 3;
+export const AGREEMENT_CHANGE_RETRY_DAYS = 7;
 
 export const AGREEMENT_NOTE_MAX = 500;
 export const AGREEMENT_ADDITIONAL_MAX = 2000;

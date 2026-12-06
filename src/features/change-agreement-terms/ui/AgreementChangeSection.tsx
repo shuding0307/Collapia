@@ -4,10 +4,12 @@ import { useLocale, useTranslations } from 'next-intl';
 import { useState, useTransition } from 'react';
 
 import {
+  AGREEMENT_CHANGE_RESPONSE_DAYS,
   AgreementTermsDiff,
   applyAcceptedChange,
   canProposeChange,
   COLLABORATION_MOCK_DAY,
+  effectiveChangeStatus,
   pendingChange,
   updateChangeStatus,
   type Agreement,
@@ -47,7 +49,9 @@ export function AgreementChangeSection({
   const [error, setError] = useState('');
   const [isPending, startTransition] = useTransition();
   const pending = pendingChange(agreement);
-  const history = agreement.changes.filter((change) => change.status !== 'pending').reverse();
+  const history = agreement.changes
+    .filter((change) => effectiveChangeStatus(change) !== 'pending')
+    .reverse();
   const formatDay = (day: string) =>
     new Intl.DateTimeFormat(locale, { month: 'numeric', day: 'numeric', timeZone: 'UTC' }).format(
       new Date(`${day}T00:00:00Z`),
@@ -60,6 +64,7 @@ export function AgreementChangeSection({
       const result = await respondToAgreementChange(collaborationId, decision, {
         status: change.status,
         proposedBy: change.proposedBy,
+        expiresOn: change.expiresOn,
       });
       if (!result.ok) {
         setError(result.message);
@@ -103,6 +108,12 @@ export function AgreementChangeSection({
             </span>
           </div>
           <p className="text-sm whitespace-pre-wrap text-neutral-700">{pending.note}</p>
+          <p className="text-xs text-neutral-500">
+            {t('pending.deadline', {
+              date: formatDay(pending.expiresOn),
+              days: AGREEMENT_CHANGE_RESPONSE_DAYS,
+            })}
+          </p>
           <AgreementTermsDiff before={pending.baseTerms} after={pending.terms} />
           <div className="flex flex-wrap justify-end gap-2">
             {pending.proposedBy === side ? (
@@ -117,6 +128,7 @@ export function AgreementChangeSection({
                   withdrawAgreementChange(collaborationId, {
                     status: pending.status,
                     proposedBy: pending.proposedBy,
+                    expiresOn: pending.expiresOn,
                   })
                 }
                 onDone={() =>
@@ -138,6 +150,7 @@ export function AgreementChangeSection({
                     respondToAgreementChange(collaborationId, 'decline', {
                       status: pending.status,
                       proposedBy: pending.proposedBy,
+                      expiresOn: pending.expiresOn,
                     })
                   }
                   onDone={() =>
@@ -185,8 +198,10 @@ export function AgreementChangeSection({
             {history.map((change) => (
               <li key={change.id} className="flex flex-col gap-2 py-3 first:pt-0 last:pb-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <Badge tone={change.status === 'accepted' ? 'success' : 'neutral'}>
-                    {t(`statuses.${change.status}`)}
+                  <Badge
+                    tone={effectiveChangeStatus(change) === 'accepted' ? 'success' : 'neutral'}
+                  >
+                    {t(`statuses.${effectiveChangeStatus(change)}`)}
                   </Badge>
                   <span className="text-neutral-900">
                     {t('historyLine', {
