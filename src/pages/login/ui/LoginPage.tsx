@@ -1,9 +1,9 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
-import { LoginForm, safeNextPath } from '@/features/log-in';
-import { Link, type Locale } from '@/shared/i18n';
-import { MOCK_ACCOUNTS, MOCK_PASSWORD } from '@/entities/viewer';
-import { buttonStyles, Notice, PageContainer, TextDivider } from '@/shared/ui';
+import { getAuthUser, getViewer } from '@/entities/viewer';
+import { KakaoLoginButton, LoginForm, safeNextPath } from '@/features/log-in';
+import { Link, redirect, type Locale } from '@/shared/i18n';
+import { Notice, PageContainer, TextDivider } from '@/shared/ui';
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -14,6 +14,10 @@ interface Props {
 export async function LoginPage({ params, searchParams }: Props) {
   const [{ locale }, query] = await Promise.all([params, searchParams]);
   setRequestLocale(locale as Locale);
+  // 이미 로그인했으면 로그인 화면을 보여주지 않는다: 온보딩 전이면 온보딩으로, 아니면 홈으로.
+  if ((await getAuthUser()) !== null) {
+    redirect({ href: (await getViewer()) ? '/' : '/onboarding', locale: locale as Locale });
+  }
   const t = await getTranslations('login.page');
   const rawNext = query.next;
   const next = safeNextPath(typeof rawNext === 'string' ? rawNext : undefined);
@@ -24,12 +28,10 @@ export async function LoginPage({ params, searchParams }: Props) {
         <h1 className="text-2xl font-semibold text-neutral-900">{t('title')}</h1>
         <p className="text-sm text-neutral-600">{t('subtitle')}</p>
       </div>
-      {/* 카카오 로그인은 3단계에서 Supabase Auth 로 붙인다. 지금은 로그인한 것으로 보고 돌아갈 곳으로 보낸다. */}
-      <Link href={next} className={buttonStyles({ isFullWidth: true })}>
-        {t('kakao')}
-      </Link>
+      <KakaoLoginButton next={next} />
       <TextDivider>{t('orEmail')}</TextDivider>
       {query.reset === '1' && <Notice>{t('resetDone')}</Notice>}
+      {query.error === 'link' && <Notice tone="warning">{t('linkExpired')}</Notice>}
       <LoginForm next={next} />
       <p className="text-center text-sm">
         <Link
@@ -39,11 +41,6 @@ export async function LoginPage({ params, searchParams }: Props) {
           {t('forgot')}
         </Link>
       </p>
-      {process.env.NODE_ENV !== 'production' && (
-        <Notice title={t('devHintTitle')}>
-          {MOCK_ACCOUNTS.map((account) => account.email).join(' · ')} / {MOCK_PASSWORD}
-        </Notice>
-      )}
       <p className="text-center text-sm text-neutral-600">
         {t('noAccount')}{' '}
         <Link href="/signup" className="font-medium text-neutral-900 underline underline-offset-4">

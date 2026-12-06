@@ -2,7 +2,7 @@ import { Suspense } from 'react';
 
 import { FeedbackFab } from '@/features/send-feedback';
 import { PreviewRoleSwitch } from '@/features/switch-preview-role';
-import { getViewer, PREVIEW_ROLES } from '@/entities/viewer';
+import { getViewer, IS_PREVIEW_ROLE_ENABLED, PREVIEW_ROLES } from '@/entities/viewer';
 
 import { SiteFooter } from './SiteFooter';
 import { MobileTabBar } from './MobileTabBar';
@@ -15,8 +15,6 @@ interface Props {
   children: React.ReactNode;
 }
 
-const IS_PREVIEW = process.env.NODE_ENV !== 'production';
-
 // 쿠키(로그인 정보)를 읽는 부분만 Suspense 로 감싸 본문은 정적으로 둔다 (ARCHITECTURE 4-1).
 async function ViewerChrome({ variant }: { variant: 'full' | 'minimal' }) {
   const viewer = await getViewer();
@@ -25,7 +23,7 @@ async function ViewerChrome({ variant }: { variant: 'full' | 'minimal' }) {
       <SiteHeader variant={variant} viewer={viewer} />
       {variant === 'full' && viewer && viewer.role !== 'admin' && <FeedbackFab />}
       {variant === 'full' && <MobileTabBar viewer={viewer} />}
-      {IS_PREVIEW && (
+      {IS_PREVIEW_ROLE_ENABLED && (
         <PreviewRoleSwitch roles={PREVIEW_ROLES} currentRole={viewer?.role ?? 'guest'} />
       )}
     </>

@@ -1,9 +1,10 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
+import { getAuthUser, getViewer } from '@/entities/viewer';
 import { SignupForm } from '@/features/sign-up';
 import { OnboardingStepper } from '@/features/onboarding';
-import { Link, type Locale } from '@/shared/i18n';
-import { buttonStyles, PageContainer, TextDivider } from '@/shared/ui';
+import { Link, redirect, type Locale } from '@/shared/i18n';
+import { PageContainer } from '@/shared/ui';
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -13,6 +14,10 @@ interface Props {
 export async function SignupPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale as Locale);
+  // 이미 로그인했으면 가입 화면을 보여주지 않는다: 온보딩 전이면 온보딩으로, 아니면 홈으로.
+  if ((await getAuthUser()) !== null) {
+    redirect({ href: (await getViewer()) ? '/' : '/onboarding', locale: locale as Locale });
+  }
   const t = await getTranslations('signup.page');
 
   return (
@@ -22,11 +27,6 @@ export async function SignupPage({ params }: Props) {
         <h1 className="text-2xl font-semibold text-neutral-900">{t('title')}</h1>
         <p className="text-sm text-neutral-600">{t('subtitle')}</p>
       </div>
-      {/* 카카오 로그인은 3단계에서 Supabase Auth 로 붙인다. 지금은 가입을 마친 것으로 보고 역할 선택으로 보낸다. */}
-      <Link href="/onboarding" className={buttonStyles({ isFullWidth: true })}>
-        {t('kakao')}
-      </Link>
-      <TextDivider>{t('orEmail')}</TextDivider>
       <SignupForm />
       <p className="text-center text-sm text-neutral-600">
         {t('hasAccount')}{' '}

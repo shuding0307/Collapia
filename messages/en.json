@@ -180,8 +180,6 @@
     "page": {
       "title": "Create your account",
       "subtitle": "Sign up to connect brands and creators.",
-      "kakao": "Continue with Kakao",
-      "orEmail": "Or sign up with email",
       "hasAccount": "Already have an account?",
       "login": "Log in"
     },
@@ -191,7 +189,10 @@
       "passwordConfirm": "Confirm password",
       "passwordPlaceholder": "At least {min} characters",
       "submit": "Sign up",
-      "submitting": "Signing up…"
+      "submitting": "Signing up…",
+      "kakao": "Continue with Kakao",
+      "orEmail": "or sign up with email",
+      "kakaoNeedsConsent": "To continue with Kakao, please agree to the required terms below."
     },
     "consents": {
       "legend": "Agreements",
@@ -227,7 +228,19 @@
       "invalidEmail": "Enter a valid email address.",
       "passwordTooShort": "Password must be at least {min} characters.",
       "passwordMismatch": "The passwords don't match.",
-      "consentRequired": "Please agree to this required item."
+      "consentRequired": "Please agree to this required item.",
+      "emailTaken": "This email is already registered. Please log in.",
+      "kakaoUnavailable": "Kakao sign-up isn't available right now. Please sign up with email.",
+      "weakPassword": "Please choose a stronger password. Commonly used passwords aren't allowed."
+    },
+    "verify": {
+      "title": "Check your email",
+      "sentTitle": "Verification email sent",
+      "sentBody": "Click the link in the email we sent to {email} to finish verifying, then choose your role. If you can't find it, check your spam folder.",
+      "resend": "Resend verification email",
+      "resending": "Sending...",
+      "resent": "We sent the verification email again.",
+      "wrongEmail": "Wrong email? Sign up again"
     }
   },
   "onboarding": {
@@ -317,7 +330,8 @@
       "unknownOption": "Choose a value from the list.",
       "brandNameTaken": "This matches an already verified brand. Please use a different name.",
       "tooMany": "You can pick up to {max}.",
-      "adAckRequired": "Please agree to follow ad disclosure and the standard collaboration terms."
+      "adAckRequired": "Please agree to follow ad disclosure and the standard collaboration terms.",
+      "consentMissing": "We couldn't find the consents from sign-up. Please log out and sign up again."
     }
   },
   "verify": {
@@ -2174,9 +2188,9 @@
       "orEmail": "or with email",
       "noAccount": "Don't have an account?",
       "signup": "Sign up",
-      "devHintTitle": "Test accounts for development (email / password)",
       "forgot": "Forgot your password?",
-      "resetDone": "Your password was changed. Please log in with the new one."
+      "resetDone": "Your password was changed. Please log in with the new one.",
+      "linkExpired": "This link has expired or was already used. Please try again."
     },
     "form": {
       "email": "Email",
@@ -2188,7 +2202,9 @@
       "required": "This field is required.",
       "invalidEmail": "That doesn't look like an email address.",
       "unknownEmail": "No account uses this email.",
-      "wrongPassword": "The password is incorrect."
+      "wrongPassword": "The password is incorrect.",
+      "emailNotConfirmed": "Your email isn't verified yet. Please use the link in the email we sent when you signed up.",
+      "kakaoUnavailable": "Kakao login isn't available right now. Please log in with email."
     }
   },
   "adDisclosure": {
@@ -3080,7 +3096,9 @@
       "invalidEmail": "That doesn't look like an email address.",
       "unknownEmail": "No account uses this email.",
       "passwordTooShort": "Use at least {min} characters.",
-      "passwordMismatch": "The passwords don't match."
+      "passwordMismatch": "The passwords don't match.",
+      "samePassword": "The new password must be different from the current one.",
+      "weakPassword": "Please choose a stronger password. Commonly used passwords aren't allowed."
     }
   },
   "sendFeedback": {

@@ -1,22 +1,21 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
+import { getAuthUser } from '@/entities/viewer';
 import { NewPasswordForm } from '@/features/reset-password';
 import { Link, type Locale } from '@/shared/i18n';
 import { buttonStyles, Notice, PageContainer } from '@/shared/ui';
 
 interface Props {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }
 
-// 새 비밀번호 정하기. 재설정 메일의 링크(`token`)로만 들어올 수 있고, 링크가 없거나 유효하지 않으면 다시 받도록 안내한다.
-// 목업: token=expired 면 만료된 링크로 본다. 3단계에서 Supabase 의 복구 세션으로 바꾼다.
-export async function ResetPasswordPage({ params, searchParams }: Props) {
-  const [{ locale }, query] = await Promise.all([params, searchParams]);
+// 새 비밀번호 정하기. 재설정 메일의 링크로 들어와 세션이 생긴 사람만 쓸 수 있고, 아니면 메일을 다시 받도록 안내한다.
+export async function ResetPasswordPage({ params }: Props) {
+  const { locale } = await params;
   setRequestLocale(locale as Locale);
-  const t = await getTranslations('resetPassword.reset');
-  const token = typeof query.token === 'string' ? query.token : '';
-  const isValid = token !== '' && token !== 'expired';
+  const [t, user] = await Promise.all([getTranslations('resetPassword.reset'), getAuthUser()]);
+  // 재설정 메일 링크로 들어오면 /api/auth/callback 이 세션을 만들어 둔다. 세션이 없으면 링크가 없거나 만료된 것이다.
+  const isValid = user !== null;
 
   return (
     <PageContainer size="narrow" className="flex flex-col gap-6 py-10">

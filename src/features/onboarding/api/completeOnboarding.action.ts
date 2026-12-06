@@ -1,8 +1,10 @@
 'use server';
 
+import { headers } from 'next/headers';
 import { getLocale, getTranslations } from 'next-intl/server';
 
-import { isVerifiedOrgName } from '@/entities/org';
+import { getAuthUser } from '@/entities/viewer';
+import { createSupabaseServerClient } from '@/shared/api/supabase/server';
 import { redirect, type Locale } from '@/shared/i18n';
 import { fail, type ActionResult } from '@/shared/lib';
 
@@ -19,8 +21,8 @@ import {
   type Issues,
 } from '../model/validate';
 
-// 온보딩 마무리 (API 3-1 completeOnboarding). 목업이라 저장은 하지 않고 검증한 뒤 다음 화면으로 보낸다.
-// TODO(3단계): profiles.account_type 과 역할별 프로필·브랜드 행 생성 + handle 자동 생성 + Supabase 세션.
+// 온보딩 마무리 (API 3-1 completeOnboarding): `complete_onboarding` RPC 한 번에 역할 저장, 역할별 프로필·브랜드 행 생성, 동의 기록 저장이 같이 된다.
+// 가입 화면에서 받은 동의는 계정 메타데이터(consents)에 실려 있고, 그걸 그대로 RPC 에 넘긴다. 크리에이터의 프로필 주소(handle)는 DB 가 임의로 만든다.
 
 async function failure(issues: Issues) {
   const [tErrors, t] = await Promise.all([
@@ -39,33 +41,121 @@ async function go(href: string): Promise<ActionResult<null>> {
   return fail('INTERNAL', tErrors('INTERNAL'));
 }
 
-// 크리에이터는 프로필 주소(handle)를 묻지 않고 임의로 만든다 (나중에 프로필 편집에서 바꾼다). 다음은 프로필 작성(02).
+type RpcParams = {
+  p_account_type: 'creator' | 'company' | 'manager';
+  p_display_name: string;
+  p_country: string;
+  p_languages: string[];
+  p_categories?: string[];
+  p_org_name?: string;
+  p_org_website?: string;
+  p_org_industry?: string;
+  p_org_country?: string;
+  p_agency_name?: string;
+  p_manager_type?: 'individual' | 'agency';
+};
+
+async function saveOnboarding(params: RpcParams, nextHref: string): Promise<ActionResult<null>> {
+  const [tErrors, t] = await Promise.all([
+    getTranslations('errors'),
+    getTranslations('onboarding.errors'),
+  ]);
+  const user = await getAuthUser();
+  if (!user) return fail('UNAUTHENTICATED', tErrors('UNAUTHENTICATED'));
+
+  const supabase = await createSupabaseServerClient();
+  // 메타데이터는 세션 토큰이 아니라 서버에서 새로 읽는다 (카카오 가입은 콜백에서 막 저장했을 수 있다).
+  const { data: userData } = await supabase.auth.getUser();
+  const meta = userData.user?.user_metadata as
+    { consents?: Record<string, boolean>; consent_version?: string } | undefined;
+  if (!meta?.consents) return fail('CONSENT_REQUIRED', t('consentMissing'));
+
+  const list = await headers();
+  const forwarded = list.get('x-forwarded-for')?.split(',')[0]?.trim();
+  const { error } = await supabase.rpc('complete_onboarding', {
+    ...params,
+    p_consents: meta.consents,
+    p_document_version: meta.consent_version ?? 'unknown',
+    p_ip: forwarded || undefined,
+    p_user_agent: list.get('user-agent')?.slice(0, 500) ?? undefined,
+  });
+
+  if (error) {
+    // RPC 오류는 message 에 에러 코드, details 에 자세한 이유가 온다 (private.raise_app_error).
+    if (error.message === 'CONSENT_REQUIRED') return fail('CONSENT_REQUIRED', t('consentMissing'));
+    if (error.message === 'CONFLICT') {
+      if (error.details.includes('already onboarded')) return go('/');
+      if (error.details.includes('verified organization')) {
+        return fail('VALIDATION_FAILED', tErrors('VALIDATION_FAILED'), {
+          brandName: t('brandNameTaken'),
+        });
+      }
+      return fail('CONFLICT', tErrors('CONFLICT'));
+    }
+    if (error.message === 'VALIDATION_FAILED')
+      return fail('VALIDATION_FAILED', tErrors('VALIDATION_FAILED'));
+    return fail('INTERNAL', tErrors('INTERNAL'));
+  }
+  return go(nextHref);
+}
+
+// 크리에이터: 프로필 주소(handle)는 묻지 않고 DB 가 임의로 만든다 (나중에 프로필 편집에서 바꾼다). 다음은 프로필 작성(02).
 export async function completeCreatorOnboarding(
   input: CreatorInfoInput,
 ): Promise<ActionResult<null>> {
   const issues = validateCreatorInfo(input);
   if (Object.keys(issues).length > 0) return failure(issues);
-  return go('/me/profile');
+  return saveOnboarding(
+    {
+      p_account_type: 'creator',
+      p_display_name: input.displayName.trim(),
+      p_country: input.country,
+      p_languages: input.languages,
+      p_categories: input.categories,
+    },
+    '/me/profile',
+  );
 }
 
-// 회사는 다음이 인증 배지 신청(05)이고 "나중에 하기"로 건너뛸 수 있다. 건너뛰면 미인증으로 시작한다.
+// 회사: 브랜드(조직)와 owner 멤버가 같이 만들어진다. 다음이 인증 배지 신청(05)이고 "나중에 하기"로 건너뛸 수 있다 (건너뛰면 미인증으로 시작).
+// 이미 인증된 브랜드와 같은 이름이면 DB 가 막는다.
 export async function completeCompanyOnboarding(
   input: CompanyInfoInput,
   after: CompanyAfter,
 ): Promise<ActionResult<null>> {
   const issues = validateCompanyInfo(input);
-  if (!issues.brandName && (await isVerifiedOrgName(input.brandName))) {
-    issues.brandName = { code: 'brandNameTaken' };
-  }
   if (Object.keys(issues).length > 0) return failure(issues);
-  return go(after === 'verify' ? '/me/verify' : '/studio/jobs/new');
+  return saveOnboarding(
+    {
+      p_account_type: 'company',
+      p_display_name: input.brandName.trim(),
+      p_country: input.country,
+      p_languages: [],
+      p_org_name: input.brandName.trim(),
+      p_org_website: input.website.trim(),
+      p_org_industry: input.industry,
+      p_org_country: input.country,
+    },
+    after === 'verify' ? '/me/verify' : '/studio/jobs/new',
+  );
 }
 
-// 매니저는 인증 단계 없이 시작하고, 다음은 대행 브랜드 연결(05-2).
+// 매니저: 인증 단계 없이 시작하고, 다음은 대행 브랜드 연결(05-2). 매니저 폼에는 국가를 묻지 않아 화면 언어로 정한다.
 export async function completeManagerOnboarding(
   input: ManagerInfoInput,
 ): Promise<ActionResult<null>> {
   const issues = validateManagerInfo(input);
   if (Object.keys(issues).length > 0) return failure(issues);
-  return go('/me/brands');
+  const country = (await getLocale()) === 'ko' ? 'KR' : 'US';
+  return saveOnboarding(
+    {
+      p_account_type: 'manager',
+      p_display_name: input.name.trim(),
+      p_country: country,
+      p_languages: [],
+      p_agency_name: input.agencyName.trim() || undefined,
+      p_manager_type: input.type,
+    },
+    '/me/brands',
+  );
 }
