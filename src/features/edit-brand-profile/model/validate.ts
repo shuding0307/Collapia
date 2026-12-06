@@ -9,8 +9,8 @@ export interface BrandProfileInput {
   country: string;
 }
 
-// 설명 길이는 정책에 값이 없어 임시로 500자 (worklog 참고)
-export const BRAND_PROFILE_LIMITS = { name: 80, description: 500 } as const;
+// 소개는 1,000자까지 (2026-12-06 결정)
+export const BRAND_PROFILE_LIMITS = { name: 80, description: 1000 } as const;
 
 export interface Issue {
   code: 'required' | 'tooLong' | 'invalidUrl' | 'brandNameTaken' | 'nameLocked';
