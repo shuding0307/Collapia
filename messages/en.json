@@ -1622,6 +1622,101 @@
       }
     }
   },
+  "adminJobs": {
+    "title": "Job management",
+    "tabsLabel": "Status",
+    "tabs": {
+      "open": "Live",
+      "draft": "Drafts",
+      "closed": "Closed",
+      "hidden": "Hidden",
+      "review": "To review"
+    },
+    "statuses": {
+      "open": "Live",
+      "draft": "Draft",
+      "closed": "Closed",
+      "hidden": "Hidden",
+      "review": "To review"
+    },
+    "search": {
+      "label": "Search jobs",
+      "placeholder": "Search by title, brand or manager"
+    },
+    "type": {
+      "label": "Type",
+      "all": "All types"
+    },
+    "sort": {
+      "label": "Sort",
+      "recent": "Newest",
+      "deadline": "Closing soon",
+      "applicants": "Most applicants"
+    },
+    "listLabel": "Job list",
+    "empty": "No jobs here",
+    "columns": {
+      "job": "Job",
+      "brand": "Brand · Posted by",
+      "pay": "Pay",
+      "applicants": "Applicants",
+      "deadline": "Deadline",
+      "status": "Status"
+    },
+    "createdLine": "{type} · posted {date}",
+    "noDeadline": "Rolling",
+    "pay": {
+      "per_video": "{amount} per video",
+      "fixed": "Fixed {amount}"
+    },
+    "roles": {
+      "company": "Company",
+      "manager": "Manager"
+    },
+    "flags": {
+      "phone": "Phone number in the brief",
+      "email": "Email in the brief",
+      "messenger": "Messenger ID in the brief",
+      "zeroPay": "Zero pay",
+      "reported": "{count, plural, one {# report} other {# reports}}"
+    },
+    "detail": {
+      "label": "Job details",
+      "close": "Close",
+      "brand": "Brand",
+      "verified": "verified",
+      "registrant": "Posted by",
+      "pay": "Pay",
+      "detected": "Why it needs review",
+      "brief": "Brief preview",
+      "openPage": "Open job page →"
+    },
+    "review": {
+      "messageLabel": "Reason (shown to the poster)",
+      "messageHint": "{count}/{max}",
+      "messagePlaceholder": "e.g. External contact details are not allowed",
+      "deleteReasonLabel": "Reason for deleting (shown to the poster)",
+      "clear": "No issue",
+      "requestEdit": "Request edit",
+      "hide": "Hide",
+      "unhide": "Unhide",
+      "delete": "Delete",
+      "draftNotice": "Drafts are not published yet, so there is nothing to act on.",
+      "hiddenTitle": "Hidden on {date}",
+      "editRequestedTitle": "Edit requested",
+      "deleteConfirm": {
+        "title": "Delete this job?",
+        "description": "The job and its applications are removed, and the poster and applicants are notified. This is recorded in the audit log.",
+        "confirm": "Delete",
+        "cancel": "Back"
+      },
+      "errors": {
+        "messageRequired": "Please write the reason the poster will see.",
+        "messageTooLong": "Up to {max} characters.",
+        "closed": "That action isn't available in the current state. Please refresh."
+      }
+    }
+  },
   "jobDetail": {
     "back": "Back to jobs",
     "managerLabel": "Manager",
