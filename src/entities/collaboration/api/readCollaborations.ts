@@ -14,7 +14,7 @@ import type {
   StepStatus,
   Submittable,
 } from '../model/types';
-import { toSeoulDay } from '../lib/seoulDay';
+import { toSeoulDay, toSeoulMinute } from '../lib/seoulDay';
 
 const COLLABORATION_SELECT = `id, application_id, job_id, org_id, creator_id, kind, stage, activated_at, ended_at, end_reason, created_at,
   jobs(title, posted_by, profiles!jobs_posted_by_fkey(display_name, account_type)),
@@ -136,24 +136,37 @@ function toAgreement(
   };
 }
 
-// 협업 행들에 조건서·단계·채팅방·후기 여부를 붙인다. RLS 로 그 협업의 크리에이터·브랜드 멤버에게만 읽힌다.
-async function readCollaborations(
-  filter: { creatorId: string; id?: string },
-  viewerId: string,
-): Promise<Collaboration[]> {
+type CollaborationFilter = ({ creatorId: string } | { orgSlugs: string[] }) & { id?: string };
+
+// 협업 행들에 조건서·단계·채팅방·후기 여부(·브랜드면 팀 메모)를 붙인다. RLS 로 그 협업의 크리에이터·브랜드 멤버에게만 읽힌다.
+async function readCollaborations(filter: CollaborationFilter): Promise<Collaboration[]> {
   const supabase = await createSupabaseServerClient();
+  const isBrand = 'orgSlugs' in filter;
   let query = supabase
     .from('collaborations')
     .select(COLLABORATION_SELECT)
-    .eq('creator_id', filter.creatorId)
     .order('created_at', { ascending: false });
+  if (isBrand) {
+    if (filter.orgSlugs.length === 0) return [];
+    const { data: orgs } = await supabase
+      .from('organizations')
+      .select('id')
+      .in('slug', filter.orgSlugs);
+    const orgIds = (orgs ?? []).map((org) => org.id);
+    if (orgIds.length === 0) return [];
+    query = query.in('org_id', orgIds);
+  } else {
+    query = query.eq('creator_id', filter.creatorId);
+  }
   if (filter.id) query = query.eq('id', filter.id);
   const { data: rows } = await query;
   if (!rows || rows.length === 0) return [];
 
   const ids = rows.map((row) => row.id);
   const orgIds = [...new Set(rows.map((row) => row.org_id))];
-  const [agreements, steps, conversations, reviews, tStep, tPlatform, tIndustry] =
+  const creatorIds = [...new Set(rows.map((row) => row.creator_id))];
+  const applicationIds = rows.map((row) => row.application_id);
+  const [agreements, steps, conversations, reviews, notes, tStep, tPlatform, tIndustry] =
     await Promise.all([
       supabase
         .from('collaboration_agreements')
@@ -171,14 +184,23 @@ async function readCollaborations(
         .order('sort_order'),
       supabase
         .from('conversations')
-        .select('id, org_id')
-        .eq('creator_id', filter.creatorId)
-        .in('org_id', orgIds),
+        .select('id, org_id, creator_id')
+        .in('org_id', orgIds)
+        .in('creator_id', creatorIds),
+      // 내 쪽이 쓴 후기 (공개 전에는 쓴 사람만 읽혀서, 같은 브랜드의 다른 멤버가 쓴 건 공개 뒤에 보인다)
       supabase
         .from('reviews')
         .select('collaboration_id')
         .in('collaboration_id', ids)
-        .eq('reviewer_id', viewerId),
+        .eq('direction', isBrand ? 'brand_to_creator' : 'creator_to_brand'),
+      // 팀 메모는 지원에 붙고 그 브랜드 멤버만 읽는다
+      isBrand
+        ? supabase
+            .from('application_notes')
+            .select('id, application_id, body, created_at, profiles(display_name)')
+            .in('application_id', applicationIds)
+            .order('created_at')
+        : Promise.resolve({ data: [] }),
       getTranslations('collabs.accountStep'),
       getTranslations('job.platform'),
       getTranslations('onboarding.industries'),
@@ -282,10 +304,21 @@ async function readCollaborations(
           rowSteps.find((step) => step.kind === 'activity_account' && step.account_url)
             ?.account_url ?? null,
         // 팀 메모는 브랜드 멤버만 읽는다 (크리에이터 화면에는 없음)
-        notes: [],
+        notes: (notes.data ?? [])
+          .filter((note) => note.application_id === row.application_id)
+          .map((note) => ({
+            id: note.id,
+            authorName:
+              (note.profiles as unknown as { display_name: string | null } | null)?.display_name ??
+              '',
+            body: note.body,
+            at: toSeoulMinute(note.created_at),
+          })),
         conversationId:
-          (conversations.data ?? []).find((conversation) => conversation.org_id === row.org_id)
-            ?.id ?? null,
+          (conversations.data ?? []).find(
+            (conversation) =>
+              conversation.org_id === row.org_id && conversation.creator_id === row.creator_id,
+          )?.id ?? null,
         reviewed: reviewed.has(row.id),
       },
     ];
@@ -294,10 +327,20 @@ async function readCollaborations(
 
 // 크리에이터 본인의 협업 (16 내 협업, 15 협업 상세)
 export function readCreatorCollaborations(creatorId: string) {
-  return readCollaborations({ creatorId }, creatorId);
+  return readCollaborations({ creatorId });
 }
 
 export async function readCreatorCollaboration(id: string, creatorId: string) {
-  const [collaboration] = await readCollaborations({ creatorId, id }, creatorId);
+  const [collaboration] = await readCollaborations({ creatorId, id });
+  return collaboration ?? null;
+}
+
+// 내가 멤버인 브랜드들의 협업 (14 크리에이터 관리)
+export function readBrandCollaborations(orgSlugs: string[]) {
+  return readCollaborations({ orgSlugs });
+}
+
+export async function readBrandCollaboration(id: string, orgSlugs: string[]) {
+  const [collaboration] = await readCollaborations({ orgSlugs, id });
   return collaboration ?? null;
 }

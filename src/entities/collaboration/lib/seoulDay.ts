@@ -7,3 +7,18 @@ export function toSeoulDay(iso?: string) {
     day: '2-digit',
   }).format(iso ? new Date(iso) : new Date());
 }
+
+// 시각(UTC)을 서울 "YYYY-MM-DDTHH:mm" 으로 (팀 메모 시각)
+export function toSeoulMinute(iso: string) {
+  return new Intl.DateTimeFormat('sv-SE', {
+    timeZone: 'Asia/Seoul',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  })
+    .format(new Date(iso))
+    .replace(' ', 'T');
+}
