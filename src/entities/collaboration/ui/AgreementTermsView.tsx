@@ -28,7 +28,10 @@ export function AgreementTermsView({ agreement }: Props) {
 
   return (
     <div className="flex flex-col gap-5">
-      <Notice>{t('partyNotice')}</Notice>
+      <Notice>
+        <p>{t('partyNotice')}</p>
+        <p className="mt-1">{t('formalContractNotice')}</p>
+      </Notice>
 
       <section className="flex flex-col gap-3">
         <h3 className="text-sm font-semibold text-neutral-900">{t('identity.title')}</h3>
