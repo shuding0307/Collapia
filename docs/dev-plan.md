@@ -237,6 +237,13 @@ ARCHITECTURE 13장의 순서(공고 → 지원 → 지원자 → 채팅 → 인�
 - **COLLAPIA 아이디로 매니저 초대**: 이메일로만 초대한다. 가입자 검색이 생기면 추가.
 - **광고 표기 규칙** (2026-12-07, 수현): 광고 표기를 끌 수 없는 기본 규칙으로 두지 않는다. 가입·공고 게시 고지와 동의 체크의 광고 표기 문구, 회사용 안내 페이지(`/guide/brands/ad-disclosure`), 조건서 4조(광고 표기)와 크리에이터 표기 체크, 신고 사유 2개(광고 표기 없음·삭제 요구)와 위반 처리, 이용약관 제17~19조를 뺐다. 다시 검토할 때 이전 초안은 [policy/ad-disclosure](./policy/ad-disclosure.md), 결정은 [ADR-0021 변경 기록](./adr/0021-collaboration-agreement-and-ad-disclosure.md#변경-기록). 협업 계약(조건 확인)은 그대로 MVP 에 있다.
 
+### 6-2. 나중에 할 일 (2026-12-08, 수현)
+
+급하지 않지만 잊지 않으려고 적어 둔 정리 작업.
+
+- **협업 조건 용어 정리**: 조건 동의는 정식 계약서가 아닌데(2026-12-08 결정, [policy/collaboration-agreement](./policy/collaboration-agreement.md#무엇인가)), 문서·화면·메시지가 여전히 "협업 계약", "이 계약의 당사자" 라고 부른다. "협업 조건" 쪽으로 바꿀지 출시 전 변호사 검토 때 함께 정하고, 정하면 정책·약관·명세·`messages` 를 한 번에 바꾼다.
+- **메시지 파일 나누기**: `messages/ko.json`·`en.json` 이 한 파일에 3,300줄이라 찾기·충돌이 잦다. 화면·기능 위치별 파일(예: `messages/ko/collabs.json`)로 나누고 `src/shared/i18n/request.ts` 에서 합친다. 메시지 타입(`src/shared/i18n/types.d.ts`)과 `check:messages` 스크립트도 맞춘다. 공용 파일을 크게 바꾸는 작업이라 다른 브랜치가 열려 있지 않을 때 단독 PR 로.
+
 ---
 
 ## 7. 배포 후 할 일 (대시보드 설정)
