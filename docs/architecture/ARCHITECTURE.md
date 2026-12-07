@@ -293,7 +293,9 @@ conversations (org ↔ creator 하나, ADR-0015) 1─N messages, conversation_re
 **협업 · 웜업** (2026-12-05, [ADR-0018](../adr/0018-collaboration-warmup-stage.md), [policy/collaboration](../policy/collaboration.md))
 - **warmup_templates**: `org_id`, `steps jsonb` (브랜드 기본 웜업 템플릿, 단계 배열), `updated_by`, `updated_at`
 - **job_warmup_steps**: `id`, `job_id`, `sort_order`, `title`, `description`, `platform` (null 가능), `require_account_link bool`, `require_photo bool`, `require_note bool` — 공고별 웜업 단계 (최대 10개)
-- **collaborations**: `id`, `application_id` (unique), `job_id`, `org_id`, `creator_id`, `kind` enum(long_term | single, 공고 유형으로 정함: canvas_ugc → long_term, 나머지 → single), `stage` enum(warmup | review | active | ended), `activated_at`, `activated_by` (단건은 선정 시각·null), `ended_at`, `ended_by`, `created_at` — 선정되면 `change_application_status` 가 만든다. 단건은 바로 `active`, 장기는 `warmup`
+- **collaborations**: `id`, `application_id` (unique), `job_id`, `org_id`, `creator_id`, `kind` enum(long_term | single, 공고 유형으로 정함: canvas_ugc → long_term, 나머지 → single), `stage` enum(agreement | warmup | review | active | ended), `activated_at`, `activated_by` (단건은 조건 동의 시각·null), `ended_at`, `ended_by`, `end_reason` enum(agreement_declined | agreement_expired, 조건 미동의로 끝났을 때만), `created_at` — 선정되면 `change_application_status` 가 `agreement`(조건 확인)로 만든다. 크리에이터가 동의하면 단건은 `active`, 장기는 `warmup` (ADR-0021)
+- **collaboration_agreements**: `id`, `collaboration_id`, `base_id` (null 이면 처음 조건서, 아니면 변경안이 기댄 조건서), `version` (동의된 행만 1, 2, …), `proposed_by`, `proposed_side` (brand | creator), `note` (변경 이유 ≤500자), `terms` jsonb (보수·영상 수·길이·플랫폼·사용 권한·배송·추가 조건 ≤2000자), `clauses_version` (표준 조항 초안 날짜), `brand_identity` jsonb (선정 때 스냅샷), `status` (pending | accepted | declined | withdrawn | expired), `expires_at` (처음 7일·변경 3일), `responded_by`, `responded_at`, `created_at` — 응답 대기는 협업마다 하나 (ADR-0021)
+- **brand_identities**: `org_id` (PK), `kind` (business | individual), `name`, `representative`·`address`·`registration_number` (사업자만, 000-00-00000), `phone`, `updated_by`, `created_at`, `updated_at` — 선정하려면 있어야 한다. 그 브랜드 멤버만 읽고, 크리에이터는 조건서 스냅샷으로 본다
 - **collaboration_steps** (장기만): `id`, `collaboration_id`, `kind` (activity_account | warmup), `sort_order`, `title`, `description`, `platform`, `require_*` (공고 단계에서 복사), `status` (todo | submitted | approved | needs_revision), `account_url`, `photo_paths text[]` (≤3), `note` (≤500자), `submitted_at`, `reviewed_by`, `review_note`, `reviewed_at`
 
 **피드백·후기** (2026-12-05, [policy/feedback-and-reviews](../policy/feedback-and-reviews.md))
@@ -358,7 +360,8 @@ conversations (org ↔ creator 하나, ADR-0015) 1─N messages, conversation_re
 | application_status_history | 지원자 본인 + 해당 공고 org 멤버 | **RPC 전용** (상태 변경 함수가 기록) |
 | application_notes | 그 공고 org 의 `active` 멤버**만** (크리에이터 절대 불가) | 그 org 멤버, 삭제는 작성자만 |
 | warmup_templates · job_warmup_steps | 그 org 멤버 (job_warmup_steps 는 공고를 볼 수 있는 사람도 읽기) | 그 org 멤버 |
-| collaborations · collaboration_steps | 그 크리에이터 본인 + 그 org 의 `active` 멤버 | **RPC 전용** (`submit_warmup_step` 크리에이터, `review_warmup_step`·`activate_collaboration`·`end_collaboration` 브랜드 멤버) |
+| collaborations · collaboration_steps · collaboration_agreements | 그 크리에이터 본인 + 그 org 의 `active` 멤버 | **RPC 전용** (`submit_warmup_step`·`accept_agreement`·`decline_agreement` 크리에이터, `review_warmup_step`·`activate_collaboration`·`end_collaboration` 브랜드 멤버, `propose_agreement_change`·`respond_agreement_change`·`withdraw_agreement_change` 양쪽) |
+| brand_identities | 그 org 의 `active` 멤버 | **RPC 전용** (`save_brand_identity` 그 org 멤버) |
 | conversations / messages | 참여자만 (크리에이터 본인 + 그 org 의 `active` 멤버) | **RPC 전용** (`apply_to_job`, `send_offer`, `send_chat_request`, `send_message`, `block_conversation`). 차단된 방이면 거절 |
 | conversation_reads | 본인 | 본인 (`mark_conversation_read`) |
 | saved_jobs · push_subscriptions | 본인 | 본인 |

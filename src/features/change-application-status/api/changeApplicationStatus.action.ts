@@ -17,9 +17,9 @@ import {
 
 // 지원 상태 바꾸기 (API 3-6 changeApplicationStatus). 그 브랜드의 회사·매니저만, 지원 완료 → 검토 중 → 선정 / 불합격 순서로만 (불합격은 24시간 안에 검토 중으로 되돌릴 수 있다).
 // 채팅(11)과 지원자 관리(13)가 같이 쓴다.
-// 실제 지원(uuid)은 change_application_status RPC: 그 공고 브랜드 멤버 확인, 전이·불합격 24시간 검사, 상태 이력, 샘플 삭제 예정일, 선정 때 협업 생성과 인원 마감 안내, 크리에이터 알림, 방이 있으면 시스템 메시지.
-// 목업 지원(a-101 …)은 저장하지 않는다.
-// TODO(7단계 다음 PR): 선정 때 브랜드 신원정보 확인과 조건서 생성 (ADR-0021). 지금은 화면이 넘긴 신원정보 등록 여부로만 검사한다.
+// 실제 지원(uuid)은 change_application_status RPC: 그 공고 브랜드 멤버 확인, 전이·불합격 24시간 검사, 상태 이력, 샘플 삭제 예정일,
+// 선정 때 신원정보 확인과 협업 생성(조건 확인 단계 + 조건서, ADR-0021)·인원 마감 안내, 크리에이터 알림, 방이 있으면 시스템 메시지.
+// 목업 지원(a-101 …)은 저장하지 않는다. 화면이 넘긴 신원정보 등록 여부는 입력 창을 먼저 띄우기 위한 것이고, 실제 검사는 RPC 가 한다.
 export interface StatusChange {
   status: ApplicationStatus;
   /** 바뀐 시각 (서울, "YYYY-MM-DDTHH:mm") */
@@ -87,6 +87,9 @@ export async function changeApplicationStatus(
     const code: ErrorCode = (ERROR_CODES as readonly string[]).includes(error.message)
       ? (error.message as ErrorCode)
       : 'INTERNAL';
+    if (code === 'VALIDATION_FAILED' && error.details === 'identity') {
+      return fail(code, tErrors(code), { identity: t('identityRequired') });
+    }
     return fail(code, tErrors(code));
   }
   const result = data as { headcountReached?: boolean } | null;
