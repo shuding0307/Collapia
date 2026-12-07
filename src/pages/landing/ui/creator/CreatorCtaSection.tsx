@@ -1,33 +1,62 @@
 import { getTranslations } from 'next-intl/server';
 
+import { isPrelaunchMode, PRE_REGISTER_PATHS } from '@/shared/config/prelaunch';
 import { Link } from '@/shared/i18n';
 import { buttonStyles } from '@/shared/ui';
 
 import { LandingSection } from '../LandingSection';
 
-export async function CreatorCtaSection() {
+interface Props {
+  /** 사전 신청 모드에서는 맨 위(탭 바로 아래)로 올라가서 페이지 제목(h1)이 된다 */
+  isLead?: boolean;
+}
+
+export async function CreatorCtaSection({ isLead = false }: Props) {
+  const Heading = isLead ? 'h1' : 'h2';
+  const isPrelaunch = isPrelaunchMode();
   const t = await getTranslations('landing.creator.cta');
 
   return (
-    <LandingSection id="creator-cta" tone="surface">
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+    <LandingSection id="creator-cta" tone="surface" className={isLead ? 'mt-8' : undefined}>
+      <div
+        className={
+          isPrelaunch
+            ? 'flex flex-col items-center gap-8 text-center'
+            : 'flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between'
+        }
+      >
         <div className="flex max-w-2xl flex-col gap-2">
-          <h2
+          <Heading
             id="creator-cta-title"
-            className="text-2xl font-semibold text-neutral-900 md:text-3xl"
+            className={
+              isLead
+                ? 'text-3xl leading-tight font-semibold tracking-tight text-neutral-900 md:text-4xl'
+                : 'text-2xl font-semibold text-neutral-900 md:text-3xl'
+            }
           >
             {t('title')}
-          </h2>
-          <p className="leading-relaxed text-neutral-600">{t('description')}</p>
+          </Heading>
+          <p className="leading-relaxed text-neutral-600">
+            {t(isPrelaunch ? 'prelaunchDescription' : 'description')}
+          </p>
         </div>
-        <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
-          <Link href="/signup" className={buttonStyles({ variant: 'primary' })}>
-            {t('primary')}
+        {isPrelaunch ? (
+          <Link
+            href={PRE_REGISTER_PATHS.creator}
+            className={buttonStyles({ variant: 'primary', size: 'lg' })}
+          >
+            {t('preRegister')}
           </Link>
-          <Link href="/jobs" className={buttonStyles()}>
-            {t('secondary')}
-          </Link>
-        </div>
+        ) : (
+          <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
+            <Link href="/signup" className={buttonStyles({ variant: 'primary' })}>
+              {t('primary')}
+            </Link>
+            <Link href="/jobs" className={buttonStyles()}>
+              {t('secondary')}
+            </Link>
+          </div>
+        )}
       </div>
     </LandingSection>
   );

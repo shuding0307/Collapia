@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
-import { AppProviders } from '@/app';
+import { AppProviders, GoogleTagManager } from '@/app';
 import { routing } from '@/shared/i18n';
 
 import '@/app/styles/globals.css';
@@ -33,6 +33,7 @@ export default async function LocaleLayout({ children, params }: Props) {
     <html lang={locale}>
       <body>
         <AppProviders>{children}</AppProviders>
+        <GoogleTagManager />
       </body>
     </html>
   );

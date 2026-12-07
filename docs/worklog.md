@@ -8,6 +8,30 @@
 
 ## 2026-12-08
 
+### 사전 신청 모드 (출시 전, `feat/pre-registration`)
+
+- **정한 것**: 첫 배포는 랜딩 + 사전 신청 폼 두 개(`/pre-register/creator`, `/pre-register/brand`)만. 나머지 화면은 지우지 않고 `NEXT_PUBLIC_PRELAUNCH_MODE=true` 일 때 proxy 가 언어별 랜딩으로 307 리다이렉트. 헤더는 로고·언어 버튼만(로그인·메뉴·역할 미리보기 없음, 쿠키도 안 읽어 랜딩이 완전 정적), 푸터의 약관·처리방침 링크 숨김, 랜딩 CTA 는 사전 신청으로. robots.txt·sitemap.xml 은 이 모드에서만 열린 주소만 내놓고, 모드가 꺼져 있으면 지금처럼 404.
+- 사전 신청은 회원 계정과 별도 테이블 `creator_pre_registrations`·`brand_pre_registrations`(마이그레이션 `20261208000100`). anon·authenticated 에 넣기(컬럼 지정)만 주고 읽기·고치기·지우기는 없음. 동의 시각·생성 시각은 트리거가 서버 시간으로 채움. 같은 이메일은 unique 위반(23505)을 "이미 신청된 이메일이에요" 안내로 바꿈.
+- 봇 거르기: 함정 입력칸(채우면 성공처럼 응답) · 폼 연 뒤 3초 안 제출 거절 · IP 당 10분 5회(서버 인스턴스 메모리라 인스턴스마다 따로 셈, TODO). 엣지 레이트리밋(Vercel 방화벽)은 출시 준비 때.
+- 기업 폼의 크리에이터 유형·예상 인원·캠페인 수·모집 방식은 필수로 둠("미정"·"아직 없음"·"기타" 선택지가 있어서). 동의 문구 버전 `pre-register-2026-12-08`.
+- 검증: typecheck·lint·format·check:rls·check:messages, 빌드 두 번(모드 켜고·끄고) 통과. 모드 켠 서버에서 리다이렉트·robots·sitemap·폼 검증·함정 칸 응답을 확인. **마이그레이션은 어느 DB 에도 적용하지 않았고** pgTAP `070_pre_registrations` 는 돌려 보지 못함. `database.ts` 의 두 테이블 타입은 생성 형식대로 손으로 넣었으니 로컬 DB 에 적용한 뒤 `npm run db:types` 로 다시 만들 것.
+
+### 사전 신청: 최신 dev 반영 · "표준" 빼기 (수현)
+
+- 최신 `dev`(랜딩 탭 PR #93 머지 포함)를 합침. 랜딩 파일은 dev 버전을 기준으로 두고 사전 신청 모드 변경(CTA · 안내 문구 · 링크 숨김)만 그 위에 남김. 충돌은 `CreatorConditionsSection` import 한 줄.
+- 변경: 화면 문구의 "표준 협업 조건" → "협업 조건" (ko 10곳, en 대응 문구 10곳의 "standard" 제거)과 코드 주석. "표준 양식"(조건 동의 안내) · "표준 조항 요약"(조건서 소제목)은 다른 말이라 그대로 둠. `docs/`(정책 · 약관 · ADR)의 같은 표현은 아직 그대로.
+
+### 방문 통계: Google Tag Manager 추가 (수현)
+
+- `NEXT_PUBLIC_GTM_ID`(운영에는 `GTM-KHDNT945`)가 있을 때만 locale 레이아웃에 GTM 을 `next/script` afterInteractive 로 넣음(새 패키지 없음, 랜딩 정적 렌더링 유지). 같은 조건에서만 CSP 에 구글 도메인을 염(SECURITY 9장).
+- 사전 신청이 완료되면 dataLayer 에 `pre_register_submit`(`role` 만) 을 보냄. GTM 에서 이 이벤트를 GA4 이벤트로 연결해야 GA 에 보임.
+- 논의 필요: GA 쿠키를 쓰므로 개인정보처리방침에 적어야 함. 사전 신청 동의 안내(수집 항목은 폼 입력값)와는 다른 내용이라 거기에는 넣지 않음. 쿠키 동의 배너가 필요한지(해외 방문자 · GDPR)도 출시 전에 정할 것.
+
+### 남은 일 (사전 신청)
+
+- 로컬 `db:reset` → `test:db` → `db:types` 로 확인한 뒤 클라우드(dev → prod)에 적용. 적용 전에는 폼을 보내면 "문제가 생겼어요"가 나옴.
+- 배포 환경변수 `NEXT_PUBLIC_PRELAUNCH_MODE=true` (Vercel Production). 사전 신청 목록은 Supabase 대시보드(service role)에서 봄.
+- 논의 필요: 크리에이터 히어로 제목("모집 중인 UGC 캠페인에 바로 지원하세요")이 출시 전에는 맞지 않음. 기업 폼 머리말 "BRAND" 는 요청대로 넣었지만 DESIGN 3장의 영문 대문자 라벨 금지와 부딪힘(자간·대문자 변환 없이 표시). 사전 신청 모드에서 약관·처리방침 페이지를 열지 여부.
 ### 랜딩: 크리에이터 / 브랜드 · 매니저 탭 (12-07 작업, 시안 https://claude.ai/artifact/6G82FMgvf73bMBK3fDxFZi)
 
 - 랜딩을 "크리에이터예요" / "브랜드 · 매니저예요" 탭으로 나눔. 예전 공용 섹션(Hero·Flow·Conditions·Board·Trust·Cta)은 삭제.

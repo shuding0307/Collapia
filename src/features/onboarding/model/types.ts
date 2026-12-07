@@ -17,7 +17,7 @@ export interface CompanyInfoInput {
   website: string;
   industry: string;
   country: string;
-  /** "표준 협업 조건을 지킵니다" 동의 (필수) */
+  /** "협업 조건을 지킵니다" 동의 (필수) */
   termsAck: boolean;
 }
 
@@ -25,7 +25,7 @@ export interface ManagerInfoInput {
   name: string;
   type: 'individual' | 'agency';
   agencyName: string;
-  /** "표준 협업 조건을 지킵니다" 동의 (필수) */
+  /** "협업 조건을 지킵니다" 동의 (필수) */
   termsAck: boolean;
 }
 

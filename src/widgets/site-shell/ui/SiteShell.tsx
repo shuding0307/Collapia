@@ -3,6 +3,7 @@ import { Suspense } from 'react';
 import { FeedbackFab } from '@/features/send-feedback';
 import { PreviewRoleSwitch } from '@/features/switch-preview-role';
 import { getViewer, IS_PREVIEW_ROLE_ENABLED, PREVIEW_ROLES } from '@/entities/viewer';
+import { isPrelaunchMode } from '@/shared/config/prelaunch';
 
 import { SiteFooter } from './SiteFooter';
 import { MobileTabBar } from './MobileTabBar';
@@ -16,6 +17,7 @@ interface Props {
 }
 
 // 쿠키(로그인 정보)를 읽는 부분만 Suspense 로 감싸 본문은 정적으로 둔다 (ARCHITECTURE 4-1).
+// 사전 신청 모드에서는 로그인 · 메뉴 · 역할 미리보기 없이 로고와 언어 버튼만 둔다 (쿠키도 읽지 않는다).
 async function ViewerChrome({ variant }: { variant: 'full' | 'minimal' }) {
   const viewer = await getViewer();
   return (
@@ -33,9 +35,13 @@ async function ViewerChrome({ variant }: { variant: 'full' | 'minimal' }) {
 export function SiteShell({ variant = 'full', isFlush = false, children }: Props) {
   return (
     <div className="flex min-h-screen flex-col">
-      <Suspense fallback={<SiteHeader variant={variant} />}>
-        <ViewerChrome variant={variant} />
-      </Suspense>
+      {isPrelaunchMode() ? (
+        <SiteHeader variant="prelaunch" />
+      ) : (
+        <Suspense fallback={<SiteHeader variant={variant} />}>
+          <ViewerChrome variant={variant} />
+        </Suspense>
+      )}
       <main className={isFlush ? 'flex-1 pb-14 md:pb-0' : 'flex-1 py-6 pb-24 md:py-10'}>
         {children}
       </main>
