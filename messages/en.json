@@ -78,7 +78,9 @@
         "title": "Apply to open UGC campaigns today",
         "description": "Check what each collaboration involves up front and pick the brands that fit you.",
         "primary": "Browse jobs",
-        "secondary": "Sign up as a creator"
+        "secondary": "Sign up as a creator",
+        "preRegister": "Pre-register",
+        "prelaunchNote": "We haven't launched yet. Sign up early and hear about our launch first."
       },
       "value": {
         "title": "Know what a collaboration involves before you apply",
@@ -143,7 +145,9 @@
         "title": "Start your first UGC collaboration here",
         "description": "Stop spending time hunting for brands. Find campaigns that fit you and turn your videos into new opportunities.",
         "primary": "Sign up as a creator",
-        "secondary": "Browse jobs"
+        "secondary": "Browse jobs",
+        "preRegister": "Pre-register",
+        "prelaunchDescription": "Sign up now and be the first to find campaigns that fit you when we launch."
       }
     },
     "brand": {
@@ -151,7 +155,9 @@
         "titleLine1": "From recruiting creators to getting started,",
         "titleLine2": "manage it all in one place.",
         "description": "Set the pay, production terms and application questions yourself. Compare creators' portfolios and sample videos, and handle selection in one place.",
-        "primary": "Post a job for free"
+        "primary": "Post a job for free",
+        "preRegister": "Pre-register",
+        "prelaunchNote": "We haven't launched yet. Register as a brand partner and hear about our launch first."
       },
       "value": {
         "title": "Recruiting and selecting creators, made simpler",
@@ -221,7 +227,9 @@
         "title": "Start your brand's first UGC campaign",
         "description": "Create a brand page and recruit creators on your terms. You can post a job right after signing up.",
         "primary": "Sign up as a brand",
-        "secondary": "Browse brands"
+        "secondary": "Browse brands",
+        "preRegister": "Pre-register",
+        "prelaunchDescription": "Register as a brand partner now and start recruiting creators as soon as we launch."
       }
     },
     "conditions": {
@@ -3354,5 +3362,127 @@
     "addCustom": "Add \"{value}\"",
     "remove": "Remove {language}",
     "limitReached": "You can add up to {max}."
+  },
+  "preRegister": {
+    "metadata": {
+      "creatorTitle": "UGC creator pre-registration",
+      "brandTitle": "Brand partner pre-registration"
+    },
+    "backToLanding": "Back to home",
+    "optional": "Optional",
+    "submit": "Pre-register",
+    "submitting": "Sending…",
+    "errors": {
+      "required": "This field is required.",
+      "invalid": "Please check this value.",
+      "invalidEmail": "Enter a valid email address.",
+      "invalidUrl": "Check the website address (e.g. collapia.com).",
+      "tooLong": "This is longer than allowed.",
+      "consentRequired": "You need to agree to pre-register.",
+      "tooFast": "Please wait a moment and try again."
+    },
+    "consent": {
+      "privacyLabel": "I agree to the collection and use of personal information (required)",
+      "marketingLabel": "I agree to receive promotional emails about events and offers (optional)",
+      "detailsLabel": "Details",
+      "itemsLabel": "Information collected",
+      "purposeLabel": "Purpose",
+      "purpose": "Launch announcements and responding to inquiries",
+      "retentionLabel": "Retention",
+      "retention": "Until 6 months after the official launch, or until you withdraw consent",
+      "refuse": "You may decline, but you can't pre-register without agreeing."
+    },
+    "result": {
+      "registeredTitle": "You're on the list",
+      "registeredDescription": "We'll email {email} as soon as we launch.",
+      "duplicateTitle": "This email is already registered",
+      "duplicateDescription": "{email} is already on the pre-registration list. We'll let you know when we launch."
+    },
+    "creator": {
+      "eyebrow": "CREATOR",
+      "title": "UGC creator pre-registration",
+      "lead": "If you want to start UGC collaborations, sign up early and hear about our launch first.",
+      "switchPrompt": "Are you with a brand?",
+      "switchLink": "Register as a brand partner",
+      "fields": {
+        "name": "Name or creator name",
+        "namePlaceholder": "e.g. Mina Kim / colla_daily",
+        "email": "Email",
+        "platforms": "Platforms you create on",
+        "platformsHint": "Select all that apply.",
+        "ugcExperience": "UGC experience",
+        "faceOnCamera": "Comfortable appearing on camera"
+      },
+      "platform": {
+        "instagram": "Instagram",
+        "tiktok": "TikTok",
+        "youtube": "YouTube"
+      },
+      "ugcExperience": {
+        "experienced": "Yes",
+        "none": "No"
+      },
+      "faceOnCamera": {
+        "available": "Yes",
+        "unavailable": "No",
+        "depends": "Depends"
+      },
+      "privacyItems": "Name (creator name), email, platforms, UGC experience, on-camera preference"
+    },
+    "brand": {
+      "eyebrow": "BRAND",
+      "title": "Brand partner pre-registration",
+      "lead": "Looking to recruit UGC creators? Register as a brand partner ahead of launch.",
+      "switchPrompt": "Are you a creator?",
+      "switchLink": "Register as a creator",
+      "fields": {
+        "companyName": "Company name",
+        "contactName": "Contact name",
+        "email": "Work email",
+        "emailPlaceholder": "name@company.com",
+        "website": "Website",
+        "websitePlaceholder": "collapia.com",
+        "creatorTypes": "Creator types you want to recruit",
+        "creatorTypesHint": "Select all that apply.",
+        "creatorTypesOther": "Other type",
+        "otherPlaceholder": "Tell us more (up to 200 characters)",
+        "expectedCreators": "Expected number of creators",
+        "monthlyCampaigns": "Expected campaigns per month",
+        "recruitingMethods": "How you recruit creators today",
+        "recruitingMethodsHint": "Select all that apply.",
+        "recruitingMethodsOther": "Other method",
+        "selectPlaceholder": "Select one"
+      },
+      "creatorType": {
+        "review_unboxing": "Reviews & unboxing",
+        "beauty": "Beauty",
+        "fashion": "Fashion",
+        "food": "Food",
+        "tech_app": "Tech & apps",
+        "lifestyle": "Lifestyle",
+        "other": "Other"
+      },
+      "expectedCreators": {
+        "1_5": "1–5",
+        "6_20": "6–20",
+        "21_50": "21–50",
+        "50_plus": "50 or more",
+        "undecided": "Not sure yet"
+      },
+      "monthlyCampaigns": {
+        "1": "1",
+        "2_3": "2–3",
+        "4_plus": "4 or more",
+        "undecided": "Not sure yet"
+      },
+      "recruitingMethod": {
+        "direct_dm": "Direct DMs & outreach",
+        "agency": "Agency",
+        "other_platform": "Another platform",
+        "none": "None yet",
+        "other": "Other"
+      },
+      "privacyItems": "Company name, contact name, work email, website, recruiting plans (creator types, headcount, campaigns, methods)"
+    }
   }
 }
