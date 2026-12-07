@@ -8,7 +8,6 @@ import {
   COLLABORATION_MOCK_DAY,
   diffTerms,
   effectiveChangeStatus,
-  listCollaborations,
   repeatBlockedUntil,
   toSeoulDay,
   type AgreementChange,
@@ -16,7 +15,7 @@ import {
   type Collaboration,
   type CollaborationStage,
 } from '@/entities/collaboration';
-import { getCreatorCollaboration } from '@/entities/collaboration/server';
+import { getBrandCollaboration, getCreatorCollaboration } from '@/entities/collaboration/server';
 import { getViewer } from '@/entities/viewer';
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
 import { ERROR_CODES, fail, isUuid, ok, type ActionResult, type ErrorCode } from '@/shared/lib';
@@ -63,9 +62,10 @@ async function resolve(collaborationId: string) {
           id: viewer.id,
           handle: viewer.profileHref?.split('/').pop() ?? '',
         })
-      : (await listCollaborations(viewer.orgs.map((org) => org.slug))).find(
-          (item) => item.id === collaborationId,
-        );
+      : await getBrandCollaboration(collaborationId, {
+          id: viewer.id,
+          orgSlugs: viewer.orgs.map((org) => org.slug),
+        });
   if (!collaboration) return { error: fail('NOT_FOUND', tErrors('NOT_FOUND')) } as const;
   return {
     error: null,

@@ -26,6 +26,8 @@ import { StageBadge } from './StageBadge';
 
 interface Props {
   initial: Collaboration[];
+  /** 처음부터 상세 패널을 열 협업 (알림 링크 /studio/creators/[id]) */
+  initialOpenId?: string;
 }
 
 interface Filters {
@@ -57,7 +59,7 @@ function serialize(filters: Filters) {
 
 // 14 크리에이터 관리: 선정한 크리에이터를 탭(전체·웜업 중·확인 대기·활동 중·종료)·필터(브랜드·공고·형태)로 보고, 상세 패널에서 웜업을 확인하고 활동을 시작한다.
 // 처리하면 목록이 바로 바뀐다 (목업: 새로고침하면 처음으로). 모바일은 표 대신 카드 목록이다.
-export function CreatorManagement({ initial }: Props) {
+export function CreatorManagement({ initial, initialOpenId }: Props) {
   const t = useTranslations('collabs');
   const tForm = useTranslations('collabs.form');
   const locale = useLocale();
@@ -69,7 +71,9 @@ export function CreatorManagement({ initial }: Props) {
     [searchParams],
   );
   const [items, setItems] = useState(initial);
-  const [openId, setOpenId] = useState<string | null>(null);
+  const [openId, setOpenId] = useState<string | null>(
+    initial.some((item) => item.id === initialOpenId) ? (initialOpenId ?? null) : null,
+  );
 
   const apply = useCallback(
     (next: Filters) => {
