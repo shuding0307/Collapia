@@ -21,6 +21,12 @@
 - 최신 `dev`(랜딩 탭 PR #93 머지 포함)를 합침. 랜딩 파일은 dev 버전을 기준으로 두고 사전 신청 모드 변경(CTA · 안내 문구 · 링크 숨김)만 그 위에 남김. 충돌은 `CreatorConditionsSection` import 한 줄.
 - 변경: 화면 문구의 "표준 협업 조건" → "협업 조건" (ko 10곳, en 대응 문구 10곳의 "standard" 제거)과 코드 주석. "표준 양식"(조건 동의 안내) · "표준 조항 요약"(조건서 소제목)은 다른 말이라 그대로 둠. `docs/`(정책 · 약관 · ADR)의 같은 표현은 아직 그대로.
 
+### 방문 통계: Google Tag Manager 추가 (수현)
+
+- `NEXT_PUBLIC_GTM_ID`(운영에는 `GTM-KHDNT945`)가 있을 때만 locale 레이아웃에 GTM 을 `next/script` afterInteractive 로 넣음(새 패키지 없음, 랜딩 정적 렌더링 유지). 같은 조건에서만 CSP 에 구글 도메인을 염(SECURITY 9장).
+- 사전 신청이 완료되면 dataLayer 에 `pre_register_submit`(`role` 만) 을 보냄. GTM 에서 이 이벤트를 GA4 이벤트로 연결해야 GA 에 보임.
+- 논의 필요: GA 쿠키를 쓰므로 개인정보처리방침에 적어야 함. 사전 신청 동의 안내(수집 항목은 폼 입력값)와는 다른 내용이라 거기에는 넣지 않음. 쿠키 동의 배너가 필요한지(해외 방문자 · GDPR)도 출시 전에 정할 것.
+
 ### 남은 일 (사전 신청)
 
 - 로컬 `db:reset` → `test:db` → `db:types` 로 확인한 뒤 클라우드(dev → prod)에 적용. 적용 전에는 폼을 보내면 "문제가 생겼어요"가 나옴.
