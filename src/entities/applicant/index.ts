@@ -1,10 +1,5 @@
 export { getMockAnswerTranslations } from './api/mockAnswerTranslations';
-export {
-  APPLICANT_MOCK_DAY,
-  getApplicantById,
-  isRejectionUndoable,
-  listApplicants,
-} from './api/mockApplicants';
+export { APPLICANT_MOCK_DAY, getApplicantById } from './api/mockApplicants';
 export {
   APPLICANT_VIEWS,
   countActiveApplicantFilters,

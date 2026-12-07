@@ -228,7 +228,7 @@ const JOB_001: Applicant[] = [
     '2026-11-29',
     {
       requirements: { failed: ['language'] },
-      rejection: { code: 'not_matching', note: null, at: '2026-12-05T11:00' },
+      rejection: { code: 'not_matching', note: null, at: '2026-12-05T11:00', canReopen: true },
     },
   ),
   base(
@@ -246,6 +246,7 @@ const JOB_001: Applicant[] = [
         code: 'other',
         note: '전용 계정 운영이 어렵다고 답했어요.',
         at: '2026-12-01T09:00',
+        canReopen: false,
       },
     },
   ),
@@ -333,11 +334,6 @@ export async function getApplicantById(id: string): Promise<Applicant | null> {
       .flat()
       .find((item) => item.id === id) ?? null
   );
-}
-
-export function isRejectionUndoable(rejectedAt: string) {
-  const elapsed = Date.parse(`${APPLICANT_MOCK_NOW}:00Z`) - Date.parse(`${rejectedAt}:00Z`);
-  return elapsed < 24 * 60 * 60 * 1000;
 }
 
 export const APPLICANT_MOCK_DAY = NOW_DAY;
