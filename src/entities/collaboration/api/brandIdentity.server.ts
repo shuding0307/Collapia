@@ -14,7 +14,9 @@ export async function getBrandIdentity(orgSlug: string): Promise<BrandIdentity |
   const supabase = await createSupabaseServerClient();
   const { data } = await supabase
     .from('brand_identities')
-    .select('kind, name, representative, address, phone, registration_number, organizations!inner(slug)')
+    .select(
+      'kind, name, representative, address, phone, registration_number, organizations!inner(slug)',
+    )
     .eq('organizations.slug', orgSlug)
     .maybeSingle();
   if (!data) return null;
