@@ -12,10 +12,11 @@ export const USAGE_RIGHTS: AgreementTerms['usageRights'][] = [
   'unlimited',
 ];
 
+// 영상 수·길이는 공고와 같은 범위 (policy/jobs-and-applications, jobs 테이블 check)
 export const LIMITS = {
-  videoCountMax: 100,
-  maxLengthMin: 5,
-  maxLengthMax: 600,
+  videoCountMax: 50,
+  maxLengthMin: 1,
+  maxLengthMax: 90,
   note: AGREEMENT_NOTE_MAX,
   additional: AGREEMENT_ADDITIONAL_MAX,
 } as const;

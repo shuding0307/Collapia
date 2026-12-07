@@ -11,11 +11,13 @@ import {
   COLLABORATION_MOCK_DAY,
   effectiveChangeStatus,
   pendingChange,
+  toSeoulDay,
   updateChangeStatus,
   type Agreement,
   type AgreementChange,
   type CollaborationStage,
 } from '@/entities/collaboration';
+import { isUuid } from '@/shared/lib';
 import { Badge, Button, ConfirmActionButton, Notice } from '@/shared/ui';
 
 import {
@@ -59,9 +61,13 @@ export function AgreementChangeSection({
 
   if (agreement.status !== 'accepted') return null;
 
+  // 거두기·거절한 날 (실제 협업은 오늘, 목업은 목업의 "오늘"). 이벤트 처리 중에만 부른다.
+  const respondedToday = () => (isUuid(collaborationId) ? toSeoulDay() : COLLABORATION_MOCK_DAY);
+
   function respond(change: AgreementChange, decision: 'accept' | 'decline') {
     startTransition(async () => {
       const result = await respondToAgreementChange(collaborationId, decision, {
+        id: change.id,
         status: change.status,
         proposedBy: change.proposedBy,
         expiresOn: change.expiresOn,
@@ -126,6 +132,7 @@ export function AgreementChangeSection({
                 cancelLabel={t('close')}
                 onConfirm={() =>
                   withdrawAgreementChange(collaborationId, {
+                    id: pending.id,
                     status: pending.status,
                     proposedBy: pending.proposedBy,
                     expiresOn: pending.expiresOn,
@@ -133,7 +140,7 @@ export function AgreementChangeSection({
                 }
                 onDone={() =>
                   onAgreementChange(
-                    updateChangeStatus(agreement, pending.id, 'withdrawn', COLLABORATION_MOCK_DAY),
+                    updateChangeStatus(agreement, pending.id, 'withdrawn', respondedToday()),
                   )
                 }
               />
@@ -148,6 +155,7 @@ export function AgreementChangeSection({
                   cancelLabel={t('close')}
                   onConfirm={() =>
                     respondToAgreementChange(collaborationId, 'decline', {
+                      id: pending.id,
                       status: pending.status,
                       proposedBy: pending.proposedBy,
                       expiresOn: pending.expiresOn,
@@ -155,7 +163,7 @@ export function AgreementChangeSection({
                   }
                   onDone={() =>
                     onAgreementChange(
-                      updateChangeStatus(agreement, pending.id, 'declined', COLLABORATION_MOCK_DAY),
+                      updateChangeStatus(agreement, pending.id, 'declined', respondedToday()),
                     )
                   }
                 />
