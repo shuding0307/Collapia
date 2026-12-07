@@ -1,6 +1,7 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 
 import { DEFAULT_JOB_FILTERS, getJobs } from '@/entities/job';
+import { isPrelaunchMode } from '@/shared/config/prelaunch';
 import { Link } from '@/shared/i18n';
 import { formatMoney } from '@/shared/lib';
 import { buttonStyles, Card } from '@/shared/ui';
@@ -41,9 +42,12 @@ export async function CreatorConditionsSection() {
             {t('title')}
           </h2>
           <p className="max-w-xl leading-relaxed text-neutral-600">{t('description')}</p>
-          <Link href="/jobs" className={buttonStyles({ className: 'self-start' })}>
-            {t('cta')}
-          </Link>
+          {/* 사전 신청 모드에서는 공고 목록을 열지 않아서 링크를 뺀다 */}
+          {!isPrelaunchMode() && (
+            <Link href="/jobs" className={buttonStyles({ className: 'self-start' })}>
+              {t('cta')}
+            </Link>
+          )}
         </div>
 
         <Card className="p-0">

@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 
+import { isPrelaunchMode, PRE_REGISTER_PATHS } from '@/shared/config/prelaunch';
 import { Link } from '@/shared/i18n';
 import { buttonStyles, PageContainer } from '@/shared/ui';
 
@@ -18,14 +19,26 @@ export async function CreatorHeroSection() {
         <p className="max-w-xl text-base leading-relaxed text-neutral-600 md:text-lg">
           {t('description')}
         </p>
-        <div className="flex flex-col gap-2 sm:flex-row">
-          <Link href="/jobs" className={buttonStyles({ variant: 'primary' })}>
-            {t('primary')}
-          </Link>
-          <Link href="/signup" className={buttonStyles()}>
-            {t('secondary')}
-          </Link>
-        </div>
+        {isPrelaunchMode() ? (
+          <div className="flex flex-col items-start gap-3">
+            <Link
+              href={PRE_REGISTER_PATHS.creator}
+              className={buttonStyles({ variant: 'primary' })}
+            >
+              {t('preRegister')}
+            </Link>
+            <p className="text-sm text-neutral-500">{t('prelaunchNote')}</p>
+          </div>
+        ) : (
+          <div className="flex flex-col gap-2 sm:flex-row">
+            <Link href="/jobs" className={buttonStyles({ variant: 'primary' })}>
+              {t('primary')}
+            </Link>
+            <Link href="/signup" className={buttonStyles()}>
+              {t('secondary')}
+            </Link>
+          </div>
+        )}
       </PageContainer>
     </section>
   );

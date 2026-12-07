@@ -1,11 +1,13 @@
 import { getTranslations } from 'next-intl/server';
 
+import { isPrelaunchMode, PRE_REGISTER_PATHS } from '@/shared/config/prelaunch';
 import { Link } from '@/shared/i18n';
 import { buttonStyles } from '@/shared/ui';
 
 import { LandingSection } from '../LandingSection';
 
 export async function BrandCtaSection() {
+  const isPrelaunch = isPrelaunchMode();
   const t = await getTranslations('landing.brand.cta');
 
   return (
@@ -15,16 +17,27 @@ export async function BrandCtaSection() {
           <h2 id="brand-cta-title" className="text-2xl font-semibold text-neutral-900 md:text-3xl">
             {t('title')}
           </h2>
-          <p className="leading-relaxed text-neutral-600">{t('description')}</p>
+          <p className="leading-relaxed text-neutral-600">
+            {t(isPrelaunch ? 'prelaunchDescription' : 'description')}
+          </p>
         </div>
-        <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
-          <Link href="/signup" className={buttonStyles({ variant: 'primary' })}>
-            {t('primary')}
+        {isPrelaunch ? (
+          <Link
+            href={PRE_REGISTER_PATHS.brand}
+            className={buttonStyles({ variant: 'primary', className: 'self-start lg:self-auto' })}
+          >
+            {t('preRegister')}
           </Link>
-          <Link href="/brands" className={buttonStyles()}>
-            {t('secondary')}
-          </Link>
-        </div>
+        ) : (
+          <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
+            <Link href="/signup" className={buttonStyles({ variant: 'primary' })}>
+              {t('primary')}
+            </Link>
+            <Link href="/brands" className={buttonStyles()}>
+              {t('secondary')}
+            </Link>
+          </div>
+        )}
       </div>
     </LandingSection>
   );

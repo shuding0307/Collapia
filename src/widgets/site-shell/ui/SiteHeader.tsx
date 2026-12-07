@@ -10,8 +10,8 @@ import { HeaderViewerArea } from './HeaderViewerArea';
 import { Logo } from './Logo';
 
 interface Props {
-  /** minimal: 가입·온보딩 화면처럼 메뉴 없이 로고와 "공고 둘러보기"만 */
-  variant: 'full' | 'minimal';
+  /** minimal: 가입·온보딩 화면처럼 메뉴 없이 로고와 "공고 둘러보기"만 · prelaunch: 사전 신청 모드, 로고와 언어 버튼만 */
+  variant: 'full' | 'minimal' | 'prelaunch';
   /** undefined: 로그인 정보를 읽는 중 (메뉴 자리를 비워 둔다) */
   viewer?: Viewer | null;
 }
@@ -45,9 +45,11 @@ export async function SiteHeader({ variant, viewer }: Props) {
         ) : (
           <div className="ml-auto flex items-center gap-2">
             <LocaleSwitchSlot />
-            <Link href="/jobs" className={buttonStyles({ size: 'sm' })}>
-              {t('browseJobs')}
-            </Link>
+            {variant === 'minimal' && (
+              <Link href="/jobs" className={buttonStyles({ size: 'sm' })}>
+                {t('browseJobs')}
+              </Link>
+            )}
           </div>
         )}
       </div>
