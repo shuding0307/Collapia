@@ -8,6 +8,14 @@
 
 ## 2026-12-08
 
+### 랜딩: 크리에이터 / 브랜드 · 매니저 탭 (12-07 작업, 시안 https://claude.ai/artifact/6G82FMgvf73bMBK3fDxFZi)
+
+- 랜딩을 "크리에이터예요" / "브랜드 · 매니저예요" 탭으로 나눔. 예전 공용 섹션(Hero·Flow·Conditions·Board·Trust·Cta)은 삭제.
+- 크리에이터 탭: 히어로 → 가치 → "팔로워보다 중요한 건 콘텐츠예요"(이용 방법 바로 앞, 신규 크리에이터 진입장벽 해소) → 이용 방법 4단계 → 조건표 → 신뢰 → CTA.
+- 정한 것 (수현): 랜딩 조건표는 보수 · 모집 인원 · 플랫폼 · 영상 길이 · 얼굴 노출 5줄만. dev 와 합칠 때 dev 쪽 조건표(마감·언어·국가·배송 추가)와 충돌해 5줄 쪽을 남김.
+- 브랜드 탭: 히어로 → 가치 → 이용 방법 → 광고 표기 · 계약 안내 → 인증 배지 · 후기 → CTA(가입 / 브랜드 둘러보기 `/brands`).
+- 확인 필요: 브랜드 탭의 "광고 표기와 계약이 필수예요" 문구가 같은 날 dev 의 결정(광고 표기 규칙을 화면에서 뺌, 조건 동의는 정식 계약서가 아님)과 어긋남. 문구를 바꿀지 정해야 함.
+
 ### 7단계: 선정 → 조건 확인 DB ([ADR-0021](./adr/0021-collaboration-agreement-and-ad-disclosure.md), [policy/collaboration-agreement](./policy/collaboration-agreement.md))
 
 - **DB 마이그레이션 2개**: `20261207000200` 은 협업 단계에 `agreement`(조건 확인)를 더함(새 enum 값은 같은 트랜잭션에서 쓸 수 없어 파일을 나눔). `20261207000300` 은 `brand_identities`(브랜드당 한 행)·`collaboration_agreements`(조건서, 변경안도 한 행씩)·`collaborations.end_reason` 과 RPC(`save_brand_identity`, `accept_agreement`/`decline_agreement`, `propose_agreement_change`/`respond_agreement_change`/`withdraw_agreement_change`).
