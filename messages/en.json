@@ -131,8 +131,8 @@
           "description": "Unverified brands are marked \"Unverified brand\" on their jobs. Report anyone who asks for outside payment or contact before selection."
         },
         "agreement": {
-          "title": "A standard agreement comes first",
-          "description": "Once selected, you review and accept the terms in an agreement before work starts. You see the brand's details before you accept."
+          "title": "Standard terms come first",
+          "description": "Once selected, you review and accept the collaboration terms before work starts. You see the brand's details before you accept."
         },
         "review": {
           "title": "Leave a review",
@@ -189,21 +189,21 @@
         }
       },
       "rules": {
-        "titleLine1": "To work with Korean creators,",
-        "titleLine2": "ad disclosure and an agreement are required",
-        "description": "Every collaboration video on COLLAPIA is an ad. Each job carries a fixed \"Ad disclosure required\" condition, and work starts only after both sides accept the standard collaboration agreement.",
-        "intermediary": "COLLAPIA connects brands and creators as an intermediary platform and is not a party to the agreement.",
+        "titleLine1": "Set the terms up front,",
+        "titleLine2": "and start once both sides confirm",
+        "description": "Set collaboration terms such as pay, schedule and revisions, then confirm them with the creator you select before work begins.",
+        "intermediary": "COLLAPIA connects brands and creators as an intermediary platform and is not a party to the collaboration agreement.",
         "consent": {
-          "title": "Consent when you post",
-          "description": "For every job you agree to ad disclosure and the agreement terms, and the consent is recorded."
+          "title": "Terms stated in the job",
+          "description": "List key terms such as pay, platform and video length in the job so creators can check them before applying."
         },
         "identity": {
           "title": "Brand details before selection",
-          "description": "Your business name and contact details are shown to the creator before the agreement."
+          "description": "Your business name and contact details are shown to the creator before the collaboration starts."
         },
         "agreement": {
-          "title": "Standard collaboration agreement",
-          "description": "Revisions, schedule and payment terms are reviewed and accepted together on the agreement screen."
+          "title": "Standard collaboration terms",
+          "description": "Revisions, schedule and payment terms are reviewed on the collaboration screen and accepted by both sides."
         }
       },
       "trust": {

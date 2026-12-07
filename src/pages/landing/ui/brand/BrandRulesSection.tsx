@@ -4,7 +4,7 @@ import { LandingSection } from '../LandingSection';
 
 const ITEMS = ['consent', 'identity', 'agreement'] as const;
 
-// 광고 표기 · 표준 협업 계약 필수 안내와 중개자 고지 (policy/ad-disclosure, collaboration-agreement, 약관 제14조).
+// 표준 협업 조건 안내와 중개자 고지 (policy/collaboration-agreement, 약관 제14·15조).
 export async function BrandRulesSection() {
   const t = await getTranslations('landing.brand.rules');
 
