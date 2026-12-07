@@ -3406,7 +3406,7 @@
       "switchLink": "기업 파트너로 신청하기",
       "fields": {
         "name": "이름 또는 활동명",
-        "namePlaceholder": "예: 김콜라 / colla_daily",
+        "namePlaceholder": "예: 김콜라",
         "email": "이메일",
         "platforms": "활동 플랫폼",
         "platformsHint": "여러 개를 고를 수 있어요.",
