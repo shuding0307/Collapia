@@ -6,12 +6,18 @@ import { buttonStyles } from '@/shared/ui';
 
 import { LandingSection } from '../LandingSection';
 
-export async function CreatorCtaSection() {
+interface Props {
+  /** 사전 신청 모드에서는 맨 위(탭 바로 아래)로 올라가서 페이지 제목(h1)이 된다 */
+  isLead?: boolean;
+}
+
+export async function CreatorCtaSection({ isLead = false }: Props) {
+  const Heading = isLead ? 'h1' : 'h2';
   const isPrelaunch = isPrelaunchMode();
   const t = await getTranslations('landing.creator.cta');
 
   return (
-    <LandingSection id="creator-cta" tone="surface">
+    <LandingSection id="creator-cta" tone="surface" className={isLead ? 'mt-8' : undefined}>
       <div
         className={
           isPrelaunch
@@ -20,12 +26,16 @@ export async function CreatorCtaSection() {
         }
       >
         <div className="flex max-w-2xl flex-col gap-2">
-          <h2
+          <Heading
             id="creator-cta-title"
-            className="text-2xl font-semibold text-neutral-900 md:text-3xl"
+            className={
+              isLead
+                ? 'text-3xl leading-tight font-semibold tracking-tight text-neutral-900 md:text-4xl'
+                : 'text-2xl font-semibold text-neutral-900 md:text-3xl'
+            }
           >
             {t('title')}
-          </h2>
+          </Heading>
           <p className="leading-relaxed text-neutral-600">
             {t(isPrelaunch ? 'prelaunchDescription' : 'description')}
           </p>
