@@ -20,6 +20,7 @@ export {
   updateChangeStatus,
   type ChangeableTerm,
 } from './lib/agreementChange';
+export { toSeoulDay } from './lib/seoulDay';
 export { AgreementTermsDiff } from './ui/AgreementTermsDiff';
 export { AgreementTermsView } from './ui/AgreementTermsView';
 export {

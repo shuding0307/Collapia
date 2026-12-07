@@ -14,16 +14,7 @@ import type {
   StepStatus,
   Submittable,
 } from '../model/types';
-
-// DB 시각(UTC)을 화면이 쓰는 서울 날짜 "YYYY-MM-DD" 로
-function toSeoulDay(iso: string) {
-  return new Intl.DateTimeFormat('sv-SE', {
-    timeZone: 'Asia/Seoul',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).format(new Date(iso));
-}
+import { toSeoulDay } from '../lib/seoulDay';
 
 const COLLABORATION_SELECT = `id, application_id, job_id, org_id, creator_id, kind, stage, activated_at, ended_at, end_reason, created_at,
   jobs(title, posted_by, profiles!jobs_posted_by_fkey(display_name, account_type)),
@@ -105,6 +96,7 @@ const STEP_STATUS: Record<string, StepStatus> = {
 function toAgreement(
   rows: AgreementRow[],
   names: { brand: string; creator: string },
+  now: number,
 ): Agreement | null {
   const initial = rows.find((row) => row.base_id === null);
   if (!initial) return null;
@@ -127,7 +119,9 @@ function toAgreement(
       note: row.note ?? '',
       baseTerms: termsOf(row.base_id),
       terms: toTerms(row.terms),
-      status: row.status,
+      // 기한이 지났는데 아직 정리되지 않은 변경안은 만료로 보여준다 (정리 예약 작업은 10단계)
+      status:
+        row.status === 'pending' && Date.parse(row.expires_at) <= now ? 'expired' : row.status,
       expiresOn: toSeoulDay(row.expires_at),
       respondedOn: row.responded_at ? toSeoulDay(row.responded_at) : null,
     }));
@@ -191,6 +185,7 @@ async function readCollaborations(
     ]);
 
   const agreementRows = (agreements.data ?? []) as unknown as AgreementRow[];
+  const now = Date.now();
   const reviewed = new Set((reviews.data ?? []).map((review) => review.collaboration_id));
 
   return rows.flatMap((row): Collaboration[] => {
@@ -216,6 +211,7 @@ async function readCollaborations(
     const agreement = toAgreement(
       agreementRows.filter((item) => item.collaboration_id === row.id),
       { brand: org.name, creator: creatorName },
+      now,
     );
     if (!agreement) return [];
 
