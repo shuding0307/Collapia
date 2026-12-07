@@ -1075,6 +1075,10 @@
       },
       "report": "Report a problem"
     },
+    "accountStep": {
+      "title": "Register your {platform} activity account",
+      "description": "The account for this job · Required · Cannot be removed"
+    },
     "step": {
       "status": {
         "todo": "Not submitted",

@@ -2,7 +2,8 @@
 
 import { getTranslations } from 'next-intl/server';
 
-import { COLLABORATION_MOCK_DAY, getCreatorCollaboration } from '@/entities/collaboration';
+import { COLLABORATION_MOCK_DAY } from '@/entities/collaboration';
+import { getCreatorCollaboration } from '@/entities/collaboration/server';
 import { getViewer } from '@/entities/viewer';
 import { fail, ok, type ActionResult } from '@/shared/lib';
 
@@ -37,10 +38,10 @@ export async function submitWarmupStep(
   ]);
   if (!viewer) return fail('UNAUTHENTICATED', tErrors('UNAUTHENTICATED'));
   if (viewer.role !== 'creator') return fail('FORBIDDEN', tErrors('FORBIDDEN'));
-  const collaboration = await getCreatorCollaboration(
-    collaborationId,
-    viewer.profileHref?.split('/').pop() ?? '',
-  );
+  const collaboration = await getCreatorCollaboration(collaborationId, {
+    id: viewer.id,
+    handle: viewer.profileHref?.split('/').pop() ?? '',
+  });
   if (!collaboration) return fail('NOT_FOUND', tErrors('NOT_FOUND'));
   const step = collaboration.steps.find((item) => item.id === stepId);
   if (!step) return fail('NOT_FOUND', tErrors('NOT_FOUND'));
