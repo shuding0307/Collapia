@@ -1,7 +1,7 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 
 import { DEFAULT_JOB_FILTERS, getJobs } from '@/entities/job';
-import { Link } from '@/shared/i18n';
+import { Link, toLanguageLabel } from '@/shared/i18n';
 import { formatMoney } from '@/shared/lib';
 import { buttonStyles, Card } from '@/shared/ui';
 
@@ -9,16 +9,17 @@ import { LandingSection } from './LandingSection';
 
 // 공고 한 건의 조건표. 목록과 같은 공고 데이터를 써서 실제 공고와 같은 모양으로 보여준다.
 export async function ConditionsSection() {
-  const [t, tJob, locale, { items }] = await Promise.all([
+  const [t, tJob, tLanguage, locale, { items }] = await Promise.all([
     getTranslations('landing.conditions'),
     getTranslations('job'),
+    getTranslations('languageNames'),
     getLocale(),
     getJobs(DEFAULT_JOB_FILTERS),
   ]);
   const job = items[0];
   if (!job) return null;
 
-  const languageNames = new Intl.DisplayNames(locale, { type: 'language' });
+  const languageLabel = toLanguageLabel((code) => tLanguage(code));
   const regionNames = new Intl.DisplayNames(locale, { type: 'region' });
   const rows: [string, string][] = [
     [
@@ -35,7 +36,7 @@ export async function ConditionsSection() {
     [t('platform'), job.platforms.map((p) => tJob(`platform.${p}`)).join(', ')],
     [t('length'), tJob('videoLength', { seconds: job.videoLengthSec })],
     [t('face'), tJob(`face.${job.faceRequirement}`)],
-    [t('language'), job.languages.map((code) => languageNames.of(code) ?? code).join(', ')],
+    [t('language'), job.languages.map(languageLabel).join(', ')],
     [t('country'), job.countries.map((code) => regionNames.of(code) ?? code).join(', ')],
     [t('shipping'), job.productShipping ? t('yes') : t('no')],
   ];

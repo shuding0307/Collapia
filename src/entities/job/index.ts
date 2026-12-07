@@ -5,7 +5,6 @@ export {
   countActiveFilters,
   DEFAULT_JOB_FILTERS,
   JOB_COUNTRY_OPTIONS,
-  JOB_LANGUAGE_OPTIONS,
   JOB_SORTS,
   JOBS_PER_PAGE,
   parseJobFilters,

@@ -1,4 +1,6 @@
 import { FACE_REQUIREMENTS, JOB_PLATFORMS, JOB_TYPES, PAY_TYPES } from '@/entities/job';
+import { checkLanguages } from '@/shared/config/languages';
+
 import { classifyVideoLink } from './links';
 import { JOB_LIMITS, type JobDraft, type PostingOrg, UNVERIFIED_POST_LIMIT } from './draft';
 
@@ -91,8 +93,9 @@ export function validateJobDraft(
     issues.platforms = { code: 'needPlatform' };
   }
 
-  if (draft.languages.length > JOB_LIMITS.languagesMax)
-    issues.languages = { code: 'tooMany', params: { max: JOB_LIMITS.languagesMax } };
+  // 사용 언어는 목록 코드나 직접 입력한 글자 모두 받는다 (shared/config/languages). 비어 있으면 게시할 때만 막는다.
+  const languageIssue = checkLanguages(draft.languages, { isRequired: false });
+  if (languageIssue) issues.languages = languageIssue;
   need('languages', draft.languages.length === 0);
   if (draft.countries.length > JOB_LIMITS.countriesMax)
     issues.countries = { code: 'tooMany', params: { max: JOB_LIMITS.countriesMax } };

@@ -7,6 +7,7 @@ import { getViewer } from '@/entities/viewer';
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
 import { getAvatarUrl, isOwnAvatarPath } from '@/shared/api/uploads/avatar';
 import { removeAvatarFile } from '@/shared/api/uploads/avatar.server';
+import { normalizeLanguages } from '@/shared/config/languages';
 import { fail, isUuid, ok, type ActionResult } from '@/shared/lib';
 
 import {
@@ -71,7 +72,8 @@ async function outcomeToResult<T>(
   return ok(data);
 }
 
-export async function saveBasicInfo(input: BasicInfoInput): Promise<ActionResult<null>> {
+export async function saveBasicInfo(raw: BasicInfoInput): Promise<ActionResult<null>> {
+  const input = { ...raw, languages: normalizeLanguages(raw.languages) };
   const checked = await guard();
   if (checked.failure) return checked.failure;
   if (checked.isReal) {

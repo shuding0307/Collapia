@@ -6,7 +6,6 @@ export {
   listApplicants,
 } from './api/mockApplicants';
 export {
-  APPLICANT_LANGUAGE_OPTIONS,
   APPLICANT_VIEWS,
   countActiveApplicantFilters,
   DEFAULT_APPLICANT_FILTERS,

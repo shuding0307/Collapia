@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+import { LANGUAGE_CODES } from '@/shared/config/languages';
+
 import {
   FACE_REQUIREMENTS,
   JOB_PLATFORMS,
@@ -16,8 +18,8 @@ export type JobSort = (typeof JOB_SORTS)[number];
 
 export const JOBS_PER_PAGE = 10;
 
-// 필터 선택지 (공고 language·country 는 자유 값이라 화면에서 고를 수 있는 것만 둔다)
-export const JOB_LANGUAGE_OPTIONS = ['ko', 'en', 'ja'] as const;
+// 필터 선택지 (공고 country 는 자유 값이라 화면에서 고를 수 있는 것만 둔다).
+// 언어는 shared/config/languages 의 코드 목록으로 고른다 (직접 입력한 언어는 필터에 없다).
 export const JOB_COUNTRY_OPTIONS = ['KR', 'US', 'JP'] as const;
 
 export interface JobFilters {
@@ -83,7 +85,7 @@ export function parseJobFilters(params: URLSearchParams): JobFilters {
     types: pickMany(params, 'type', JOB_TYPES),
     platforms: pickMany(params, 'platform', JOB_PLATFORMS),
     face: pickOne(params, 'face', FACE_REQUIREMENTS),
-    language: pickOne(params, 'lang', JOB_LANGUAGE_OPTIONS),
+    language: pickOne(params, 'lang', LANGUAGE_CODES),
     country: pickOne(params, 'country', JOB_COUNTRY_OPTIONS),
     payType: pickOne(params, 'pay', PAY_TYPES),
     minPay: pickNumber(params, 'min', nonNegativeInt),

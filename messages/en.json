@@ -3318,5 +3318,31 @@
     "description": "A closed job stops accepting applications. Applicants still in review are notified, and collaborations with creators you already selected continue.",
     "confirm": "Close job",
     "cancel": "Cancel"
+  },
+  "languageNames": {
+    "en": "English",
+    "ko": "Korean",
+    "ja": "Japanese",
+    "zh": "Chinese",
+    "es": "Spanish",
+    "fr": "French",
+    "de": "German",
+    "vi": "Vietnamese",
+    "th": "Thai",
+    "id": "Indonesian",
+    "pt": "Portuguese",
+    "ru": "Russian",
+    "it": "Italian",
+    "ar": "Arabic",
+    "hi": "Hindi",
+    "ms": "Malay",
+    "tl": "Filipino (Tagalog)"
+  },
+  "languageInput": {
+    "otherLabel": "Add another language",
+    "placeholder": "Type a language",
+    "addCustom": "Add \"{value}\"",
+    "remove": "Remove {language}",
+    "limitReached": "You can add up to {max}."
   }
 }

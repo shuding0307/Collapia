@@ -93,4 +93,3 @@ export const PROFILE_COUNTRY_OPTIONS = [
   'VN',
   'TH',
 ] as const;
-export const PROFILE_LANGUAGE_OPTIONS = ['ko', 'en', 'ja', 'zh', 'es', 'vi', 'th'] as const;

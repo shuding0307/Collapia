@@ -2,13 +2,8 @@
 
 import { useLocale, useTranslations } from 'next-intl';
 
-import {
-  FACE_REQUIREMENTS,
-  JOB_COUNTRY_OPTIONS,
-  JOB_LANGUAGE_OPTIONS,
-  JOB_PLATFORMS,
-} from '@/entities/job';
-import { Button, Chip, FieldGroup, Input } from '@/shared/ui';
+import { FACE_REQUIREMENTS, JOB_COUNTRY_OPTIONS, JOB_PLATFORMS } from '@/entities/job';
+import { Button, Chip, FieldGroup, Input, LanguageSelect } from '@/shared/ui';
 
 import { JOB_LIMITS } from '../model/draft';
 
@@ -24,7 +19,6 @@ export function ConditionsSection({ draft, errors, onChange }: SectionProps) {
   const t = useTranslations('jobCreate.conditions');
   const tJob = useTranslations('job');
   const locale = useLocale();
-  const languageNames = new Intl.DisplayNames(locale, { type: 'language' });
   const regionNames = new Intl.DisplayNames(locale, { type: 'region' });
 
   return (
@@ -108,16 +102,11 @@ export function ConditionsSection({ draft, errors, onChange }: SectionProps) {
         </FieldGroup>
 
         <FieldGroup legend={t('languages')}>
-          <div className="flex flex-wrap gap-2">
-            {JOB_LANGUAGE_OPTIONS.map((code) => (
-              <Chip
-                key={code}
-                label={languageNames.of(code)}
-                checked={draft.languages.includes(code)}
-                onChange={() => onChange({ languages: toggle(draft.languages, code) })}
-              />
-            ))}
-          </div>
+          <LanguageSelect
+            value={draft.languages}
+            hasError={Boolean(errors.languages)}
+            onChange={(languages) => onChange({ languages })}
+          />
           {errors.languages && (
             <p role="alert" className="text-xs text-danger">
               {errors.languages}

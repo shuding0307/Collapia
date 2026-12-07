@@ -1,9 +1,10 @@
 import { z } from 'zod';
 
+import { LANGUAGE_CODES } from '@/shared/config/languages';
+
 import {
   CREATOR_CATEGORIES,
   PROFILE_COUNTRY_OPTIONS,
-  PROFILE_LANGUAGE_OPTIONS,
   SOCIAL_PLATFORMS,
   type CreatorCategory,
   type FaceVisibility,
@@ -69,7 +70,7 @@ export function parseCreatorFilters(params: URLSearchParams): CreatorSearchFilte
     categories: pickMany(params, 'category', CREATOR_CATEGORIES),
     platforms: pickMany(params, 'platform', SOCIAL_PLATFORMS),
     country: pickOne(params, 'country', PROFILE_COUNTRY_OPTIONS),
-    language: pickOne(params, 'lang', PROFILE_LANGUAGE_OPTIONS),
+    language: pickOne(params, 'lang', LANGUAGE_CODES),
     face: pickOne(params, 'face', FACE_FILTERS),
     page: Number.isInteger(page) && page > 0 ? page : 1,
   };
