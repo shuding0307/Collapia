@@ -133,7 +133,7 @@
           "description": "Unverified brands are marked \"Unverified brand\" on their jobs. Report anyone who asks for outside payment or contact before selection."
         },
         "agreement": {
-          "title": "Standard terms come first",
+          "title": "Collaboration terms come first",
           "description": "Once selected, you review and accept the collaboration terms before work starts. You see the brand's details before you accept."
         },
         "review": {
@@ -208,7 +208,7 @@
           "description": "Your business name and contact details are shown to the creator before the collaboration starts."
         },
         "agreement": {
-          "title": "Standard collaboration terms",
+          "title": "Collaboration terms",
           "description": "Revisions, schedule and payment terms are reviewed on the collaboration screen and accepted by both sides."
         }
       },
@@ -396,7 +396,7 @@
       "unknownOption": "Choose a value from the list.",
       "brandNameTaken": "This matches an already verified brand. Please use a different name.",
       "tooMany": "You can pick up to {max}.",
-      "termsAckRequired": "Please agree to follow the standard collaboration terms.",
+      "termsAckRequired": "Please agree to follow the collaboration terms.",
       "consentMissing": "We couldn't find the consents from sign-up. Please log out and sign up again."
     }
   },
@@ -1301,7 +1301,7 @@
         "ended": "Ended"
       },
       "summary": {
-        "agreement": "Current: agreement · starts once you agree to the standard terms",
+        "agreement": "Current: agreement · starts once you agree to the collaboration terms",
         "long": "Current: {stage} · {approved} of {total} approved · {revisions} changes requested",
         "single": "Current: {stage}"
       },
@@ -1318,7 +1318,7 @@
       "singleNote": "Single collaborations have no steps. Use chat and reviews while active; it ends when the company ends it.",
       "guide": {
         "title": "How it works",
-        "agreement": "Read the standard terms and agree to start. If you don't respond within 7 days, the collaboration ends.",
+        "agreement": "Read the collaboration terms and agree to start. If you don't respond within 7 days, the collaboration ends.",
         "warmup": "Once every step is in, it shows \"waiting for review\"; when the company starts the activity, it becomes official.",
         "review": "The company is reviewing. If changes are requested, read the reason and resubmit.",
         "active": "The collaboration is active. Ask questions in chat and leave a review when you're done.",
@@ -1334,7 +1334,7 @@
     },
     "agreement": {
       "title": "Review the terms",
-      "intro": "Read the standard terms and agree. If you don't respond by {date}, the collaboration ends.",
+      "intro": "Read the collaboration terms and agree. If you don't respond by {date}, the collaboration ends.",
       "accept": "Agree and start",
       "decline": "Decline",
       "declineTitle": "Decline the terms?",
@@ -2281,12 +2281,12 @@
   },
   "brandTerms": {
     "notice": {
-      "title": "To work with creators on COLLAPIA, you need to accept the standard collaboration terms",
-      "body": "Every collaboration starts with you and the selected creator accepting COLLAPIA's standard collaboration terms. The agreement is between the brand and the creator; COLLAPIA is not a party. The brand is responsible for the agreement's content and performance. Accepting the terms does not replace a formal written contract, so sign a separate contract with the creator if you need one.",
+      "title": "To work with creators on COLLAPIA, you need to accept the collaboration terms",
+      "body": "Every collaboration starts with you and the selected creator accepting COLLAPIA's collaboration terms. The agreement is between the brand and the creator; COLLAPIA is not a party. The brand is responsible for the agreement's content and performance. Accepting the terms does not replace a formal written contract, so sign a separate contract with the creator if you need one.",
       "bodyShort": "The agreement is between the brand and the creator; COLLAPIA is not a party. The brand is responsible for the agreement's content and performance."
     },
     "ack": {
-      "onboarding": "We will follow the standard collaboration terms",
+      "onboarding": "We will follow the collaboration terms",
       "publish": "Our brand is responsible for this job's collaboration agreement"
     }
   },
@@ -2466,7 +2466,7 @@
       "no": "No",
       "usageRights": "Usage rights"
     },
-    "partyNotice": "COLLAPIA connects brands and creators and is not a party to collaboration agreements. When you are selected, both sides must accept the standard collaboration terms before the collaboration starts."
+    "partyNotice": "COLLAPIA connects brands and creators and is not a party to collaboration agreements. When you are selected, both sides must accept the collaboration terms before the collaboration starts."
   },
   "creator": {
     "face": {

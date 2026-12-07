@@ -8,7 +8,7 @@ import { getViewer } from '@/entities/viewer';
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
 import { ERROR_CODES, fail, isUuid, ok, type ActionResult, type ErrorCode } from '@/shared/lib';
 
-// 표준 협업 조건에 동의·거절 (API 3-11 acceptAgreement · declineAgreement, policy/collaboration-agreement). 크리에이터 본인만, 동의 대기 중인 협업에만 할 수 있다.
+// 협업 조건에 동의·거절 (API 3-11 acceptAgreement · declineAgreement, policy/collaboration-agreement). 크리에이터 본인만, 동의 대기 중인 협업에만 할 수 있다.
 // 동의하면 장기는 웜업, 단건은 활동 중으로 넘어간다. 거절하면 협업이 종료된다 (지원 상태는 "선정" 그대로).
 // 실제 협업(uuid)은 accept_agreement / decline_agreement RPC (동의 기록, 단계 변경, 회사 알림). 목업 협업(c-101 …)은 저장하지 않는다.
 async function authorize(collaborationId: string) {

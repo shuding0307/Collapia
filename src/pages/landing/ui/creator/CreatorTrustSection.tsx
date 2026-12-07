@@ -9,7 +9,7 @@ const ITEMS: { key: 'verification' | 'agreement' | 'review'; icon: LucideIcon }[
   { key: 'review', icon: Star },
 ];
 
-// 안전한 협업 환경: 인증 표시 · 표준 협업 계약 · 후기 (policy 문서에 있는 규칙만).
+// 안전한 협업 환경: 인증 표시 · 협업 조건 · 후기 (policy 문서에 있는 규칙만).
 export async function CreatorTrustSection() {
   const t = await getTranslations('landing.creator.trust');
 

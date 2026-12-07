@@ -33,7 +33,7 @@ export interface TeamNote {
   at: string;
 }
 
-// 표준 협업 조건 (조건서): 공고 값으로 자동 작성되고 회사의 추가 조건이 붙는다 (policy/collaboration-agreement).
+// 협업 조건 (조건서): 공고 값으로 자동 작성되고 회사의 추가 조건이 붙는다 (policy/collaboration-agreement).
 export interface AgreementTerms {
   payType: 'per_video' | 'fixed';
   /** 통화별 최소 단위 (USD·EUR = cent, KRW = 원) */
