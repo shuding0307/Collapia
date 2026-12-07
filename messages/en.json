@@ -68,6 +68,84 @@
     "admin": "Admin"
   },
   "landing": {
+    "tabs": {
+      "label": "Choose who this is for",
+      "creator": "I'm a creator",
+      "brand": "I'm a brand or manager"
+    },
+    "creator": {
+      "hero": {
+        "title": "Apply to open UGC campaigns today",
+        "description": "Check what each collaboration involves up front and pick the brands that fit you.",
+        "primary": "Browse jobs",
+        "secondary": "Sign up as a creator"
+      },
+      "value": {
+        "title": "Know what a collaboration involves before you apply",
+        "filter": {
+          "title": "See only the jobs that fit",
+          "description": "Filter campaigns by platform, language, country, pay and face on camera. Always-open jobs have their own view too."
+        },
+        "sample": {
+          "title": "Samples stay with that brand",
+          "description": "A sample you submit is visible only to that brand and its manager. It can't be used in ads until the collaboration is confirmed."
+        },
+        "status": {
+          "title": "Track every application",
+          "description": "From applied to reviewing, selected or not selected. You see each status change right away."
+        }
+      },
+      "content": {
+        "title": "Content matters more than followers",
+        "description": "UGC isn't judged by follower count alone. Show your own videos and portfolio, and take on campaigns from all kinds of brands."
+      },
+      "flow": {
+        "title": "How it works",
+        "description": "Get started in four simple steps.",
+        "step1": {
+          "title": "Build your profile",
+          "description": "Add your social account links, portfolio videos and past collaborations."
+        },
+        "step2": {
+          "title": "Find a job",
+          "description": "Browse jobs from many brands and find campaigns with terms that fit you."
+        },
+        "step3": {
+          "title": "Apply",
+          "description": "Submit your portfolio or a sample video made for that campaign."
+        },
+        "step4": {
+          "title": "Talk to the brand and start",
+          "description": "Once selected, settle the details with the brand in chat and start the collaboration."
+        }
+      },
+      "conditions": {
+        "title": "Clear collaboration terms",
+        "description": "Pay, platform, video length and face on camera differ by brand. The key terms are shown on each job before you apply.",
+        "cta": "Try the job filters"
+      },
+      "trust": {
+        "title": "A safe place to collaborate",
+        "verification": {
+          "title": "Verification status is visible",
+          "description": "Unverified brands are marked \"Unverified brand\" on their jobs. Report anyone who asks for outside payment or contact before selection."
+        },
+        "agreement": {
+          "title": "A standard agreement comes first",
+          "description": "Once selected, you review and accept the terms in an agreement before work starts. You see the brand's details before you accept."
+        },
+        "review": {
+          "title": "Leave a review",
+          "description": "Read real reviews from creators and start better collaborations."
+        }
+      },
+      "cta": {
+        "title": "Start your first UGC collaboration here",
+        "description": "Stop spending time hunting for brands. Find campaigns that fit you and turn your videos into new opportunities.",
+        "primary": "Sign up as a creator",
+        "secondary": "Browse jobs"
+      }
+    },
     "hero": {
       "title": "A job board that connects brands and UGC creators",
       "description": "Brands post a job with clear terms. Creators apply with a portfolio and a sample video. Applying opens a chat with the brand.",
