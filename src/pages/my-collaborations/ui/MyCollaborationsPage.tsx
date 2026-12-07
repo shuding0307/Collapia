@@ -4,10 +4,10 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import {
   canWriteReview,
   creatorTodos,
-  listCreatorCollaborations,
   type Collaboration,
   type CollaborationStage,
 } from '@/entities/collaboration';
+import { listCreatorCollaborations } from '@/entities/collaboration/server';
 import { toSocialHandle } from '@/entities/creator';
 import { getViewer } from '@/entities/viewer';
 import { WriteReviewButton } from '@/features/write-review';
@@ -63,7 +63,10 @@ export async function MyCollaborationsPage({ params, searchParams }: Props) {
     getTranslations('myCollabs.list'),
     getTranslations('collabs.stage'),
     getTranslations('collabs.form'),
-    listCreatorCollaborations(viewer.profileHref?.split('/').pop() ?? ''),
+    listCreatorCollaborations({
+      id: viewer.id,
+      handle: viewer.profileHref?.split('/').pop() ?? '',
+    }),
   ]);
   const tab = parseTab(query.tab);
   const isEnded = (item: Collaboration) => item.stage === 'ended';

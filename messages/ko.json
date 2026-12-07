@@ -1075,6 +1075,10 @@
       },
       "report": "문제 신고"
     },
+    "accountStep": {
+      "title": "{platform} 활동 계정 등록",
+      "description": "이 공고에서 쓸 계정 · 필수 · 지울 수 없어요"
+    },
     "step": {
       "status": {
         "todo": "제출 전",

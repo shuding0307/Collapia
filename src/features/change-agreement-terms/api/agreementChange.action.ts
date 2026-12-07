@@ -8,7 +8,6 @@ import {
   COLLABORATION_MOCK_DAY,
   diffTerms,
   effectiveChangeStatus,
-  getCreatorCollaboration,
   listCollaborations,
   repeatBlockedUntil,
   type AgreementChange,
@@ -16,6 +15,7 @@ import {
   type Collaboration,
   type CollaborationStage,
 } from '@/entities/collaboration';
+import { getCreatorCollaboration } from '@/entities/collaboration/server';
 import { getViewer } from '@/entities/viewer';
 import { fail, ok, type ActionResult } from '@/shared/lib';
 
@@ -38,7 +38,7 @@ async function resolve(collaborationId: string) {
   if (!viewer) return { error: fail('UNAUTHENTICATED', tErrors('UNAUTHENTICATED')) } as const;
   if (viewer.role === 'creator') {
     const handle = viewer.profileHref?.split('/').pop() ?? '';
-    const collaboration = await getCreatorCollaboration(collaborationId, handle);
+    const collaboration = await getCreatorCollaboration(collaborationId, { id: viewer.id, handle });
     if (!collaboration) return { error: fail('NOT_FOUND', tErrors('NOT_FOUND')) } as const;
     return { error: null, side: 'creator' as ChangeSide, collaboration, viewer, tErrors } as const;
   }
