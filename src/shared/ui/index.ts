@@ -37,3 +37,7 @@ export { Switch } from './Switch';
 export { CreatableCombobox, type ComboboxOption } from './CreatableCombobox';
 export { LanguageSelect } from './LanguageSelect';
 export { RemovableChip } from './RemovableChip';
+export { ChipGroup } from './ChipGroup';
+export { ConsentCheckbox } from './ConsentCheckbox';
+export { HoneypotField } from './HoneypotField';
+export { ResultPanel } from './ResultPanel';
