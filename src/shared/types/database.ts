@@ -451,6 +451,67 @@ export type Database = {
           },
         ];
       };
+      brand_pre_registrations: {
+        Row: {
+          company_name: string;
+          consent_version: string;
+          contact_name: string;
+          created_at: string;
+          creator_types: string[];
+          creator_types_other: string | null;
+          email: string;
+          expected_creators: string;
+          id: string;
+          locale: string | null;
+          marketing_consented_at: string | null;
+          marketing_opt_in: boolean;
+          monthly_campaigns: string;
+          privacy_consented_at: string;
+          recruiting_methods: string[];
+          recruiting_methods_other: string | null;
+          website: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          company_name: string;
+          consent_version: string;
+          contact_name: string;
+          created_at?: string;
+          creator_types: string[];
+          creator_types_other?: string | null;
+          email: string;
+          expected_creators: string;
+          id?: string;
+          locale?: string | null;
+          marketing_consented_at?: string | null;
+          marketing_opt_in?: boolean;
+          monthly_campaigns: string;
+          privacy_consented_at?: string;
+          recruiting_methods: string[];
+          recruiting_methods_other?: string | null;
+          website?: string | null;
+        };
+        Update: {
+          company_name?: string;
+          consent_version?: string;
+          contact_name?: string;
+          created_at?: string;
+          creator_types?: string[];
+          creator_types_other?: string | null;
+          email?: string;
+          expected_creators?: string;
+          id?: string;
+          locale?: string | null;
+          marketing_consented_at?: string | null;
+          marketing_opt_in?: boolean;
+          monthly_campaigns?: string;
+          privacy_consented_at?: string;
+          recruiting_methods?: string[];
+          recruiting_methods_other?: string | null;
+          website?: string | null;
+        };
+        Relationships: [];
+      };
       collaboration_agreements: {
         Row: {
           base_id: string | null;
@@ -956,6 +1017,52 @@ export type Database = {
             referencedColumns: ['profile_id'];
           },
         ];
+      };
+      creator_pre_registrations: {
+        Row: {
+          consent_version: string;
+          created_at: string;
+          email: string;
+          face_on_camera: string | null;
+          id: string;
+          locale: string | null;
+          marketing_consented_at: string | null;
+          marketing_opt_in: boolean;
+          name: string;
+          platforms: string[];
+          privacy_consented_at: string;
+          ugc_experience: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          consent_version: string;
+          created_at?: string;
+          email: string;
+          face_on_camera?: string | null;
+          id?: string;
+          locale?: string | null;
+          marketing_consented_at?: string | null;
+          marketing_opt_in?: boolean;
+          name: string;
+          platforms: string[];
+          privacy_consented_at?: string;
+          ugc_experience: string;
+        };
+        Update: {
+          consent_version?: string;
+          created_at?: string;
+          email?: string;
+          face_on_camera?: string | null;
+          id?: string;
+          locale?: string | null;
+          marketing_consented_at?: string | null;
+          marketing_opt_in?: boolean;
+          name?: string;
+          platforms?: string[];
+          privacy_consented_at?: string;
+          ugc_experience?: string;
+        };
+        Relationships: [];
       };
       creator_profile_views: {
         Row: {
