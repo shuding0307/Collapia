@@ -46,4 +46,4 @@ export { OrgManagersCard } from './ui/OrgManagersCard';
 export { OrgProfileHeader } from './ui/OrgProfileHeader';
 export { OrgReviews } from './ui/OrgReviews';
 export { OrgVerifiedBadge } from './ui/OrgVerifiedBadge';
-export { AdDisclosureNotice } from './ui/AdDisclosureNotice';
+export { CollaborationTermsNotice } from './ui/CollaborationTermsNotice';

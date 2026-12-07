@@ -17,16 +17,16 @@ export interface CompanyInfoInput {
   website: string;
   industry: string;
   country: string;
-  /** "광고 표기와 표준 협업 조건을 지킵니다" 동의 (필수) */
-  adAck: boolean;
+  /** "표준 협업 조건을 지킵니다" 동의 (필수) */
+  termsAck: boolean;
 }
 
 export interface ManagerInfoInput {
   name: string;
   type: 'individual' | 'agency';
   agencyName: string;
-  /** "광고 표기와 표준 협업 조건을 지킵니다" 동의 (필수) */
-  adAck: boolean;
+  /** "표준 협업 조건을 지킵니다" 동의 (필수) */
+  termsAck: boolean;
 }
 
 export type CompanyAfter = 'verify' | 'start';

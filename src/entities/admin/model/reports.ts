@@ -1,15 +1,13 @@
 import { ADMIN_MOCK_TODAY, daysBetween } from './verification';
 
-// A5 신고 처리 (spec/admin.md A5, policy/reports-and-sanctions, policy/ad-disclosure)
-// 신고 사유 8개는 정책, "스팸 메시지"는 PNG 에 있는 예시, 뒤 3개는 분쟁 접수 사유.
+// A5 신고 처리 (spec/admin.md A5, policy/reports-and-sanctions)
+// 신고 사유 6개는 정책, "스팸 메시지"는 PNG 에 있는 예시, 뒤 3개는 분쟁 접수 사유.
 export const REPORT_REASONS = [
   'fraud',
   'externalContact',
   'externalPayment',
   'inappropriate',
   'impersonation',
-  'adMissing',
-  'adRemoval',
   'other',
   'spam',
   'unpaid',

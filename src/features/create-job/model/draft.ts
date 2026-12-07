@@ -32,8 +32,8 @@ export interface WarmupStepDraft {
 // 07 공고 등록 폼의 값. 숫자·날짜는 입력 그대로 글자로 들고 있다가 저장할 때 검사한다.
 export interface JobDraft {
   orgId: string;
-  /** "이 공고의 협업 계약과 광고 표기 의무는 우리 브랜드가 책임집니다" (게시할 때마다 필수, 임시저장에는 필요 없다) */
-  adAck: boolean;
+  /** "이 공고의 협업 계약은 우리 브랜드가 책임집니다" (게시할 때마다 필수, 임시저장에는 필요 없다) */
+  termsAck: boolean;
   title: string;
   jobType: JobType;
   headcount: string;
@@ -65,7 +65,7 @@ export interface JobDraft {
 }
 
 export const EMPTY_JOB_DRAFT: JobDraft = {
-  adAck: false,
+  termsAck: false,
   orgId: '',
   title: '',
   jobType: 'canvas_ugc',

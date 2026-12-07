@@ -4,7 +4,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import { PROFILE_COUNTRY_OPTIONS } from '@/entities/creator';
-import { AdDisclosureNotice, INDUSTRY_KEYS } from '@/entities/org';
+import { CollaborationTermsNotice, INDUSTRY_KEYS } from '@/entities/org';
 import { Button, Checkbox, Field, Input, Notice, Select } from '@/shared/ui';
 
 import { completeCompanyOnboarding } from '../api/completeOnboarding.action';
@@ -25,13 +25,13 @@ export function CompanyInfoForm({ defaultCountry }: Props) {
   const [website, setWebsite] = useState('');
   const [industry, setIndustry] = useState('');
   const [country, setCountry] = useState(defaultCountry);
-  const [adAck, setAdAck] = useState(false);
-  const tAd = useTranslations('adDisclosure.ack');
+  const [termsAck, setTermsAck] = useState(false);
+  const tTerms = useTranslations('brandTerms.ack');
   const form = useOnboardingSubmit();
 
   function send(after: CompanyAfter) {
     form.submit(() =>
-      completeCompanyOnboarding({ brandName, website, industry, country, adAck }, after),
+      completeCompanyOnboarding({ brandName, website, industry, country, termsAck }, after),
     );
   }
 
@@ -126,19 +126,19 @@ export function CompanyInfoForm({ defaultCountry }: Props) {
         </Field>
       </div>
       <div className="flex flex-col gap-3">
-        <AdDisclosureNotice />
+        <CollaborationTermsNotice />
         <Checkbox
-          label={tAd('onboarding')}
-          checked={adAck}
-          aria-invalid={form.errors.adAck ? true : undefined}
+          label={tTerms('onboarding')}
+          checked={termsAck}
+          aria-invalid={form.errors.termsAck ? true : undefined}
           onChange={(event) => {
-            setAdAck(event.target.checked);
-            form.clearError('adAck');
+            setTermsAck(event.target.checked);
+            form.clearError('termsAck');
           }}
         />
-        {form.errors.adAck && (
+        {form.errors.termsAck && (
           <p role="alert" className="text-xs text-danger">
-            {form.errors.adAck}
+            {form.errors.termsAck}
           </p>
         )}
       </div>

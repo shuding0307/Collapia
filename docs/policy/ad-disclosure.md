@@ -1,5 +1,7 @@
 # 광고 표기
 
+> **MVP 이후 검토 (2026-12-07, 수현).** 광고 표기를 끌 수 없는 기본 규칙으로 두는 것을 하지 않기로 했어요. 아래 내용은 MVP 에 적용하지 않고, 나중에 다시 검토할 때의 출발점으로 보관해요. 결정 기록: [README](./README.md#결정-기록), [ADR-0021 변경 기록](../adr/0021-collaboration-agreement-and-ad-disclosure.md#변경-기록), 목록: [dev-plan 6-1](../dev-plan.md#6-1-mvp-이후로-넘긴-것-2026-12-06-수현).
+
 > 2026-12-06 수현 결정. 구체적인 표기 방법(플랫폼 설정·캡션·자막)은 정하지 않음 (같은 날 변경). 계약 조항은 [collaboration-agreement](./collaboration-agreement.md) · 화면: [spec/jobs 07·09](../spec/jobs.md), [spec/creator-management 14·15](../spec/creator-management.md) · 결정: [ADR-0021](../adr/0021-collaboration-agreement-and-ad-disclosure.md)
 
 ## 원칙

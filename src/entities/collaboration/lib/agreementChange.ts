@@ -45,7 +45,7 @@ export function repeatBlockedUntil(
   return until;
 }
 
-// 변경안에서 바꿀 수 있는 조건 (플랫폼·통화·광고 표기는 공고와 표준 조항이라 바꿀 수 없다)
+// 변경안에서 바꿀 수 있는 조건 (플랫폼·통화는 공고 조건이라 바꿀 수 없다)
 export const CHANGEABLE_TERMS = [
   'pay',
   'videos',

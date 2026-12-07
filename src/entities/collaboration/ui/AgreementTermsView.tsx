@@ -70,7 +70,6 @@ export function AgreementTermsView({ agreement }: Props) {
             label={t('terms.shipping')}
             value={terms.productShipping ? t('terms.shippingYes') : t('terms.shippingNo')}
           />
-          <Row label={t('terms.adNotice')} value={t('terms.adNoticeValue')} />
           <Row
             label={t('terms.additional')}
             value={
@@ -87,11 +86,9 @@ export function AgreementTermsView({ agreement }: Props) {
       <section className="flex flex-col gap-2">
         <h3 className="text-sm font-semibold text-neutral-900">{t('standard.title')}</h3>
         <ul className="flex list-disc flex-col gap-1 pl-5 text-sm text-neutral-700">
-          {(['adNotice', 'revisions', 'payment', 'rights', 'honest', 'dispute'] as const).map(
-            (key) => (
-              <li key={key}>{t(`standard.items.${key}`)}</li>
-            ),
-          )}
+          {(['revisions', 'payment', 'rights', 'honest', 'dispute'] as const).map((key) => (
+            <li key={key}>{t(`standard.items.${key}`)}</li>
+          ))}
         </ul>
         <p className="text-xs text-neutral-500">{t('standard.note')}</p>
       </section>

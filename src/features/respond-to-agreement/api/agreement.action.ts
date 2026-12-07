@@ -22,17 +22,12 @@ async function authorize(collaborationId: string) {
 
 export async function acceptAgreement(
   collaborationId: string,
-  acknowledgedAds: boolean,
 ): Promise<ActionResult<{ stage: CollaborationStage }>> {
   const auth = await authorize(collaborationId);
   if (auth.error) return auth.error;
-  const tAgreement = await getTranslations('myCollabs.agreement.errors');
   // 서버가 화면의 상태를 기억하지 못하는 목업이라, 처음 상태가 동의 대기였는지만 확인한다.
   if (auth.collaboration.agreement.status !== 'pending') {
     return fail('INVALID_TRANSITION', auth.t('INVALID_TRANSITION'));
-  }
-  if (!acknowledgedAds) {
-    return fail('VALIDATION_FAILED', auth.t('VALIDATION_FAILED'), { adAck: tAgreement('adAck') });
   }
   return ok({ stage: auth.collaboration.form === 'long' ? 'warmup' : 'active' });
 }

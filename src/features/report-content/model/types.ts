@@ -25,8 +25,6 @@ export const REPORT_REASONS_FOR_REPORT = [
   'externalPayment',
   'inappropriate',
   'impersonation',
-  'adMissing',
-  'adRemoval',
   'other',
 ] as const;
 
