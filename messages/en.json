@@ -3406,7 +3406,7 @@
       "switchLink": "Register as a brand partner",
       "fields": {
         "name": "Name or creator name",
-        "namePlaceholder": "e.g. Mina Kim / colla_daily",
+        "namePlaceholder": "e.g. Colla Kim",
         "email": "Email",
         "platforms": "Platforms you create on",
         "platformsHint": "Select all that apply.",
