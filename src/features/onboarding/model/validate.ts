@@ -1,9 +1,6 @@
-import {
-  CREATOR_CATEGORIES,
-  PROFILE_COUNTRY_OPTIONS,
-  PROFILE_LANGUAGE_OPTIONS,
-} from '@/entities/creator';
+import { CREATOR_CATEGORIES, PROFILE_COUNTRY_OPTIONS } from '@/entities/creator';
 import { INDUSTRY_KEYS } from '@/entities/org';
+import { checkLanguages as checkLanguageList } from '@/shared/config/languages';
 
 import {
   ONBOARDING_LIMITS,
@@ -36,13 +33,10 @@ function checkCountry(issues: Issues, country: string) {
     issues.country = { code: 'required' };
 }
 
+// 사용 언어는 목록 코드나 직접 입력한 글자 모두 받는다 (shared/config/languages).
 function checkLanguages(issues: Issues, languages: string[]) {
-  if (languages.length === 0) issues.languages = { code: 'required' };
-  else if (
-    languages.some((code) => !(PROFILE_LANGUAGE_OPTIONS as readonly string[]).includes(code))
-  ) {
-    issues.languages = { code: 'unknownOption' };
-  }
+  const issue = checkLanguageList(languages, { isRequired: true });
+  if (issue) issues.languages = issue;
 }
 
 export function validateCreatorInfo(input: CreatorInfoInput): Issues {

@@ -102,7 +102,6 @@ export const JOB_LIMITS = {
   videoLengthMax: 90,
   otherPlatformsMax: 3,
   otherPlatformLength: 30,
-  languagesMax: 10,
   countriesMax: 30,
   referenceUrlsMax: 5,
   attachmentsMax: 5,

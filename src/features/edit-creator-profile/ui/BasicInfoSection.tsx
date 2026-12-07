@@ -6,13 +6,12 @@ import { useState } from 'react';
 import {
   CREATOR_CATEGORIES,
   PROFILE_COUNTRY_OPTIONS,
-  PROFILE_LANGUAGE_OPTIONS,
   type CreatorProfile,
   type FaceVisibility,
 } from '@/entities/creator';
 import { useRouter } from '@/shared/i18n';
 import { toMajorUnits, type CurrencyCode } from '@/shared/lib';
-import { Chip, Field, FieldGroup, Input, Select, Textarea } from '@/shared/ui';
+import { Chip, Field, FieldGroup, Input, LanguageSelect, Select, Textarea } from '@/shared/ui';
 
 import { saveBasicInfo } from '../api/updateCreatorProfile.action';
 import { useSectionSave } from '../model/useSectionSave';
@@ -37,7 +36,6 @@ export function BasicInfoSection({ profile }: Props) {
   const t = useTranslations('editProfile.basic');
   const tCategory = useTranslations('editProfile.categories');
   const locale = useLocale();
-  const languageNames = new Intl.DisplayNames(locale, { type: 'language' });
   const regionNames = new Intl.DisplayNames(locale, { type: 'region' });
 
   const [displayName, setDisplayName] = useState(profile.displayName);
@@ -154,16 +152,11 @@ export function BasicInfoSection({ profile }: Props) {
         </Field>
 
         <FieldGroup legend={t('languages')}>
-          <div className="flex flex-wrap gap-2">
-            {PROFILE_LANGUAGE_OPTIONS.map((code) => (
-              <Chip
-                key={code}
-                label={languageNames.of(code)}
-                checked={languages.includes(code)}
-                onChange={() => setLanguages(toggle(languages, code))}
-              />
-            ))}
-          </div>
+          <LanguageSelect
+            value={languages}
+            hasError={Boolean(errors.languages)}
+            onChange={setLanguages}
+          />
           {errors.languages && (
             <p role="alert" className="text-xs text-danger">
               {errors.languages}
