@@ -56,7 +56,7 @@ export async function readApplicants(jobId: string, viewerId: string): Promise<A
       .from('applications')
       .select(
         `id, creator_id, status, meets_requirements, created_at, status_changed_at, rejection_reason_code, rejection_reason,
-         creator_profiles(handle, face_visibility, profiles(display_name, country, languages))`,
+         creator_profiles(handle, face_visibility, profiles!creator_profiles_profile_id_fkey(display_name, country, languages))`,
       )
       .eq('job_id', jobId)
       .order('created_at', { ascending: false }),
