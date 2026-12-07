@@ -17,3 +17,4 @@ export {
 } from './form-schema';
 export { useFormGuard } from './use-form-guard';
 export { prelaunchRobotsTxt, prelaunchSitemapXml } from './prelaunch-seo';
+export { pushDataLayerEvent } from './analytics';
