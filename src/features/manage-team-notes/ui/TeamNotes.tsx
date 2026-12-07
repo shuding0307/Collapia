@@ -54,16 +54,18 @@ export function TeamNotes({ applicationId, notes, onAdded, onDeleted }: Props) {
                   }).format(new Date(`${note.at.slice(0, 10)}T00:00:00Z`))}{' '}
                   {note.at.slice(11, 16)}
                 </p>
-                <ConfirmActionButton
-                  size="sm"
-                  variant="ghost"
-                  label={t('delete')}
-                  title={t('deleteTitle')}
-                  confirmLabel={t('delete')}
-                  cancelLabel={t('close')}
-                  onConfirm={() => deleteTeamNote(applicationId, note.id)}
-                  onDone={() => onDeleted(note.id)}
-                />
+                {note.isMine !== false && (
+                  <ConfirmActionButton
+                    size="sm"
+                    variant="ghost"
+                    label={t('delete')}
+                    title={t('deleteTitle')}
+                    confirmLabel={t('delete')}
+                    cancelLabel={t('close')}
+                    onConfirm={() => deleteTeamNote(applicationId, note.id)}
+                    onDone={() => onDeleted(note.id)}
+                  />
+                )}
               </div>
             </li>
           ))}

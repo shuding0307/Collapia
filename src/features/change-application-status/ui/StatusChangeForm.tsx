@@ -6,7 +6,7 @@ import { useState, useTransition } from 'react';
 import type { ApplicationStatus } from '@/entities/chat';
 import { Button, Field, Notice, Select, Textarea } from '@/shared/ui';
 
-import { changeApplicationStatus } from '../api/changeApplicationStatus.action';
+import { changeApplicationStatus, type StatusChange } from '../api/changeApplicationStatus.action';
 import {
   REJECTION_NOTE_MAX,
   REJECTION_REASONS,
@@ -26,7 +26,7 @@ interface Props {
   identityRegistered: boolean;
   /** "선정"을 확정하기 전의 관문: 신원정보가 없으면 입력 창을 띄우고, 저장되면 proceed 를 부른다 */
   requestSelect: (proceed: () => void) => void;
-  onChanged: (status: ApplicationStatus) => void;
+  onChanged: (status: ApplicationStatus, change: StatusChange) => void;
   onCancel: () => void;
 }
 
@@ -70,7 +70,7 @@ export function StatusChangeForm({
         target === 'rejected' && reason ? { code: reason, note } : null,
         registered,
       );
-      if (result.ok) onChanged(result.data.status);
+      if (result.ok) onChanged(result.data.status, result.data);
       else {
         setErrors(result.fieldErrors ?? {});
         setMessage(result.fieldErrors?.identity ?? (result.fieldErrors ? '' : result.message));

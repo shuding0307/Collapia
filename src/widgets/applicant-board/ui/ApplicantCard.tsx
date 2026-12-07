@@ -4,8 +4,8 @@ import { Play } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useTransition } from 'react';
 
-import { isRejectionUndoable, type Applicant, type ApplicantStatus } from '@/entities/applicant';
-import { changeApplicationStatus } from '@/features/change-application-status';
+import type { Applicant, ApplicantStatus } from '@/entities/applicant';
+import { changeApplicationStatus, type StatusChange } from '@/features/change-application-status';
 import { Link, useLanguageLabel } from '@/shared/i18n';
 import { cn } from '@/shared/lib';
 import { Avatar, Badge, Button, buttonStyles, Tag } from '@/shared/ui';
@@ -14,7 +14,7 @@ interface Props {
   applicant: Applicant;
   /** 카드를 누르면 상세 패널을 연다. reject 는 "불합격" 버튼으로 열었을 때 */
   onOpen: (applicant: Applicant, intent?: 'reject') => void;
-  onStatusChanged: (applicant: Applicant, status: ApplicantStatus) => void;
+  onStatusChanged: (applicant: Applicant, status: ApplicantStatus, change: StatusChange) => void;
   isFull: boolean;
   readOnly: boolean;
   /** 목록 보기의 한 줄 모양 */
@@ -58,16 +58,13 @@ export function ApplicantCard({
     const run = (registered: boolean) =>
       startTransition(async () => {
         const result = await changeApplicationStatus(applicant.id, from, next, null, registered);
-        if (result.ok) onStatusChanged(applicant, next);
+        if (result.ok) onStatusChanged(applicant, next, result.data);
       });
     if (next === 'selected') requestSelect(() => run(true));
     else run(identityRegistered);
   }
 
-  const canReopen =
-    applicant.status === 'rejected' &&
-    applicant.rejection !== null &&
-    isRejectionUndoable(applicant.rejection.at);
+  const canReopen = applicant.status === 'rejected' && applicant.rejection?.canReopen === true;
 
   const actions = readOnly ? null : (
     <div className="flex flex-wrap gap-2">

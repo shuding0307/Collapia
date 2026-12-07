@@ -27,6 +27,8 @@ export interface TeamNote {
   body: string;
   /** "YYYY-MM-DDTHH:mm" */
   at: string;
+  /** 내가 쓴 메모인지 (지우기는 작성자만). 목업은 비워 두고 누구나 지울 수 있게 보여 준다 */
+  isMine?: boolean;
 }
 
 // 지원자에게 보낸 브랜드 의견 (일방 전달). 크리에이터가 처음 연 날짜가 있으면 읽음으로 보여준다.
@@ -67,7 +69,8 @@ export interface Applicant {
   answers: { question: string; answer: string; lang?: 'ko' | 'en' }[];
   portfolio: { id: string; title: string; url: string }[];
   selectedOn: string | null;
-  rejection: { code: string; note: string | null; at: string } | null;
+  /** canReopen: 불합격 24시간 안이라 검토 중으로 되돌릴 수 있는지 (시각은 서버가 판단한다) */
+  rejection: { code: string | null; note: string | null; at: string; canReopen: boolean } | null;
   notes: TeamNote[];
   feedbacks: SentFeedback[];
 }

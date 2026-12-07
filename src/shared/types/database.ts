@@ -84,6 +84,49 @@ export type Database = {
           },
         ];
       };
+      application_feedback: {
+        Row: {
+          application_id: string;
+          author_id: string;
+          body: string;
+          created_at: string;
+          id: string;
+          read_at: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          application_id: string;
+          author_id: string;
+          body: string;
+          created_at?: string;
+          id?: string;
+          read_at?: string | null;
+        };
+        Update: {
+          application_id?: string;
+          author_id?: string;
+          body?: string;
+          created_at?: string;
+          id?: string;
+          read_at?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'application_feedback_application_id_fkey';
+            columns: ['application_id'];
+            isOneToOne: false;
+            referencedRelation: 'applications';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'application_feedback_author_id_fkey';
+            columns: ['author_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       application_notes: {
         Row: {
           application_id: string;
