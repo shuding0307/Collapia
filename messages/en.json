@@ -1,0 +1,3488 @@
+{
+  "metadata": {
+    "title": "COLLAPIA",
+    "description": "Where brands post UGC jobs and creators apply"
+  },
+  "common": {
+    "brand": "COLLAPIA",
+    "pagination": "Pages",
+    "previous": "Previous",
+    "next": "Next",
+    "required": "Required",
+    "optional": "Optional"
+  },
+  "nav": {
+    "label": "Main menu",
+    "jobs": "Find jobs",
+    "myApplications": "My applications",
+    "myCollaborations": "My collaborations",
+    "messages": "Messages",
+    "postJob": "Post a job",
+    "creatorManagement": "Creator management",
+    "creatorSearch": "Find creators",
+    "adminDashboard": "Dashboard",
+    "adminVerifications": "Verifications",
+    "adminJobs": "Jobs",
+    "adminUsers": "Members",
+    "adminReports": "Reports",
+    "adminStats": "Stats",
+    "adminSuffix": "Admin",
+    "browseJobs": "Browse jobs",
+    "login": "Log in",
+    "signup": "Sign up",
+    "home": "COLLAPIA home",
+    "tabLabel": "Bottom menu",
+    "myProfile": "My profile",
+    "companyPage": "Company page",
+    "myJobs": "My jobs",
+    "adminFeedback": "Feedback",
+    "notifications": "Notifications"
+  },
+  "profileMenu": {
+    "open": "Open profile menu",
+    "myProfile": "My profile",
+    "companyPage": "Company page",
+    "settings": "Settings",
+    "feedback": "Send feedback · My feedback",
+    "signOut": "Log out"
+  },
+  "locale": {
+    "switchTo": "한국어",
+    "label": "Change language"
+  },
+  "footer": {
+    "terms": "Terms of service",
+    "privacy": "Privacy policy",
+    "language": "Language",
+    "copyright": "© 2026 COLLAPIA"
+  },
+  "feedback": {
+    "fab": "Send feedback"
+  },
+  "previewRole": {
+    "label": "Preview role",
+    "guest": "Signed out",
+    "creator": "Creator",
+    "company": "Company",
+    "manager": "Manager",
+    "admin": "Admin"
+  },
+  "landing": {
+    "tabs": {
+      "label": "Choose who this is for",
+      "creator": "I'm a creator",
+      "brand": "I'm a brand or manager"
+    },
+    "creator": {
+      "hero": {
+        "title": "Apply to open UGC campaigns today",
+        "description": "Check what each collaboration involves up front and pick the brands that fit you.",
+        "primary": "Browse jobs",
+        "secondary": "Sign up as a creator",
+        "preRegister": "Pre-register",
+        "prelaunchNote": "We haven't launched yet. Sign up early and hear about our launch first."
+      },
+      "value": {
+        "title": "Know what a collaboration involves before you apply",
+        "filter": {
+          "title": "See only the jobs that fit",
+          "description": "Filter campaigns by platform, language, country, pay and face on camera. Always-open jobs have their own view too."
+        },
+        "sample": {
+          "title": "Samples stay with that brand",
+          "description": "A sample you submit is visible only to that brand and its manager. It can't be used in ads until the collaboration is confirmed."
+        },
+        "status": {
+          "title": "Track every application",
+          "description": "From applied to reviewing, selected or not selected. You see each status change right away."
+        }
+      },
+      "content": {
+        "title": "Content matters more than followers",
+        "description": "UGC isn't judged by follower count alone. Show your own videos and portfolio, and take on campaigns from all kinds of brands."
+      },
+      "flow": {
+        "title": "How it works",
+        "description": "Get started in four simple steps.",
+        "step1": {
+          "title": "Build your profile",
+          "description": "Add your social account links, portfolio videos and past collaborations."
+        },
+        "step2": {
+          "title": "Find a job",
+          "description": "Browse jobs from many brands and find campaigns with terms that fit you."
+        },
+        "step3": {
+          "title": "Apply",
+          "description": "Submit your portfolio or a sample video made for that campaign."
+        },
+        "step4": {
+          "title": "Talk to the brand and start",
+          "description": "Once selected, settle the details with the brand in chat and start the collaboration."
+        }
+      },
+      "conditions": {
+        "title": "Clear collaboration terms",
+        "description": "Pay, platform, video length and face on camera differ by brand. The key terms are shown on each job before you apply.",
+        "cta": "Try the job filters"
+      },
+      "trust": {
+        "title": "A safe place to collaborate",
+        "verification": {
+          "title": "Verification status is visible",
+          "description": "Unverified brands are marked \"Unverified brand\" on their jobs. Report anyone who asks for outside payment or contact before selection."
+        },
+        "agreement": {
+          "title": "Collaboration terms come first",
+          "description": "Once selected, you review and accept the collaboration terms before work starts. You see the brand's details before you accept."
+        },
+        "review": {
+          "title": "Leave a review",
+          "description": "Read real reviews from creators and start better collaborations."
+        }
+      },
+      "cta": {
+        "title": "Start your first UGC collaboration here",
+        "description": "Stop spending time hunting for brands. Find campaigns that fit you and turn your videos into new opportunities.",
+        "primary": "Sign up as a creator",
+        "secondary": "Browse jobs",
+        "preRegister": "Pre-register",
+        "prelaunchDescription": "Sign up now and be the first to find campaigns that fit you when we launch."
+      }
+    },
+    "brand": {
+      "hero": {
+        "titleLine1": "From recruiting creators to getting started,",
+        "titleLine2": "manage it all in one place.",
+        "description": "Set the pay, production terms and application questions yourself. Compare creators' portfolios and sample videos, and handle selection in one place.",
+        "primary": "Post a job for free",
+        "preRegister": "Pre-register",
+        "prelaunchNote": "We haven't launched yet. Register as a brand partner and hear about our launch first."
+      },
+      "value": {
+        "title": "Recruiting and selecting creators, made simpler",
+        "board": {
+          "title": "Applicants and samples at a glance",
+          "description": "Review answers and sample videos, then move each card to reviewing, selected or not selected. Internal team notes are never shown to creators."
+        },
+        "offer": {
+          "title": "Reach out to creators first",
+          "description": "Verified brands can browse creator profiles and request a chat."
+        },
+        "manager": {
+          "title": "Work with your manager",
+          "description": "Invite your manager or agency to the brand and run jobs together."
+        }
+      },
+      "flow": {
+        "title": "How it works",
+        "description": "From posting a job to starting work, in four steps",
+        "step1": {
+          "title": "Create a brand page",
+          "description": "Add a logo, an intro and your website, and invite a manager."
+        },
+        "step2": {
+          "title": "Post a campaign",
+          "description": "Set the pay, platforms, deadline and your own application questions."
+        },
+        "step3": {
+          "title": "Review and select applicants",
+          "description": "Watch samples on the board and move each applicant to reviewing, selected or not selected."
+        },
+        "step4": {
+          "title": "Sign and start working",
+          "description": "Once both sides accept the agreement, continue in the same chat room."
+        }
+      },
+      "rules": {
+        "titleLine1": "Set the terms up front,",
+        "titleLine2": "and start once both sides confirm",
+        "description": "Set collaboration terms such as pay, schedule and revisions, then confirm them with the creator you select before work begins.",
+        "intermediary": "COLLAPIA connects brands and creators as an intermediary platform and is not a party to the collaboration agreement.",
+        "consent": {
+          "title": "Terms stated in the job",
+          "description": "List key terms such as pay, platform and video length in the job so creators can check them before applying."
+        },
+        "identity": {
+          "title": "Brand details before selection",
+          "description": "Your business name and contact details are shown to the creator before the collaboration starts."
+        },
+        "agreement": {
+          "title": "Collaboration terms",
+          "description": "Revisions, schedule and payment terms are reviewed on the collaboration screen and accepted by both sides."
+        }
+      },
+      "trust": {
+        "title": "Built for collaborations you can trust",
+        "badge": {
+          "title": "Build trust with a verification badge",
+          "description": "Confirm with a company email domain or business registration to get a badge. Without it you can still have 3 jobs open."
+        },
+        "review": {
+          "title": "Reviews build trust for the next job",
+          "description": "When a collaboration ends, both the brand and the creator can write a review. Real experiences appear on your brand page for future collaborations."
+        }
+      },
+      "cta": {
+        "title": "Start your brand's first UGC campaign",
+        "description": "Create a brand page and recruit creators on your terms. You can post a job right after signing up.",
+        "primary": "Sign up as a brand",
+        "secondary": "Browse brands",
+        "preRegister": "Pre-register",
+        "prelaunchDescription": "Register as a brand partner now and start recruiting creators as soon as we launch."
+      }
+    },
+    "conditions": {
+      "pay": "Pay",
+      "headcount": "Creators wanted",
+      "platform": "Platform",
+      "length": "Video length",
+      "face": "Face on camera",
+      "listLabel": "Example job terms",
+      "headcountValue": "{count, plural, one {# creator} other {# creators}}"
+    }
+  },
+  "signup": {
+    "page": {
+      "title": "Create your account",
+      "subtitle": "Sign up to connect brands and creators.",
+      "hasAccount": "Already have an account?",
+      "login": "Log in"
+    },
+    "form": {
+      "email": "Email",
+      "password": "Password",
+      "passwordConfirm": "Confirm password",
+      "passwordPlaceholder": "At least {min} characters",
+      "submit": "Sign up",
+      "submitting": "Signing up…",
+      "kakao": "Continue with Kakao",
+      "orEmail": "or sign up with email",
+      "kakaoNeedsConsent": "To continue with Kakao, please agree to the required terms below."
+    },
+    "consents": {
+      "legend": "Agreements",
+      "all": "Agree to all (including optional)",
+      "required": "Required",
+      "optional": "Optional",
+      "view": "View",
+      "items": {
+        "age14": {
+          "label": "I am 14 or older"
+        },
+        "terms": {
+          "label": "I agree to the Terms of Service"
+        },
+        "privacy": {
+          "label": "I agree to the collection and use of personal information"
+        },
+        "overseasTransfer": {
+          "label": "I agree to the transfer of personal information overseas"
+        },
+        "jobInfoEmail": {
+          "label": "Receive job and application updates by email",
+          "hint": "Get updates such as new applicants and selection results by email. We don't send ads."
+        },
+        "marketingUse": {
+          "label": "I agree to marketing use of my information"
+        }
+      },
+      "partyNotice": "COLLAPIA is a platform that connects brands and creators and is not a party to collaboration agreements."
+    },
+    "errors": {
+      "required": "This field is required.",
+      "invalidEmail": "Enter a valid email address.",
+      "passwordTooShort": "Password must be at least {min} characters.",
+      "passwordMismatch": "The passwords don't match.",
+      "consentRequired": "Please agree to this required item.",
+      "emailTaken": "This email is already registered. Please log in.",
+      "kakaoUnavailable": "Kakao sign-up isn't available right now. Please sign up with email.",
+      "weakPassword": "Please choose a stronger password. Commonly used passwords aren't allowed."
+    },
+    "verify": {
+      "title": "Check your email",
+      "sentTitle": "Verification email sent",
+      "sentBody": "Click the link in the email we sent to {email} to finish verifying, then choose your role. If you can't find it, check your spam folder.",
+      "resend": "Resend verification email",
+      "resending": "Sending...",
+      "resent": "We sent the verification email again.",
+      "wrongEmail": "Wrong email? Sign up again"
+    }
+  },
+  "onboarding": {
+    "steps": {
+      "label": "Sign-up steps",
+      "account": "Account",
+      "role": "Role",
+      "info": "Info",
+      "verify": "Verify"
+    },
+    "role": {
+      "title": "How will you use COLLAPIA?",
+      "subtitle": "We'll take you to the screens that fit your role.",
+      "notice": "You can't change your role once you pick it. To use another role, create a new account.",
+      "options": {
+        "creator": {
+          "title": "Creator",
+          "description": "Apply to jobs and collaborate with brands."
+        },
+        "company": {
+          "title": "Company / brand",
+          "description": "Post jobs and find creators."
+        },
+        "manager": {
+          "title": "Manager / agency",
+          "description": "Manage jobs and applicants on behalf of brands."
+        }
+      }
+    },
+    "creator": {
+      "title": "Creator basics",
+      "subtitle": "You'll fill in the rest of your profile next.",
+      "displayName": "Display name",
+      "displayNameHint": "Your profile address is generated randomly. You can change it to one you like in Edit profile.",
+      "country": "Country of residence",
+      "submit": "Next",
+      "submitting": "Saving…",
+      "languages": "Languages",
+      "languagesHint": "Shown on your profile and used when brands search for creators.",
+      "categories": "Categories (optional)",
+      "categoriesHint": "You can change these later in your profile."
+    },
+    "company": {
+      "title": "Company / brand info",
+      "subtitle": "This is the brand info shown on your jobs. You can edit it later.",
+      "brandName": "Company / brand name",
+      "brandNameHint": "You can't use the name of an already verified brand.",
+      "website": "Website",
+      "websiteHint": "Enter an address that starts with https.",
+      "industry": "Industry",
+      "industryPlaceholder": "Choose an industry",
+      "country": "Country",
+      "toVerify": "Continue to brand verification",
+      "submitting": "Saving…",
+      "skipVerify": "Skip verification and start now",
+      "skipHint": "Without verification you can have up to 3 jobs open at once."
+    },
+    "manager": {
+      "title": "Manager / agency info",
+      "subtitle": "You'll connect brands next. Verification is optional.",
+      "name": "Name",
+      "type": "Type",
+      "types": {
+        "individual": "Individual",
+        "agency": "Agency"
+      },
+      "agencyName": "Agency (optional)",
+      "agencyNameHint": "Enter your agency if you belong to one.",
+      "submit": "Next",
+      "submitting": "Saving…"
+    },
+    "industries": {
+      "beauty": "Beauty",
+      "app": "App / service",
+      "food": "Food & beverage",
+      "fashion": "Fashion",
+      "game": "Game",
+      "education": "Education",
+      "health": "Health & wellness",
+      "travel": "Travel & leisure",
+      "other": "Other"
+    },
+    "errors": {
+      "required": "This field is required.",
+      "tooLong": "Up to {max} characters.",
+      "invalidUrl": "Enter an address that starts with https.",
+      "unknownOption": "Choose a value from the list.",
+      "brandNameTaken": "This matches an already verified brand. Please use a different name.",
+      "tooMany": "You can pick up to {max}.",
+      "termsAckRequired": "Please agree to follow the collaboration terms.",
+      "consentMissing": "We couldn't find the consents from sign-up. Please log out and sign up again."
+    }
+  },
+  "verify": {
+    "title": "Apply for a verified badge",
+    "optional": "Optional",
+    "intro": "You can post jobs, manage applicants and chat without verifying. A verified brand gets a ✓ badge on its page and jobs, and the limit of 3 open jobs for unverified brands is lifted. A company-domain email is approved right away if it passes the checks; other methods are reviewed by our team (usually 1 business day).",
+    "steps": {
+      "label": "Verification steps",
+      "write": "Write request",
+      "review": "Admin review",
+      "approved": "Approved · badge shown"
+    },
+    "brand": {
+      "title": "Which brand are you verifying for?",
+      "name": "Brand / company name",
+      "website": "Brand website",
+      "role": "My role",
+      "roles": {
+        "employee": "Employee of this company",
+        "external": "External manager / agency"
+      }
+    },
+    "methods": {
+      "title": "Choose how to verify",
+      "hint": "(at least one)",
+      "domain": {
+        "title": "Company domain email",
+        "description": "Get a code at an email on the same domain as the brand website. If it passes the checks the badge is added right away (e.g. \"fitplan.app domain verified\").",
+        "emailLabel": "Company domain email",
+        "sendCode": "Get code",
+        "resend": "Resend",
+        "codeSent": "We sent a 6-digit code. Enter it below.",
+        "codeLabel": "Verification code",
+        "confirm": "Confirm",
+        "confirmed": "Domain email confirmed"
+      },
+      "license": {
+        "title": "Business registration certificate",
+        "description": "For company staff or agency businesses. PDF or image."
+      },
+      "invite": {
+        "title": "Get invited by a brand",
+        "description": "Send a connection request to an already verified brand. If accepted, its badge also appears on your jobs.",
+        "link": "Check invitations · request a brand →"
+      },
+      "other": {
+        "title": "Other proof (admin review)",
+        "description": "Authorization contract, screenshot of work email with a brand contact, etc.",
+        "noteLabel": "Describe your proof",
+        "noteCount": "{count} / {max}",
+        "notePlaceholder": "Tell us what the files are and how you relate to the brand."
+      }
+    },
+    "files": {
+      "drop": "Drag a file here or click to upload",
+      "dropMany": "Attach files · drag or click (PDF or image, several allowed, up to {mb}MB each)",
+      "remove": "Remove {name}"
+    },
+    "later": "Do this later",
+    "submit": "Submit request",
+    "submitting": "Submitting…",
+    "afterNote": "After you submit: under review → approved / rejected (with a reason, you can apply again). You can keep posting jobs, managing applicants and chatting during review. Managers can apply any time from their profile.",
+    "status": {
+      "approvedTitle": "Your badge is on",
+      "approvedBody": "Approved right away by confirming {domain}. The badge shows on your brand page and jobs, and the open-job limit is lifted. Our team may double-check later.",
+      "pendingTitle": "Under review",
+      "pendingBody": "Our team will review it and notify you of the result (usually 1 business day). You can keep posting jobs, managing applicants and chatting meanwhile.",
+      "pendingDomainCheck": "Your domain email is confirmed, but a verified brand with the same domain or name already exists, so our team will check once more (usually 1 business day). You can keep posting jobs, managing applicants and chatting meanwhile.",
+      "nextCompany": "Post a job",
+      "nextManager": "Connect a brand"
+    },
+    "errors": {
+      "required": "This field is required.",
+      "fileRequired": "Please upload a file.",
+      "tooLong": "Up to {max} characters.",
+      "invalidUrl": "Enter an address that starts with https.",
+      "invalidEmail": "Enter a valid email address.",
+      "domainMismatch": "The email must be on the same domain as the brand website.",
+      "freeMail": "Free email like Gmail can't be used. Enter a company domain email.",
+      "codeNotConfirmed": "Press Get code and confirm the code you received.",
+      "invalidCode": "Enter the 6-digit code.",
+      "fileType": "Only PDF or images (PNG, JPG, WebP) are allowed.",
+      "fileTooLarge": "Files can be up to {mb}MB.",
+      "tooManyFiles": "Up to {max} files."
+    }
+  },
+  "orgManagers": {
+    "back": "{brand} page",
+    "title": "Manage managers",
+    "introVerified": "Owners and admins of the page invite managers or accept their connection requests. A connected manager can post jobs under {brand} right away, without verifying. This brand is verified, so jobs posted by its managers carry the ✓ badge too.",
+    "introUnverified": "Owners and admins of the page invite managers or accept their connection requests. A connected manager can post jobs under {brand} right away, without verifying.",
+    "tabs": {
+      "label": "Manager lists",
+      "requests": "Requests",
+      "invites": "Invites sent",
+      "managers": "Managers"
+    },
+    "tabIntro": {
+      "requests": "Managers asking to be connected as the manager for {brand}.",
+      "invites": "Invited people become managers as soon as they accept.",
+      "managers": "Managers who can post jobs under {brand}."
+    },
+    "empty": {
+      "requests": "No connection requests.",
+      "invites": "No invites sent.",
+      "managers": "No connected managers."
+    },
+    "afterNote": "Once accepted, the manager is connected right away and their jobs show \"{brand} · manager name\". If you remove a manager they can no longer post or edit {brand} jobs, but jobs already posted and chat history stay with the company.",
+    "errors": {
+      "required": "Enter the manager's email or COLLAPIA ID.",
+      "invalid": "Use an email address or an ID of 3–30 letters, digits or underscores.",
+      "alreadyInvited": "You've already sent this invite. You can resend it under Invites sent.",
+      "emailOnly": "For now you can only invite by email. Enter the email the person signed up with."
+    },
+    "invite": {
+      "title": "Invite a manager",
+      "label": "Manager's email or COLLAPIA ID",
+      "submit": "Send invite",
+      "sending": "Sending…",
+      "sent": "Invite sent to {to}.",
+      "note": "If they haven't signed up yet, they get an invite email with a sign-up link. Invites are valid for {days} days."
+    },
+    "requests": {
+      "kind": {
+        "individual": "Individual manager",
+        "agency": "Agency"
+      },
+      "meta": "Requested {date}",
+      "viewProfile": "View profile",
+      "decline": "Decline",
+      "declineTitle": "Decline {name}'s request?",
+      "declineBody": "They'll be told \"not connected this time\" without a reason, and can ask again after 7 days.",
+      "cancel": "Close",
+      "accept": "Accept"
+    },
+    "invites": {
+      "metaPending": "Invite sent · {date} · {days} days left",
+      "metaExpired": "Invite sent · {date} · expired",
+      "pending": "Pending",
+      "expired": "Expired",
+      "resend": "Resend",
+      "cancel": "Cancel",
+      "cancelTitle": "Cancel the invite sent to {to}?",
+      "keep": "Close"
+    },
+    "managers": {
+      "meta": "Manager · {count} jobs · since {date}",
+      "connected": "Connected",
+      "viewProfile": "View profile",
+      "remove": "Remove",
+      "removeTitle": "Remove {name} as manager?",
+      "removeBody": "They won't be able to post or edit {brand} jobs. Jobs already posted and chat history stay with the company.",
+      "keep": "Close"
+    }
+  },
+  "brandLinks": {
+    "back": "My profile",
+    "title": "Connect brands · invitations",
+    "intro": "When an owner or admin of a brand page invites you or accepts your request, you can post jobs under that brand right away. No verification needed. If the brand is verified, your jobs carry the ✓ badge too.",
+    "invites": {
+      "title": "Invitations received",
+      "count": "{count} invitations",
+      "empty": "No invitations.",
+      "meta": "{name} invited you as manager · {date} · {days} days left",
+      "decline": "Decline",
+      "accept": "Accept and connect",
+      "declineTitle": "Decline the invitation from {brand}?",
+      "declineBody": "The person who invited you will be told. You can be invited again later.",
+      "close": "Close"
+    },
+    "request": {
+      "title": "Request an invitation from a brand",
+      "searchLabel": "Search brands",
+      "searchPlaceholder": "Brand name",
+      "results": "Search results",
+      "noResults": "No matching brand.",
+      "selected": "Selected",
+      "state": {
+        "pending": "Requested",
+        "connected": "Connected"
+      },
+      "submit": "Send request",
+      "sending": "Sending…",
+      "sent": "Request sent to {brand}.",
+      "note": "If you can't find the brand, create a new brand page and post jobs right away (shown as unverified). To get verified, use <verify>Apply for a verified badge</verify>. Use <create>+ Register a new brand</create>.",
+      "errors": {
+        "selectBrand": "Choose a brand to send the request to."
+      }
+    },
+    "sent": {
+      "title": "Requests sent",
+      "empty": "No requests sent.",
+      "metaPending": "Requested {date} · not yet reviewed by the brand",
+      "metaConnected": "{date} · accepted",
+      "metaDeclined": "Requested {date} · not connected this time",
+      "status": {
+        "pending": "Pending",
+        "connected": "Connected",
+        "declined": "Not connected"
+      },
+      "cancel": "Cancel request",
+      "cancelTitle": "Cancel your request to {brand}?",
+      "close": "Close"
+    },
+    "afterNote": "When a brand accepts you get a notification (in-app and email) and you're connected right away. If declined you'll see \"not connected this time\" without a reason. You can ask the same brand again after 7 days.",
+    "errors": {
+      "alreadyPending": "You've already sent a request. Please wait for the brand to respond.",
+      "alreadyConnected": "You're already connected to this brand.",
+      "waitToRetry": "You can ask a brand that declined again in {days} days."
+    }
+  },
+  "newBrand": {
+    "back": "Connect brands",
+    "title": "Register a new brand",
+    "intro": "If the brand you represent doesn't have a page yet, you can create it. You can post jobs under that brand right away.",
+    "notice": "Search first to check the brand doesn't already exist. A new brand page is shown as unverified and the real company can take it over later. You can get it verified through the badge application.",
+    "name": "Brand / company name",
+    "nameHint": "You can't use the name of an already verified brand.",
+    "website": "Brand website",
+    "websiteHint": "Enter an address that starts with https.",
+    "industry": "Industry",
+    "industryPlaceholder": "Choose an industry",
+    "country": "Country",
+    "cancel": "Cancel",
+    "submit": "Create brand page",
+    "submitting": "Creating…",
+    "created": {
+      "title": "The {name} brand page is ready",
+      "body": "It starts as an unverified brand. You can post jobs now, and verifying adds the badge and lifts the open-job limit.",
+      "postJob": "Post a job",
+      "verify": "Apply for a verified badge"
+    },
+    "errors": {
+      "required": "This field is required.",
+      "tooLong": "Up to {max} characters.",
+      "invalidUrl": "Enter an address that starts with https.",
+      "brandNameTaken": "This matches an already verified brand. Search for it and send a connection request instead."
+    }
+  },
+  "creatorSearch": {
+    "title": "Find creators",
+    "intro": "Only verified companies and managers can see this. You can request a chat or propose a job from a profile.",
+    "results": "Creators",
+    "count": "{count} creators",
+    "countHint": "Open a card to see the profile",
+    "perPage": "{count} creators per page.",
+    "search": {
+      "label": "Search creators",
+      "placeholder": "Search by name or keyword"
+    },
+    "filter": {
+      "title": "Filters",
+      "reset": "Reset",
+      "open": "Filters",
+      "openWithCount": "Filters · {count}",
+      "close": "Close",
+      "remove": "Remove {label} filter",
+      "viewResults": "View {count} creators",
+      "viewResultsPlain": "View creators",
+      "all": "All",
+      "sections": {
+        "category": "Category",
+        "platform": "Platform account",
+        "country": "Country",
+        "language": "Language",
+        "face": "Face on camera"
+      },
+      "face": {
+        "yes": "Yes",
+        "no": "No"
+      }
+    },
+    "empty": {
+      "title": "No creators match",
+      "description": "Try fewer filters or another keyword.",
+      "reset": "Reset filters"
+    },
+    "gate": {
+      "title": "Available after verification",
+      "body": "Finding creators is only for verified companies and managers. Apply for a verified badge to use it. Posting jobs, managing applicants and chatting work without verification.",
+      "apply": "Apply for a verified badge"
+    }
+  },
+  "creatorPublic": {
+    "back": "Creators",
+    "bio": "About",
+    "accounts": {
+      "title": "Account links"
+    },
+    "portfolio": {
+      "title": "Portfolio videos",
+      "count": "{count}",
+      "play": "Video"
+    },
+    "experiences": {
+      "title": "Experience",
+      "present": "present",
+      "months": "{count} months",
+      "linked": "Linked account · {handle}"
+    },
+    "reviews": {
+      "title": "Reviews from brands",
+      "count": "{count} reviews",
+      "empty": "No reviews yet.",
+      "needMore": "The average rating shows once there are 3 or more reviews.",
+      "ratingLabel": "Rated {rating} out of 5"
+    },
+    "privacyNote": "Email, phone number and external messenger IDs are not shown to companies. Private samples attached to applications don't appear here either.",
+    "report": "Report",
+    "locked": {
+      "guest": "The full profile is only visible to verified companies and managers. Without logging in you can see the basic info only.",
+      "other": "The full profile is only visible to verified companies and managers. You can see the basic info for now.",
+      "unverified": "The full profile is only visible to verified companies and managers. Apply for a verified badge to see account links, experience and portfolio.",
+      "apply": "You can post jobs, manage applicants and chat without verifying. Verifying lets you see full creator profiles and request chats.",
+      "applyButton": "Apply for a verified badge"
+    },
+    "self": {
+      "title": "My profile",
+      "body": "Companies and managers see this page as is, without your contact info. Chat, offer and report buttons only show for other people.",
+      "edit": "Edit profile"
+    },
+    "admin": {
+      "title": "Admin view",
+      "body": "Sign-up info, verification, report history and warn/suspend actions are handled in member management."
+    },
+    "chat": {
+      "title": "Request a chat",
+      "brand": "Send as",
+      "brandUnverified": "{name} (unverified, unavailable)",
+      "brandFixed": "Sent as {name}.",
+      "job": "Related job (optional)",
+      "noJob": "Chat without a job",
+      "message": "First message",
+      "messagePlaceholder": "Tell them what you'd like to work on together.",
+      "messageCount": "{count} / {max}",
+      "submit": "Send chat request",
+      "sending": "Sending…",
+      "note": "The chat room opens when the creator accepts. It closes automatically after 14 days without a reply.",
+      "requestedBody": "Chat request sent. The room opens when the creator accepts.",
+      "roomBody": "You already have a chat room with this creator.",
+      "openRoom": "Open chat",
+      "errors": {
+        "required": "Enter a first message.",
+        "tooLong": "Up to {max} characters."
+      }
+    },
+    "offer": {
+      "title": "Propose a job",
+      "body": "Ask them to apply to your job. It shows under their \"Offers received\".",
+      "open": "Choose a job to propose",
+      "noJobs": "No open jobs · Post a job",
+      "job": "Job",
+      "jobPlaceholder": "Choose a job",
+      "message": "Message with the offer (optional)",
+      "messagePlaceholder": "Shown on the offer card. It doesn't open a chat.",
+      "messageCount": "{count} / {max}",
+      "cancel": "Close",
+      "submit": "Send offer",
+      "sending": "Sending…",
+      "sent": "Offered \"{title}\".",
+      "errors": {
+        "jobRequired": "Choose a job to offer.",
+        "tooLong": "Up to {max} characters."
+      }
+    }
+  },
+  "chat": {
+    "list": {
+      "label": "Conversations",
+      "title": "Chat",
+      "tabs": {
+        "label": "Conversation filter",
+        "all": "All",
+        "unread": "Unread",
+        "requests": "Requests"
+      },
+      "empty": {
+        "all": "No conversations yet.",
+        "unread": "No unread conversations.",
+        "requests": "No chat requests."
+      },
+      "yesterday": "Yesterday",
+      "noMessages": "No messages yet.",
+      "request": "Chat request",
+      "requestDays": "Request · closes in {days} days",
+      "openJobs": "{count} open jobs",
+      "unread": "{count} unread messages"
+    },
+    "message": {
+      "statusChanged": "Status changed",
+      "events": {
+        "applied": "{name} applied",
+        "reapplied": "{name} applied again",
+        "offered": "Job offered to {name}",
+        "status_changed": "Application status changed"
+      }
+    },
+    "room": {
+      "label": "Conversation with {name}",
+      "back": "Back to conversations",
+      "openJobs": "{count} open jobs",
+      "menu": "Conversation menu",
+      "close": "Close",
+      "menuHint": "The other person isn't told when you report or block.",
+      "unverifiedNotice": "This brand is unverified. If you're asked to pay or move to an outside messenger before selection, please report it.",
+      "safetyHint": "If you're asked to pay or contact outside the service before selection, please report it.",
+      "select": "Choose a conversation."
+    },
+    "locked": {
+      "blockedByMe": "You blocked this conversation. Unblock it to send messages.",
+      "blockedByThem": "The other side blocked this conversation, so you can't send messages.",
+      "requested": "You can't send messages until the request is accepted."
+    },
+    "composer": {
+      "label": "Message",
+      "placeholder": "Type a message",
+      "attach": "Attach a file",
+      "attachHint": "Attach images or PDFs. Send videos as Google Drive links.",
+      "send": "Send",
+      "removeFile": "Remove {name}"
+    },
+    "translate": {
+      "show": "Translate",
+      "translating": "Translating…",
+      "translatedShowOriginal": "Translated · show original",
+      "translated": "Translated"
+    },
+    "request": {
+      "waiting": "The chat opens when the creator accepts. It closes automatically if there's no reply in {days} days.",
+      "incoming": "{brand} asked to chat. Accept to open the chat; it closes automatically in {days} days if you don't reply.",
+      "decline": "Decline",
+      "accept": "Accept",
+      "close": "Close",
+      "declineTitle": "Decline the chat request from {brand}?",
+      "declineBody": "They won't see a reason.",
+      "declined": "You declined the chat request.",
+      "backToList": "Back to conversations"
+    },
+    "safety": {
+      "report": "Report",
+      "block": "Block",
+      "unblock": "Unblock",
+      "blockTitle": "Block this conversation?",
+      "blockBody": "You won't be able to exchange messages here or send new offers or chat requests. Only the side that blocked can unblock.",
+      "close": "Close"
+    },
+    "panel": {
+      "jobsTitle": "Open jobs with this person",
+      "noJobs": "No open jobs.",
+      "offeredByBrand": "Offered",
+      "offeredToMe": "Offer received",
+      "viewJob": "View job",
+      "changeStatus": "Change status",
+      "toBrand": "Brand page",
+      "toCreator": "Creator profile"
+    },
+    "status": {
+      "title": "Change {name}'s status",
+      "hint": "It shows right away in the creator's applications and in this chat.",
+      "legend": "New status",
+      "cancel": "Cancel",
+      "changing": "Changing…",
+      "submit": "Change",
+      "reason": {
+        "label": "Reason (optional)",
+        "none": "No reason",
+        "not_matching": "Doesn't match the requirements",
+        "sample_mismatch": "Sample differs from the brief",
+        "headcount_filled": "Headcount is filled",
+        "other": "Other"
+      },
+      "note": {
+        "label": "Note (optional)",
+        "count": "{count} / {max}"
+      },
+      "rejectedNotice": "If you mark it as rejected, the creator is told they can't apply to this job again.",
+      "errors": {
+        "unknownReason": "Choose a reason from the list.",
+        "noteTooLong": "Up to {max} characters.",
+        "identityRequired": "Brand details are required to select a creator."
+      }
+    },
+    "errors": {
+      "blocked": "This conversation is blocked.",
+      "notAccepted": "You can't send messages before the request is accepted.",
+      "empty": "Enter a message.",
+      "tooLong": "Up to {max} characters.",
+      "tooManyFiles": "Up to {max} files.",
+      "fileType": "Only images (PNG, JPG, WebP) and PDFs.",
+      "fileTooLarge": "Files can be up to {mb}MB."
+    }
+  },
+  "applicants": {
+    "jobSelect": "Choose a job",
+    "jobOption": "{title} ({count})",
+    "suggest": "Find creators to offer",
+    "orgWithManager": "{org} · manager {name}",
+    "summary": "{headcount} wanted · {selected} / {headcount} selected",
+    "deadline": "Closes {date}",
+    "rolling": "Rolling",
+    "fullNotice": "The {count} spots are filled. Close the job if you don't want more.",
+    "viewJob": "View job",
+    "empty": {
+      "title": "No applicants yet",
+      "description": "Applicants appear here when creators apply."
+    },
+    "noMatch": {
+      "title": "No applicants match",
+      "reset": "Reset filters"
+    },
+    "columnEmpty": "None",
+    "noJobs": {
+      "title": "You have no jobs yet",
+      "description": "Post a job to manage its applicants here.",
+      "post": "Post a job"
+    },
+    "toolbar": {
+      "view": {
+        "label": "View",
+        "board": "Board",
+        "list": "List"
+      },
+      "filter": "Filters",
+      "filterWithCount": "Filters · {count}",
+      "filterTitle": "Filters",
+      "close": "Close",
+      "reset": "Reset",
+      "apply": "View {count} applicants",
+      "status": {
+        "label": "Status",
+        "all": "All"
+      }
+    },
+    "filter": {
+      "face": "Face on camera",
+      "faceOptions": {
+        "yes": "Yes",
+        "no": "No"
+      },
+      "language": "Language",
+      "all": "All",
+      "sample": "Sample video",
+      "sampleOptions": {
+        "submitted": "Submitted",
+        "missing": "Not submitted"
+      }
+    },
+    "card": {
+      "startReview": "Start review",
+      "reapplied": "Reapplied",
+      "selectedOn": "Selected {date}",
+      "failed": "Not met ({items})",
+      "failedItem": {
+        "language": "Language",
+        "country": "Country",
+        "face": "Face",
+        "question": "Answers"
+      },
+      "rejectedPlain": "Rejected",
+      "requirementsMet": "Requirements met",
+      "samplePlay": "Watch sample",
+      "sampleMissing": "No sample",
+      "sampleSubmitted": "Sample submitted",
+      "toManagement": "View in creator management",
+      "reopen": "Move back to review",
+      "fullHint": "All spots are filled"
+    },
+    "detail": {
+      "close": "Close",
+      "viewProfile": "View profile",
+      "requirements": {
+        "title": "Requirements",
+        "met": "All met",
+        "failed": {
+          "language": "Language mismatch",
+          "country": "Country mismatch",
+          "face": "Face mismatch",
+          "question": "Answer mismatch"
+        }
+      },
+      "samples": {
+        "title": "Private sample videos",
+        "none": "No sample submitted.",
+        "afterFeedback": "Sent after your feedback",
+        "player": "Sample preview",
+        "open": "Open in Drive",
+        "note": "Only this brand and its managers see this link; it never appears on the profile."
+      },
+      "portfolio": "Portfolio videos",
+      "answers": "Answers",
+      "status": {
+        "title": "Status",
+        "reopen": "Move back to review",
+        "cannotReopen": "A rejection can only be undone within 24 hours.",
+        "toManagement": "View in creator management",
+        "full": "All spots are filled, so you can't select more.",
+        "selectedNotice": "Selected. The creator has received the collaboration terms; the collaboration starts once they agree within 7 days."
+      },
+      "feedback": "Send feedback",
+      "notes": "Team notes",
+      "readOnly": "In the admin view you can't change status or send feedback."
+    },
+    "feedback": {
+      "intro": "Send your feedback in one go. The creator can't reply but can send a new sample link. An application with feedback can't be withdrawn.",
+      "label": "Feedback",
+      "placeholder": "e.g. Could you shorten the hook to under 3 seconds?",
+      "count": "{count} / {max}",
+      "send": "Send feedback",
+      "sending": "Sending…",
+      "readOn": "Read {date}",
+      "unread": "Not read yet",
+      "closed": "You can only send feedback while the application is submitted or in review.",
+      "errors": {
+        "closed": "You can only send feedback while the application is submitted or in review.",
+        "required": "Enter your feedback.",
+        "tooLong": "Up to {max} characters."
+      }
+    },
+    "notes": {
+      "intro": "Only people on this brand see these. Creators never do.",
+      "label": "Note",
+      "count": "{count} / {max}",
+      "add": "Add note",
+      "delete": "Delete",
+      "deleteTitle": "Delete this note?",
+      "close": "Close",
+      "errors": {
+        "required": "Enter a note.",
+        "tooLong": "Up to {max} characters."
+      }
+    },
+    "backToJobs": "Job page",
+    "readOnlyNotice": "Admins can view only. Private sample videos and team notes aren't shown.",
+    "translate": {
+      "show": "Translate",
+      "translating": "Translating…",
+      "showOriginal": "Show original",
+      "notice": "Translated · Machine translation may not be accurate."
+    }
+  },
+  "collabs": {
+    "title": "Creator management",
+    "intro": "Manage the creators you selected in one place",
+    "note": "The collaboration form follows the job type. Canvas UGC is long-term (account registration, warm-up, then you start the activity); single UGC and reviews are active right after selection. Requesting changes needs a reason, and anyone connected to the brand can start or end a collaboration.",
+    "tabs": {
+      "label": "Stage",
+      "all": "All",
+      "agreement": "Awaiting agreement",
+      "warmup": "Warm-up",
+      "review": "Awaiting review",
+      "active": "Active",
+      "ended": "Ended"
+    },
+    "filter": {
+      "brand": "Brand",
+      "allBrands": "All brands",
+      "job": "Job",
+      "allJobs": "All jobs",
+      "form": "Form",
+      "allForms": "All forms"
+    },
+    "empty": {
+      "all": "You haven't selected anyone yet.",
+      "agreement": "No collaborations awaiting agreement.",
+      "warmup": "No collaborations in warm-up.",
+      "review": "Nothing awaiting review.",
+      "active": "No active collaborations.",
+      "ended": "No ended collaborations."
+    },
+    "table": {
+      "creator": "Creator",
+      "job": "Job",
+      "form": "Form",
+      "stage": "Stage",
+      "progress": "Progress",
+      "account": "Account",
+      "start": "Started",
+      "actions": "Actions",
+      "detail": "Details",
+      "noAccount": "Not yet",
+      "progressValue": "{approved}/{total} approved",
+      "startedOn": "Started {date}"
+    },
+    "form": {
+      "long": "Long-term",
+      "single": "Single"
+    },
+    "stage": {
+      "warmup": "Warm-up",
+      "review": "Awaiting review",
+      "active": "Active",
+      "ended": "Ended",
+      "start": "Start activity",
+      "startTitle": "Start the official activity?",
+      "startBody": "The creator is notified and the official activity begins. Who did it is recorded.",
+      "end": "End collaboration",
+      "endTitle": "End this collaboration?",
+      "endBody": "An ended collaboration can't be reopened; start a new job to work together again. Reviews can be written for 14 days after it ends.",
+      "close": "Close",
+      "agreement": "Agreement"
+    },
+    "detail": {
+      "close": "Close",
+      "profile": "Profile",
+      "selectedOn": "Selected {date}",
+      "progress": {
+        "warmup": "Warm-up",
+        "review": "Company review",
+        "active": "Active",
+        "ended": "Ended",
+        "agreement": "Agreement"
+      },
+      "checklist": "Checklist",
+      "approvedCount": "{approved} / {total} approved",
+      "startHint": "Turns on when every step is approved. You'll be asked to confirm before it starts.",
+      "reviewDisabled": "Write review",
+      "notes": "Team notes",
+      "requires": "Submission",
+      "submittedOn": "Submitted {date}",
+      "photos": "{count} photos",
+      "photo": "Photo",
+      "revisionReason": "Changes requested: {reason}",
+      "reviewed": "Review submitted",
+      "agreement": {
+        "title": "Terms",
+        "status": {
+          "pending": "Awaiting",
+          "accepted": "Agreed",
+          "declined": "Declined",
+          "expired": "Expired"
+        },
+        "waiting": "Waiting for the creator's agreement until {date}.",
+        "respondedOn": "Responded on {date}.",
+        "view": "View terms",
+        "dialogTitle": "Collaboration terms"
+      },
+      "endedReason": {
+        "agreement_declined": "The creator didn't agree to the terms, so the collaboration ended.",
+        "agreement_expired": "No response before the deadline, so the collaboration ended."
+      },
+      "report": "Report a problem"
+    },
+    "accountStep": {
+      "title": "Register your {platform} activity account",
+      "description": "The account for this job · Required · Cannot be removed"
+    },
+    "step": {
+      "status": {
+        "todo": "Not submitted",
+        "submitted": "Awaiting review",
+        "approved": "Approved",
+        "revision": "Changes requested"
+      },
+      "requires": {
+        "link": "Account link",
+        "photo": "Photos",
+        "note": "Note"
+      }
+    },
+    "review": {
+      "approve": "Approve",
+      "revision": "Request changes",
+      "reasonLabel": "Reason for changes (required)",
+      "reasonPlaceholder": "Tell them what to fix.",
+      "reasonCount": "{count} / {max}",
+      "sendRevision": "Send request",
+      "cancel": "Cancel"
+    },
+    "chat": {
+      "button": "Chat",
+      "open": "Open chat",
+      "title": "Chat with {name}",
+      "intro": "The creator is already selected, so no acceptance is needed. The room opens when you send the first message.",
+      "message": "First message",
+      "count": "{count} / {max}",
+      "send": "Send and open chat",
+      "sending": "Sending…",
+      "close": "Close",
+      "errors": {
+        "required": "Enter a first message.",
+        "tooLong": "Up to {max} characters."
+      }
+    },
+    "reviewForm": {
+      "button": "Write review",
+      "title": "Review {name}",
+      "intro": "Reviews are written blind and published together. You can edit until it's published.",
+      "rating": "Rating",
+      "ratingOption": "{value} stars",
+      "body": "Review (optional)",
+      "placeholder": "Describe working together. Don't include contact info.",
+      "count": "{count} / {max}",
+      "payment": {
+        "label": "Did you receive the agreed payment?",
+        "hint": "Not shown publicly; only our team sees it.",
+        "received": "Received",
+        "pending": "Not yet",
+        "not_received": "Not received"
+      },
+      "submit": "Submit review",
+      "submitting": "Submitting…",
+      "close": "Close",
+      "done": "Review submitted. You can edit it until it's published.",
+      "errors": {
+        "closed": "Reviews can only be written while active or within 14 days after it ends.",
+        "ratingRequired": "Choose a rating.",
+        "tooLong": "Up to {max} characters.",
+        "paymentRequired": "Choose whether you received payment."
+      }
+    },
+    "errors": {
+      "reasonRequired": "Enter a reason.",
+      "reasonTooLong": "Up to {max} characters."
+    }
+  },
+  "agreementTerms": {
+    "formalContractNotice": "Accepting these terms confirms and records them on a standard form. It does not replace a formal written contract. If the amount is large, or you need rights transferred or tax invoices issued, please sign a separate contract with each other.",
+    "partyNotice": "COLLAPIA is not a party to this agreement. It is made directly between the brand and the creator, who set the terms and pay. COLLAPIA only provides the form and keeps the consent record, and is not responsible for payment.",
+    "identity": {
+      "title": "Brand details",
+      "kind": "Type",
+      "kinds": {
+        "business": "Business",
+        "individual": "Individual"
+      },
+      "name": "Name",
+      "representative": "Representative",
+      "address": "Address",
+      "phone": "Phone",
+      "registrationNumber": "Business registration no."
+    },
+    "terms": {
+      "title": "Terms",
+      "pay": "Pay",
+      "videos": "Videos",
+      "videosValue": "{count}",
+      "length": "Length",
+      "platforms": "Platforms",
+      "usage": "Usage rights",
+      "shipping": "Product shipping",
+      "shippingYes": "Yes",
+      "shippingNo": "No",
+      "additional": "Brand's extra terms",
+      "noAdditional": "None"
+    },
+    "standard": {
+      "title": "Standard terms (summary)",
+      "items": {
+        "revisions": "Up to 2 revision requests per video are included in the pay. New requests outside the brief need extra pay.",
+        "payment": "Pay is made directly between you within 14 days of video approval (or posting).",
+        "rights": "You keep the copyright; the brand may only use the video within the agreed usage rights.",
+        "honest": "No bots, fake engagement or account trading, and no claims about experiences you haven't had.",
+        "dispute": "Try to resolve it in chat first; if that fails you can file a dispute with COLLAPIA."
+      },
+      "note": "The wording is a draft under review before launch."
+    }
+  },
+  "myCollabs": {
+    "list": {
+      "title": "My collaborations",
+      "tabs": {
+        "label": "Collaboration filter",
+        "active": "In progress",
+        "ended": "Ended"
+      },
+      "todo": {
+        "title": "To do",
+        "agreement": "Review terms · {job}",
+        "status": {
+          "pending": "Awaiting you",
+          "todo": "Not submitted",
+          "revision": "Changes requested"
+        },
+        "agreementChange": "Terms change · {job}"
+      },
+      "empty": {
+        "active": "Nothing in progress. Collaborations appear here once you're selected.",
+        "ended": "No ended collaborations."
+      },
+      "verified": "Verified",
+      "unverified": "Unverified brand",
+      "brandPage": "Brand page",
+      "startedOn": "Started {date}",
+      "notStarted": "Not started",
+      "noAccount": "No account",
+      "accountNotYet": "Account not yet",
+      "detail": "Details",
+      "chat": "Chat",
+      "note": "Grouped by brand and visible only to you. Ended collaborations keep \"Write review\" for 14 days. Agreements, account registration, warm-up submissions and change requests are collected at the top."
+    },
+    "detail": {
+      "back": "My collaborations",
+      "verified": "Verified",
+      "manager": "manager {name}",
+      "formBadge": "{form} collaboration",
+      "progress": {
+        "agreement": "Agreement",
+        "warmup": "Warm-up",
+        "review": "Company review",
+        "active": "Active",
+        "ended": "Ended"
+      },
+      "summary": {
+        "agreement": "Current: agreement · starts once you agree to the collaboration terms",
+        "long": "Current: {stage} · {approved} of {total} approved · {revisions} changes requested",
+        "single": "Current: {stage}"
+      },
+      "endedReason": {
+        "agreement_declined": "You declined the terms, so the collaboration ended. Your application stays \"selected\".",
+        "agreement_expired": "The collaboration ended because you didn't agree in time."
+      },
+      "steps": "Steps",
+      "waitingReview": "All steps are in. Waiting for the company's review.",
+      "activeStarted": "The official activity has started · {date}",
+      "companyNote": "Company note:",
+      "requires": "Submission",
+      "revisionTitle": "Changes requested",
+      "singleNote": "Single collaborations have no steps. Use chat and reviews while active; it ends when the company ends it.",
+      "guide": {
+        "title": "How it works",
+        "agreement": "Read the collaboration terms and agree to start. If you don't respond within 7 days, the collaboration ends.",
+        "warmup": "Once every step is in, it shows \"waiting for review\"; when the company starts the activity, it becomes official.",
+        "review": "The company is reviewing. If changes are requested, read the reason and resubmit.",
+        "active": "The collaboration is active. Ask questions in chat and leave a review when you're done.",
+        "ended": "The collaboration has ended. You can write a review for 14 days."
+      },
+      "openChat": "Open chat",
+      "chatWaiting": "Chat opens after the company starts a conversation.",
+      "brandPage": "Brand page",
+      "reviewed": "Review submitted",
+      "review": "Write review",
+      "reviewHint": "You can write a review while active or within 14 days after it ends.",
+      "report": "Report a problem"
+    },
+    "agreement": {
+      "title": "Review the terms",
+      "intro": "Read the collaboration terms and agree. If you don't respond by {date}, the collaboration ends.",
+      "accept": "Agree and start",
+      "decline": "Decline",
+      "declineTitle": "Decline the terms?",
+      "declineBody": "The collaboration ends and can't be reopened. Your application stays \"selected\".",
+      "close": "Close"
+    },
+    "step": {
+      "link": "Account link",
+      "addToProfile": "Also add to my profile's account links",
+      "photos": "Verification photos",
+      "photosMax": "(up to {max})",
+      "removePhoto": "Remove",
+      "addPhoto": "+ Add",
+      "photoHint": "Show only the account screen and hide other personal info. Only this brand and you can see it; it's deleted 90 days after the collaboration ends.",
+      "note": "Note",
+      "noteCount": "{count} / {max}",
+      "notePlaceholder": "Describe what you did",
+      "submit": "Submit",
+      "resubmit": "Resubmit",
+      "submitting": "Submitting…",
+      "errors": {
+        "agreementFirst": "Agree to the terms first.",
+        "linkRequired": "Enter the account link.",
+        "linkInvalid": "Enter an https link from TikTok, Instagram or YouTube.",
+        "photoRequired": "Add a verification photo.",
+        "photoTooMany": "Up to {max} photos.",
+        "photoType": "Only JPEG, PNG or WebP images.",
+        "photoSize": "Photos can be up to {mb}MB.",
+        "noteRequired": "Enter a note.",
+        "noteTooLong": "Up to {max} characters."
+      }
+    }
+  },
+  "studioJobs": {
+    "title": "My jobs",
+    "intro": "Jobs of the brands you're connected to. Open a job to manage its applicants on the job page.",
+    "post": "Post a job",
+    "tabs": {
+      "label": "Job filter",
+      "all": "All",
+      "open": "Open",
+      "draft": "Drafts",
+      "closed": "Closed"
+    },
+    "empty": {
+      "all": "You have no jobs. Post one to manage applicants here.",
+      "open": "No open jobs.",
+      "draft": "No drafts.",
+      "closed": "No closed jobs."
+    },
+    "row": {
+      "status": {
+        "open": "Open",
+        "draft": "Draft",
+        "closed": "Closed"
+      },
+      "orgWithManager": "{org} · manager {name}",
+      "applicants": "{count} applicants",
+      "selected": "{selected} / {headcount} selected",
+      "deadline": "Closes {date}",
+      "rolling": "Rolling",
+      "view": "View job",
+      "continue": "Continue editing"
+    }
+  },
+  "errors": {
+    "VALIDATION_FAILED": "Please check what you entered.",
+    "UNAUTHENTICATED": "Please log in.",
+    "EMAIL_NOT_VERIFIED": "Please verify your email.",
+    "FORBIDDEN": "You don't have permission to do this.",
+    "ONBOARDING_REQUIRED": "Please finish setting up your account first.",
+    "ORG_NOT_VERIFIED": "Only verified brands can use this.",
+    "ORG_POST_LIMIT": "Unverified brands can have up to 3 open jobs at a time.",
+    "NOT_FOUND": "Not found.",
+    "CONFLICT": "This request was already handled.",
+    "INVALID_TRANSITION": "This can't be changed in the current state.",
+    "JOB_CLOSED": "This job is closed.",
+    "CONSENT_REQUIRED": "Your consent is required.",
+    "RATE_LIMITED": "Too many requests. Please try again shortly.",
+    "TRANSLATION_UNAVAILABLE": "Translation isn't available right now. Please use your browser's translate feature.",
+    "INTERNAL": "Something went wrong. Please try again shortly."
+  },
+  "job": {
+    "type": {
+      "canvas_ugc": "Canvas UGC",
+      "single_ugc": "Single UGC",
+      "review_unboxing": "Review · unboxing"
+    },
+    "platform": {
+      "tiktok": "TikTok",
+      "instagram": "Instagram",
+      "youtube": "YouTube"
+    },
+    "face": {
+      "required": "Face required",
+      "any": "Face optional",
+      "not_allowed": "No face"
+    },
+    "payType": {
+      "per_video": "Per video",
+      "fixed": "Fixed"
+    },
+    "videoLength": "Up to {seconds}s",
+    "sampleRequired": "Sample required",
+    "productShipping": "Product shipped",
+    "manager": "Manager {name}",
+    "verified": "Verified",
+    "unverified": "Unverified brand",
+    "meta": "{headcount, plural, one {# creator} other {# creators}} wanted · {applicants} applied",
+    "deadline": {
+      "rolling": "Open until filled",
+      "today": "Closes today",
+      "daysLeft": "{days, plural, one {Closes in # day} other {Closes in # days}}",
+      "todayShort": "Today"
+    },
+    "usageRights": {
+      "organic": "Organic only",
+      "ads_30d": "Ads for 30 days",
+      "ads_90d": "Ads for 90 days",
+      "unlimited": "No time limit"
+    },
+    "sampleRequiredLong": "Sample video required",
+    "applicants": "{count} applied"
+  },
+  "jobList": {
+    "title": "Find jobs",
+    "tabs": {
+      "label": "Jobs or brands",
+      "jobs": "Jobs",
+      "brands": "Brands"
+    },
+    "search": {
+      "label": "Search jobs",
+      "placeholder": "Search by brand, app name or keyword"
+    },
+    "sort": {
+      "label": "Sort",
+      "latest": "Newest",
+      "pay_desc": "Highest pay",
+      "deadline": "Closing soon"
+    },
+    "results": "Job list",
+    "count": "{count, plural, one {# job} other {# jobs}}",
+    "filter": {
+      "title": "Filters",
+      "reset": "Reset",
+      "open": "Filters",
+      "openWithCount": "Filters · {count}",
+      "close": "Close",
+      "remove": "Remove filter: {label}",
+      "viewResults": "{count, plural, one {Show # job} other {Show # jobs}}",
+      "viewResultsPlain": "Show jobs",
+      "all": "All",
+      "min": "Min",
+      "max": "Max",
+      "payHint": "Based on the US dollar equivalent",
+      "sections": {
+        "type": "Job type",
+        "platform": "Platform",
+        "face": "Face on camera",
+        "language": "Language",
+        "country": "Country",
+        "pay": "Pay",
+        "other": "More"
+      },
+      "shipping": "Product shipped",
+      "sampleOptional": "Apply without a sample video",
+      "verifiedOnly": "Verified brands only",
+      "rollingOnly": "Open-ended jobs only",
+      "payRangeBoth": "${min}–${max}",
+      "payRangeMin": "From ${min}",
+      "payRangeMax": "Up to ${max}"
+    },
+    "empty": {
+      "title": "No jobs match these filters",
+      "description": "Remove a filter or try a different keyword.",
+      "reset": "Reset filters"
+    }
+  },
+  "brandList": {
+    "metaTitle": "Browse brands",
+    "metaDescription": "Browse brands looking for UGC creators by industry and country.",
+    "search": {
+      "label": "Search brands",
+      "placeholder": "Search by brand name"
+    },
+    "sort": {
+      "label": "Sort",
+      "jobs": "Most open jobs",
+      "recent": "Recently posted"
+    },
+    "filter": {
+      "industry": "Industry",
+      "allIndustries": "All industries",
+      "country": "Country",
+      "allCountries": "All countries",
+      "verifiedOnly": "Verified brands only",
+      "hasJobsOnly": "Brands with open jobs only"
+    },
+    "count": "{count} brands",
+    "card": {
+      "openJobs": "{count} open jobs",
+      "reviews": "{count} reviews",
+      "noReviews": "No reviews"
+    },
+    "empty": {
+      "title": "No brands match",
+      "description": "Try fewer filters or another name.",
+      "reset": "Reset filters"
+    }
+  },
+  "adminDashboard": {
+    "title": "Dashboard",
+    "range": {
+      "label": "Period",
+      "today": "Today",
+      "7d": "Last 7 days",
+      "30d": "Last 30 days"
+    },
+    "summary": {
+      "label": "Overview",
+      "verifications": "Pending verifications",
+      "noneWaiting": "No requests waiting",
+      "oldest": "Oldest request {days, plural, one {# day} other {# days}} ago",
+      "reports": "Open reports",
+      "newToday": "{count} new today",
+      "jobs": "Jobs to review",
+      "jobsNote": "{open} live · {draft} drafts",
+      "signups": "New sign-ups",
+      "signupsNote": "Creators {creator} · Companies {company} · Managers {manager}"
+    },
+    "todoTitle": "To do today",
+    "todoCount": "{count} items",
+    "todoEmpty": "Nothing to do right now",
+    "todo": {
+      "verification": "Review verification: {name} · {brand}",
+      "autoApproval": "Check auto-approval: {brand}",
+      "report": "Report: {reason} · {target}",
+      "hideRequest": "Review hide request · {target}",
+      "unpaid": "\"Haven't been paid\" response · {brand} × {creator}",
+      "feedback": "{count} new feedback",
+      "job": "Review unpaid job \"{title}\"",
+      "member": "{count} member with 3 warnings · decide on suspension"
+    },
+    "area": {
+      "verification": "Verification",
+      "report": "Report",
+      "job": "Job",
+      "member": "Member",
+      "feedback": "Feedback"
+    },
+    "methods": {
+      "businessLicense": "Business license"
+    },
+    "flow": {
+      "title": {
+        "today": "Today",
+        "7d": "Last 7 days",
+        "30d": "Last 30 days"
+      },
+      "more": "More stats →",
+      "items": {
+        "newJobs": "New jobs",
+        "newApplications": "New applications",
+        "selections": "Selections",
+        "openChatRooms": "Open chat rooms"
+      }
+    },
+    "logTitle": "Recent admin actions",
+    "log": {
+      "warn": "{target} warned · {reason}",
+      "suspend": "{target} suspended · {reason}",
+      "approveVerification": "{target} verification approved · {method}"
+    }
+  },
+  "adminVerify": {
+    "title": "Verification requests",
+    "tabsLabel": "Status",
+    "tabs": {
+      "pending": "Pending",
+      "auto": "Auto-approved · to check",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "all": "All"
+    },
+    "listLabel": "Verification requests list",
+    "empty": "No requests in this status",
+    "individual": "Individual",
+    "columns": {
+      "applicant": "Applicant",
+      "type": "Type",
+      "brand": "Brand",
+      "methods": "Method",
+      "requestedOn": "Requested",
+      "status": "Status"
+    },
+    "types": {
+      "company": "Company",
+      "manager": "Manager"
+    },
+    "methods": {
+      "domainEmail": "Domain email",
+      "businessLicense": "Business license",
+      "other": "Other proof"
+    },
+    "emailChecked": "✓ verified",
+    "statuses": {
+      "pending": "Pending",
+      "info_requested": "Info requested",
+      "auto_approved": "To check",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "revoked": "Revoked"
+    },
+    "autoBlock": {
+      "freeMail": "Free mail domains are not auto-approved.",
+      "domainMismatch": "The email domain differs from the brand website ({domain}).",
+      "duplicateDomain": "Another verified brand uses the same domain.",
+      "duplicateName": "Another verified brand has the same name."
+    },
+    "detail": {
+      "label": "Request details",
+      "title": "{name} · {type}",
+      "close": "Close",
+      "brand": "Brand",
+      "email": "Company email",
+      "emailChecked": "code verified",
+      "emailUnchecked": "code not verified",
+      "joinedOn": "Joined",
+      "requestedOn": "Requested",
+      "jobsReports": "Live jobs · reports",
+      "jobsReportsValue": "{jobs} · {reports}",
+      "autoBlockTitle": "Why it wasn't auto-approved",
+      "attachments": "Attachments",
+      "noAttachments": "No attachments",
+      "previewLabel": "Preview of {name}",
+      "image": "Image"
+    },
+    "review": {
+      "checklist": {
+        "title": "Checklist",
+        "domain": "Domain matches the brand website",
+        "document": "Company name matches the document",
+        "duplicate": "No duplicate account for the brand"
+      },
+      "messageLabel": "Rejection reason · request for more info",
+      "revokeReasonLabel": "Reason for revoking",
+      "messageHint": "Shown to the applicant as written · {count}/{max}",
+      "messagePlaceholder": "Write this when rejecting or requesting more info",
+      "revokePlaceholder": "Explain why the badge is being revoked",
+      "approve": "Approve",
+      "reject": "Reject",
+      "requestInfo": "Request more info",
+      "confirmAuto": "Confirm",
+      "revoke": "Revoke badge",
+      "autoNotice": "All conditions passed and the badge is already live. Confirm after checking, or revoke the badge if something is wrong.",
+      "infoRequested": "More info requested",
+      "messageShown": "Shown to the applicant",
+      "revokeConfirm": {
+        "title": "Revoke this badge?",
+        "description": "The brand returns to unverified and the applicant is notified. This is recorded in the audit log.",
+        "confirm": "Revoke badge",
+        "cancel": "Back"
+      },
+      "result": {
+        "approved": "Approved on {date}",
+        "rejected": "Rejected on {date}",
+        "revoked": "Badge revoked on {date}"
+      },
+      "errors": {
+        "checklist": "Please check every item.",
+        "messageRequired": "Please write what the applicant will see.",
+        "messageTooLong": "Up to {max} characters.",
+        "closed": "This request was already handled. Please refresh."
+      }
+    }
+  },
+  "adminJobs": {
+    "title": "Job management",
+    "tabsLabel": "Status",
+    "tabs": {
+      "open": "Live",
+      "draft": "Drafts",
+      "closed": "Closed",
+      "hidden": "Hidden",
+      "review": "To review"
+    },
+    "statuses": {
+      "open": "Live",
+      "draft": "Draft",
+      "closed": "Closed",
+      "hidden": "Hidden",
+      "review": "To review"
+    },
+    "search": {
+      "label": "Search jobs",
+      "placeholder": "Search by title, brand or manager"
+    },
+    "type": {
+      "label": "Type",
+      "all": "All types"
+    },
+    "sort": {
+      "label": "Sort",
+      "recent": "Newest",
+      "deadline": "Closing soon",
+      "applicants": "Most applicants"
+    },
+    "listLabel": "Job list",
+    "empty": "No jobs here",
+    "columns": {
+      "job": "Job",
+      "brand": "Brand · Posted by",
+      "pay": "Pay",
+      "applicants": "Applicants",
+      "deadline": "Deadline",
+      "status": "Status"
+    },
+    "createdLine": "{type} · posted {date}",
+    "noDeadline": "Rolling",
+    "pay": {
+      "per_video": "{amount} per video",
+      "fixed": "Fixed {amount}"
+    },
+    "roles": {
+      "company": "Company",
+      "manager": "Manager"
+    },
+    "flags": {
+      "phone": "Phone number in the brief",
+      "email": "Email in the brief",
+      "messenger": "Messenger ID in the brief",
+      "zeroPay": "Zero pay",
+      "reported": "{count, plural, one {# report} other {# reports}}"
+    },
+    "detail": {
+      "label": "Job details",
+      "close": "Close",
+      "brand": "Brand",
+      "verified": "verified",
+      "registrant": "Posted by",
+      "pay": "Pay",
+      "detected": "Why it needs review",
+      "brief": "Brief preview",
+      "openPage": "Open job page →"
+    },
+    "review": {
+      "messageLabel": "Reason (shown to the poster)",
+      "messageHint": "{count}/{max}",
+      "messagePlaceholder": "e.g. External contact details are not allowed",
+      "deleteReasonLabel": "Reason for deleting (shown to the poster)",
+      "clear": "No issue",
+      "requestEdit": "Request edit",
+      "hide": "Hide",
+      "unhide": "Unhide",
+      "delete": "Delete",
+      "draftNotice": "Drafts are not published yet, so there is nothing to act on.",
+      "hiddenTitle": "Hidden on {date}",
+      "editRequestedTitle": "Edit requested",
+      "deleteConfirm": {
+        "title": "Delete this job?",
+        "description": "The job and its applications are removed, and the poster and applicants are notified. This is recorded in the audit log.",
+        "confirm": "Delete",
+        "cancel": "Back"
+      },
+      "errors": {
+        "messageRequired": "Please write the reason the poster will see.",
+        "messageTooLong": "Up to {max} characters.",
+        "closed": "That action isn't available in the current state. Please refresh."
+      }
+    }
+  },
+  "adminUsers": {
+    "title": "Member management",
+    "tabsLabel": "Member type",
+    "tabs": {
+      "all": "All",
+      "creator": "Creators",
+      "company": "Companies",
+      "manager": "Managers",
+      "suspended": "Suspended"
+    },
+    "search": {
+      "label": "Search members",
+      "placeholder": "Search by name, email or company"
+    },
+    "filters": {
+      "verification": "Verification",
+      "allVerification": "All verification states",
+      "verificationOptions": {
+        "verified": "Verified",
+        "reviewing": "Under review",
+        "none": "Not verified"
+      },
+      "path": "Sign-up path",
+      "allPaths": "All sign-up paths"
+    },
+    "listLabel": "Member list",
+    "empty": "No members match",
+    "columns": {
+      "user": "Member",
+      "kind": "Type",
+      "verification": "Verification",
+      "joined": "Joined",
+      "activity": "Activity",
+      "status": "Status"
+    },
+    "kinds": {
+      "creator": "Creator",
+      "company": "Company",
+      "manager": "Manager"
+    },
+    "paths": {
+      "email": "Email",
+      "google": "Google",
+      "kakao": "Kakao"
+    },
+    "methods": {
+      "domainEmail": "Domain email",
+      "businessLicense": "Business license",
+      "brandInvite": "Brand invite",
+      "other": "Other proof"
+    },
+    "verification": {
+      "verified": "{brand} verified",
+      "reviewing": "Under review"
+    },
+    "statuses": {
+      "active": "Active",
+      "suspended": "Suspended",
+      "warned": "Warned {count}"
+    },
+    "activity": {
+      "jobs": "Jobs {count}",
+      "drafts": "Drafts {count}",
+      "applications": "Applications {count}",
+      "selections": "Selected {count}",
+      "chatRooms": "Chats {count}",
+      "reportsReceived": "Reported {count}"
+    },
+    "detail": {
+      "label": "Member details",
+      "close": "Close",
+      "kindWithAffiliation": "{kind} · {affiliation}",
+      "email": "Email",
+      "signup": "Sign-up · joined",
+      "verification": "Verification",
+      "activity": "Activity",
+      "history": "Moderation history",
+      "noHistory": "No history",
+      "openProfile": "View profile →"
+    },
+    "history": {
+      "by": "By admin {name}",
+      "warn": "Warning · {note}",
+      "suspend": "Suspended · {note}",
+      "unsuspend": "Suspension lifted",
+      "revokeVerification": "Verification revoked · {note}",
+      "verificationApproved": "{brand} verification approved · {method}"
+    },
+    "contact": {
+      "show": "Show",
+      "logged": "Access logged",
+      "title": "View contact details",
+      "description": "A reason is required. Who viewed it, when and why is recorded.",
+      "reasonLabel": "Reason",
+      "reasonHint": "{count}/{max}",
+      "reasonPlaceholder": "e.g. Identity check for a report",
+      "cancel": "Cancel",
+      "confirm": "Show",
+      "close": "Close",
+      "errors": {
+        "reasonRequired": "Please enter a reason.",
+        "reasonTooLong": "Up to {max} characters."
+      }
+    },
+    "review": {
+      "messageLabel": "Reason (sent to the member)",
+      "messageHint": "{count}/{max}",
+      "messagePlaceholder": "e.g. Please don't put external contact details in jobs",
+      "durationLabel": "Suspension length",
+      "durations": {
+        "7": "7 days",
+        "30": "30 days",
+        "indefinite": "Indefinite"
+      },
+      "warn": "Warn",
+      "suspend": "Suspend",
+      "unsuspend": "Lift suspension",
+      "revokeVerification": "Revoke verification",
+      "suspensionReview": "{count} warnings so far. Please decide whether to suspend.",
+      "suspendedUntil": "Suspended until {date}. Writing (jobs, applications, messages) is blocked.",
+      "suspendedIndefinitely": "Suspended with no end date. Writing (jobs, applications, messages) is blocked.",
+      "suspendConfirm": {
+        "title": "Suspend {name}?",
+        "description": "They can't post jobs, apply or send messages, and their public profile and jobs are hidden. The reason is sent to them and recorded in the audit log.",
+        "confirm": "Suspend"
+      },
+      "revokeConfirm": {
+        "title": "Revoke verification?",
+        "description": "The brand returns to unverified and posting limits apply again. The reason is sent and recorded in the audit log.",
+        "confirm": "Revoke"
+      },
+      "confirmCancel": "Back",
+      "errors": {
+        "messageRequired": "Please write the reason the member will see.",
+        "messageTooLong": "Up to {max} characters.",
+        "unavailable": "That action isn't available in the current state. Please refresh."
+      }
+    },
+    "privacyNote": "Privacy: emails and phone numbers are hidden by default and open only with a recorded reason. Suspended members can still sign in but can't apply, post or chat."
+  },
+  "adminReports": {
+    "title": "Reports",
+    "tabsLabel": "Status",
+    "tabs": {
+      "open": "Open",
+      "resolved": "Resolved",
+      "dismissed": "Dismissed"
+    },
+    "statuses": {
+      "open": "Open",
+      "resolved": "Resolved",
+      "dismissed": "Dismissed"
+    },
+    "listLabel": "Report list",
+    "empty": "No reports here",
+    "dispute": "Dispute",
+    "targets": {
+      "user": "Member",
+      "job": "Job",
+      "message": "Chat",
+      "brand": "Brand",
+      "review": "Review",
+      "application": "Application",
+      "collaboration": "Collaboration"
+    },
+    "summary": "{where} · {reporter} → {target}",
+    "reasons": {
+      "fraud": "Fraud · fake job",
+      "externalContact": "Pushing external contact",
+      "externalPayment": "Asking for outside payment",
+      "inappropriate": "Inappropriate content",
+      "impersonation": "Impersonation",
+      "other": "Other",
+      "spam": "Spam messages",
+      "unpaid": "Unpaid",
+      "termsMismatch": "Demands outside the agreed terms",
+      "contentMisuse": "Unauthorized use of content"
+    },
+    "roles": {
+      "creator": "Creator",
+      "company": "Company",
+      "manager": "Manager",
+      "brand": "Brand"
+    },
+    "outcomes": {
+      "dismiss": "Dismissed",
+      "warn": "Warning",
+      "hideJob": "Job hidden",
+      "hideReview": "Review hidden",
+      "suspend": "Suspension"
+    },
+    "detail": {
+      "label": "Report details",
+      "close": "Close",
+      "reporter": "Reporter",
+      "target": "Target",
+      "relatedJob": "Related job",
+      "details": "Details",
+      "warnings": "{count} warning",
+      "dispute": "Dispute",
+      "disputeDue": "Acknowledge and send the result. Due {date} ({days} days left)",
+      "evidenceMessages": "Reported chat (relevant part only)",
+      "evidenceReview": "Reported review · {rating} star",
+      "evidenceText": "What to check",
+      "resolved": "Handled on {date} · {outcome}",
+      "shownToReporter": "Result shown to the reporter"
+    },
+    "review": {
+      "memoLabel": "Note (shown to the reporter as the result)",
+      "memoHint": "{count}/{max}",
+      "memoPlaceholder": "e.g. We suspended the account for violating our policy",
+      "durationLabel": "Suspension length (if suspending)",
+      "durations": {
+        "7": "7 days",
+        "30": "30 days",
+        "indefinite": "Indefinite"
+      },
+      "actions": {
+        "dismiss": "Dismiss",
+        "warn": "Warn",
+        "hideJob": "Hide job",
+        "hideReview": "Hide review",
+        "suspend": "Suspend"
+      },
+      "confirm": {
+        "cancel": "Back",
+        "suspend": {
+          "title": "Suspend this member?",
+          "description": "Writing is blocked and their public profile and jobs are hidden. This is recorded in the audit log."
+        },
+        "hideJob": {
+          "title": "Hide this job?",
+          "description": "It disappears from search and details, and applicants are told the job was taken down. This is recorded in the audit log."
+        },
+        "hideReview": {
+          "title": "Hide this review?",
+          "description": "The review disappears from the brand page and profile and from the average rating. This is recorded in the audit log."
+        }
+      },
+      "errors": {
+        "messageRequired": "Please write the note the reporter will see.",
+        "messageTooLong": "Up to {max} characters.",
+        "closed": "This report was already handled. Please refresh.",
+        "notAllowed": "That action isn't available for this report."
+      }
+    },
+    "sample": {
+      "title": "Private sample video",
+      "description": "Admins can't normally see it. For a reported application, it opens only with a reason. Team notes stay hidden.",
+      "show": "View sample",
+      "dialogTitle": "View sample",
+      "dialogDescription": "Each time, who opened which application, when and why is recorded in the audit log.",
+      "reasonLabel": "Reason",
+      "reasonHint": "{count}/{max}",
+      "reasonPlaceholder": "e.g. Check the reported unauthorized use",
+      "cancel": "Cancel",
+      "confirm": "View sample",
+      "close": "Close",
+      "logged": "Access logged",
+      "open": "Open sample video",
+      "errors": {
+        "reasonRequired": "Please enter a reason.",
+        "reasonTooLong": "Up to {max} characters."
+      }
+    }
+  },
+  "adminStats": {
+    "title": "Statistics",
+    "period": "{from} – {to}",
+    "export": "Export CSV",
+    "range": {
+      "label": "Period",
+      "7d": "Last 7 days",
+      "30d": "Last 30 days",
+      "90d": "Last 90 days",
+      "custom": "Custom range",
+      "from": "From",
+      "to": "To",
+      "apply": "Apply",
+      "invalid": "The start date can't be after the end date."
+    },
+    "csv": {
+      "date": "Date",
+      "creators": "Creator sign-ups",
+      "companies": "Company sign-ups",
+      "managers": "Manager sign-ups",
+      "jobs": "New jobs",
+      "applications": "Applications",
+      "selections": "Selections",
+      "verifiedBrands": "Verified brands (cumulative)"
+    },
+    "kpi": {
+      "label": "Summary {from} – {to}",
+      "members": "Total members",
+      "membersNote": "+{count} in this period",
+      "jobs": "Jobs posted",
+      "jobsNote": "Includes {count} rolling",
+      "applications": "Applications",
+      "applicationsNote": "{average} per job",
+      "selectionRate": "Selection rate",
+      "selectionRateNote": "{selected} selected / {applied} applied"
+    },
+    "funnel": {
+      "title": "Creator funnel",
+      "signups": "Sign-ups",
+      "profileCompleted": "Profile completed",
+      "firstApplication": "First application",
+      "firstSelection": "First selection",
+      "reselected": "Selected again"
+    },
+    "charts": {
+      "table": "View as table",
+      "date": "Date",
+      "signups": {
+        "title": "Daily sign-ups by role",
+        "summary": "Stacked columns of daily sign-ups by creators, companies and managers",
+        "creators": "Creators",
+        "companies": "Companies",
+        "managers": "Managers",
+        "paths": "Sign-up path: Kakao {kakao} · Email {email}"
+      },
+      "verified": {
+        "title": "Verified brands over time",
+        "summary": "Line chart of cumulative verified brands by day",
+        "label": "Verified brands (cumulative)"
+      },
+      "flow": {
+        "title": "Daily jobs, applications and selections",
+        "jobs": "New jobs",
+        "applications": "Applications",
+        "selections": "Selections",
+        "jobsSummary": "Line chart of new jobs per day",
+        "applicationsSummary": "Line chart of applications per day",
+        "selectionsSummary": "Line chart of selections per day",
+        "firstResponse": "Average {days} days to the first response after applying"
+      }
+    },
+    "breakdown": {
+      "categories": "Jobs by category",
+      "platforms": "Jobs by platform",
+      "countries": "Creators by country",
+      "otherCountries": "Other",
+      "platformNames": {
+        "tiktok": "TikTok",
+        "instagram": "Instagram",
+        "youtube": "YouTube",
+        "naverClip": "Naver Clip",
+        "other": "Other"
+      }
+    },
+    "ops": {
+      "title": "Chat & operations",
+      "openChatRooms": "Open chat rooms",
+      "offerAcceptRate": "Acceptance rate of company chat requests",
+      "reports": "Reports received · handled",
+      "reportsValue": "{received} · {handled}",
+      "verificationDays": "Average time to verification",
+      "days": "{days} days",
+      "consentTitle": "Notification consent",
+      "activityEmail": "Job & application emails",
+      "promoEmail": "Promotional emails",
+      "marketingData": "Personal data for marketing"
+    },
+    "topJobs": {
+      "title": "Top performing jobs",
+      "job": "Job",
+      "brand": "Brand",
+      "views": "Views",
+      "applications": "Applications",
+      "conversion": "Conversion",
+      "selections": "Selected"
+    },
+    "note": "Every figure follows the selected period and nothing identifies an individual."
+  },
+  "adminFeedback": {
+    "title": "Feedback inbox",
+    "tabsLabel": "Status",
+    "tabs": {
+      "new": "New",
+      "reviewing": "Reviewing",
+      "planned": "Planned",
+      "done": "Done",
+      "closed": "Closed"
+    },
+    "kinds": {
+      "bug": "Bug",
+      "inconvenience": "Inconvenience",
+      "suggestion": "Suggestion",
+      "other": "Other"
+    },
+    "kindFilter": {
+      "label": "Type",
+      "all": "All types"
+    },
+    "roles": {
+      "creator": "Creator",
+      "company": "Company",
+      "manager": "Manager"
+    },
+    "listLabel": "Feedback list",
+    "empty": "No feedback here",
+    "columns": {
+      "kind": "Type",
+      "body": "Message",
+      "sender": "From",
+      "page": "Page",
+      "date": "Date"
+    },
+    "detail": {
+      "label": "Feedback details",
+      "close": "Close",
+      "sender": "From",
+      "page": "Page",
+      "browser": "Browser",
+      "date": "Sent",
+      "screenshots": "Screenshots",
+      "noScreenshots": "No screenshots attached",
+      "screenshotLabel": "Preview of {name}"
+    },
+    "panel": {
+      "statusLabel": "Status",
+      "statuses": {
+        "new": "New",
+        "reviewing": "Reviewing",
+        "planned": "Planned",
+        "done": "Done",
+        "closed": "Closed"
+      },
+      "repliesTitle": "Replies",
+      "replyLabel": "Write a reply (sent as an in-app notification)",
+      "replyHint": "{count}/{max}",
+      "replyPlaceholder": "e.g. Thanks, we'll fix it and let you know",
+      "sendReply": "Send reply",
+      "noteTitle": "Internal note",
+      "noteLabel": "Visible to the team only",
+      "noteHint": "{count}/{max}",
+      "saveNote": "Save note",
+      "noteSaved": "Saved"
+    },
+    "errors": {
+      "replyRequired": "Please write a reply.",
+      "replyTooLong": "Up to {max} characters.",
+      "noteTooLong": "Up to {max} characters."
+    }
+  },
+  "login": {
+    "page": {
+      "title": "Log in",
+      "subtitle": "Welcome back.",
+      "kakao": "Continue with Kakao",
+      "orEmail": "or with email",
+      "noAccount": "Don't have an account?",
+      "signup": "Sign up",
+      "forgot": "Forgot your password?",
+      "resetDone": "Your password was changed. Please log in with the new one.",
+      "linkExpired": "This link has expired or was already used. Please try again."
+    },
+    "form": {
+      "email": "Email",
+      "password": "Password",
+      "submit": "Log in",
+      "submitting": "Logging in..."
+    },
+    "errors": {
+      "required": "This field is required.",
+      "invalidEmail": "That doesn't look like an email address.",
+      "unknownEmail": "No account uses this email.",
+      "wrongPassword": "The password is incorrect.",
+      "emailNotConfirmed": "Your email isn't verified yet. Please use the link in the email we sent when you signed up.",
+      "kakaoUnavailable": "Kakao login isn't available right now. Please log in with email."
+    }
+  },
+  "brandTerms": {
+    "notice": {
+      "title": "To work with creators on COLLAPIA, you need to accept the collaboration terms",
+      "body": "Every collaboration starts with you and the selected creator accepting COLLAPIA's collaboration terms. The agreement is between the brand and the creator; COLLAPIA is not a party. The brand is responsible for the agreement's content and performance. Accepting the terms does not replace a formal written contract, so sign a separate contract with the creator if you need one.",
+      "bodyShort": "The agreement is between the brand and the creator; COLLAPIA is not a party. The brand is responsible for the agreement's content and performance."
+    },
+    "ack": {
+      "onboarding": "We will follow the collaboration terms",
+      "publish": "Our brand is responsible for this job's collaboration agreement"
+    }
+  },
+  "reportDialog": {
+    "title": "Report",
+    "disputeTitle": "Report a problem",
+    "intro": "Only our team sees your report; the other person isn't told. We'll let you know the result.",
+    "disputeIntro": "We take problems with collaboration terms. Try to resolve it with the other side in chat first. We'll confirm within 3 business days and send a result within 14 days. COLLAPIA doesn't decide or pay compensation.",
+    "reasonLabel": "Reason",
+    "reasons": {
+      "fraud": "Fraud",
+      "externalContact": "Pushing external contact",
+      "externalPayment": "Asking for outside payment",
+      "inappropriate": "Inappropriate content",
+      "impersonation": "Impersonation",
+      "other": "Other",
+      "unpaid": "I wasn't paid",
+      "termsMismatch": "I was asked for more than agreed",
+      "contentMisuse": "My content was used without permission"
+    },
+    "detailsLabel": "Details",
+    "detailsHint": "{count}/{max}",
+    "detailsPlaceholder": "Tell us what happened (optional; required for Other)",
+    "disputePlaceholder": "Describe what happened and how it differs from the agreed terms",
+    "privacy": "Please don't include contact details or passwords.",
+    "cancel": "Cancel",
+    "submit": "Report",
+    "submitDispute": "Submit",
+    "submitting": "Sending...",
+    "close": "Close",
+    "confirm": "OK",
+    "login": "Log in",
+    "done": "We received your report",
+    "doneBody": "Our team will review it and let you know. The other person isn't told that you reported.",
+    "doneDispute": "We received your dispute",
+    "doneDisputeBody": "We'll confirm within 3 business days and notify both sides. You'll get a result by {date}; if it takes longer we'll explain why.",
+    "errors": {
+      "reasonRequired": "Please choose a reason.",
+      "detailsRequired": "Please describe what happened.",
+      "detailsTooLong": "Up to {max} characters."
+    }
+  },
+  "agreementChange": {
+    "title": "Change terms",
+    "version": "Terms v{version}",
+    "none": "No change is waiting for a response. To change the agreed terms, send a proposal and the other side must agree again. A proposal expires if there's no response within 3 days, and a declined proposal can't be sent again unchanged for 7 days (a different proposal is fine).",
+    "pending": {
+      "mine": "Your proposal · waiting for the other side",
+      "theirs": "{name} proposed a change",
+      "deadline": "Respond by {date} ({days} days). After that it expires and the proposer can send a new one."
+    },
+    "accept": "Agree",
+    "acceptHint": "If you agree, the terms change. The previous version and this record are kept.",
+    "decline": {
+      "label": "Decline",
+      "title": "Decline this change?",
+      "body": "The current terms stay in place."
+    },
+    "withdraw": {
+      "label": "Withdraw",
+      "title": "Withdraw this proposal?",
+      "body": "This cancels the proposal the other side hasn't answered yet."
+    },
+    "close": "Close",
+    "history": "Past proposals ({count})",
+    "historyLine": "{name} · {date}",
+    "statuses": {
+      "pending": "Waiting",
+      "accepted": "Agreed",
+      "declined": "Declined",
+      "withdrawn": "Withdrawn",
+      "expired": "Expired"
+    },
+    "propose": {
+      "open": "Propose a change",
+      "title": "Propose a change",
+      "intro": "Edit only what you want to change and explain why. It applies only if the other side agrees.",
+      "payType": "Pay type",
+      "payAmount": "Pay amount ({currency})",
+      "videoCount": "Number of videos",
+      "maxLength": "Max video length (seconds)",
+      "usageRights": "Usage rights",
+      "usageHint": "If you widen the scope, agree on pay as well.",
+      "productShipping": "Product is shipped",
+      "additional": "Additional terms",
+      "additionalHint": "{count}/{max}",
+      "fixedHint": "Platforms and currency come from the job, so they can't be changed.",
+      "note": "Why you want this change",
+      "noteHint": "{count}/{max} · shown to the other side",
+      "notePlaceholder": "e.g. My schedule changed, so I'd like fewer videos",
+      "cancel": "Cancel",
+      "send": "Send proposal",
+      "sending": "Sending...",
+      "close": "Close"
+    },
+    "errors": {
+      "unavailable": "You can't propose a change right now: a proposal is still waiting or the collaboration has ended.",
+      "closed": "This proposal was already handled. Please refresh.",
+      "invalidPay": "Pay must be greater than zero.",
+      "invalidVideos": "Enter a whole number between 1 and 50.",
+      "invalidLength": "Enter a whole number of seconds between 1 and 90.",
+      "additionalTooLong": "Additional terms can be up to {max} characters.",
+      "noteRequired": "Please explain the change.",
+      "noteTooLong": "Up to {max} characters.",
+      "nothingChanged": "Nothing has changed. Edit the terms you want to change.",
+      "expired": "This proposal expired because there was no response in time. The proposer can send a new one.",
+      "repeatBlocked": "The same proposal that was declined can't be sent again for {days} days (from {date}). Change something and it counts as a new proposal."
+    }
+  },
+  "jobDetail": {
+    "back": "Back to jobs",
+    "managerLabel": "Manager",
+    "brief": "Brief",
+    "references": "Reference videos",
+    "referenceItem": "Reference {n}",
+    "referenceOpen": "Open reference {n} in a new tab ({platform})",
+    "questions": "{count, plural, one {# application question} other {# application questions}}",
+    "expand": {
+      "more": "Show more",
+      "less": "Show less"
+    },
+    "status": {
+      "closed": "Closed",
+      "filled": "Filled",
+      "draft": "Draft"
+    },
+    "unverifiedNotice": "This job is from an unverified brand. If anyone asks you to pay or chat outside COLLAPIA before selection, <report>report it</report>.",
+    "translate": {
+      "show": "Translate",
+      "showOriginal": "Show original"
+    },
+    "side": {
+      "label": "Application info",
+      "applicants": "Applicants",
+      "applicantsValue": "{count}",
+      "timeLeft": "Time left",
+      "sampleNotice": "You need a link to a sample video made for this job when you apply. Only this brand and its manager can see it."
+    },
+    "actions": {
+      "apply": "Apply",
+      "loginToApply": "Log in to apply",
+      "save": "Save job",
+      "saved": "Saved",
+      "saveShort": "Save",
+      "viewApplication": "View application status",
+      "reapply": "Apply again",
+      "cannotReapply": "You can’t apply again",
+      "closed": "This job is closed",
+      "edit": "Edit",
+      "close": "Close",
+      "viewApplicants": "Manage applicants",
+      "adminOpen": "Open in job management"
+    },
+    "conditions": {
+      "pay": "Pay",
+      "headcount": "Creators wanted",
+      "headcountValue": "{count, plural, one {# creator} other {# creators}}",
+      "headcountSelected": "{count} wanted · {selected} selected",
+      "headcountShort": "Wanted",
+      "deadline": "Deadline",
+      "platform": "Platform",
+      "video": "Video",
+      "videoSpec": "Up to {seconds}s · {count} per creator",
+      "videosPerCreator": "Videos per creator",
+      "videosPerCreatorValue": "{count}",
+      "face": "Face on camera",
+      "faceValue": {
+        "required": "Required",
+        "any": "Optional",
+        "not_allowed": "Not allowed"
+      },
+      "languageCountryLabel": "Language · country",
+      "languageCountry": "{language} · targeting {country}",
+      "shipping": "Product shipping",
+      "shippingShort": "Shipping",
+      "yes": "Yes",
+      "no": "No",
+      "usageRights": "Usage rights"
+    },
+    "partyNotice": "COLLAPIA connects brands and creators and is not a party to collaboration agreements. When you are selected, both sides must accept the collaboration terms before the collaboration starts."
+  },
+  "creator": {
+    "face": {
+      "yes": "Can show face",
+      "no": "No face on camera",
+      "any": "Face optional"
+    },
+    "rate": "Rate from {amount}",
+    "card": {
+      "label": "Profile summary",
+      "country": "Country",
+      "languages": "Languages",
+      "face": "Face on camera",
+      "rate": "Rate",
+      "rateValue": "{amount} per video and up",
+      "categories": "Categories",
+      "sns": "Social accounts"
+    }
+  },
+  "apply": {
+    "title": "Apply",
+    "backToJob": "Back to the job",
+    "manager": "Manager {name}",
+    "stepLabel": "{current} / {total}",
+    "profile": {
+      "title": "Attach your profile",
+      "auto": "Attached automatically",
+      "hint": "Your contact details are not attached."
+    },
+    "portfolio": {
+      "title": "Choose videos from your portfolio",
+      "max": "(up to {max})",
+      "selected": "Selected",
+      "thumbnail": "Thumbnail",
+      "limitReached": "You can choose up to {max}.",
+      "empty": "Your portfolio has no videos yet. Add a video link and you can choose it here.",
+      "emptyAction": "Add to portfolio"
+    },
+    "sample": {
+      "title": "Sample video for this job",
+      "required": "Required",
+      "intro": "Make one video for this job following the brief, and paste its Google Drive link.",
+      "guide1": "Set sharing to “Anyone with the link”.",
+      "guide2": "Make a separate file just for this job.",
+      "guide3": "Don’t share the link anywhere else.",
+      "guide4": "Don’t change or delete the file after you submit.",
+      "label": "Google Drive link",
+      "previewTitle": "Sample video preview",
+      "previewFail": "If it doesn’t play, check that sharing is set to “Anyone with the link”.",
+      "previewUnavailable": "We can’t show a preview. Check that this is a link to a Drive file.",
+      "usage": "Usage: used only to decide who to select, never in ads.",
+      "visibleOnly": "Only this brand and its manager can see it.",
+      "retention": "Retention",
+      "retentionTitle": "When is a sample deleted?",
+      "retentionItems": {
+        "rejected": "Not selected or withdrawn: 30 days after it is final",
+        "closed": "When the job ends: 30 days for samples not selected, 90 days for selected ones",
+        "rolling": "Open-ended jobs: the application expires after 90 days without a status change, and the link is deleted 30 days later"
+      }
+    },
+    "questions": {
+      "title": "Questions from {org}",
+      "hint": "Questions the brand added to this job",
+      "required": "Required",
+      "optional": "Optional",
+      "numberHint": "number",
+      "multiHint": "choose any",
+      "yes": "Yes",
+      "no": "No",
+      "numberPlaceholder": "e.g. 3"
+    },
+    "message": {
+      "title": "Message to the brand",
+      "label": "Message to the brand",
+      "optional": "Optional",
+      "placeholder": "Your experience, when you’re available, and so on"
+    },
+    "actions": {
+      "cancel": "Cancel",
+      "submit": "Submit application",
+      "submitting": "Submitting",
+      "next": "Next · questions",
+      "previous": "Back"
+    },
+    "notice": "Your status starts as “Applied”. If the brand reviews your application and starts a chat, you can talk with them.",
+    "errors": {
+      "sampleRequired": "Paste a link to your sample video.",
+      "sampleInvalid": "Only Google Drive (drive.google.com) links are accepted.",
+      "portfolioLimit": "You can choose up to 3 portfolio videos.",
+      "answerRequired": "This question is required. Please answer it.",
+      "answerInvalid": "Check the format of your answer.",
+      "messageTooLong": "Keep it to 1,000 characters or fewer."
+    },
+    "partyNotice": "COLLAPIA is a platform and not a party to collaboration agreements. If you are selected, you review the brand's terms and details and agree before the collaboration starts."
+  },
+  "application": {
+    "status": {
+      "applied": "Applied",
+      "reviewing": "Reviewing",
+      "selected": "Selected",
+      "rejected": "Not selected",
+      "withdrawn": "Withdrawn",
+      "expired": "Expired",
+      "offer": "Offer received"
+    },
+    "progress": {
+      "applied": "Applied",
+      "reviewing": "Reviewing",
+      "result": "Selected / not selected",
+      "selected": "Selected"
+    }
+  },
+  "myApplications": {
+    "title": "My applications",
+    "manager": "Manager {name}",
+    "tabs": {
+      "label": "Application status",
+      "all": "All",
+      "active": "In progress",
+      "selected": "Selected",
+      "closed": "Ended",
+      "offers": "Offers"
+    },
+    "rules": {
+      "label": "Sample retention and expiry",
+      "title": "When are samples deleted, and can I apply again?",
+      "items": {
+        "sampleRejected": "Not selected or withdrawn: the sample record is deleted 30 days after it is final.",
+        "sampleClosed": "When a job ends: samples not selected are deleted after 30 days, selected ones after 90 days.",
+        "rolling": "Open-ended jobs: an application expires after 90 days without a status change.",
+        "reapply": "Applying again: you can after withdrawing or expiry, but not after a job rejected you. You start a new application, sample included. An existing chat room stays as it is."
+      }
+    },
+    "meta": {
+      "applied": "Applied {applied}",
+      "withdrawn": "Applied {applied} · withdrawn {ended}",
+      "expired": "Applied {applied} · expired {ended} (no reply in 90 days)",
+      "rejected": "Applied {applied} · result {ended}",
+      "offer": "Sent you an offer · {date}"
+    },
+    "notes": {
+      "selected": "A collaboration starts once you’re selected. See what to do next on the collaboration page.",
+      "withdrawn": "You withdrew this application. You can apply to the same job again.",
+      "expired": "This job is open-ended, so you can apply again.",
+      "expiredWithSample": "This job is open-ended, so you can apply again. Your sample is deleted on {date}.",
+      "rejected": "We couldn’t work together this time. You can’t apply to this job again."
+    },
+    "rejectionReason": {
+      "label": "Reason from the brand:",
+      "not_matching": "Your profile didn’t match this job’s requirements.",
+      "sample_mismatch": "The sample was a bit different from the brief.",
+      "headcount_filled": "All spots have been filled."
+    },
+    "actions": {
+      "openChat": "Open chat",
+      "openChatShort": "Chat",
+      "viewJob": "View job",
+      "viewJobShort": "Job",
+      "collaboration": "Collaboration · warm-up",
+      "reapply": "Apply again",
+      "chatHistory": "View chat history",
+      "cannotReapply": "You can’t apply again",
+      "acceptOffer": "Accept offer and apply",
+      "acceptOfferShort": "Accept and apply",
+      "askByChat": "Ask in chat"
+    },
+    "withdraw": {
+      "button": "Withdraw",
+      "title": "Withdraw this application?",
+      "description": "Withdrawing ends this application. You can apply to the same job again.",
+      "confirm": "Withdraw",
+      "keep": "Keep applying"
+    },
+    "decline": {
+      "button": "Decline",
+      "title": "Decline this offer?",
+      "description": "Declining removes this offer from your list. Any chat that is already open stays.",
+      "confirm": "Decline",
+      "keep": "Close"
+    },
+    "empty": {
+      "all": "You haven’t applied to or received any offers yet.",
+      "active": "No applications in progress.",
+      "selected": "You haven’t been selected yet.",
+      "closed": "No ended applications.",
+      "offers": "No offers received.",
+      "browse": "Browse jobs"
+    }
+  },
+  "org": {
+    "verified": "Verified",
+    "domainVerified": "Domain confirmed: {domain}",
+    "stats": {
+      "openJobs": "Open jobs",
+      "totalSelected": "Creators selected",
+      "avgResponse": "Avg. reply time",
+      "joined": "Joined",
+      "people": "{count}",
+      "days": "{days, plural, one {# day} other {# days}}",
+      "notYet": "Not enough data"
+    },
+    "managers": {
+      "title": "Managers who post jobs",
+      "empty": "No managers are connected.",
+      "via": {
+        "invite": "Connected by brand invite",
+        "request": "Connected by request"
+      }
+    },
+    "reviews": {
+      "title": "Creator reviews",
+      "count": "{count, plural, one {# review} other {# reviews}}",
+      "needMore": "The average rating appears once there are {min} or more reviews.",
+      "empty": "No reviews yet.",
+      "ratingLabel": "Rated {rating} out of 5",
+      "report": "Report"
+    }
+  },
+  "brandPage": {
+    "openJobs": {
+      "title": "Open jobs",
+      "empty": "No open jobs right now."
+    },
+    "actions": {
+      "editPage": "Edit page",
+      "postJob": "+ Post a job",
+      "applyVerification": "Apply for verification"
+    },
+    "managers": {
+      "invite": "+ Invite managers · manage requests",
+      "pendingRequests": "{count, plural, one {# connection request} other {# connection requests}}",
+      "viewRequests": "Review"
+    }
+  },
+  "editProfile": {
+    "title": "My profile",
+    "viewMyProfile": "View my profile",
+    "save": {
+      "button": "Save",
+      "saving": "Saving",
+      "saved": "Saved."
+    },
+    "categories": {
+      "beauty": "Beauty",
+      "app": "Apps and services",
+      "food": "Food",
+      "fashion": "Fashion",
+      "game": "Games",
+      "education": "Education",
+      "health": "Health",
+      "travel": "Travel"
+    },
+    "basic": {
+      "title": "Basic info",
+      "photoChange": "Change photo",
+      "photoHint": "JPG, PNG or WebP, up to 5MB. Cropped to a square.",
+      "photoPreview": "Preview of the selected profile photo",
+      "displayName": "Display name",
+      "headline": "One-line intro",
+      "headlineHint": "Up to {max} characters",
+      "country": "Country of residence",
+      "languages": "Languages (choose any)",
+      "face": "Face on camera",
+      "faceOptions": {
+        "yes": "Yes",
+        "no": "No",
+        "any": "Either way"
+      },
+      "rate": "Rate",
+      "rateHint": "Per video. Leave blank to hide it.",
+      "currency": "Currency",
+      "categories": "Categories (choose any)",
+      "handle": "Profile address",
+      "handleHint": "Lowercase letters, numbers, _ and . only, {min} to {max} characters. You can change it once every {days} days.",
+      "bio": "Intro",
+      "bioCount": "{count}/{max}",
+      "bioPlaceholder": "What kind of videos you make and which brands you’d like to work with",
+      "photoRemove": "Remove photo",
+      "photoUploading": "Uploading…",
+      "photoSaved": "Photo updated.",
+      "photoRemoved": "Photo removed.",
+      "photoErrors": {
+        "INVALID_TYPE": "Only JPG, PNG or WebP images can be uploaded.",
+        "TOO_LARGE": "Images must be 5MB or smaller.",
+        "INVALID_IMAGE": "We couldn’t read that image. Please choose another file.",
+        "FAILED": "We couldn’t upload the photo. Please try again in a moment."
+      }
+    },
+    "sns": {
+      "title": "Social accounts",
+      "description": "Optional. You can add several accounts per platform.",
+      "none": "No accounts added.",
+      "url": "Account link",
+      "urlPlaceholder": "https://www.tiktok.com/@account",
+      "label": "Account name",
+      "labelPlaceholder": "e.g. App-only account",
+      "accountDescription": "Description",
+      "descriptionCount": "{count}/{max}",
+      "add": "+ Add {platform} account",
+      "remove": "Remove",
+      "removeAccount": "Remove account {name}"
+    },
+    "experience": {
+      "title": "Experience",
+      "description": "List the brands and projects you’ve worked on. You can link the accounts you used.",
+      "add": "+ Add experience",
+      "empty": "No experience added.",
+      "company": "Brand",
+      "project": "Project",
+      "start": "Start",
+      "end": "End",
+      "current": "Ongoing",
+      "descriptionLabel": "Description",
+      "descriptionCount": "{count}/{max}",
+      "accounts": "Accounts used",
+      "accountsHint": "Link up to {max}.",
+      "unnamedAccount": "Unnamed account",
+      "remove": "Remove this experience"
+    },
+    "portfolio": {
+      "title": "Portfolio videos",
+      "description": "Add videos as links.",
+      "add": "+ Add video",
+      "empty": "No videos added.",
+      "url": "Video link",
+      "titleLabel": "Title",
+      "allowed": "We accept TikTok, Instagram and YouTube links, and Google Drive links for videos that aren’t on social media.",
+      "driveGuideLabel": "Google Drive sharing",
+      "driveGuideTitle": "How to share a Drive video",
+      "driveGuide1": "Set sharing to “Anyone with the link”.",
+      "driveGuide2": "If you delete the original or make it private, it will stop playing.",
+      "drive": "Google Drive",
+      "cancel": "Cancel",
+      "addConfirm": "Add",
+      "open": "Open {title} in a new tab",
+      "remove": "Remove",
+      "removeItem": "Remove {title}",
+      "errors": {
+        "required": "Enter a video link.",
+        "https": "Only links that start with https are accepted.",
+        "domain": "Only TikTok, Instagram, YouTube and Google Drive links are accepted."
+      }
+    },
+    "settings": {
+      "title": "Settings",
+      "searchIndexable": "Show my profile in search engines",
+      "searchIndexableHint": "When on, only your photo, name, intro, country, languages and categories appear in search engines. Your portfolio and social accounts never do."
+    },
+    "errors": {
+      "required": "This field is required.",
+      "tooLong": "Keep it to {max} characters or fewer.",
+      "invalidHandle": "Use lowercase letters, numbers, _ and . only, 3 to 30 characters.",
+      "handleLocked": "You can change your profile address again in {days} days.",
+      "invalidAmount": "Enter a number (up to 2 decimals).",
+      "invalidUrl": "Enter an address that starts with https.",
+      "wrongPlatformUrl": "Enter an account link for this platform.",
+      "notAllowedDomain": "Only TikTok, Instagram, YouTube and Google Drive links are accepted.",
+      "invalidPeriod": "The end must be the same as or later than the start.",
+      "tooMany": "Up to {max}.",
+      "unknownOption": "That value isn’t available.",
+      "handleTaken": "That profile address is already taken.",
+      "unsavedAccount": "Save the newly added SNS account first."
+    }
+  },
+  "jobCreate": {
+    "title": "Post a job",
+    "basic": {
+      "title": "Brand and basics",
+      "brand": "Brand",
+      "brandPlaceholder": "Choose a brand",
+      "verified": "✓ Verified",
+      "jobTitle": "Job title",
+      "jobTitlePlaceholder": "e.g. App review canvas UGC · 30 videos",
+      "displayedAs": "Shown as:",
+      "jobType": "Job type",
+      "jobTypes": {
+        "canvas_ugc": "Canvas UGC (dedicated account)",
+        "single_ugc": "Single UGC",
+        "review_unboxing": "Review · unboxing"
+      }
+    },
+    "recruit": {
+      "title": "Recruiting and pay",
+      "headcount": "Creators wanted",
+      "payType": "Pay type",
+      "amount": "Amount",
+      "amountHint": "In the currency’s main unit (20 = $20).",
+      "currency": "Currency",
+      "videosPerCreator": "Videos per creator",
+      "videoLength": "Video length (seconds)",
+      "videoLengthHint": "The buttons fill in the box. Up to {max} seconds.",
+      "seconds": "{seconds}s",
+      "deadline": "Application deadline",
+      "rolling": "Open-ended (no deadline)",
+      "rollingHint": "The date box is disabled and the job stays open until you close it.",
+      "rollingRulesLabel": "Open-ended rules",
+      "rollingRulesTitle": "Expiry of open-ended applications",
+      "rollingRules": "If an application has no status change for 90 days, it becomes “expired” and the creator is notified. The sample video of an expired application is deleted 30 days later."
+    },
+    "conditions": {
+      "title": "Creator requirements",
+      "platforms": "Platforms (choose any)",
+      "platformsHint": "You need at least one platform or other platform to publish.",
+      "otherPlatforms": "Other platforms",
+      "otherPlatformsHint": "Type platforms that aren’t listed. Up to {max}.",
+      "otherPlatformItem": "Other platform {n}",
+      "addOtherPlatform": "+ Add other platform",
+      "removeOtherPlatform": "Remove other platform {n}",
+      "remove": "Remove",
+      "face": "Face on camera",
+      "faceOptions": {
+        "required": "Required",
+        "not_allowed": "Not allowed",
+        "any": "Optional"
+      },
+      "languages": "Languages (choose any)",
+      "countries": "Countries (choose any)",
+      "anyCountry": "Any"
+    },
+    "production": {
+      "title": "Production and rights",
+      "shipping": "Product shipping",
+      "shippingYes": "Product shipped",
+      "shippingNo": "None (app or digital)",
+      "sample": "Sample video required",
+      "sampleYes": "Yes (link at application)",
+      "sampleNo": "No",
+      "usageRights": "Usage rights",
+      "usageOptions": {
+        "organic": "Organic posts only",
+        "ads_30d": "Ads for 30 days",
+        "ads_90d": "Ads for 90 days",
+        "unlimited": "No time limit"
+      },
+      "brief": "Brief",
+      "briefCount": "{count}/{max}",
+      "briefPlaceholder": "Product description, must-haves, don’ts and reference links",
+      "references": "Reference video links",
+      "referencesHint": "TikTok, Instagram or YouTube links, or Google Drive links. Up to {max}.",
+      "referenceItem": "Reference video link {n}",
+      "addReference": "+ Add link",
+      "removeReference": "Remove reference video link {n}",
+      "remove": "Remove",
+      "attachments": "Brief files",
+      "attachmentsHint": "PDFs or images, up to {max}.",
+      "addAttachment": "Add files",
+      "removeAttachment": "Remove {name}"
+    },
+    "questions": {
+      "title": "Application questions",
+      "aside": "(optional · up to {max})",
+      "loadPreset": "Load a template",
+      "presets": {
+        "canvas": "Canvas UGC basics",
+        "device": "Filming device"
+      },
+      "presetText": {
+        "canvas": {
+          "account": "Can you create and run a new account just for this app?",
+          "daily": "How many videos can you upload per day?"
+        },
+        "device": {
+          "label": "Which devices can you film with?",
+          "iphone": "iPhone",
+          "galaxy": "Galaxy"
+        }
+      },
+      "intro": "Questions creators answer when they apply. You don’t need to ask what their profile or portfolio already shows (country, language, face on camera). Required answers and auto-reject rules are never shown to creators.",
+      "canvasAuto": "Can you run a dedicated account for this app? (added automatically for canvas UGC)",
+      "autoAdded": "Added automatically",
+      "questionLabel": "Question {n}",
+      "kind": "Answer type",
+      "kinds": {
+        "yes_no": "Yes / No",
+        "short_text": "Short text",
+        "long_text": "Long text",
+        "choice": "Multiple choice",
+        "number": "Number",
+        "url": "Link"
+      },
+      "optionItem": "Option {n}",
+      "addOption": "+ Add option",
+      "removeOption": "Remove option {n}",
+      "allowMultiple": "Allow multiple answers",
+      "required": "Required",
+      "knockoutOnNo": "Auto-reject if “No”",
+      "minValue": "Minimum",
+      "moveUp": "Up",
+      "moveDown": "Down",
+      "duplicate": "Duplicate",
+      "remove": "Remove",
+      "add": "+ Add question"
+    },
+    "warmup": {
+      "title": "Dedicated account and warm-up after selection",
+      "aside": "(canvas UGC only · up to {max})",
+      "autoAccount": "Registering an activity account is added automatically for each platform of the job and can’t be removed.",
+      "optional": "You can leave warm-up steps empty. Registering an activity account and your approval to start stay as they are.",
+      "loadTemplate": "Load brand default template",
+      "stepTitle": "Step {n} title",
+      "platform": "Platform",
+      "anyPlatform": "Any",
+      "description": "Description",
+      "descriptionCount": "{count}/{max}",
+      "required": "Required submissions",
+      "requireAccountLink": "Account link",
+      "requirePhoto": "Verification photo",
+      "requireNote": "Note",
+      "moveUp": "Up",
+      "moveDown": "Down",
+      "remove": "Remove",
+      "add": "+ Add step",
+      "templateText": {
+        "profile": {
+          "title": "Set up the profile",
+          "description": "Match the profile photo and bio to the app."
+        },
+        "watch": {
+          "title": "Watch for the first 3 days",
+          "description": "Browse related videos for 3 days and like or save them."
+        },
+        "first": {
+          "title": "Upload the first video",
+          "description": "Post your first video following the guide, then share the link and your thoughts."
+        }
+      }
+    },
+    "preview": {
+      "label": "Preview card",
+      "titlePlaceholder": "Job title",
+      "brandPlaceholder": "Brand"
+    },
+    "footer": {
+      "note": "You can publish right away, verified or not. Unverified brands are marked “Unverified brand”.",
+      "unverified": "If you choose an unverified brand ({name}), it is marked “Unverified brand”",
+      "postCount": "{count}/{limit} open",
+      "applyVerification": "Apply for verification"
+    },
+    "actions": {
+      "saveDraft": "Save draft",
+      "publish": "Publish job",
+      "saving": "Working"
+    },
+    "status": {
+      "draftSaved": "Draft saved.",
+      "publishedTitle": "Your job is live",
+      "publishedBody": "We’ll let you know when creators apply.",
+      "viewMyJobs": "View my jobs"
+    },
+    "errors": {
+      "required": "This field is required.",
+      "tooLong": "Keep it to {max} characters or fewer.",
+      "range": "Enter a value from {min} to {max}.",
+      "invalidNumber": "Enter a number.",
+      "deadlinePast": "The deadline must be after today.",
+      "needPlatform": "Add at least one platform or other platform.",
+      "tooMany": "Up to {max}.",
+      "invalidUrl": "Enter an address that starts with https.",
+      "notAllowedDomain": "Only TikTok, Instagram, YouTube and Google Drive links are accepted.",
+      "unknownOption": "That value isn’t available.",
+      "orgPostLimit": "An unverified brand can have {limit} jobs open at a time. Close an existing job or apply for verification.",
+      "termsAckRequired": "To publish, please accept responsibility for the collaboration agreement."
+    },
+    "termsNotice": {
+      "label": "Collaboration agreement notice"
+    }
+  },
+  "manager": {
+    "label": "Manager profile summary",
+    "typeLabel": "Type",
+    "type": {
+      "individual": "Individual manager",
+      "individualWithAgency": "Individual manager (agency member)",
+      "agency": "Agency"
+    },
+    "regionLanguage": "Countries · languages",
+    "specialties": "Specialties",
+    "specialty": {
+      "beauty": "Beauty",
+      "app": "Apps",
+      "food": "Food",
+      "fashion": "Fashion",
+      "game": "Games",
+      "education": "Education",
+      "health": "Health",
+      "travel": "Travel"
+    }
+  },
+  "managerPage": {
+    "editProfile": "Edit profile",
+    "brands": {
+      "title": "Brands you work for",
+      "empty": "No brands are connected.",
+      "requestedLine": "Connection request you sent · waiting for {name}",
+      "connectedVerified": "Connected · can post jobs right away · verified brand",
+      "connectedUnverified": "Connected · can post jobs right away · unverified brand ({count}/{limit} open)",
+      "status": {
+        "requested": "Request sent",
+        "connected": "Connected"
+      },
+      "connectBrand": "+ Connect a brand · register a new one",
+      "applyVerification": "Apply for verification (optional)"
+    },
+    "jobs": {
+      "title": "My jobs",
+      "empty": "You haven’t posted any jobs yet.",
+      "status": {
+        "draft": "Draft",
+        "open": "Open"
+      }
+    }
+  },
+  "brandIdentity": {
+    "title": "Enter brand details",
+    "intro": "Brand details are needed to select a creator. Creators see them before agreeing to the terms. You only enter them once.",
+    "kind": "Type",
+    "kinds": {
+      "business": "Business",
+      "individual": "Individual (not a business)"
+    },
+    "companyName": "Business name",
+    "personName": "Name",
+    "representative": "Representative",
+    "address": "Address",
+    "phone": "Phone",
+    "registrationNumber": "Business registration number",
+    "registrationHint": "e.g. 000-00-00000",
+    "shownToCreator": "These details are shown to the creators you select, together with the terms.",
+    "cancel": "Cancel",
+    "saveAndContinue": "Save and select",
+    "saving": "Saving...",
+    "close": "Close",
+    "errors": {
+      "required": "This field is required.",
+      "tooLong": "Up to {max} characters.",
+      "invalidRegistrationNumber": "Use the format 000-00-00000."
+    },
+    "save": "Save",
+    "saved": "Saved. You won't be asked again when selecting."
+  },
+  "resetPassword": {
+    "forgot": {
+      "title": "Find your password",
+      "subtitle": "Enter your email and we'll send you a link to set a new password.",
+      "email": "Email",
+      "submit": "Send reset email",
+      "sending": "Sending...",
+      "sentTitle": "Reset email sent",
+      "sentBody": "We sent a link to {email}. It works for {hours} hour(s). If you can't find it, check your spam folder.",
+      "resend": "Use a different email",
+      "backToLogin": "Back to log in"
+    },
+    "reset": {
+      "title": "Set a new password",
+      "subtitle": "Choose the password you'll use from now on.",
+      "password": "New password",
+      "passwordPlaceholder": "At least {min} characters",
+      "passwordConfirm": "Confirm new password",
+      "hint": "You'll be logged out on other devices and we'll send a notification email.",
+      "submit": "Change password",
+      "saving": "Changing...",
+      "invalidTitle": "This link can't be used",
+      "invalidBody": "The link is missing or has expired. Please request a new reset email.",
+      "requestAgain": "Request a new email"
+    },
+    "errors": {
+      "required": "This field is required.",
+      "invalidEmail": "That doesn't look like an email address.",
+      "unknownEmail": "No account uses this email.",
+      "passwordTooShort": "Use at least {min} characters.",
+      "passwordMismatch": "The passwords don't match.",
+      "samePassword": "The new password must be different from the current one.",
+      "weakPassword": "Please choose a stronger password. Commonly used passwords aren't allowed."
+    }
+  },
+  "sendFeedback": {
+    "title": "Send feedback",
+    "open": "Send feedback",
+    "kind": "Type",
+    "kinds": {
+      "bug": "Bug",
+      "inconvenience": "Inconvenience",
+      "suggestion": "Suggestion",
+      "other": "Other"
+    },
+    "body": "Message",
+    "bodyHint": "{count}/{max}",
+    "bodyPlaceholder": "Tell us what was hard or what you'd like to see",
+    "screenshots": "Screenshots (optional)",
+    "screenshotsHint": "Up to {max} images, visible to our team only",
+    "autoInfo": "To help us look into it, we also send the page you were on ({page}) and your browser info.",
+    "privacy": "Please don't include contact details or passwords.",
+    "cancel": "Cancel",
+    "submit": "Send",
+    "sending": "Sending...",
+    "close": "Close",
+    "confirm": "OK",
+    "doneTitle": "Thanks for your feedback",
+    "doneBody": "Our team will read it. If we reply, you'll get an in-app notification, and you can see the status and replies under \"My feedback\" in the profile menu.",
+    "errors": {
+      "kindRequired": "Please choose a type.",
+      "bodyRequired": "Please write your message.",
+      "bodyTooLong": "Up to {max} characters.",
+      "tooManyScreenshots": "You can attach up to {max} screenshots."
+    }
+  },
+  "myFeedback": {
+    "title": "My feedback",
+    "subtitle": "See the status of your feedback and replies from our team.",
+    "kinds": {
+      "bug": "Bug",
+      "inconvenience": "Inconvenience",
+      "suggestion": "Suggestion",
+      "other": "Other"
+    },
+    "statuses": {
+      "new": "New",
+      "reviewing": "Reviewing",
+      "planned": "Planned",
+      "done": "Done",
+      "closed": "Closed"
+    },
+    "screenshots": "{count} screenshot(s)",
+    "replyFrom": "Reply from our team · {date}",
+    "noReply": "No reply yet.",
+    "empty": {
+      "title": "You haven't sent any feedback",
+      "description": "If something is hard or missing, tell us with Send feedback."
+    }
+  },
+  "brandSettings": {
+    "title": "Brand settings",
+    "back": "Back to {brand}",
+    "profile": {
+      "title": "Basic info",
+      "description": "About",
+      "readOnly": "Only owners and admins can edit the basic info.",
+      "name": "Brand name",
+      "nameLocked": "The name of a verified brand can't be changed. Contact us if you need to.",
+      "descriptionHint": "{count}/{max}",
+      "website": "Website",
+      "industry": "Industry",
+      "industryPlaceholder": "Choose an industry",
+      "country": "Country",
+      "save": "Save",
+      "saving": "Saving...",
+      "saved": "Saved",
+      "errors": {
+        "required": "This field is required.",
+        "tooLong": "Up to {max} characters.",
+        "invalidUrl": "Enter an address starting with https.",
+        "brandNameTaken": "This is the same name as a verified brand. Please use a different name.",
+        "nameLocked": "The name of a verified brand can't be changed."
+      }
+    },
+    "identity": {
+      "title": "Brand details",
+      "description": "Required to select a creator. Creators see these details before agreeing to the terms. Enter them here once and you won't be asked when selecting. Any brand member can fill them in."
+    }
+  },
+  "notificationSettings": {
+    "title": "Settings",
+    "subtitle": "Manage notifications, consents, push notifications and language.",
+    "alwaysOn": "Always on",
+    "consentRecorded": "Changed on {date} · your consent change is recorded",
+    "email": {
+      "title": "Email notifications",
+      "description": "You always get in-app notifications. Here you choose emails.",
+      "service": {
+        "title": "Selection, collaboration progress, verification results",
+        "description": "These are essential, so in-app notifications can't be turned off."
+      },
+      "feedback": {
+        "title": "Emails for brand feedback",
+        "description": "We email you when a brand sends feedback on an application, at most once a day per application."
+      },
+      "security": {
+        "title": "Account and security emails",
+        "description": "Sign-up verification and password reset or change notices can't be turned off."
+      },
+      "jobInfo": {
+        "title": "Job and application emails (optional consent)",
+        "description": "Get updates such as chat requests by email. Turning it on records your consent; turning it off records a withdrawal."
+      },
+      "noPromo": "We don't send promotional emails right now. If we start, we'll ask for your consent separately."
+    },
+    "privacy": {
+      "title": "Personal data",
+      "marketing": {
+        "title": "Use of personal data for marketing (optional consent)",
+        "description": "We use your profile for tailored suggestions and offers. You can use the service without agreeing."
+      }
+    },
+    "push": {
+      "title": "Push notifications (new messages)",
+      "description": "We notify this device about new chat messages, only if you've been away for 10+ minutes, at most once an hour per conversation.",
+      "status": {
+        "unsupported": "Not supported",
+        "needsHomeScreen": "Add to Home Screen",
+        "denied": "Blocked",
+        "default": "Off",
+        "granted": "On"
+      },
+      "help": {
+        "unsupported": "This browser doesn't support push notifications. New messages show as an in-app badge.",
+        "needsHomeScreen": "On iPhone, push notifications only work in an app added to your Home Screen. Add it, open it from the icon, and turn this on.",
+        "denied": "Notifications are blocked in your browser. Allow them in the site settings next to the address bar (or in your device settings).",
+        "default": "Not turned on yet. Your browser will ask for permission.",
+        "granted": "This device receives push notifications for new messages."
+      },
+      "enable": "Turn on push notifications",
+      "showGuide": "See how to add",
+      "close": "Close",
+      "guide": {
+        "title": "Add to your Home Screen to get push notifications",
+        "description": "On iPhone, push notifications only arrive in an app added to the Home Screen.",
+        "steps": {
+          "share": "Open COLLAPIA in Safari and tap the Share button (a square with an arrow).",
+          "add": "Tap \"Add to Home Screen\" in the list.",
+          "confirm": "Tap \"Add\" at the top right.",
+          "open": "Open COLLAPIA from the new Home Screen icon and tap \"Turn on push notifications\" in Settings."
+        },
+        "note": "The Home Screen app keeps its own login, so you may need to log in again the first time.",
+        "later": "Got it"
+      }
+    },
+    "language": {
+      "title": "Language",
+      "description": "Change the display language. You'll stay on this page in the other language."
+    }
+  },
+  "notifications": {
+    "bellLabel": "Notifications",
+    "bellLabelUnread": "Notifications ({count} unread)",
+    "title": "Notifications",
+    "subtitle": "Updates on collaborations, applications and chats in one place.",
+    "markAllRead": "Mark all as read",
+    "viewAll": "View all notifications",
+    "empty": "No new notifications",
+    "emptyDescription": "News such as application results and chat requests will show up here.",
+    "tabs": {
+      "label": "Filter notifications",
+      "all": "All",
+      "unread": "Unread"
+    },
+    "emptyUnread": "No unread notifications",
+    "settings": "Notification settings",
+    "types": {
+      "unread": "Unread",
+      "applicationSelected": "{brand} selected you for \"{job}\". Start your collaboration.",
+      "applicationStatusChanged": "The status of your application to \"{job}\" changed.",
+      "applicationRejected": "Your application result for \"{job}\" is in.",
+      "applicationReceived": "A new application came in for \"{job}\".",
+      "offerReceived": "{name} sent you a collaboration offer.",
+      "chatRequestReceived": "{brand} requested a chat.",
+      "agreementChangeProposed": "A change to the collaboration terms was proposed. Please respond within 3 days.",
+      "warmupRevisionRequested": "{brand} asked for a warm-up revision.",
+      "verificationApproved": "{brand} was verified.",
+      "orgInviteReceived": "{brand} invited you to join their team.",
+      "feedbackReplied": "The team replied to the feedback you sent.",
+      "jobDeadlineSoon": "\"{job}\" closes in one day."
+    }
+  },
+  "closeJob": {
+    "button": "Close job",
+    "title": "Close \"{job}\"?",
+    "description": "A closed job stops accepting applications. Applicants still in review are notified, and collaborations with creators you already selected continue.",
+    "confirm": "Close job",
+    "cancel": "Cancel"
+  },
+  "languageNames": {
+    "en": "English",
+    "ko": "Korean",
+    "ja": "Japanese",
+    "zh": "Chinese",
+    "es": "Spanish",
+    "fr": "French",
+    "de": "German",
+    "vi": "Vietnamese",
+    "th": "Thai",
+    "id": "Indonesian",
+    "pt": "Portuguese",
+    "ru": "Russian",
+    "it": "Italian",
+    "ar": "Arabic",
+    "hi": "Hindi",
+    "ms": "Malay",
+    "tl": "Filipino (Tagalog)"
+  },
+  "languageInput": {
+    "otherLabel": "Add another language",
+    "placeholder": "Type a language",
+    "addCustom": "Add \"{value}\"",
+    "remove": "Remove {language}",
+    "limitReached": "You can add up to {max}."
+  },
+  "preRegister": {
+    "metadata": {
+      "creatorTitle": "UGC creator pre-registration",
+      "brandTitle": "Brand partner pre-registration"
+    },
+    "backToLanding": "Back to home",
+    "optional": "Optional",
+    "submit": "Pre-register",
+    "submitting": "Sending…",
+    "errors": {
+      "required": "This field is required.",
+      "invalid": "Please check this value.",
+      "invalidEmail": "Enter a valid email address.",
+      "invalidUrl": "Check the website address (e.g. collapia.com).",
+      "tooLong": "This is longer than allowed.",
+      "consentRequired": "You need to agree to pre-register.",
+      "tooFast": "Please wait a moment and try again."
+    },
+    "consent": {
+      "privacyLabel": "I agree to the collection and use of personal information (required)",
+      "marketingLabel": "I agree to receive promotional emails about events and offers (optional)",
+      "detailsLabel": "Details",
+      "itemsLabel": "Information collected",
+      "purposeLabel": "Purpose",
+      "purpose": "Launch announcements and responding to inquiries",
+      "retentionLabel": "Retention",
+      "retention": "Until 6 months after the official launch, or until you withdraw consent",
+      "refuse": "You may decline, but you can't pre-register without agreeing."
+    },
+    "result": {
+      "registeredTitle": "You're on the list",
+      "registeredDescription": "We'll email {email} as soon as we launch.",
+      "duplicateTitle": "This email is already registered",
+      "duplicateDescription": "{email} is already on the pre-registration list. We'll let you know when we launch."
+    },
+    "creator": {
+      "eyebrow": "CREATOR",
+      "title": "UGC creator pre-registration",
+      "lead": "If you want to start UGC collaborations, sign up early and hear about our launch first.",
+      "switchPrompt": "Are you with a brand?",
+      "switchLink": "Register as a brand partner",
+      "fields": {
+        "name": "Name or creator name",
+        "namePlaceholder": "e.g. Mina Kim / colla_daily",
+        "email": "Email",
+        "platforms": "Platforms you create on",
+        "platformsHint": "Select all that apply.",
+        "ugcExperience": "UGC experience",
+        "faceOnCamera": "Comfortable appearing on camera"
+      },
+      "platform": {
+        "instagram": "Instagram",
+        "tiktok": "TikTok",
+        "youtube": "YouTube"
+      },
+      "ugcExperience": {
+        "experienced": "Yes",
+        "none": "No"
+      },
+      "faceOnCamera": {
+        "available": "Yes",
+        "unavailable": "No",
+        "depends": "Depends"
+      },
+      "privacyItems": "Name (creator name), email, platforms, UGC experience, on-camera preference"
+    },
+    "brand": {
+      "eyebrow": "BRAND",
+      "title": "Brand partner pre-registration",
+      "lead": "Looking to recruit UGC creators? Register as a brand partner ahead of launch.",
+      "switchPrompt": "Are you a creator?",
+      "switchLink": "Register as a creator",
+      "fields": {
+        "companyName": "Company name",
+        "contactName": "Contact name",
+        "email": "Work email",
+        "emailPlaceholder": "name@company.com",
+        "website": "Website",
+        "websitePlaceholder": "collapia.com",
+        "creatorTypes": "Creator types you want to recruit",
+        "creatorTypesHint": "Select all that apply.",
+        "creatorTypesOther": "Other type",
+        "otherPlaceholder": "Tell us more (up to 200 characters)",
+        "expectedCreators": "Expected number of creators",
+        "monthlyCampaigns": "Expected campaigns per month",
+        "recruitingMethods": "How you recruit creators today",
+        "recruitingMethodsHint": "Select all that apply.",
+        "recruitingMethodsOther": "Other method",
+        "selectPlaceholder": "Select one"
+      },
+      "creatorType": {
+        "review_unboxing": "Reviews & unboxing",
+        "beauty": "Beauty",
+        "fashion": "Fashion",
+        "food": "Food",
+        "tech_app": "Tech & apps",
+        "lifestyle": "Lifestyle",
+        "other": "Other"
+      },
+      "expectedCreators": {
+        "1_5": "1–5",
+        "6_20": "6–20",
+        "21_50": "21–50",
+        "50_plus": "50 or more",
+        "undecided": "Not sure yet"
+      },
+      "monthlyCampaigns": {
+        "1": "1",
+        "2_3": "2–3",
+        "4_plus": "4 or more",
+        "undecided": "Not sure yet"
+      },
+      "recruitingMethod": {
+        "direct_dm": "Direct DMs & outreach",
+        "agency": "Agency",
+        "other_platform": "Another platform",
+        "none": "None yet",
+        "other": "Other"
+      },
+      "privacyItems": "Company name, contact name, work email, website, recruiting plans (creator types, headcount, campaigns, methods)"
+    }
+  }
+}

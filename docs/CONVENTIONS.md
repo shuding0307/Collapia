@@ -134,9 +134,9 @@ app → pages → widgets → features → entities → shared
 | 타입 / interface | PascalCase, `I` 접두사 X | `Job`, `ApplicationStatus` |
 | 상수 | UPPER_SNAKE_CASE | `MAX_SAMPLE_VIDEO_MB` |
 | enum 값 | 문자열 유니온 (TS `enum` 지양) | `type JobStatus = 'draft' \| 'open'` |
-| 라우트 (URL) | kebab-case, 복수형 | `/jobs/[id]`, `/company/jobs/[id]/applicants` |
+| 라우트 (URL) | kebab-case, 복수형 | `/jobs/[id]`, `/studio/jobs/[id]/applicants` |
 | DB 테이블 / 컬럼 | snake_case, 테이블 복수형 | `applications.creator_id` |
-| 환경변수 | UPPER_SNAKE, 클라이언트용만 `NEXT_PUBLIC_` | `SUPABASE_SERVICE_ROLE_KEY` |
+| 환경변수 | UPPER_SNAKE, 클라이언트용만 `NEXT_PUBLIC_` | `SUPABASE_SECRET_KEY` |
 
 DB snake_case ↔ 코드 camelCase 변환은 `entities/*/api` 에서 한 번만 한다 (`mapJobRow`).
 
@@ -144,13 +144,16 @@ DB snake_case ↔ 코드 camelCase 변환은 `entities/*/api` 에서 한 번만 
 
 ## 6. 데이터 · 에러 처리
 
-- Server Action 반환 형태 통일:
+- Server Action 반환 형태 통일 (에러 코드 목록은 [API 1-2장](./architecture/API.md)):
   ```ts
-  type ActionResult<T> = { ok: true; data: T } | { ok: false; error: string; fieldErrors?: Record<string, string> };
+  type ActionResult<T> =
+    | { ok: true; data: T }
+    | { ok: false; error: ErrorCode; message: string; fieldErrors?: Record<string, string> };
   ```
 - **Server Action 은 얇게**: 검증 → 로그인 확인 → `*.service.ts` 호출 → revalidate 만 한다. 비즈니스 로직은 `features/*/api/*.service.ts` / `entities/*/api/*.service.ts` 의 순수 함수에 두고, 이 함수는 `next/*` 를 import 하지 않는다 (나중에 REST API·모바일·별도 서버에서 재사용하기 위해).
 - Server Action 첫 줄에서 zod 검증 → 로그인/역할 확인 → DB 작업. 권한은 RLS 가 최종 책임이지만 UX 를 위해 1차 확인.
-- 사용자에게 보이는 에러 문구는 `shared/config/messages.ts` 에 모은다 (나중에 다국어 대응).
+- 사용자에게 보이는 모든 문구(버튼·안내·에러)는 코드에 직접 쓰지 않고 next-intl 메시지 파일(`messages/ko.json`, `messages/en.json`)에 두 언어로 둔다. 키는 화면·기능 단위(`jobDetail.applyButton`, `errors.JOB_CLOSED`). 에러 코드 → 문구 연결도 여기서 한다 (ADR-0016).
+- 날짜·금액·숫자는 `Intl`(next-intl 포매터)로 언어에 맞춰 표시한다. 문자열을 이어 붙여 문장을 만들지 않는다 (어순이 언어마다 다름).
 - `console.log` 커밋 금지 (eslint `no-console: warn`, `error`/`warn` 만 허용).
 
 ---
@@ -166,11 +169,31 @@ DB snake_case ↔ 코드 camelCase 변환은 `entities/*/api` 에서 한 번만 
 
 ## 8. Git
 
-### 8-1. 브랜치 전략 (GitHub Flow)
+### 8-1. 브랜치 전략 (`main` / `dev` / 작업 브랜치)
 
-- `main` 은 항상 배포 가능한 상태. 직접 push 하지 않고 **PR 로만** 합친다 (GitHub 브랜치 보호 규칙으로 막는다).
-- 작업은 `main` 에서 브랜치를 따서 시작하고, 끝나면 PR → 리뷰 → **Squash merge** → 브랜치 삭제. 장기 브랜치(`develop` 등)는 두지 않는다.
-- 브랜치는 가능한 한 짧게(며칠 이내) 유지한다. 길어지면 기능을 쪼갠다.
+| 브랜치 | 역할 |
+|---|---|
+| `main` | **운영(production) 배포용.** 항상 배포 가능한 상태. Supabase `collapia-prod`, Vercel Production 과 연결. 직접 push 하지 않는다. |
+| `dev` | **개발 환경 통합 브랜치.** 작업이 끝날 때마다 여기로 모아서 확인한다. Supabase `collapia-dev`, Vercel Preview(`dev` 브랜치)와 연결. 직접 push 하지 않는다. |
+| 작업 브랜치 | 기능·수정 하나마다 `dev` 에서 따서 만든다 (이름은 8-2). |
+
+흐름:
+
+1. **`dev` 를 최신으로 받고** 작업 브랜치를 딴다. 기능마다 브랜치 하나, type prefix 를 붙인다.
+   ```bash
+   # 이전 작업의 PR 이 머지됐는지 먼저 확인
+   git switch dev
+   git pull --ff-only origin dev
+   git switch -c feat/<scope>-<설명>
+   ```
+   - 다음 작업이 머지 안 된 PR 의 변경에 의존하면 먼저 머지한다. 머지 전에 꼭 이어서 해야 하면 이전 작업 브랜치 위에 쌓고, PR 본문에 의존하는 PR 번호를 적는다 (앞 PR 이 머지되면 뒤 PR 에는 자기 커밋만 남는다).
+2. 작업은 **원자적 커밋**(8-4)으로 쌓고, 커밋하면 작업 브랜치를 원격에 **push** 한다.
+3. 작업이 끝나면 **`dev` 로 PR** → CI 통과 → merge → 작업 브랜치 삭제 (원격과 로컬 모두, 로컬은 `git branch -d`).
+4. `dev` 에서 충분히 확인되면 **`dev` → `main` PR** 로 배포한다.
+5. `main` 의 긴급 수정만 예외: `main` 에서 `hotfix/…` 를 따서 `main` 으로 PR, 배포 후 같은 수정을 `dev` 에도 합친다.
+
+- `main` · `dev` 는 GitHub 브랜치 보호 규칙으로 직접 push 를 막고 **PR 로만** 합친다.
+- 작업 브랜치는 가능한 한 짧게(며칠 이내) 유지한다. 길어지면 기능을 쪼갠다.
 
 ### 8-2. 브랜치 이름
 
@@ -184,6 +207,7 @@ DB snake_case ↔ 코드 camelCase 변환은 `entities/*/api` 에서 한 번만 
 | `refactor` | 동작 변화 없는 구조 개선 | `refactor/shared-ui-button` |
 | `chore` | 설정 · 의존성 · 빌드 | `chore/eslint-fsd-rules` |
 | `db` | 마이그레이션 · RLS | `db/applications-rls` |
+| `hotfix` | `main` 긴급 수정 (`main` 에서 따서 `main` 으로 PR) | `hotfix/login-redirect-loop` |
 
 - 이슈 번호가 있으면 뒤에 붙인다: `feat/apply-to-job-sample-upload-12`
 - 한 브랜치 = 한 목적. 서로 다른 일을 한 브랜치에 섞지 않는다.
@@ -223,17 +247,37 @@ chore(deps): next 15.x 로 업데이트
 
 ### 8-5. PR · 머지
 
-- PR 제목은 커밋 형식과 같게 쓴다 (`feat(apply-to-job): 샘플 영상 업로드 추가`). Squash merge 시 이 제목이 `main` 의 커밋 메시지가 된다.
-- PR 본문: 무엇을 · 왜 · 확인 방법(화면이면 스크린샷). 크기는 리뷰 가능한 수준(변경 400줄 안팎)으로.
-- 머지 조건: CI(lint · typecheck · test) 통과 + 리뷰 1명 이상 승인.
+- PR 제목은 커밋 형식과 같게 쓴다 (`feat(apply-to-job): 샘플 영상 업로드 추가`). 대상은 작업 브랜치 → `dev`, 배포할 때만 `dev` → `main`.
+- **merge 방식은 일반 merge(merge commit)** 로 한다. Squash 를 쓰면 원자적 커밋이 한 덩어리로 합쳐져 이력이 사라지고, `dev` 와 `main` 의 이력도 어긋난다.
+- PR 본문: 무엇을 · 왜 · 확인 방법(화면이면 스크린샷). 크기는 한눈에 확인할 수 있는 수준(변경 400줄 안팎)으로.
+- 머지 조건: CI(lint · typecheck · test) 통과. 리뷰 승인은 필수가 아니다(1인 개발). 팀원이 늘면 이 항목을 다시 정한다.
+- **머지된 브랜치는 바로 지운다.** 원격은 `git push origin --delete <브랜치>` (GitHub 의 "머지 후 브랜치 자동 삭제" 설정을 켜도 된다), 로컬은 `git branch -d <브랜치>`. worktree 를 쓰고 있으면 먼저 `git worktree remove`. 머지 안 된 브랜치와 열린 PR 의 브랜치는 지우지 않는다. 쌓은 PR(앞 PR 위에 쌓은 뒤 PR)은 앞 PR 이 머지돼 `dev` 를 합친 뒤 차례로 머지하고 그때마다 지운다. 작업 시작 때 `git fetch --prune` 으로 원격에서 사라진 브랜치 참조도 정리한다.
 
 ### 8-6. DB 변경
 
 - 반드시 `supabase/migrations/*.sql` 로 (대시보드 직접 수정 금지).
-- 마이그레이션 파일은 한 번 `main` 에 들어가면 수정하지 않고, 바꿀 일이 있으면 새 마이그레이션을 추가한다.
-- 스키마 변경과 그에 맞춘 `database.ts` 타입 재생성은 같은 PR 에 담는다.
+- 마이그레이션 파일은 한 번 `dev` 에 들어가면 수정하지 않고, 바꿀 일이 있으면 새 마이그레이션을 추가한다.
+- 스키마 변경과 그에 맞춘 `database.ts` 타입 재생성(`npm run db:types`)은 같은 PR 에 담는다. CI 가 다르면 실패시킨다.
+- 새 테이블은 `enable row level security` + 필요한 grant 만 (기본 권한 없음). 정책은 select·insert·update·delete 를 따로 쓴다.
+- RPC 는 `security definer` + `set search_path = ''`, 첫 줄에서 `private.require_active_user()` 로 사용자를 확인하고, 오류는 `private.raise_app_error('ERROR_CODE')` 로 낸다. 실행 권한은 `authenticated` 에만 grant.
+- 권한 규칙을 추가·변경하면 `supabase/tests/database/` 에 pgTAP 테스트를 같이 넣는다 (`npm run test:db`).
 
 ---
+
+### 8-7. 충돌 줄이기
+
+충돌은 두 브랜치가 **같은 줄 근처에 줄을 더할 때** 생긴다. 지금까지 겪은 곳은 `docs/worklog.md`(매 PR 이 같은 날짜 항목에 줄을 더함)와 `dev` 에 먼저 들어간 문서 변경이었다. 충돌하는 PR 은 GitHub Actions 가 돌지 않아서 CI 결과도 없다.
+
+| 규칙 | 언제 | 이유 |
+|---|---|---|
+| PR 을 올리기 전과 앞 PR 이 머지된 뒤에 `git fetch && git merge origin/dev` | 항상 | 충돌을 PR 안에서 풀고, CI 가 돌게 한다 |
+| `docs/worklog.md` 는 줄 추가만. 바뀐 내용은 새 줄에 "변경" | 항상 | `.gitattributes` 의 `merge=union` 은 양쪽이 더한 줄을 모두 남기는데, 기존 줄을 고치면 옛 문장이 중복돼 남는다 |
+| `database.ts` 충돌은 `npm run db:types` 로 다시 만든다 | 항상 | 생성 파일은 손으로 합치지 않는다 |
+| 공용 파일(`src/shared/**`, 슬라이스 `index.ts`)을 바꾸는 변경은 작은 PR 로 먼저 머지하고, 화면 브랜치는 그 위에서 시작 | **여러 세션·브랜치가 동시에 열려 있을 때** | `shared/ui/index.ts` 같은 export 목록은 PR 마다 줄이 하나씩 늘어서 동시에 열리면 같은 자리에서 부딪힌다. 공용 변경만 따로 검토되는 장점도 있다 |
+| DB 마이그레이션 PR 은 동시에 둘 이상 열지 않는다 | 여러 세션·브랜치가 동시에 열려 있을 때 | 마이그레이션 순서와 `database.ts` 가 얽힌다 |
+
+- 한 세션이 PR 을 순서대로 쌓는 경우에는 쌓기만으로 충돌이 생기지 않는다. 공용 변경을 따로 빼는 규칙은 적용하지 않아도 된다.
+- 메시지 파일(`messages/*.json`)은 자동 병합이 되고 있어서 쪼개지 않는다. 충돌이 나기 시작하면 화면(네임스페이스)별 파일로 나누는 것을 다시 검토한다.
 
 ## 9. ADR (아키텍처 결정 기록)
 

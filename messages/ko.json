@@ -1,0 +1,3488 @@
+{
+  "metadata": {
+    "title": "COLLAPIA",
+    "description": "브랜드와 UGC 크리에이터를 연결하는 공고·지원 플랫폼"
+  },
+  "common": {
+    "brand": "COLLAPIA",
+    "pagination": "페이지",
+    "previous": "이전",
+    "next": "다음",
+    "required": "필수",
+    "optional": "선택"
+  },
+  "nav": {
+    "label": "주 메뉴",
+    "jobs": "공고 찾기",
+    "myApplications": "내 지원",
+    "myCollaborations": "내 협업",
+    "messages": "채팅",
+    "postJob": "공고 등록",
+    "creatorManagement": "크리에이터 관리",
+    "creatorSearch": "크리에이터 찾기",
+    "adminDashboard": "대시보드",
+    "adminVerifications": "인증 요청",
+    "adminJobs": "공고 관리",
+    "adminUsers": "회원",
+    "adminReports": "신고",
+    "adminStats": "통계",
+    "adminSuffix": "관리자",
+    "browseJobs": "공고 둘러보기",
+    "login": "로그인",
+    "signup": "회원가입",
+    "home": "COLLAPIA 홈",
+    "tabLabel": "하단 메뉴",
+    "myProfile": "내 프로필",
+    "companyPage": "회사 페이지",
+    "myJobs": "내 공고",
+    "adminFeedback": "의견함",
+    "notifications": "알림"
+  },
+  "profileMenu": {
+    "open": "프로필 메뉴 열기",
+    "myProfile": "내 프로필",
+    "companyPage": "회사 페이지",
+    "settings": "설정",
+    "feedback": "의견 보내기 · 내가 보낸 의견",
+    "signOut": "로그아웃"
+  },
+  "locale": {
+    "switchTo": "English",
+    "label": "언어 바꾸기"
+  },
+  "footer": {
+    "terms": "이용약관",
+    "privacy": "개인정보처리방침",
+    "language": "언어",
+    "copyright": "© 2026 COLLAPIA"
+  },
+  "feedback": {
+    "fab": "의견 보내기"
+  },
+  "previewRole": {
+    "label": "미리보기 역할",
+    "guest": "비로그인",
+    "creator": "크리에이터",
+    "company": "회사",
+    "manager": "매니저",
+    "admin": "관리자"
+  },
+  "landing": {
+    "tabs": {
+      "label": "누구를 위한 안내인지 고르기",
+      "creator": "크리에이터예요",
+      "brand": "브랜드 · 매니저예요"
+    },
+    "creator": {
+      "hero": {
+        "title": "모집 중인 UGC 캠페인에 바로 지원하세요",
+        "description": "협업에 필요한 정보를 미리 확인하고 나에게 맞는 브랜드를 선택할 수 있어요.",
+        "primary": "공고 둘러보기",
+        "secondary": "크리에이터로 가입하기",
+        "preRegister": "사전 신청하기",
+        "prelaunchNote": "정식 출시 전이에요. 미리 등록하면 출시 소식을 가장 먼저 알려 드려요."
+      },
+      "value": {
+        "title": "지원하기 전에, 협업에 필요한 정보를 먼저 확인하세요.",
+        "filter": {
+          "title": "맞는 공고만 걸러 보기",
+          "description": "플랫폼, 언어, 국가, 보수, 얼굴 노출 여부 등 원하는 조건으로 캠페인을 필터링할 수 있어요. 상시 모집 중인 공고도 따로 확인할 수 있어요."
+        },
+        "sample": {
+          "title": "샘플 영상은 그 브랜드에만",
+          "description": "지원할 때 제출한 샘플 영상은 해당 브랜드와 담당 매니저만 확인할 수 있어요. 협업이 확정되기 전에는 광고 목적으로 사용할 수 없어요."
+        },
+        "status": {
+          "title": "지원 현황을 한눈에 확인",
+          "description": "지원 완료부터 검토 중, 선정, 불합격까지. 지원 상태가 변경되면 바로 확인 가능해요."
+        }
+      },
+      "content": {
+        "title": "팔로워보다 중요한 건 콘텐츠예요",
+        "description": "UGC는 팔로워 수만으로 평가되지 않아요. 나만의 영상과 포트폴리오를 보여주고, 다양한 브랜드의 캠페인에 도전해 보세요."
+      },
+      "flow": {
+        "title": "이용 방법",
+        "description": "복잡한 절차 없이, 네 단계로 시작하세요.",
+        "step1": {
+          "title": "프로필 만들기",
+          "description": "SNS 계정 링크와 포트폴리오 영상, 이전 협업 경험을 등록해 나만의 프로필을 완성해요."
+        },
+        "step2": {
+          "title": "공고 찾기",
+          "description": "다양한 브랜드의 모집 공고를 둘러보고, 나에게 맞는 조건의 캠페인을 찾아요."
+        },
+        "step3": {
+          "title": "지원하기",
+          "description": "기존 포트폴리오나 해당 캠페인을 위해 제작한 샘플 영상을 함께 제출해요."
+        },
+        "step4": {
+          "title": "브랜드와 소통하고 협업 시작하기",
+          "description": "선정되면 브랜드와 채팅으로 세부 사항을 조율하고, 협업을 시작해요."
+        }
+      },
+      "conditions": {
+        "title": "투명한 협업 조건",
+        "description": "보수, 플랫폼, 영상 길이, 얼굴 노출 여부까지 브랜드마다 다른 협업 조건. 주요 정보를 공고에 미리 공개해요.",
+        "cta": "공고 필터 써 보기"
+      },
+      "trust": {
+        "title": "안전한 협업 환경",
+        "verification": {
+          "title": "브랜드 인증 여부를 투명하게",
+          "description": "공고 카드에 \"미인증 브랜드\"로 보여요. 선정 전에 외부 결제나 연락을 요구하면 신고할 수 있어요."
+        },
+        "agreement": {
+          "title": "선정되면 협업 조건 확인부터",
+          "description": "협업 조건을 확인하고 동의한 뒤에 시작해요. 브랜드 정보도 동의 전에 볼 수 있어요."
+        },
+        "review": {
+          "title": "협업 후기를 남겨보세요",
+          "description": "크리에이터의 실제 협업 후기를 확인하고 더 나은 협업을 시작하세요."
+        }
+      },
+      "cta": {
+        "title": "나의 첫 UGC 협업, 여기서 시작해 보세요.",
+        "description": "브랜드를 찾느라 시간을 보내지 마세요. 나에게 맞는 캠페인을 발견하고, 내가 만든 영상으로 새로운 기회를 만들어 보세요.",
+        "primary": "크리에이터로 가입하기",
+        "secondary": "공고 둘러보기",
+        "preRegister": "사전 신청하기",
+        "prelaunchDescription": "지금 미리 등록하고, 출시되면 나에게 맞는 캠페인을 가장 먼저 만나 보세요."
+      }
+    },
+    "brand": {
+      "hero": {
+        "titleLine1": "크리에이터 모집부터 활동 시작까지,",
+        "titleLine2": "한곳에서 관리하세요.",
+        "description": "보수부터 제작 조건, 지원서 질문까지 직접 설정하세요. 크리에이터의 포트폴리오와 샘플 영상을 비교하고 선정까지 한곳에서 관리할 수 있어요.",
+        "primary": "무료로 공고 올리기",
+        "preRegister": "사전 신청하기",
+        "prelaunchNote": "정식 출시 전이에요. 기업 파트너로 먼저 등록하면 출시 소식을 가장 먼저 알려 드려요."
+      },
+      "value": {
+        "title": "크리에이터 모집부터 선정까지, 더 간편하게",
+        "board": {
+          "title": "지원자와 샘플 영상을 한눈에",
+          "description": "답변과 샘플 영상을 보며 카드를 검토 중, 선정, 불합격으로 옮겨요. 팀 내부 메모는 크리에이터에게 보이지 않아요."
+        },
+        "offer": {
+          "title": "원하는 크리에이터에게 먼저 제안",
+          "description": "인증 브랜드라면 크리에이터 프로필을 직접 둘러보고 채팅을 요청할 수 있어요."
+        },
+        "manager": {
+          "title": "매니저와 함께 운영",
+          "description": "담당 매니저나 대행사를 브랜드에 초대해 업무를 함께 진행할 수 있어요."
+        }
+      },
+      "flow": {
+        "title": "이용 방법",
+        "description": "공고 등록부터 협업 시작까지, 네 단계로",
+        "step1": {
+          "title": "브랜드 페이지 만들기",
+          "description": "로고, 소개, 웹사이트를 채우고 매니저를 초대해요."
+        },
+        "step2": {
+          "title": "캠페인 공고 등록하기",
+          "description": "보수, 플랫폼, 마감일, 지원서 질문을 직접 정해요."
+        },
+        "step3": {
+          "title": "지원자 검토하고 선정하기",
+          "description": "보드에서 샘플을 보며 검토 중, 선정, 불합격으로 옮겨요."
+        },
+        "step4": {
+          "title": "계약하고 협업 시작하기",
+          "description": "협업 계약에 동의하면 같은 채팅방에서 이어서 진행해요."
+        }
+      },
+      "rules": {
+        "titleLine1": "협업 조건은 미리 정하고,",
+        "titleLine2": "양쪽이 확인한 뒤 시작해요",
+        "description": "보수, 일정, 수정 횟수 같은 협업 조건을 정해 두고, 선정한 크리에이터와 함께 확인한 뒤 협업을 시작해요.",
+        "intermediary": "COLLAPIA 는 브랜드와 크리에이터를 연결하는 중개 플랫폼이며 협업 계약의 당사자가 아니에요.",
+        "consent": {
+          "title": "공고에 조건 명시",
+          "description": "보수, 플랫폼, 영상 길이 같은 주요 조건을 공고에 적어 두면 크리에이터가 지원 전에 확인해요."
+        },
+        "identity": {
+          "title": "선정 전 브랜드 정보 입력",
+          "description": "상호와 연락처 등은 협업을 시작하기 전에 크리에이터에게 보여줘요."
+        },
+        "agreement": {
+          "title": "협업 조건 확인",
+          "description": "수정 횟수, 일정, 지급 조건을 협업 화면에서 확인하고 양쪽이 동의해요."
+        }
+      },
+      "trust": {
+        "title": "믿을 수 있는 협업을 위한 장치",
+        "badge": {
+          "title": "인증 배지로 브랜드 신뢰도 높이기",
+          "description": "도메인 이메일이나 사업자등록증으로 확인하면 배지가 붙어요. 인증하지 않아도 공고 3개까지 올릴 수 있어요."
+        },
+        "review": {
+          "title": "협업 후기가 다음 협업의 신뢰로",
+          "description": "협업이 끝나면 브랜드와 크리에이터 모두 후기를 작성할 수 있어요. 실제 협업 경험이 브랜드 페이지에 공개돼 다음 협업을 위한 참고 자료가 돼요."
+        }
+      },
+      "cta": {
+        "title": "우리 브랜드의 첫 UGC 캠페인을 시작해 보세요.",
+        "description": "브랜드 페이지를 만들고 원하는 조건으로 크리에이터를 모집해 보세요. 가입 후 바로 공고를 등록할 수 있어요.",
+        "primary": "브랜드로 가입하기",
+        "secondary": "브랜드 둘러보기",
+        "preRegister": "사전 신청하기",
+        "prelaunchDescription": "기업 파트너로 미리 등록하면 출시되자마자 공고를 올리고 크리에이터를 모집할 수 있어요."
+      }
+    },
+    "conditions": {
+      "pay": "보수",
+      "headcount": "모집 인원",
+      "platform": "플랫폼",
+      "length": "영상 길이",
+      "face": "얼굴 노출",
+      "listLabel": "공고 조건 예시",
+      "headcountValue": "{count}명"
+    }
+  },
+  "signup": {
+    "page": {
+      "title": "계정 만들기",
+      "subtitle": "가입하고 브랜드와 크리에이터를 연결해 보세요.",
+      "hasAccount": "이미 계정이 있나요?",
+      "login": "로그인"
+    },
+    "form": {
+      "email": "이메일",
+      "password": "비밀번호",
+      "passwordConfirm": "비밀번호 확인",
+      "passwordPlaceholder": "{min}자 이상",
+      "submit": "가입하기",
+      "submitting": "가입하는 중…",
+      "kakao": "카카오로 시작하기",
+      "orEmail": "또는 이메일로 가입",
+      "kakaoNeedsConsent": "카카오로 시작하려면 아래 필수 약관에 동의해 주세요."
+    },
+    "consents": {
+      "legend": "약관 동의",
+      "all": "전체 동의 (선택 항목 포함)",
+      "required": "필수",
+      "optional": "선택",
+      "view": "보기",
+      "items": {
+        "age14": {
+          "label": "만 14세 이상입니다"
+        },
+        "terms": {
+          "label": "이용약관 동의"
+        },
+        "privacy": {
+          "label": "개인정보 수집·이용 동의"
+        },
+        "overseasTransfer": {
+          "label": "개인정보 국외 이전 동의"
+        },
+        "jobInfoEmail": {
+          "label": "공고·지원 소식 이메일 수신",
+          "hint": "새 지원자, 선정 결과처럼 서비스 이용에 필요한 소식을 메일로도 받아요. 광고 메일은 보내지 않아요."
+        },
+        "marketingUse": {
+          "label": "마케팅 활용 동의"
+        }
+      },
+      "partyNotice": "COLLAPIA 는 브랜드와 크리에이터를 연결하는 중개 플랫폼이며, 협업 계약의 당사자가 아니에요."
+    },
+    "errors": {
+      "required": "입력해 주세요.",
+      "invalidEmail": "이메일 형식이 맞지 않아요.",
+      "passwordTooShort": "비밀번호는 {min}자 이상이어야 해요.",
+      "passwordMismatch": "비밀번호가 서로 달라요.",
+      "consentRequired": "필수 항목에 동의해 주세요.",
+      "emailTaken": "이미 가입된 이메일이에요. 로그인해 주세요.",
+      "kakaoUnavailable": "카카오 가입을 지금은 쓸 수 없어요. 이메일로 가입해 주세요.",
+      "weakPassword": "더 안전한 비밀번호를 써 주세요. 많이 쓰이는 비밀번호는 쓸 수 없어요."
+    },
+    "verify": {
+      "title": "이메일을 확인해 주세요",
+      "sentTitle": "인증 메일을 보냈어요",
+      "sentBody": "{email} 로 보낸 메일의 링크를 누르면 인증이 끝나고 역할 선택으로 넘어가요. 메일이 안 보이면 스팸함도 확인해 주세요.",
+      "resend": "인증 메일 다시 받기",
+      "resending": "보내는 중...",
+      "resent": "인증 메일을 다시 보냈어요.",
+      "wrongEmail": "이메일을 잘못 적었나요? 다시 가입하기"
+    }
+  },
+  "onboarding": {
+    "steps": {
+      "label": "가입 단계",
+      "account": "계정",
+      "role": "역할",
+      "info": "기본 정보",
+      "verify": "인증"
+    },
+    "role": {
+      "title": "어떻게 사용하실 건가요?",
+      "subtitle": "역할에 맞는 화면으로 안내해 드려요.",
+      "notice": "역할은 한 번 고르면 바꿀 수 없어요. 다른 역할이 필요하면 새 계정을 만들어 주세요.",
+      "options": {
+        "creator": {
+          "title": "크리에이터",
+          "description": "공고에 지원하고 브랜드와 협업해요."
+        },
+        "company": {
+          "title": "회사 · 브랜드",
+          "description": "공고를 올리고 크리에이터를 찾아요."
+        },
+        "manager": {
+          "title": "매니저 · 에이전시",
+          "description": "브랜드를 대신해 공고와 지원자를 관리해요."
+        }
+      }
+    },
+    "creator": {
+      "title": "크리에이터 기본 정보",
+      "subtitle": "나머지 프로필은 다음 화면에서 채워요.",
+      "displayName": "활동명",
+      "displayNameHint": "프로필 주소는 임의로 만들어져요. 프로필 편집에서 원하는 주소로 바꿀 수 있어요.",
+      "country": "거주 국가",
+      "submit": "다음",
+      "submitting": "저장하는 중…",
+      "languages": "사용 언어",
+      "languagesHint": "프로필에 보이고, 브랜드가 크리에이터를 찾을 때 쓰는 정보예요.",
+      "categories": "카테고리 (선택)",
+      "categoriesHint": "나중에 프로필에서 바꿀 수 있어요."
+    },
+    "company": {
+      "title": "회사 · 브랜드 정보",
+      "subtitle": "공고에 보이는 브랜드 정보예요. 나중에 고칠 수 있어요.",
+      "brandName": "회사 · 브랜드명",
+      "brandNameHint": "이미 인증된 브랜드와 같은 이름은 쓸 수 없어요.",
+      "website": "웹사이트",
+      "websiteHint": "https 로 시작하는 주소를 입력해 주세요.",
+      "industry": "업종",
+      "industryPlaceholder": "업종을 골라 주세요",
+      "country": "국가",
+      "toVerify": "브랜드 인증 신청하러 가기",
+      "submitting": "저장하는 중…",
+      "skipVerify": "인증은 나중에 하고 바로 시작하기",
+      "skipHint": "인증하지 않으면 공고를 동시에 3개까지 게시할 수 있어요."
+    },
+    "manager": {
+      "title": "매니저 · 에이전시 정보",
+      "subtitle": "브랜드 연결은 다음 화면에서 해요. 인증은 하지 않아도 돼요.",
+      "name": "이름",
+      "type": "유형",
+      "types": {
+        "individual": "개인",
+        "agency": "에이전시"
+      },
+      "agencyName": "소속 에이전시 (선택)",
+      "agencyNameHint": "소속된 곳이 있으면 적어 주세요.",
+      "submit": "다음",
+      "submitting": "저장하는 중…"
+    },
+    "industries": {
+      "beauty": "뷰티",
+      "app": "앱 · 서비스",
+      "food": "식품 · 음료",
+      "fashion": "패션",
+      "game": "게임",
+      "education": "교육",
+      "health": "건강 · 헬스케어",
+      "travel": "여행 · 레저",
+      "other": "기타"
+    },
+    "errors": {
+      "required": "입력해 주세요.",
+      "tooLong": "{max}자까지 쓸 수 있어요.",
+      "invalidUrl": "https 로 시작하는 주소를 입력해 주세요.",
+      "unknownOption": "목록에 있는 값을 골라 주세요.",
+      "brandNameTaken": "이미 인증된 브랜드와 같은 이름이에요. 다른 이름을 써 주세요.",
+      "tooMany": "{max}개까지 고를 수 있어요.",
+      "termsAckRequired": "협업 조건에 동의해 주세요.",
+      "consentMissing": "가입할 때 받은 약관 동의 정보를 찾지 못했어요. 로그아웃하고 다시 가입해 주세요."
+    }
+  },
+  "verify": {
+    "title": "인증 배지 신청",
+    "optional": "선택",
+    "intro": "인증하지 않아도 공고 게시, 지원자 관리, 채팅을 모두 할 수 있어요. 인증하면 브랜드 페이지와 공고에 ✓ 배지가 붙고, 미인증 브랜드의 \"동시 게시 3개\" 제한이 풀려요. 회사 도메인 이메일은 조건을 통과하면 바로 배지가 붙고, 나머지 방법은 운영팀이 확인해요 (보통 1영업일).",
+    "steps": {
+      "label": "인증 진행 단계",
+      "write": "신청서 작성",
+      "review": "관리자 검토",
+      "approved": "승인 · 인증 배지 표시"
+    },
+    "brand": {
+      "title": "어떤 브랜드를 대신해 인증하나요?",
+      "name": "브랜드 · 회사명",
+      "website": "브랜드 웹사이트",
+      "role": "내 역할",
+      "roles": {
+        "employee": "이 회사 직원",
+        "external": "외부 매니저 · 에이전시"
+      }
+    },
+    "methods": {
+      "title": "인증 방법 선택",
+      "hint": "(하나 이상)",
+      "domain": {
+        "title": "회사 도메인 이메일",
+        "description": "브랜드 웹사이트와 같은 도메인의 메일로 인증 코드를 받아요. 조건을 통과하면 바로 배지가 붙어요 (예: \"fitplan.app 도메인 확인\").",
+        "emailLabel": "회사 도메인 이메일",
+        "sendCode": "코드 받기",
+        "resend": "다시 받기",
+        "codeSent": "메일로 6자리 코드를 보냈어요. 받은 코드를 입력해 주세요.",
+        "codeLabel": "인증 코드",
+        "confirm": "확인",
+        "confirmed": "도메인 메일 확인됨"
+      },
+      "license": {
+        "title": "사업자등록증",
+        "description": "회사 직원 또는 에이전시 사업자일 때. PDF · 이미지."
+      },
+      "invite": {
+        "title": "브랜드 초대 받기",
+        "description": "이미 인증된 브랜드에 연결 요청을 보내요. 수락되면 그 브랜드의 배지가 내 공고에도 붙어요.",
+        "link": "받은 초대 확인 · 브랜드에 요청 보내기 →"
+      },
+      "other": {
+        "title": "기타 증빙 (관리자 검토)",
+        "description": "위임 계약서, 브랜드 담당자와의 업무 메일 캡처 등.",
+        "noteLabel": "증빙 설명",
+        "noteCount": "{count} / {max}자",
+        "notePlaceholder": "어떤 자료인지, 브랜드와 어떤 관계인지 적어 주세요."
+      }
+    },
+    "files": {
+      "drop": "파일 끌어다 놓기 · 클릭해서 업로드",
+      "dropMany": "파일 첨부 · 끌어다 놓거나 클릭 (PDF · 이미지 · 여러 개, 파일당 최대 {mb}MB)",
+      "remove": "{name} 지우기"
+    },
+    "later": "나중에 하기",
+    "submit": "인증 신청 제출",
+    "submitting": "제출하는 중…",
+    "afterNote": "제출 후 상태: 검토 중 → 승인 / 반려(사유 표시, 다시 신청 가능). 검토 중에도 공고 게시 · 지원자 관리 · 채팅은 그대로 할 수 있어요. 매니저는 프로필에서 원할 때 신청해요.",
+    "status": {
+      "approvedTitle": "인증 배지가 붙었어요",
+      "approvedBody": "{domain} 도메인 확인으로 바로 승인됐어요. 브랜드 페이지와 공고에 배지가 보이고, 동시 게시 제한이 풀렸어요. 운영팀이 나중에 한 번 더 확인해요.",
+      "pendingTitle": "검토 중이에요",
+      "pendingBody": "운영팀이 확인하고 결과를 알림으로 알려 드려요 (보통 1영업일). 검토 중에도 공고 게시 · 지원자 관리 · 채팅은 그대로 할 수 있어요.",
+      "pendingDomainCheck": "도메인 메일은 확인했지만, 같은 도메인이나 같은 이름의 인증 브랜드가 이미 있어서 운영팀이 한 번 더 확인해요 (보통 1영업일). 검토 중에도 공고 게시 · 지원자 관리 · 채팅은 그대로 할 수 있어요.",
+      "nextCompany": "공고 등록하기",
+      "nextManager": "브랜드 연결하기"
+    },
+    "errors": {
+      "required": "입력해 주세요.",
+      "fileRequired": "파일을 올려 주세요.",
+      "tooLong": "{max}자까지 쓸 수 있어요.",
+      "invalidUrl": "https 로 시작하는 주소를 입력해 주세요.",
+      "invalidEmail": "이메일 형식이 맞지 않아요.",
+      "domainMismatch": "브랜드 웹사이트와 같은 도메인의 메일이어야 해요.",
+      "freeMail": "gmail 같은 무료 메일은 쓸 수 없어요. 회사 도메인 메일을 입력해 주세요.",
+      "codeNotConfirmed": "코드 받기를 누르고 받은 코드를 확인해 주세요.",
+      "invalidCode": "6자리 숫자 코드를 입력해 주세요.",
+      "fileType": "PDF 또는 이미지(PNG · JPG · WebP)만 올릴 수 있어요.",
+      "fileTooLarge": "파일은 {mb}MB 까지 올릴 수 있어요.",
+      "tooManyFiles": "파일은 {max}개까지 올릴 수 있어요."
+    }
+  },
+  "orgManagers": {
+    "back": "{brand} 회사 페이지",
+    "title": "담당 매니저 관리",
+    "introVerified": "회사 페이지 owner · admin이 매니저를 초대하거나 매니저의 연결 요청을 수락해요. 연결된 매니저는 인증 없이 바로 {brand} 이름으로 공고를 올릴 수 있어요. 이 브랜드는 인증돼 있어서 매니저가 올리는 공고에도 ✓ 배지가 붙어요.",
+    "introUnverified": "회사 페이지 owner · admin이 매니저를 초대하거나 매니저의 연결 요청을 수락해요. 연결된 매니저는 인증 없이 바로 {brand} 이름으로 공고를 올릴 수 있어요.",
+    "tabs": {
+      "label": "매니저 목록 구분",
+      "requests": "받은 요청",
+      "invites": "보낸 초대",
+      "managers": "담당 매니저"
+    },
+    "tabIntro": {
+      "requests": "매니저가 \"{brand} 담당으로 연결해 주세요\"라고 보낸 요청이에요.",
+      "invites": "초대받은 사람이 수락하면 바로 담당 매니저가 돼요.",
+      "managers": "{brand} 이름으로 공고를 올릴 수 있는 매니저예요."
+    },
+    "empty": {
+      "requests": "받은 연결 요청이 없어요.",
+      "invites": "보낸 초대가 없어요.",
+      "managers": "연결된 담당 매니저가 없어요."
+    },
+    "afterNote": "수락하면 바로 연결되고, 그 매니저가 올리는 공고에 \"{brand} · 담당 매니저 이름\"이 표시돼요. 담당을 해제하면 매니저는 {brand} 공고를 새로 올리거나 고칠 수 없지만, 이미 게시된 공고와 채팅 기록은 회사 쪽에 남아요.",
+    "errors": {
+      "required": "매니저 이메일이나 COLLAPIA 아이디를 입력해 주세요.",
+      "invalid": "이메일 형식이거나 영문·숫자·밑줄 3~30자 아이디여야 해요.",
+      "alreadyInvited": "이미 초대를 보냈어요. 보낸 초대에서 다시 보낼 수 있어요.",
+      "emailOnly": "지금은 이메일로만 초대할 수 있어요. 초대받을 분이 가입한 이메일을 입력해 주세요."
+    },
+    "invite": {
+      "title": "매니저 초대하기",
+      "label": "매니저 이메일 또는 COLLAPIA 아이디",
+      "submit": "초대 보내기",
+      "sending": "보내는 중…",
+      "sent": "{to} 에 초대를 보냈어요.",
+      "note": "아직 가입하지 않은 사람이면 가입 링크가 담긴 초대 메일이 가요. 초대는 {days}일 동안 유효해요."
+    },
+    "requests": {
+      "kind": {
+        "individual": "개인 매니저",
+        "agency": "에이전시"
+      },
+      "meta": "{date} 요청",
+      "viewProfile": "프로필 보기",
+      "decline": "거절",
+      "declineTitle": "{name} 님의 연결 요청을 거절할까요?",
+      "declineBody": "거절하면 사유 없이 \"이번에는 연결되지 않았어요\"로 안내돼요. 7일 뒤에 다시 요청할 수 있어요.",
+      "cancel": "닫기",
+      "accept": "수락"
+    },
+    "invites": {
+      "metaPending": "보낸 초대 · {date} · {days}일 남음",
+      "metaExpired": "보낸 초대 · {date} · 기간이 지났어요",
+      "pending": "대기 중",
+      "expired": "만료",
+      "resend": "다시 보내기",
+      "cancel": "취소",
+      "cancelTitle": "{to} 에게 보낸 초대를 취소할까요?",
+      "keep": "닫기"
+    },
+    "managers": {
+      "meta": "담당 매니저 · 공고 {count} · {date}부터",
+      "connected": "연결됨",
+      "viewProfile": "프로필 보기",
+      "remove": "담당 해제",
+      "removeTitle": "{name} 님의 담당을 해제할까요?",
+      "removeBody": "해제하면 {brand} 공고를 새로 올리거나 고칠 수 없어요. 이미 게시된 공고와 채팅 기록은 회사 쪽에 남아요.",
+      "keep": "닫기"
+    }
+  },
+  "brandLinks": {
+    "back": "내 프로필",
+    "title": "브랜드 연결 · 초대 받기",
+    "intro": "브랜드 페이지의 owner · admin이 나를 초대하거나 내 연결 요청을 수락하면, 그 브랜드 이름으로 바로 공고를 올릴 수 있어요. 인증은 필요 없어요. 인증된 브랜드면 내 공고에도 ✓ 배지가 붙어요.",
+    "invites": {
+      "title": "받은 초대",
+      "count": "받은 초대 {count}개",
+      "empty": "받은 초대가 없어요.",
+      "meta": "{name} 님이 담당 매니저로 초대했어요 · {date} · {days}일 남음",
+      "decline": "거절",
+      "accept": "수락하고 연결",
+      "declineTitle": "{brand}의 초대를 거절할까요?",
+      "declineBody": "거절하면 초대한 사람에게 알려요. 나중에 다시 초대받을 수 있어요.",
+      "close": "닫기"
+    },
+    "request": {
+      "title": "브랜드에 초대 요청 보내기",
+      "searchLabel": "브랜드 검색",
+      "searchPlaceholder": "브랜드 이름",
+      "results": "검색 결과",
+      "noResults": "찾는 브랜드가 없어요.",
+      "selected": "선택됨",
+      "state": {
+        "pending": "요청 중",
+        "connected": "연결됨"
+      },
+      "submit": "요청 보내기",
+      "sending": "보내는 중…",
+      "sent": "{brand}에 연결 요청을 보냈어요.",
+      "note": "찾는 브랜드가 없으면 새 브랜드 페이지를 만들어 바로 공고를 올릴 수 있어요 (미인증 브랜드로 표시). 인증을 원하면 <verify>인증 배지 신청</verify>을 이용해 주세요. <create>+ 새 브랜드 등록</create>을 써 주세요.",
+      "errors": {
+        "selectBrand": "요청을 보낼 브랜드를 골라 주세요."
+      }
+    },
+    "sent": {
+      "title": "보낸 요청",
+      "empty": "보낸 요청이 없어요.",
+      "metaPending": "{date} 요청 · 브랜드가 아직 확인하지 않았어요",
+      "metaConnected": "{date} · 수락됨",
+      "metaDeclined": "{date} 요청 · 이번에는 연결되지 않았어요",
+      "status": {
+        "pending": "대기 중",
+        "connected": "연결됨",
+        "declined": "연결 안 됨"
+      },
+      "cancel": "요청 취소",
+      "cancelTitle": "{brand}에 보낸 요청을 취소할까요?",
+      "close": "닫기"
+    },
+    "afterNote": "브랜드가 수락하면 알림(앱 안 + 이메일)이 오고 바로 연결돼요. 거절되면 사유 없이 \"이번에는 연결되지 않았어요\"로 안내돼요. 같은 브랜드에는 7일 뒤 다시 요청할 수 있어요.",
+    "errors": {
+      "alreadyPending": "이미 요청을 보냈어요. 브랜드가 확인할 때까지 기다려 주세요.",
+      "alreadyConnected": "이미 연결된 브랜드예요.",
+      "waitToRetry": "거절된 브랜드에는 {days}일 뒤에 다시 요청할 수 있어요."
+    }
+  },
+  "newBrand": {
+    "back": "브랜드 연결",
+    "title": "새 브랜드 등록",
+    "intro": "대행하는 브랜드의 페이지가 아직 없을 때 직접 만들 수 있어요. 만들면 바로 그 브랜드 이름으로 공고를 올릴 수 있어요.",
+    "notice": "먼저 검색해서 이미 있는 브랜드인지 확인해 주세요. 새 브랜드 페이지는 미인증 브랜드로 표시되고, 실제 회사가 나중에 넘겨받을 수 있어요. 인증은 인증 배지 신청에서 할 수 있어요.",
+    "name": "브랜드 · 회사명",
+    "nameHint": "이미 인증된 브랜드와 같은 이름은 쓸 수 없어요.",
+    "website": "브랜드 웹사이트",
+    "websiteHint": "https 로 시작하는 주소를 입력해 주세요.",
+    "industry": "업종",
+    "industryPlaceholder": "업종을 골라 주세요",
+    "country": "국가",
+    "cancel": "취소",
+    "submit": "브랜드 페이지 만들기",
+    "submitting": "만드는 중…",
+    "created": {
+      "title": "{name} 브랜드 페이지를 만들었어요",
+      "body": "미인증 브랜드로 시작해요. 지금 바로 공고를 올릴 수 있고, 인증하면 배지가 붙고 동시 게시 제한이 풀려요.",
+      "postJob": "공고 등록하기",
+      "verify": "인증 배지 신청"
+    },
+    "errors": {
+      "required": "입력해 주세요.",
+      "tooLong": "{max}자까지 쓸 수 있어요.",
+      "invalidUrl": "https 로 시작하는 주소를 입력해 주세요.",
+      "brandNameTaken": "이미 인증된 브랜드와 같은 이름이에요. 검색해서 그 브랜드에 연결 요청을 보내 주세요."
+    }
+  },
+  "creatorSearch": {
+    "title": "크리에이터 찾기",
+    "intro": "인증된 회사 · 매니저만 볼 수 있어요. 채팅 걸기와 공고 제안은 프로필에서 할 수 있어요.",
+    "results": "크리에이터 목록",
+    "count": "크리에이터 {count}명",
+    "countHint": "카드를 누르면 프로필로 이동해요",
+    "perPage": "한 페이지에 {count}명씩 보여줘요.",
+    "search": {
+      "label": "크리에이터 검색",
+      "placeholder": "이름, 키워드로 검색"
+    },
+    "filter": {
+      "title": "필터",
+      "reset": "초기화",
+      "open": "필터",
+      "openWithCount": "필터 · {count}",
+      "close": "닫기",
+      "remove": "{label} 필터 빼기",
+      "viewResults": "크리에이터 {count}명 보기",
+      "viewResultsPlain": "크리에이터 보기",
+      "all": "전체",
+      "sections": {
+        "category": "카테고리",
+        "platform": "플랫폼 계정",
+        "country": "거주 국가",
+        "language": "언어",
+        "face": "얼굴 노출"
+      },
+      "face": {
+        "yes": "가능",
+        "no": "불가"
+      }
+    },
+    "empty": {
+      "title": "조건에 맞는 크리에이터가 없어요",
+      "description": "필터를 줄이거나 다른 키워드로 검색해 보세요.",
+      "reset": "필터 초기화"
+    },
+    "gate": {
+      "title": "인증 후 이용할 수 있어요",
+      "body": "크리에이터 찾기는 인증된 회사 · 매니저만 쓸 수 있어요. 인증 배지를 신청하면 바로 쓸 수 있고, 공고 게시·지원자 관리·채팅은 인증 없이도 그대로 할 수 있어요.",
+      "apply": "인증 배지 신청"
+    }
+  },
+  "creatorPublic": {
+    "back": "크리에이터 목록",
+    "bio": "소개",
+    "accounts": {
+      "title": "계정 링크"
+    },
+    "portfolio": {
+      "title": "포트폴리오 영상",
+      "count": "{count}개",
+      "play": "영상"
+    },
+    "experiences": {
+      "title": "경험",
+      "present": "진행 중",
+      "months": "{count}개월",
+      "linked": "연결된 계정 · {handle}"
+    },
+    "reviews": {
+      "title": "브랜드가 쓴 후기",
+      "count": "후기 {count}개",
+      "empty": "아직 후기가 없어요.",
+      "needMore": "후기가 3개 이상 쌓이면 평균 별점이 보여요.",
+      "ratingLabel": "별점 {rating}점, 5점 만점"
+    },
+    "privacyNote": "이메일, 전화번호, 외부 메신저 아이디는 회사에 보이지 않아요. 지원서에 붙인 비공개 샘플 영상도 여기에는 나오지 않아요.",
+    "report": "신고",
+    "locked": {
+      "guest": "전체 프로필은 인증된 회사 · 매니저에게만 보여요. 로그인하지 않으면 기본 정보만 볼 수 있어요.",
+      "other": "전체 프로필은 인증된 회사 · 매니저에게만 보여요. 지금은 기본 정보만 볼 수 있어요.",
+      "unverified": "전체 프로필은 인증된 회사 · 매니저에게만 보여요. 인증 배지를 신청하면 계정 링크·경험·포트폴리오를 볼 수 있어요.",
+      "apply": "인증하지 않아도 공고 게시, 지원자 관리, 채팅은 그대로 할 수 있어요. 인증하면 크리에이터 프로필 전체를 보고 채팅을 요청할 수 있어요.",
+      "applyButton": "인증 배지 신청"
+    },
+    "self": {
+      "title": "내 프로필",
+      "body": "회사·매니저에게는 이 화면 그대로 보여요. 연락처는 보이지 않아요. 채팅 걸기·제안·신고 버튼은 다른 사람이 볼 때만 나와요.",
+      "edit": "프로필 수정"
+    },
+    "admin": {
+      "title": "관리자 보기",
+      "body": "가입 경로·인증·신고 받은 기록, 경고·정지 버튼은 회원 관리 화면에서 처리해요."
+    },
+    "chat": {
+      "title": "채팅 걸기",
+      "brand": "보낼 브랜드",
+      "brandUnverified": "{name} (미인증, 선택할 수 없어요)",
+      "brandFixed": "{name} 이름으로 요청해요.",
+      "job": "관련 공고 (선택)",
+      "noJob": "공고 없이 대화하기",
+      "message": "첫 메시지",
+      "messagePlaceholder": "어떤 작업을 함께하고 싶은지 적어 주세요.",
+      "messageCount": "{count} / {max}자",
+      "submit": "대화 요청 보내기",
+      "sending": "보내는 중…",
+      "note": "크리에이터가 수락하면 채팅방이 열려요. 답이 없으면 14일 뒤 자동으로 닫혀요.",
+      "requestedBody": "채팅 요청을 보냈어요. 크리에이터가 수락하면 채팅방이 열려요.",
+      "roomBody": "이 크리에이터와 이미 열린 채팅방이 있어요.",
+      "openRoom": "채팅 열기",
+      "errors": {
+        "required": "첫 메시지를 입력해 주세요.",
+        "tooLong": "{max}자까지 쓸 수 있어요."
+      }
+    },
+    "offer": {
+      "title": "공고 제안하기",
+      "body": "내 공고에 지원해 달라고 제안해요. 크리에이터의 \"받은 제안\"에 표시돼요.",
+      "open": "공고 골라서 제안",
+      "noJobs": "진행 중인 공고가 없어요 · 공고 등록하기",
+      "job": "제안할 공고",
+      "jobPlaceholder": "공고를 골라 주세요",
+      "message": "제안에 붙일 말 (선택)",
+      "messagePlaceholder": "제안 카드에 보이는 글이에요. 채팅이 열리지는 않아요.",
+      "messageCount": "{count} / {max}자",
+      "cancel": "닫기",
+      "submit": "제안 보내기",
+      "sending": "보내는 중…",
+      "sent": "\"{title}\" 공고를 제안했어요.",
+      "errors": {
+        "jobRequired": "제안할 공고를 골라 주세요.",
+        "tooLong": "{max}자까지 쓸 수 있어요."
+      }
+    }
+  },
+  "chat": {
+    "list": {
+      "label": "대화 목록",
+      "title": "채팅",
+      "tabs": {
+        "label": "대화 구분",
+        "all": "전체",
+        "unread": "안 읽음",
+        "requests": "대화 요청"
+      },
+      "empty": {
+        "all": "아직 대화가 없어요.",
+        "unread": "안 읽은 대화가 없어요.",
+        "requests": "대화 요청이 없어요."
+      },
+      "yesterday": "어제",
+      "noMessages": "아직 메시지가 없어요.",
+      "request": "대화 요청",
+      "requestDays": "요청 · {days}일 뒤 닫힘",
+      "openJobs": "진행 중 공고 {count}개",
+      "unread": "안 읽은 메시지 {count}개"
+    },
+    "message": {
+      "statusChanged": "상태 변경",
+      "events": {
+        "applied": "{name} 님이 지원했어요",
+        "reapplied": "{name} 님이 다시 지원했어요",
+        "offered": "{name} 님에게 공고를 제안했어요",
+        "status_changed": "지원 상태가 바뀌었어요"
+      }
+    },
+    "room": {
+      "label": "{name} 님과의 대화",
+      "back": "대화 목록으로",
+      "openJobs": "진행 중 공고 {count}개",
+      "menu": "대화 메뉴",
+      "close": "닫기",
+      "menuHint": "신고하거나 차단해도 상대에게는 알리지 않아요.",
+      "unverifiedNotice": "미인증 브랜드예요. 선정 전에 외부 결제나 외부 메신저로 옮기자는 요구를 받으면 신고해 주세요.",
+      "safetyHint": "선정 전에 외부 결제나 외부 연락을 요구하면 신고해 주세요.",
+      "select": "대화를 골라 주세요."
+    },
+    "locked": {
+      "blockedByMe": "차단한 대화예요. 메시지를 보내려면 차단을 풀어 주세요.",
+      "blockedByThem": "상대가 차단한 대화라 메시지를 보낼 수 없어요.",
+      "requested": "수락하기 전에는 메시지를 보낼 수 없어요."
+    },
+    "composer": {
+      "label": "메시지 입력",
+      "placeholder": "메시지 입력",
+      "attach": "파일 첨부",
+      "attachHint": "이미지·PDF를 첨부할 수 있어요. 영상은 구글 드라이브 링크로 보내 주세요.",
+      "send": "보내기",
+      "removeFile": "{name} 지우기"
+    },
+    "translate": {
+      "show": "번역 보기",
+      "translating": "번역하는 중…",
+      "translatedShowOriginal": "번역됨 · 원문 보기",
+      "translated": "번역됨"
+    },
+    "request": {
+      "waiting": "크리에이터가 수락하면 대화가 열려요. {days}일 뒤에도 답이 없으면 자동으로 닫혀요.",
+      "incoming": "{brand}이(가) 대화를 요청했어요. 수락하면 채팅이 열리고, 답하지 않으면 {days}일 뒤 자동으로 닫혀요.",
+      "decline": "거절",
+      "accept": "수락",
+      "close": "닫기",
+      "declineTitle": "{brand}의 대화 요청을 거절할까요?",
+      "declineBody": "거절해도 상대에게 사유는 보이지 않아요.",
+      "declined": "대화 요청을 거절했어요.",
+      "backToList": "대화 목록으로"
+    },
+    "safety": {
+      "report": "신고하기",
+      "block": "차단하기",
+      "unblock": "차단 풀기",
+      "blockTitle": "이 대화를 차단할까요?",
+      "blockBody": "차단하면 이 방에서 메시지를 주고받을 수 없고 새 제안·채팅 요청도 보낼 수 없어요. 차단한 쪽만 풀 수 있어요.",
+      "close": "닫기"
+    },
+    "panel": {
+      "jobsTitle": "이 상대와 진행 중인 공고",
+      "noJobs": "진행 중인 공고가 없어요.",
+      "offeredByBrand": "제안함",
+      "offeredToMe": "받은 제안",
+      "viewJob": "공고 보기",
+      "changeStatus": "상태 변경",
+      "toBrand": "브랜드 페이지",
+      "toCreator": "크리에이터 프로필"
+    },
+    "status": {
+      "title": "{name} 님 상태 바꾸기",
+      "hint": "바꾸면 크리에이터의 내 지원 현황과 이 채팅에 바로 표시돼요.",
+      "legend": "바꿀 상태",
+      "cancel": "취소",
+      "changing": "바꾸는 중…",
+      "submit": "변경하기",
+      "reason": {
+        "label": "사유 (선택)",
+        "none": "사유 없음",
+        "not_matching": "조건이 맞지 않아요",
+        "sample_mismatch": "샘플이 브리프와 달라요",
+        "headcount_filled": "모집 인원이 마감됐어요",
+        "other": "직접 입력"
+      },
+      "note": {
+        "label": "덧붙일 말 (선택)",
+        "count": "{count} / {max}자"
+      },
+      "rejectedNotice": "불합격으로 바꾸면 그 공고에는 다시 지원할 수 없다는 안내가 함께 가요.",
+      "errors": {
+        "unknownReason": "목록에 있는 사유를 골라 주세요.",
+        "noteTooLong": "{max}자까지 쓸 수 있어요.",
+        "identityRequired": "선정하려면 브랜드 신원정보가 필요해요."
+      }
+    },
+    "errors": {
+      "blocked": "차단된 대화라 메시지를 보낼 수 없어요.",
+      "notAccepted": "대화 요청이 수락되기 전에는 메시지를 보낼 수 없어요.",
+      "empty": "메시지를 입력해 주세요.",
+      "tooLong": "{max}자까지 보낼 수 있어요.",
+      "tooManyFiles": "파일은 {max}개까지 첨부할 수 있어요.",
+      "fileType": "이미지(PNG·JPG·WebP)와 PDF만 보낼 수 있어요.",
+      "fileTooLarge": "파일은 {mb}MB 까지 보낼 수 있어요."
+    }
+  },
+  "applicants": {
+    "jobSelect": "공고 선택",
+    "jobOption": "{title} ({count})",
+    "suggest": "크리에이터 찾아 제안하기",
+    "orgWithManager": "{org} · 담당 매니저 {name}",
+    "summary": "모집 {headcount}명 · 선정 {selected} / {headcount}",
+    "deadline": "마감 {date}",
+    "rolling": "상시 모집",
+    "fullNotice": "선정 인원({count}명)이 다 찼어요. 더 받지 않으려면 공고를 마감해 주세요.",
+    "viewJob": "공고 보기",
+    "empty": {
+      "title": "아직 지원자가 없어요",
+      "description": "크리에이터가 지원하면 여기에 나타나요."
+    },
+    "noMatch": {
+      "title": "조건에 맞는 지원자가 없어요",
+      "reset": "필터 초기화"
+    },
+    "columnEmpty": "해당하는 지원자가 없어요",
+    "noJobs": {
+      "title": "올린 공고가 없어요",
+      "description": "공고를 등록하면 지원자를 여기서 관리할 수 있어요.",
+      "post": "공고 등록하기"
+    },
+    "toolbar": {
+      "view": {
+        "label": "보기 방식",
+        "board": "보드",
+        "list": "목록"
+      },
+      "filter": "필터",
+      "filterWithCount": "필터 · {count}",
+      "filterTitle": "필터",
+      "close": "닫기",
+      "reset": "초기화",
+      "apply": "지원자 {count}명 보기",
+      "status": {
+        "label": "상태",
+        "all": "전체"
+      }
+    },
+    "filter": {
+      "face": "얼굴 노출",
+      "faceOptions": {
+        "yes": "가능",
+        "no": "불가"
+      },
+      "language": "언어",
+      "all": "전체",
+      "sample": "샘플 영상",
+      "sampleOptions": {
+        "submitted": "제출",
+        "missing": "미제출"
+      }
+    },
+    "card": {
+      "startReview": "검토 시작",
+      "reapplied": "재지원",
+      "selectedOn": "선정 {date}",
+      "failed": "조건 불일치 ({items})",
+      "failedItem": {
+        "language": "언어",
+        "country": "국가",
+        "face": "얼굴 노출",
+        "question": "질문 답변"
+      },
+      "rejectedPlain": "불합격 처리했어요",
+      "requirementsMet": "필수 조건 충족",
+      "samplePlay": "샘플 영상 보기",
+      "sampleMissing": "샘플 미제출",
+      "sampleSubmitted": "샘플 있음",
+      "toManagement": "크리에이터 관리에서 보기",
+      "reopen": "검토 중으로 되돌리기",
+      "fullHint": "선정 인원이 다 찼어요"
+    },
+    "detail": {
+      "close": "닫기",
+      "viewProfile": "프로필 보기",
+      "requirements": {
+        "title": "필수 조건",
+        "met": "모두 충족",
+        "failed": {
+          "language": "언어 불일치",
+          "country": "국가 불일치",
+          "face": "얼굴 노출 불일치",
+          "question": "질문 답변 불일치"
+        }
+      },
+      "samples": {
+        "title": "비공개 샘플 영상",
+        "none": "샘플을 내지 않았어요.",
+        "afterFeedback": "의견 뒤에 보낸 샘플",
+        "player": "샘플 영상 미리보기",
+        "open": "드라이브에서 열기",
+        "note": "이 링크는 이 브랜드와 담당 매니저에게만 보이고 프로필에는 나오지 않아요."
+      },
+      "portfolio": "포트폴리오 영상",
+      "answers": "추가 질문 답변",
+      "status": {
+        "title": "상태",
+        "reopen": "검토 중으로 되돌리기",
+        "cannotReopen": "불합격은 24시간 안에만 되돌릴 수 있어요.",
+        "toManagement": "크리에이터 관리에서 보기",
+        "full": "선정 인원이 다 차서 더 선정할 수 없어요.",
+        "selectedNotice": "선정했어요. 크리에이터에게 협업 조건서가 갔고, 7일 안에 동의하면 협업이 시작돼요."
+      },
+      "feedback": "의견 보내기",
+      "notes": "팀 메모",
+      "readOnly": "관리자 보기에서는 상태를 바꾸거나 의견을 보낼 수 없어요."
+    },
+    "feedback": {
+      "intro": "샘플이나 지원서에 대한 의견을 한 번에 전달해요. 크리에이터는 답하는 대신 새 샘플 링크를 보낼 수 있어요. 의견을 받은 지원은 취소할 수 없어요.",
+      "label": "의견",
+      "placeholder": "예: 후킹 문구를 3초 안으로 줄여 줄 수 있나요?",
+      "count": "{count} / {max}자",
+      "send": "의견 보내기",
+      "sending": "보내는 중…",
+      "readOn": "{date} 읽음",
+      "unread": "아직 안 읽음",
+      "closed": "지원 완료·검토 중일 때만 의견을 보낼 수 있어요.",
+      "errors": {
+        "closed": "지원 완료·검토 중일 때만 의견을 보낼 수 있어요.",
+        "required": "의견을 입력해 주세요.",
+        "tooLong": "{max}자까지 쓸 수 있어요."
+      }
+    },
+    "notes": {
+      "intro": "같은 브랜드의 회사·매니저끼리만 보고, 크리에이터에게는 절대 보이지 않아요.",
+      "label": "메모",
+      "count": "{count} / {max}자",
+      "add": "메모 남기기",
+      "delete": "지우기",
+      "deleteTitle": "이 메모를 지울까요?",
+      "close": "닫기",
+      "errors": {
+        "required": "메모를 입력해 주세요.",
+        "tooLong": "{max}자까지 쓸 수 있어요."
+      }
+    },
+    "backToJobs": "공고 페이지",
+    "readOnlyNotice": "관리자는 보기만 할 수 있어요. 비공개 샘플 영상과 팀 메모는 보이지 않아요.",
+    "translate": {
+      "show": "번역 보기",
+      "translating": "번역하는 중…",
+      "showOriginal": "원문 보기",
+      "notice": "번역됨 · 참고용 번역이라 정확하지 않을 수 있어요."
+    }
+  },
+  "collabs": {
+    "title": "크리에이터 관리",
+    "intro": "선정한 크리에이터를 한곳에서 관리해요",
+    "note": "협업 형태는 공고 유형으로 정해져요. 캔버스 UGC 는 장기(활동 계정 등록 + 웜업 + 활동 시작 임명), 단건 UGC·리뷰는 선정 즉시 \"활동 중\"이라 활동 중·종료 탭에만 나와요. 보완 요청은 사유를 꼭 적고, 활동 시작·협업 종료는 그 브랜드에 연결된 회사·매니저 누구나 할 수 있어요.",
+    "tabs": {
+      "label": "협업 단계",
+      "all": "전체",
+      "agreement": "조건 확인 중",
+      "warmup": "웜업 중",
+      "review": "확인 대기",
+      "active": "활동 중",
+      "ended": "종료"
+    },
+    "filter": {
+      "brand": "브랜드",
+      "allBrands": "브랜드 전체",
+      "job": "공고",
+      "allJobs": "공고 전체",
+      "form": "형태",
+      "allForms": "형태 전체"
+    },
+    "empty": {
+      "all": "아직 선정한 크리에이터가 없어요.",
+      "agreement": "조건 확인을 기다리는 협업이 없어요.",
+      "warmup": "웜업 중인 협업이 없어요.",
+      "review": "확인을 기다리는 협업이 없어요.",
+      "active": "활동 중인 협업이 없어요.",
+      "ended": "종료된 협업이 없어요."
+    },
+    "table": {
+      "creator": "크리에이터",
+      "job": "공고",
+      "form": "형태",
+      "stage": "단계",
+      "progress": "진행",
+      "account": "활동 계정",
+      "start": "활동 시작",
+      "actions": "동작",
+      "detail": "상세",
+      "noAccount": "등록 전",
+      "progressValue": "{approved}/{total} 승인",
+      "startedOn": "{date} 시작"
+    },
+    "form": {
+      "long": "장기",
+      "single": "단건"
+    },
+    "stage": {
+      "warmup": "웜업 중",
+      "review": "확인 대기",
+      "active": "활동 중",
+      "ended": "종료",
+      "start": "활동 시작",
+      "startTitle": "정식 활동을 시작할까요?",
+      "startBody": "활동 시작을 누르면 크리에이터에게 알림이 가고 정식 활동이 시작돼요. 누가 눌렀는지 기록돼요.",
+      "end": "협업 종료",
+      "endTitle": "협업을 종료할까요?",
+      "endBody": "종료한 협업은 다시 열 수 없어요. 다시 함께하려면 새 공고로 진행해요. 종료 후 14일 안에는 후기를 쓸 수 있어요.",
+      "close": "닫기",
+      "agreement": "조건 확인"
+    },
+    "detail": {
+      "close": "닫기",
+      "profile": "프로필",
+      "selectedOn": "선정 {date}",
+      "progress": {
+        "warmup": "웜업",
+        "review": "회사 확인",
+        "active": "활동 중",
+        "ended": "종료",
+        "agreement": "조건 확인"
+      },
+      "checklist": "체크리스트",
+      "approvedCount": "{approved} / {total} 승인",
+      "startHint": "모든 단계가 승인되면 켜져요. 누르면 \"정식 활동을 시작할까요?\" 확인 후 임명돼요.",
+      "reviewDisabled": "후기 쓰기",
+      "notes": "팀 메모",
+      "requires": "제출물",
+      "submittedOn": "{date} 제출",
+      "photos": "인증 사진 {count}장",
+      "photo": "사진",
+      "revisionReason": "보완 요청: {reason}",
+      "reviewed": "후기를 남겼어요",
+      "agreement": {
+        "title": "협업 조건",
+        "status": {
+          "pending": "동의 대기",
+          "accepted": "동의함",
+          "declined": "거절함",
+          "expired": "기한 지남"
+        },
+        "waiting": "{date} 까지 크리에이터의 동의를 기다리고 있어요.",
+        "respondedOn": "{date} 에 응답했어요.",
+        "view": "조건서 보기",
+        "dialogTitle": "협업 조건서"
+      },
+      "endedReason": {
+        "agreement_declined": "크리에이터가 조건에 동의하지 않아 협업이 종료됐어요.",
+        "agreement_expired": "기한 안에 응답이 없어 협업이 종료됐어요."
+      },
+      "report": "문제 신고"
+    },
+    "accountStep": {
+      "title": "{platform} 활동 계정 등록",
+      "description": "이 공고에서 쓸 계정 · 필수 · 지울 수 없어요"
+    },
+    "step": {
+      "status": {
+        "todo": "제출 전",
+        "submitted": "확인 대기",
+        "approved": "승인",
+        "revision": "보완 요청"
+      },
+      "requires": {
+        "link": "계정 링크",
+        "photo": "인증 사진",
+        "note": "설명"
+      }
+    },
+    "review": {
+      "approve": "승인",
+      "revision": "보완 요청",
+      "reasonLabel": "보완 요청 사유 (필수)",
+      "reasonPlaceholder": "무엇을 어떻게 고쳐야 하는지 적어 주세요.",
+      "reasonCount": "{count} / {max}자",
+      "sendRevision": "보완 요청 보내기",
+      "cancel": "취소"
+    },
+    "chat": {
+      "button": "채팅",
+      "open": "채팅 열기",
+      "title": "{name} 님에게 채팅 걸기",
+      "intro": "선정한 크리에이터라 수락 없이 바로 열려요. 첫 메시지를 보내면 방이 만들어져요.",
+      "message": "첫 메시지",
+      "count": "{count} / {max}자",
+      "send": "보내고 채팅 열기",
+      "sending": "보내는 중…",
+      "close": "닫기",
+      "errors": {
+        "required": "첫 메시지를 입력해 주세요.",
+        "tooLong": "{max}자까지 보낼 수 있어요."
+      }
+    },
+    "reviewForm": {
+      "button": "후기 쓰기",
+      "title": "{name} 후기 쓰기",
+      "intro": "서로 모르게 쓰고 동시에 공개돼요. 공개되기 전에는 고칠 수 있어요.",
+      "rating": "별점",
+      "ratingOption": "{value}점",
+      "body": "후기 (선택)",
+      "placeholder": "함께 일한 경험을 적어 주세요. 연락처·개인정보는 쓰지 마세요.",
+      "count": "{count} / {max}자",
+      "payment": {
+        "label": "약속한 보수를 받았나요?",
+        "hint": "공개되지 않고 운영팀만 봐요.",
+        "received": "받았어요",
+        "pending": "아직이에요",
+        "not_received": "못 받았어요"
+      },
+      "submit": "후기 남기기",
+      "submitting": "남기는 중…",
+      "close": "닫기",
+      "done": "후기를 남겼어요. 공개되기 전까지는 고칠 수 있어요.",
+      "errors": {
+        "closed": "후기는 활동 중이거나 종료 후 14일 안에만 쓸 수 있어요.",
+        "ratingRequired": "별점을 골라 주세요.",
+        "tooLong": "{max}자까지 쓸 수 있어요.",
+        "paymentRequired": "보수를 받았는지 골라 주세요."
+      }
+    },
+    "errors": {
+      "reasonRequired": "보완 요청 사유를 적어 주세요.",
+      "reasonTooLong": "{max}자까지 쓸 수 있어요."
+    }
+  },
+  "agreementTerms": {
+    "formalContractNotice": "조건 동의는 협업 조건을 확인하고 기록해 두는 표준 양식이며, 정식 계약서를 대신하지 않아요. 금액이 크거나 권리 양도·세금계산서 발행 등이 필요하면 두 분이 따로 계약서를 써 주세요.",
+    "partyNotice": "COLLAPIA 는 이 계약의 당사자가 아니에요. 브랜드와 크리에이터가 직접 맺는 계약이고, 계약 내용과 보수는 두 분이 정해요. COLLAPIA 는 양식과 동의 기록만 제공하고 보수 지급을 책임지지 않아요.",
+    "identity": {
+      "title": "브랜드 신원정보",
+      "kind": "구분",
+      "kinds": {
+        "business": "사업자",
+        "individual": "개인"
+      },
+      "name": "상호 · 이름",
+      "representative": "대표자",
+      "address": "주소",
+      "phone": "연락처",
+      "registrationNumber": "사업자등록번호"
+    },
+    "terms": {
+      "title": "협업 조건",
+      "pay": "보수",
+      "videos": "영상 수",
+      "videosValue": "{count}개",
+      "length": "영상 길이",
+      "platforms": "플랫폼",
+      "usage": "사용 권한",
+      "shipping": "제품 배송",
+      "shippingYes": "있음",
+      "shippingNo": "없음",
+      "additional": "회사 추가 조건",
+      "noAdditional": "없음"
+    },
+    "standard": {
+      "title": "표준 조항 요약",
+      "items": {
+        "revisions": "수정 요청은 영상당 2회까지 보수 안에 포함돼요. 브리프에 없던 새 요구는 추가 보수로 합의해요.",
+        "payment": "보수는 영상 승인(또는 게시) 뒤 14일 안에 당사자끼리 직접 지급해요.",
+        "rights": "영상의 저작권은 크리에이터에게 있고, 회사는 조건서의 사용 권한 범위 안에서만 써요.",
+        "honest": "봇·가짜 참여·계정 거래는 금지이고, 실제로 써 보지 않은 경험을 사실처럼 말하지 않아요.",
+        "dispute": "먼저 채팅으로 풀고, 풀리지 않으면 COLLAPIA 에 분쟁을 접수할 수 있어요."
+      },
+      "note": "조항 문구는 출시 전 검토 중인 초안이에요."
+    }
+  },
+  "myCollabs": {
+    "list": {
+      "title": "내 협업",
+      "tabs": {
+        "label": "협업 구분",
+        "active": "진행 중",
+        "ended": "종료"
+      },
+      "todo": {
+        "title": "해야 할 일",
+        "agreement": "조건 확인 · {job}",
+        "status": {
+          "pending": "동의 대기",
+          "todo": "제출 전",
+          "revision": "보완 요청"
+        },
+        "agreementChange": "조건 변경안 · {job}"
+      },
+      "empty": {
+        "active": "진행 중인 협업이 없어요. 공고에 지원해 선정되면 여기에 나타나요.",
+        "ended": "종료된 협업이 없어요."
+      },
+      "verified": "인증",
+      "unverified": "미인증 브랜드",
+      "brandPage": "브랜드 페이지",
+      "startedOn": "활동 시작 {date}",
+      "notStarted": "활동 시작 전",
+      "noAccount": "계정 등록 없음",
+      "accountNotYet": "계정 등록 전",
+      "detail": "협업 상세",
+      "chat": "채팅",
+      "note": "브랜드별로 묶어서 보여줘요. 본인만 볼 수 있어요. 종료 탭의 협업은 종료 후 14일까지 \"후기 쓰기\"가 남아 있어요. 조건 확인, 활동 계정 등록, 웜업 제출, 보완 요청은 맨 위에 모아요."
+    },
+    "detail": {
+      "back": "내 협업",
+      "verified": "인증",
+      "manager": "담당 매니저 {name}",
+      "formBadge": "{form} 협업",
+      "progress": {
+        "agreement": "조건 확인",
+        "warmup": "웜업",
+        "review": "회사 확인",
+        "active": "활동 중",
+        "ended": "종료"
+      },
+      "summary": {
+        "agreement": "지금 단계: 조건 확인 · 협업 조건에 동의하면 시작돼요",
+        "long": "지금 단계: {stage} · {total}단계 중 {approved}개 승인 · 보완 요청 {revisions}",
+        "single": "지금 단계: {stage}"
+      },
+      "endedReason": {
+        "agreement_declined": "조건에 동의하지 않아 협업이 종료됐어요. 지원 상태는 \"선정\"으로 남아요.",
+        "agreement_expired": "기한 안에 동의하지 않아 협업이 종료됐어요."
+      },
+      "steps": "해야 할 단계",
+      "waitingReview": "모든 단계를 냈어요. 회사 확인을 기다리고 있어요.",
+      "activeStarted": "정식 활동이 시작됐어요 · 시작일 {date}",
+      "companyNote": "회사 설명:",
+      "requires": "제출물",
+      "revisionTitle": "보완 요청",
+      "singleNote": "단건 협업은 단계 목록이 없어요. 활동 중에는 채팅과 후기만 쓰고, 회사가 종료하면 끝나요.",
+      "guide": {
+        "title": "진행 안내",
+        "agreement": "협업 조건을 읽고 동의하면 시작돼요. 7일 안에 응답하지 않으면 협업이 종료돼요.",
+        "warmup": "모든 단계를 내면 \"회사 확인을 기다리고 있어요\"로 바뀌고, 회사가 활동 시작을 누르면 정식 활동이 시작돼요.",
+        "review": "회사가 제출물을 확인하고 있어요. 보완 요청이 오면 사유를 보고 다시 내요.",
+        "active": "정식 활동 중이에요. 궁금한 점은 채팅으로 물어보고, 일이 끝나면 후기를 남겨요.",
+        "ended": "협업이 끝났어요. 종료 후 14일까지 후기를 쓸 수 있어요."
+      },
+      "openChat": "채팅 열기",
+      "chatWaiting": "채팅은 회사가 먼저 걸어 방이 열린 뒤에 쓸 수 있어요.",
+      "brandPage": "브랜드 페이지",
+      "reviewed": "후기를 남겼어요",
+      "review": "후기 쓰기",
+      "reviewHint": "후기는 활동 중이거나 종료 후 14일 안에 쓸 수 있어요.",
+      "report": "문제 신고"
+    },
+    "agreement": {
+      "title": "조건 확인",
+      "intro": "협업 조건을 읽고 동의해 주세요. {date} 까지 응답하지 않으면 협업이 종료돼요.",
+      "accept": "동의하고 시작",
+      "decline": "거절",
+      "declineTitle": "조건을 거절할까요?",
+      "declineBody": "거절하면 이 협업은 종료되고 다시 열 수 없어요. 지원 상태는 \"선정\"으로 남아요.",
+      "close": "닫기"
+    },
+    "step": {
+      "link": "계정 링크",
+      "addToProfile": "내 프로필 계정 링크에도 추가",
+      "photos": "인증 사진",
+      "photosMax": "(최대 {max}장)",
+      "removePhoto": "지우기",
+      "addPhoto": "+ 추가",
+      "photoHint": "계정 화면만 담고, 전화번호·메시지 같은 다른 개인정보는 가려 주세요. 이 브랜드와 본인만 보고, 협업이 끝나고 90일 뒤 삭제돼요.",
+      "note": "설명",
+      "noteCount": "{count} / {max}자",
+      "notePlaceholder": "무엇을 했는지 적어 주세요",
+      "submit": "제출",
+      "resubmit": "다시 제출",
+      "submitting": "제출하는 중…",
+      "errors": {
+        "agreementFirst": "조건에 먼저 동의해 주세요.",
+        "linkRequired": "계정 링크를 입력해 주세요.",
+        "linkInvalid": "TikTok · Instagram · YouTube 의 https 주소를 입력해 주세요.",
+        "photoRequired": "인증 사진을 올려 주세요.",
+        "photoTooMany": "사진은 {max}장까지 올릴 수 있어요.",
+        "photoType": "JPEG · PNG · WebP 이미지만 올릴 수 있어요.",
+        "photoSize": "사진은 {mb}MB 까지 올릴 수 있어요.",
+        "noteRequired": "설명을 적어 주세요.",
+        "noteTooLong": "{max}자까지 쓸 수 있어요."
+      }
+    }
+  },
+  "studioJobs": {
+    "title": "내 공고",
+    "intro": "연결된 브랜드의 공고예요. 공고를 누르면 공고 페이지에서 지원자를 관리할 수 있어요.",
+    "post": "공고 등록",
+    "tabs": {
+      "label": "공고 구분",
+      "all": "전체",
+      "open": "게시 중",
+      "draft": "임시저장",
+      "closed": "마감"
+    },
+    "empty": {
+      "all": "올린 공고가 없어요. 공고를 등록하면 지원자를 여기서 관리할 수 있어요.",
+      "open": "게시 중인 공고가 없어요.",
+      "draft": "임시저장한 공고가 없어요.",
+      "closed": "마감한 공고가 없어요."
+    },
+    "row": {
+      "status": {
+        "open": "게시 중",
+        "draft": "임시저장",
+        "closed": "마감"
+      },
+      "orgWithManager": "{org} · 담당 매니저 {name}",
+      "applicants": "지원자 {count}명",
+      "selected": "선정 {selected} / {headcount}",
+      "deadline": "마감 {date}",
+      "rolling": "상시 모집",
+      "view": "공고 보기",
+      "continue": "이어서 작성"
+    }
+  },
+  "errors": {
+    "VALIDATION_FAILED": "입력한 내용을 다시 확인해 주세요.",
+    "UNAUTHENTICATED": "로그인이 필요해요.",
+    "EMAIL_NOT_VERIFIED": "이메일 인증이 필요해요.",
+    "FORBIDDEN": "이 작업을 할 권한이 없어요.",
+    "ONBOARDING_REQUIRED": "가입 정보를 먼저 입력해 주세요.",
+    "ORG_NOT_VERIFIED": "인증된 브랜드만 쓸 수 있는 기능이에요.",
+    "ORG_POST_LIMIT": "미인증 브랜드는 동시에 3개까지 게시할 수 있어요.",
+    "NOT_FOUND": "찾을 수 없어요.",
+    "CONFLICT": "이미 처리된 요청이에요.",
+    "INVALID_TRANSITION": "지금 상태에서는 바꿀 수 없어요.",
+    "JOB_CLOSED": "마감된 공고예요.",
+    "CONSENT_REQUIRED": "수신 동의가 필요해요.",
+    "RATE_LIMITED": "요청이 너무 많아요. 잠시 뒤에 다시 시도해 주세요.",
+    "TRANSLATION_UNAVAILABLE": "지금은 번역을 쓸 수 없어요. 브라우저의 번역 기능을 써 주세요.",
+    "INTERNAL": "문제가 생겼어요. 잠시 뒤에 다시 시도해 주세요."
+  },
+  "job": {
+    "type": {
+      "canvas_ugc": "캔버스 UGC",
+      "single_ugc": "단건 UGC",
+      "review_unboxing": "리뷰 · 언박싱"
+    },
+    "platform": {
+      "tiktok": "TikTok",
+      "instagram": "Instagram",
+      "youtube": "YouTube"
+    },
+    "face": {
+      "required": "얼굴 필수",
+      "any": "얼굴 무관",
+      "not_allowed": "얼굴 불가"
+    },
+    "payType": {
+      "per_video": "영상당",
+      "fixed": "고정"
+    },
+    "videoLength": "{seconds}초 이하",
+    "sampleRequired": "샘플 필수",
+    "productShipping": "제품 배송",
+    "manager": "담당 매니저 {name}",
+    "verified": "인증",
+    "unverified": "미인증 브랜드",
+    "meta": "모집 {headcount}명 · 지원 {applicants}",
+    "deadline": {
+      "rolling": "상시 모집",
+      "today": "오늘 마감",
+      "daysLeft": "마감 D-{days}",
+      "todayShort": "D-day"
+    },
+    "usageRights": {
+      "organic": "오가닉만",
+      "ads_30d": "광고 사용 30일",
+      "ads_90d": "광고 사용 90일",
+      "unlimited": "기간 제한 없음"
+    },
+    "sampleRequiredLong": "샘플 영상 필수",
+    "applicants": "지원 {count}"
+  },
+  "jobList": {
+    "title": "공고 찾기",
+    "tabs": {
+      "label": "공고 또는 브랜드",
+      "jobs": "공고",
+      "brands": "브랜드"
+    },
+    "search": {
+      "label": "공고 검색",
+      "placeholder": "브랜드, 앱 이름, 키워드로 검색"
+    },
+    "sort": {
+      "label": "정렬",
+      "latest": "최신순",
+      "pay_desc": "단가 높은순",
+      "deadline": "마감 임박순"
+    },
+    "results": "공고 목록",
+    "count": "공고 {count}개",
+    "filter": {
+      "title": "필터",
+      "reset": "초기화",
+      "open": "필터",
+      "openWithCount": "필터 · {count}",
+      "close": "닫기",
+      "remove": "{label} 필터 빼기",
+      "viewResults": "공고 {count}개 보기",
+      "viewResultsPlain": "공고 보기",
+      "all": "전체",
+      "min": "최소",
+      "max": "최대",
+      "payHint": "달러($) 환산 금액 기준이에요",
+      "sections": {
+        "type": "공고 유형",
+        "platform": "플랫폼",
+        "face": "얼굴 노출",
+        "language": "언어",
+        "country": "국가",
+        "pay": "보수",
+        "other": "기타"
+      },
+      "shipping": "제품 배송 있음",
+      "sampleOptional": "샘플 영상 없이 지원 가능",
+      "verifiedOnly": "인증된 브랜드만",
+      "rollingOnly": "상시 모집만 보기",
+      "payRangeBoth": "${min}–${max}",
+      "payRangeMin": "${min} 이상",
+      "payRangeMax": "${max} 이하"
+    },
+    "empty": {
+      "title": "조건에 맞는 공고가 없어요",
+      "description": "필터를 줄이거나 다른 키워드로 검색해 보세요.",
+      "reset": "필터 초기화"
+    }
+  },
+  "brandList": {
+    "metaTitle": "브랜드 둘러보기",
+    "metaDescription": "UGC 크리에이터를 찾는 브랜드를 업종·국가별로 둘러보세요.",
+    "search": {
+      "label": "브랜드 검색",
+      "placeholder": "브랜드 이름으로 검색"
+    },
+    "sort": {
+      "label": "정렬",
+      "jobs": "진행 중 공고 많은 순",
+      "recent": "최근 공고순"
+    },
+    "filter": {
+      "industry": "업종",
+      "allIndustries": "업종 전체",
+      "country": "국가",
+      "allCountries": "국가 전체",
+      "verifiedOnly": "인증된 브랜드만",
+      "hasJobsOnly": "진행 중 공고가 있는 브랜드만"
+    },
+    "count": "브랜드 {count}개",
+    "card": {
+      "openJobs": "진행 중 공고 {count}",
+      "reviews": "후기 {count}개",
+      "noReviews": "후기 없음"
+    },
+    "empty": {
+      "title": "조건에 맞는 브랜드가 없어요",
+      "description": "필터를 줄이거나 다른 이름으로 검색해 보세요.",
+      "reset": "필터 초기화"
+    }
+  },
+  "adminDashboard": {
+    "title": "대시보드",
+    "range": {
+      "label": "기간",
+      "today": "오늘",
+      "7d": "최근 7일",
+      "30d": "최근 30일"
+    },
+    "summary": {
+      "label": "현황",
+      "verifications": "인증 대기",
+      "noneWaiting": "기다리는 요청이 없어요",
+      "oldest": "가장 오래된 요청 {days}일 전",
+      "reports": "미처리 신고",
+      "newToday": "오늘 새로 {count}건",
+      "jobs": "검토 필요 공고",
+      "jobsNote": "게시 중 {open} · 임시저장 {draft}",
+      "signups": "신규 가입",
+      "signupsNote": "크리에이터 {creator} · 회사 {company} · 매니저 {manager}"
+    },
+    "todoTitle": "오늘 처리할 일",
+    "todoCount": "{count}건",
+    "todoEmpty": "처리할 일이 없어요",
+    "todo": {
+      "verification": "{name} · {brand} 인증 검토",
+      "autoApproval": "{brand} 자동 승인 확인 필요",
+      "report": "{reason} 신고 · {target}",
+      "hideRequest": "후기 숨김 요청 · {target}",
+      "unpaid": "\"보수를 못 받았어요\" 응답 · {brand} × {creator}",
+      "feedback": "새 의견 {count}건",
+      "job": "무보수 공고 \"{title}\" 검토",
+      "member": "경고 3회 누적 회원 {count}명 · 정지 여부 판단"
+    },
+    "area": {
+      "verification": "인증",
+      "report": "신고",
+      "job": "공고",
+      "member": "회원",
+      "feedback": "의견"
+    },
+    "methods": {
+      "businessLicense": "사업자등록증"
+    },
+    "flow": {
+      "title": {
+        "today": "오늘 흐름",
+        "7d": "최근 7일 흐름",
+        "30d": "최근 30일 흐름"
+      },
+      "more": "통계 자세히 →",
+      "items": {
+        "newJobs": "새 공고",
+        "newApplications": "새 지원",
+        "selections": "선정",
+        "openChatRooms": "열린 채팅방"
+      }
+    },
+    "logTitle": "최근 관리자 처리 기록",
+    "log": {
+      "warn": "{target} 경고 · {reason}",
+      "suspend": "{target} 이용 정지 · {reason}",
+      "approveVerification": "{target} 회사 인증 승인 · {method}"
+    }
+  },
+  "adminVerify": {
+    "title": "인증 요청",
+    "tabsLabel": "상태",
+    "tabs": {
+      "pending": "검토 대기",
+      "auto": "자동 승인 · 확인 필요",
+      "approved": "승인",
+      "rejected": "반려",
+      "all": "전체"
+    },
+    "listLabel": "인증 신청 목록",
+    "empty": "이 상태의 요청이 없어요",
+    "individual": "개인",
+    "columns": {
+      "applicant": "신청자",
+      "type": "유형",
+      "brand": "브랜드",
+      "methods": "인증 방법",
+      "requestedOn": "신청일",
+      "status": "상태"
+    },
+    "types": {
+      "company": "회사",
+      "manager": "매니저"
+    },
+    "methods": {
+      "domainEmail": "도메인 메일",
+      "businessLicense": "사업자등록증",
+      "other": "기타 증빙"
+    },
+    "emailChecked": "✓ 확인됨",
+    "statuses": {
+      "pending": "대기",
+      "info_requested": "자료 요청함",
+      "auto_approved": "확인 필요",
+      "approved": "승인",
+      "rejected": "반려",
+      "revoked": "배지 취소"
+    },
+    "autoBlock": {
+      "freeMail": "무료 메일 도메인이라 자동 승인되지 않았어요.",
+      "domainMismatch": "이메일 도메인이 브랜드 웹사이트({domain})와 달라요.",
+      "duplicateDomain": "같은 도메인을 쓰는 다른 인증 브랜드가 있어요.",
+      "duplicateName": "같은 이름의 다른 인증 브랜드가 있어요."
+    },
+    "detail": {
+      "label": "신청 상세",
+      "title": "{name} · {type}",
+      "close": "닫기",
+      "brand": "브랜드",
+      "email": "회사 이메일",
+      "emailChecked": "코드 확인됨",
+      "emailUnchecked": "코드 미확인",
+      "joinedOn": "가입일",
+      "requestedOn": "신청일",
+      "jobsReports": "게시 중 공고 · 받은 신고",
+      "jobsReportsValue": "{jobs}개 · {reports}건",
+      "autoBlockTitle": "자동 승인이 안 된 이유",
+      "attachments": "첨부 증빙",
+      "noAttachments": "첨부한 증빙이 없어요",
+      "previewLabel": "{name} 미리보기",
+      "image": "이미지"
+    },
+    "review": {
+      "checklist": {
+        "title": "확인 체크리스트",
+        "domain": "도메인이 브랜드 웹사이트와 일치",
+        "document": "증빙 문서의 회사명 일치",
+        "duplicate": "같은 브랜드의 중복 계정 없음"
+      },
+      "messageLabel": "반려 사유 · 추가 자료 요청 내용",
+      "revokeReasonLabel": "배지 취소 사유",
+      "messageHint": "신청자에게 그대로 보여요 · {count}/{max}",
+      "messagePlaceholder": "반려하거나 자료를 요청할 때 적어 주세요",
+      "revokePlaceholder": "배지를 취소하는 사유를 적어 주세요",
+      "approve": "승인",
+      "reject": "반려",
+      "requestInfo": "추가 자료 요청",
+      "confirmAuto": "확인 완료",
+      "revoke": "배지 취소",
+      "autoNotice": "조건을 모두 통과해 배지가 이미 붙은 신청이에요. 사후 확인 뒤 확인 완료를 누르고, 문제가 있으면 배지를 취소해 주세요.",
+      "infoRequested": "추가 자료를 요청했어요",
+      "messageShown": "신청자에게 보인 내용",
+      "revokeConfirm": {
+        "title": "배지를 취소할까요?",
+        "description": "브랜드는 미인증으로 돌아가고 신청자에게 알림이 가요. 감사 로그에 남아요.",
+        "confirm": "배지 취소",
+        "cancel": "돌아가기"
+      },
+      "result": {
+        "approved": "{date}에 승인했어요",
+        "rejected": "{date}에 반려했어요",
+        "revoked": "{date}에 배지를 취소했어요"
+      },
+      "errors": {
+        "checklist": "체크리스트를 모두 확인해 주세요.",
+        "messageRequired": "신청자에게 보일 내용을 적어 주세요.",
+        "messageTooLong": "{max}자까지 적을 수 있어요.",
+        "closed": "이미 처리된 신청이에요. 화면을 새로고침해 주세요."
+      }
+    }
+  },
+  "adminJobs": {
+    "title": "공고 관리",
+    "tabsLabel": "상태",
+    "tabs": {
+      "open": "게시 중",
+      "draft": "임시저장",
+      "closed": "마감",
+      "hidden": "숨김",
+      "review": "검토 필요"
+    },
+    "statuses": {
+      "open": "게시 중",
+      "draft": "임시저장",
+      "closed": "마감",
+      "hidden": "숨김",
+      "review": "검토 필요"
+    },
+    "search": {
+      "label": "공고 검색",
+      "placeholder": "공고 제목, 브랜드, 매니저 이름 검색"
+    },
+    "type": {
+      "label": "유형",
+      "all": "유형 전체"
+    },
+    "sort": {
+      "label": "정렬",
+      "recent": "최신 등록순",
+      "deadline": "마감 임박순",
+      "applicants": "지원 많은 순"
+    },
+    "listLabel": "공고 목록",
+    "empty": "이 상태의 공고가 없어요",
+    "columns": {
+      "job": "공고",
+      "brand": "브랜드 · 등록자",
+      "pay": "보수",
+      "applicants": "지원",
+      "deadline": "마감",
+      "status": "상태"
+    },
+    "createdLine": "{type} · {date} 등록",
+    "noDeadline": "상시",
+    "pay": {
+      "per_video": "영상당 {amount}",
+      "fixed": "고정 {amount}"
+    },
+    "roles": {
+      "company": "회사",
+      "manager": "매니저"
+    },
+    "flags": {
+      "phone": "브리프에 전화번호",
+      "email": "브리프에 이메일",
+      "messenger": "브리프에 메신저 아이디",
+      "zeroPay": "보수 0원",
+      "reported": "신고 {count}건"
+    },
+    "detail": {
+      "label": "공고 상세",
+      "close": "닫기",
+      "brand": "브랜드",
+      "verified": "인증됨",
+      "registrant": "등록자",
+      "pay": "보수",
+      "detected": "검토 사유",
+      "brief": "브리프 미리보기",
+      "openPage": "공고 페이지로 이동 →"
+    },
+    "review": {
+      "messageLabel": "처리 사유 (등록자에게 보임)",
+      "messageHint": "{count}/{max}",
+      "messagePlaceholder": "예: 외부 연락처 기재는 허용되지 않아요",
+      "deleteReasonLabel": "삭제 사유 (등록자에게 보임)",
+      "clear": "문제 없음",
+      "requestEdit": "수정 요청",
+      "hide": "숨김",
+      "unhide": "숨김 해제",
+      "delete": "삭제",
+      "draftNotice": "임시저장 공고는 아직 게시 전이라 처리할 수 없어요.",
+      "hiddenTitle": "{date}에 숨겼어요",
+      "editRequestedTitle": "수정을 요청했어요",
+      "deleteConfirm": {
+        "title": "공고를 삭제할까요?",
+        "description": "공고와 지원 내역이 사라지고 등록자·지원자에게 알림이 가요. 감사 로그에 남아요.",
+        "confirm": "삭제",
+        "cancel": "돌아가기"
+      },
+      "errors": {
+        "messageRequired": "등록자에게 보일 사유를 적어 주세요.",
+        "messageTooLong": "{max}자까지 적을 수 있어요.",
+        "closed": "지금 상태에서는 할 수 없는 처리예요. 화면을 새로고침해 주세요."
+      }
+    }
+  },
+  "adminUsers": {
+    "title": "회원 관리",
+    "tabsLabel": "회원 유형",
+    "tabs": {
+      "all": "전체",
+      "creator": "크리에이터",
+      "company": "회사 · 브랜드",
+      "manager": "매니저",
+      "suspended": "정지"
+    },
+    "search": {
+      "label": "회원 검색",
+      "placeholder": "이름, 이메일, 회사명 검색"
+    },
+    "filters": {
+      "verification": "인증 상태",
+      "allVerification": "인증 상태 전체",
+      "verificationOptions": {
+        "verified": "인증됨",
+        "reviewing": "검토 중",
+        "none": "인증 없음"
+      },
+      "path": "가입 경로",
+      "allPaths": "가입 경로 전체"
+    },
+    "listLabel": "회원 목록",
+    "empty": "조건에 맞는 회원이 없어요",
+    "columns": {
+      "user": "회원",
+      "kind": "유형",
+      "verification": "인증",
+      "joined": "가입",
+      "activity": "활동",
+      "status": "상태"
+    },
+    "kinds": {
+      "creator": "크리에이터",
+      "company": "회사",
+      "manager": "매니저"
+    },
+    "paths": {
+      "email": "이메일",
+      "google": "Google",
+      "kakao": "카카오"
+    },
+    "methods": {
+      "domainEmail": "도메인 메일",
+      "businessLicense": "사업자등록증",
+      "brandInvite": "브랜드 초대",
+      "other": "기타 증빙"
+    },
+    "verification": {
+      "verified": "{brand} 인증",
+      "reviewing": "검토 중"
+    },
+    "statuses": {
+      "active": "정상",
+      "suspended": "정지",
+      "warned": "경고 {count}"
+    },
+    "activity": {
+      "jobs": "공고 {count}",
+      "drafts": "임시저장 {count}",
+      "applications": "지원 {count}",
+      "selections": "선정 {count}",
+      "chatRooms": "채팅 {count}",
+      "reportsReceived": "신고받음 {count}"
+    },
+    "detail": {
+      "label": "회원 상세",
+      "close": "닫기",
+      "kindWithAffiliation": "{kind} · {affiliation}",
+      "email": "이메일",
+      "signup": "가입 경로 · 가입일",
+      "verification": "인증",
+      "activity": "활동",
+      "history": "처리 이력",
+      "noHistory": "처리 이력이 없어요",
+      "openProfile": "프로필 보기 →"
+    },
+    "history": {
+      "by": "처리: 관리자 {name}",
+      "warn": "경고 · {note}",
+      "suspend": "이용 정지 · {note}",
+      "unsuspend": "정지 해제",
+      "revokeVerification": "인증 취소 · {note}",
+      "verificationApproved": "{brand} 인증 승인 · {method}"
+    },
+    "contact": {
+      "show": "보기",
+      "logged": "열람 기록이 남았어요",
+      "title": "연락처 보기",
+      "description": "연락처는 사유를 남겨야 볼 수 있고, 누가 언제 왜 봤는지 기록돼요.",
+      "reasonLabel": "열람 사유",
+      "reasonHint": "{count}/{max}",
+      "reasonPlaceholder": "예: 신고 처리를 위한 본인 확인",
+      "cancel": "취소",
+      "confirm": "보기",
+      "close": "닫기",
+      "errors": {
+        "reasonRequired": "열람 사유를 적어 주세요.",
+        "reasonTooLong": "{max}자까지 적을 수 있어요."
+      }
+    },
+    "review": {
+      "messageLabel": "처리 사유 (회원에게 알림으로 보임)",
+      "messageHint": "{count}/{max}",
+      "messagePlaceholder": "예: 공고에 외부 연락처를 적지 말아 주세요",
+      "durationLabel": "정지 기간",
+      "durations": {
+        "7": "7일",
+        "30": "30일",
+        "indefinite": "기간 없음"
+      },
+      "warn": "경고",
+      "suspend": "이용 정지",
+      "unsuspend": "정지 해제",
+      "revokeVerification": "인증 취소",
+      "suspensionReview": "경고가 {count}회 쌓였어요. 정지 여부를 판단해 주세요.",
+      "suspendedUntil": "{date}까지 정지 중이에요. 쓰기(공고·지원·메시지)가 막혀 있어요.",
+      "suspendedIndefinitely": "기간 없이 정지 중이에요. 쓰기(공고·지원·메시지)가 막혀 있어요.",
+      "suspendConfirm": {
+        "title": "{name} 님을 정지할까요?",
+        "description": "공고·지원·메시지를 쓸 수 없고 공개 프로필과 공고가 숨겨져요. 사유가 알림으로 가고 감사 로그에 남아요.",
+        "confirm": "이용 정지"
+      },
+      "revokeConfirm": {
+        "title": "인증을 취소할까요?",
+        "description": "브랜드가 미인증으로 돌아가 미인증 게시 제한이 다시 걸려요. 사유가 알림으로 가고 감사 로그에 남아요.",
+        "confirm": "인증 취소"
+      },
+      "confirmCancel": "돌아가기",
+      "errors": {
+        "messageRequired": "회원에게 보일 사유를 적어 주세요.",
+        "messageTooLong": "{max}자까지 적을 수 있어요.",
+        "unavailable": "지금 상태에서는 할 수 없는 처리예요. 화면을 새로고침해 주세요."
+      }
+    },
+    "privacyNote": "개인정보 보호: 이메일·전화번호는 기본으로 가려 보이고, \"보기\"를 누르고 사유를 남겨야 열려요. 정지된 회원은 로그인은 되지만 지원·공고·채팅을 할 수 없어요."
+  },
+  "adminReports": {
+    "title": "신고 처리",
+    "tabsLabel": "처리 상태",
+    "tabs": {
+      "open": "미처리",
+      "resolved": "처리 완료",
+      "dismissed": "기각"
+    },
+    "statuses": {
+      "open": "미처리",
+      "resolved": "처리 완료",
+      "dismissed": "기각"
+    },
+    "listLabel": "신고 목록",
+    "empty": "이 상태의 신고가 없어요",
+    "dispute": "분쟁",
+    "targets": {
+      "user": "회원",
+      "job": "공고",
+      "message": "채팅",
+      "brand": "브랜드",
+      "review": "후기",
+      "application": "지원",
+      "collaboration": "협업"
+    },
+    "summary": "{where} · {reporter} → {target} 신고",
+    "reasons": {
+      "fraud": "사기 · 허위 공고",
+      "externalContact": "외부 연락처 유도",
+      "externalPayment": "외부 결제 요구",
+      "inappropriate": "부적절한 내용",
+      "impersonation": "사칭",
+      "other": "기타",
+      "spam": "스팸 메시지",
+      "unpaid": "보수 미지급",
+      "termsMismatch": "조건과 다른 요구",
+      "contentMisuse": "콘텐츠 무단 사용"
+    },
+    "roles": {
+      "creator": "크리에이터",
+      "company": "회사",
+      "manager": "매니저",
+      "brand": "브랜드"
+    },
+    "outcomes": {
+      "dismiss": "기각",
+      "warn": "경고",
+      "hideJob": "공고 숨김",
+      "hideReview": "후기 숨김",
+      "suspend": "이용 정지"
+    },
+    "detail": {
+      "label": "신고 상세",
+      "close": "닫기",
+      "reporter": "신고자",
+      "target": "대상",
+      "relatedJob": "관련 공고",
+      "details": "신고 내용",
+      "warnings": "경고 {count}",
+      "dispute": "분쟁",
+      "disputeDue": "접수 확인과 결과 안내가 필요해요. 결과 기한 {date} (앞으로 {days}일)",
+      "evidenceMessages": "신고된 대화 (해당 부분만)",
+      "evidenceReview": "신고된 후기 · 별점 {rating}",
+      "evidenceText": "확인할 내용",
+      "resolved": "{date}에 처리했어요 · {outcome}",
+      "shownToReporter": "신고자에게 보인 결과"
+    },
+    "review": {
+      "memoLabel": "처리 메모 (신고자에게 결과로 보임)",
+      "memoHint": "{count}/{max}",
+      "memoPlaceholder": "예: 운영 정책 위반으로 이용 정지했어요",
+      "durationLabel": "정지 기간 (이용 정지를 고를 때)",
+      "durations": {
+        "7": "7일",
+        "30": "30일",
+        "indefinite": "기간 없음"
+      },
+      "actions": {
+        "dismiss": "기각",
+        "warn": "경고",
+        "hideJob": "공고 숨김",
+        "hideReview": "후기 숨김",
+        "suspend": "이용 정지"
+      },
+      "confirm": {
+        "cancel": "돌아가기",
+        "suspend": {
+          "title": "이용을 정지할까요?",
+          "description": "쓰기(공고·지원·메시지)가 막히고 공개 프로필·공고가 숨겨져요. 감사 로그에 남아요."
+        },
+        "hideJob": {
+          "title": "공고를 숨길까요?",
+          "description": "검색·상세에서 빠지고 지원자에게는 \"공고가 내려갔어요\"가 안내돼요. 감사 로그에 남아요."
+        },
+        "hideReview": {
+          "title": "후기를 숨길까요?",
+          "description": "후기가 브랜드 페이지·프로필에서 빠지고 평균 별점에서도 빠져요. 감사 로그에 남아요."
+        }
+      },
+      "errors": {
+        "messageRequired": "신고자에게 보일 메모를 적어 주세요.",
+        "messageTooLong": "{max}자까지 적을 수 있어요.",
+        "closed": "이미 처리된 신고예요. 화면을 새로고침해 주세요.",
+        "notAllowed": "이 신고에는 쓸 수 없는 처리예요."
+      }
+    },
+    "sample": {
+      "title": "비공개 샘플 영상",
+      "description": "평소에는 관리자도 볼 수 없어요. 신고·분쟁이 접수된 지원에 한해 사유를 적으면 열려요. 팀 메모는 열리지 않아요.",
+      "show": "샘플 보기",
+      "dialogTitle": "샘플 보기",
+      "dialogDescription": "열 때마다 누가·언제·어떤 지원을·왜 열었는지 감사 로그에 남아요.",
+      "reasonLabel": "열람 사유",
+      "reasonHint": "{count}/{max}",
+      "reasonPlaceholder": "예: 신고된 무단 사용 여부 확인",
+      "cancel": "취소",
+      "confirm": "샘플 보기",
+      "close": "닫기",
+      "logged": "열람 기록이 남았어요",
+      "open": "샘플 영상 열기",
+      "errors": {
+        "reasonRequired": "열람 사유를 적어 주세요.",
+        "reasonTooLong": "{max}자까지 적을 수 있어요."
+      }
+    }
+  },
+  "adminStats": {
+    "title": "통계",
+    "period": "{from} ~ {to}",
+    "export": "CSV 내보내기",
+    "range": {
+      "label": "기간",
+      "7d": "최근 7일",
+      "30d": "최근 30일",
+      "90d": "최근 90일",
+      "custom": "기간 직접 선택",
+      "from": "시작일",
+      "to": "끝일",
+      "apply": "적용",
+      "invalid": "시작일이 끝일보다 늦을 수 없어요."
+    },
+    "csv": {
+      "date": "날짜",
+      "creators": "크리에이터 가입",
+      "companies": "회사 가입",
+      "managers": "매니저 가입",
+      "jobs": "새 공고",
+      "applications": "지원",
+      "selections": "선정",
+      "verifiedBrands": "인증 브랜드(누적)"
+    },
+    "kpi": {
+      "label": "{from} ~ {to} 요약",
+      "members": "전체 회원",
+      "membersNote": "기간 중 +{count}",
+      "jobs": "게시된 공고",
+      "jobsNote": "상시 모집 {count} 포함",
+      "applications": "지원",
+      "applicationsNote": "공고당 평균 {average}",
+      "selectionRate": "선정률",
+      "selectionRateNote": "선정 {selected} / 지원 {applied}"
+    },
+    "funnel": {
+      "title": "크리에이터 전환 흐름",
+      "signups": "가입",
+      "profileCompleted": "프로필 완성",
+      "firstApplication": "첫 지원",
+      "firstSelection": "첫 선정",
+      "reselected": "재선정"
+    },
+    "charts": {
+      "table": "표로 보기",
+      "date": "날짜",
+      "signups": {
+        "title": "일별 가입 (역할별)",
+        "summary": "날짜별 가입자 수를 크리에이터·회사·매니저로 나눠 쌓은 막대 차트",
+        "creators": "크리에이터",
+        "companies": "회사",
+        "managers": "매니저",
+        "paths": "가입 경로: 카카오 {kakao} · 이메일 {email}"
+      },
+      "verified": {
+        "title": "인증 브랜드 수 추이",
+        "summary": "날짜별 누적 인증 브랜드 수를 보여주는 선 차트",
+        "label": "인증 브랜드 (누적)"
+      },
+      "flow": {
+        "title": "일별 공고 · 지원 · 선정",
+        "jobs": "새 공고",
+        "applications": "지원",
+        "selections": "선정",
+        "jobsSummary": "날짜별 새 공고 수 선 차트",
+        "applicationsSummary": "날짜별 지원 수 선 차트",
+        "selectionsSummary": "날짜별 선정 수 선 차트",
+        "firstResponse": "지원 후 첫 응답까지 평균 {days}일"
+      }
+    },
+    "breakdown": {
+      "categories": "카테고리별 공고",
+      "platforms": "플랫폼별 공고",
+      "countries": "국가별 크리에이터",
+      "otherCountries": "기타",
+      "platformNames": {
+        "tiktok": "TikTok",
+        "instagram": "Instagram",
+        "youtube": "YouTube",
+        "naverClip": "네이버 클립",
+        "other": "기타"
+      }
+    },
+    "ops": {
+      "title": "채팅 · 운영",
+      "openChatRooms": "열린 채팅방",
+      "offerAcceptRate": "회사가 건 대화 요청 수락률",
+      "reports": "신고 접수 · 처리",
+      "reportsValue": "{received} · {handled}",
+      "verificationDays": "인증 승인까지 평균",
+      "days": "{days}일",
+      "consentTitle": "알림 수신 동의",
+      "activityEmail": "공고 · 지원 소식 이메일",
+      "promoEmail": "광고 · 이벤트 이메일",
+      "marketingData": "마케팅 목적 개인정보 이용"
+    },
+    "topJobs": {
+      "title": "공고 성과 상위",
+      "job": "공고",
+      "brand": "브랜드",
+      "views": "조회",
+      "applications": "지원",
+      "conversion": "지원 전환",
+      "selections": "선정"
+    },
+    "note": "모든 수치는 기간 선택을 따르고, 개인을 알아볼 수 있는 정보는 보여주지 않아요."
+  },
+  "adminFeedback": {
+    "title": "의견함",
+    "tabsLabel": "처리 상태",
+    "tabs": {
+      "new": "새 의견",
+      "reviewing": "확인 중",
+      "planned": "반영 예정",
+      "done": "반영 완료",
+      "closed": "닫음"
+    },
+    "kinds": {
+      "bug": "버그",
+      "inconvenience": "불편한 점",
+      "suggestion": "기능 제안",
+      "other": "기타"
+    },
+    "kindFilter": {
+      "label": "종류",
+      "all": "종류 전체"
+    },
+    "roles": {
+      "creator": "크리에이터",
+      "company": "회사",
+      "manager": "매니저"
+    },
+    "listLabel": "의견 목록",
+    "empty": "이 상태의 의견이 없어요",
+    "columns": {
+      "kind": "종류",
+      "body": "내용",
+      "sender": "보낸 사람",
+      "page": "화면 주소",
+      "date": "날짜"
+    },
+    "detail": {
+      "label": "의견 상세",
+      "close": "닫기",
+      "sender": "보낸 사람",
+      "page": "화면 주소",
+      "browser": "브라우저",
+      "date": "보낸 날",
+      "screenshots": "스크린샷",
+      "noScreenshots": "첨부한 스크린샷이 없어요",
+      "screenshotLabel": "{name} 미리보기"
+    },
+    "panel": {
+      "statusLabel": "처리 상태",
+      "statuses": {
+        "new": "새 의견",
+        "reviewing": "확인 중",
+        "planned": "반영 예정",
+        "done": "반영 완료",
+        "closed": "닫음"
+      },
+      "repliesTitle": "답변",
+      "replyLabel": "답변 쓰기 (보낸 사람에게 서비스 안 알림으로 가요)",
+      "replyHint": "{count}/{max}",
+      "replyPlaceholder": "예: 확인했어요. 고쳐서 알려 드릴게요",
+      "sendReply": "답변 보내기",
+      "noteTitle": "내부 메모",
+      "noteLabel": "팀끼리만 보는 메모",
+      "noteHint": "{count}/{max}",
+      "saveNote": "메모 저장",
+      "noteSaved": "저장했어요"
+    },
+    "errors": {
+      "replyRequired": "답변 내용을 적어 주세요.",
+      "replyTooLong": "{max}자까지 적을 수 있어요.",
+      "noteTooLong": "{max}자까지 적을 수 있어요."
+    }
+  },
+  "login": {
+    "page": {
+      "title": "로그인",
+      "subtitle": "다시 만나서 반가워요.",
+      "kakao": "카카오로 로그인",
+      "orEmail": "또는 이메일로",
+      "noAccount": "아직 계정이 없나요?",
+      "signup": "가입하기",
+      "forgot": "비밀번호를 잊었어요",
+      "resetDone": "비밀번호를 바꿨어요. 새 비밀번호로 로그인해 주세요.",
+      "linkExpired": "링크가 만료됐거나 이미 사용한 링크예요. 다시 시도해 주세요."
+    },
+    "form": {
+      "email": "이메일",
+      "password": "비밀번호",
+      "submit": "로그인",
+      "submitting": "로그인 중..."
+    },
+    "errors": {
+      "required": "입력해 주세요.",
+      "invalidEmail": "이메일 형식이 맞지 않아요.",
+      "unknownEmail": "가입되지 않은 이메일이에요.",
+      "wrongPassword": "비밀번호가 맞지 않아요.",
+      "emailNotConfirmed": "이메일 인증이 아직이에요. 가입할 때 받은 메일의 링크를 눌러 주세요.",
+      "kakaoUnavailable": "카카오 로그인을 지금은 쓸 수 없어요. 이메일로 로그인해 주세요."
+    }
+  },
+  "brandTerms": {
+    "notice": {
+      "title": "COLLAPIA 에서 크리에이터와 협업하려면 협업 조건 동의가 필요해요",
+      "body": "선정한 크리에이터와는 COLLAPIA 협업 조건에 서로 동의해야 협업을 시작할 수 있어요. 협업 계약은 회사와 크리에이터 사이의 계약이고 COLLAPIA 는 당사자가 아니에요. 계약 내용과 이행은 회사가 책임져요. 조건 동의는 정식 계약서를 대신하지 않으니, 필요하면 크리에이터와 따로 계약서를 써 주세요.",
+      "bodyShort": "협업 계약은 회사와 크리에이터 사이의 계약이고 COLLAPIA 는 당사자가 아니에요. 계약 내용과 이행은 회사가 책임져요."
+    },
+    "ack": {
+      "onboarding": "협업 조건을 지킵니다",
+      "publish": "이 공고의 협업 계약은 우리 브랜드가 책임집니다"
+    }
+  },
+  "reportDialog": {
+    "title": "신고하기",
+    "disputeTitle": "문제 신고",
+    "intro": "신고는 운영팀만 확인하고 상대에게는 알리지 않아요. 확인한 뒤 결과를 알려 드려요.",
+    "disputeIntro": "협업 조건과 관련한 문제를 운영팀에 접수해요. 먼저 상대와 채팅으로 풀어 보고, 풀리지 않을 때 접수해 주세요. 접수 확인은 3영업일 안에, 결과는 접수 14일 안에 알려 드려요. COLLAPIA 는 보수나 배상액을 정하거나 대신 지급하지 않아요.",
+    "reasonLabel": "사유",
+    "reasons": {
+      "fraud": "사기",
+      "externalContact": "외부 연락 요구",
+      "externalPayment": "외부 결제 요구",
+      "inappropriate": "부적절한 내용",
+      "impersonation": "사칭",
+      "other": "기타",
+      "unpaid": "보수를 받지 못했어요",
+      "termsMismatch": "조건과 다른 요구를 받았어요",
+      "contentMisuse": "콘텐츠를 무단으로 사용했어요"
+    },
+    "detailsLabel": "자세한 내용",
+    "detailsHint": "{count}/{max}",
+    "detailsPlaceholder": "무슨 일이 있었는지 알려 주세요 (선택, 기타는 필수)",
+    "disputePlaceholder": "언제 어떤 일이 있었는지, 합의한 조건과 무엇이 다른지 적어 주세요",
+    "privacy": "연락처나 비밀번호 같은 개인정보는 적지 말아 주세요.",
+    "cancel": "취소",
+    "submit": "신고하기",
+    "submitDispute": "접수하기",
+    "submitting": "보내는 중...",
+    "close": "닫기",
+    "confirm": "확인",
+    "login": "로그인하기",
+    "done": "신고를 접수했어요",
+    "doneBody": "운영팀이 확인하고 결과를 알려 드릴게요. 신고한 사실은 상대에게 알리지 않아요.",
+    "doneDispute": "분쟁을 접수했어요",
+    "doneDisputeBody": "3영업일 안에 접수를 확인하고 양쪽에 알려요. 결과는 {date}까지 알려 드려요. 늦어지면 이유와 일정을 안내해요.",
+    "errors": {
+      "reasonRequired": "사유를 골라 주세요.",
+      "detailsRequired": "자세한 내용을 적어 주세요.",
+      "detailsTooLong": "{max}자까지 적을 수 있어요."
+    }
+  },
+  "agreementChange": {
+    "title": "조건 변경",
+    "version": "조건서 v{version}",
+    "none": "지금 상대의 응답을 기다리는 변경안이 없어요. 동의한 조건을 바꾸려면 변경안을 내고 상대가 다시 동의해야 해요. 상대가 3일 안에 응답하지 않으면 만료되고, 거절당한 같은 내용은 7일 동안 다시 낼 수 없어요(내용을 바꾸면 새 제안이에요).",
+    "pending": {
+      "mine": "내가 낸 변경안 · 상대의 동의를 기다리고 있어요",
+      "theirs": "{name} 님이 변경안을 냈어요",
+      "deadline": "응답 기한 {date}까지 ({days}일). 기한이 지나면 만료되고, 제안한 쪽이 다시 낼 수 있어요."
+    },
+    "accept": "동의",
+    "acceptHint": "동의하면 조건서가 바뀌어요. 이전 조건서와 이 기록은 지워지지 않아요.",
+    "decline": {
+      "label": "거절",
+      "title": "변경안을 거절할까요?",
+      "body": "지금 조건이 그대로 유지돼요."
+    },
+    "withdraw": {
+      "label": "변경안 거두기",
+      "title": "변경안을 거둘까요?",
+      "body": "상대가 아직 응답하지 않은 변경안을 취소해요."
+    },
+    "close": "닫기",
+    "history": "지난 변경안 {count}건",
+    "historyLine": "{name} · {date}",
+    "statuses": {
+      "pending": "응답 대기",
+      "accepted": "동의",
+      "declined": "거절",
+      "withdrawn": "거둠",
+      "expired": "만료"
+    },
+    "propose": {
+      "open": "조건 변경 제안",
+      "title": "조건 변경 제안",
+      "intro": "바꾸고 싶은 조건만 고치고 이유를 적어 보내요. 상대가 동의해야 적용돼요.",
+      "payType": "보수 방식",
+      "payAmount": "보수 금액 ({currency})",
+      "videoCount": "영상 수",
+      "maxLength": "영상 최대 길이 (초)",
+      "usageRights": "사용 권한",
+      "usageHint": "범위를 넓힐 때는 보수도 함께 합의해 주세요.",
+      "productShipping": "제품을 보내 줘요",
+      "additional": "추가 조건",
+      "additionalHint": "{count}/{max}",
+      "fixedHint": "플랫폼과 통화는 공고 조건이라 바꿀 수 없어요.",
+      "note": "변경하려는 이유",
+      "noteHint": "{count}/{max} · 상대에게 그대로 보여요",
+      "notePlaceholder": "예: 일정이 겹쳐서 영상 수를 줄이고 싶어요",
+      "cancel": "취소",
+      "send": "변경안 보내기",
+      "sending": "보내는 중...",
+      "close": "닫기"
+    },
+    "errors": {
+      "unavailable": "지금은 변경안을 낼 수 없어요. 상대가 응답하지 않은 변경안이 있거나 협업이 끝났어요.",
+      "closed": "이미 처리된 변경안이에요. 화면을 새로고침해 주세요.",
+      "invalidPay": "보수는 0보다 커야 해요.",
+      "invalidVideos": "영상 수는 1~50 사이 정수로 적어 주세요.",
+      "invalidLength": "영상 길이는 1~90초 사이 정수로 적어 주세요.",
+      "additionalTooLong": "추가 조건은 {max}자까지 적을 수 있어요.",
+      "noteRequired": "변경하려는 이유를 적어 주세요.",
+      "noteTooLong": "{max}자까지 적을 수 있어요.",
+      "nothingChanged": "바꾼 조건이 없어요. 바꾸고 싶은 조건을 고쳐 주세요.",
+      "expired": "응답 기한이 지나 만료된 변경안이에요. 제안한 쪽이 다시 낼 수 있어요.",
+      "repeatBlocked": "상대가 거절한 같은 내용은 {days}일 동안 다시 제안할 수 없어요 ({date}부터 가능). 내용을 바꾸면 새 제안으로 낼 수 있어요."
+    }
+  },
+  "jobDetail": {
+    "back": "공고 목록",
+    "managerLabel": "담당 매니저",
+    "brief": "브리프",
+    "references": "레퍼런스 영상",
+    "referenceItem": "레퍼런스 {n}",
+    "referenceOpen": "레퍼런스 {n} 새 탭에서 보기 ({platform})",
+    "questions": "지원서 질문 {count}개",
+    "expand": {
+      "more": "더보기",
+      "less": "접기"
+    },
+    "status": {
+      "closed": "마감",
+      "filled": "모집 완료",
+      "draft": "임시저장"
+    },
+    "unverifiedNotice": "미인증 브랜드의 공고예요. 선정 전에 외부 결제나 외부 메신저로 옮기자는 요구를 받으면 <report>신고해 주세요</report>.",
+    "translate": {
+      "show": "번역 보기",
+      "showOriginal": "원문 보기"
+    },
+    "side": {
+      "label": "지원 정보",
+      "applicants": "지원자",
+      "applicantsValue": "{count}명",
+      "timeLeft": "마감까지",
+      "sampleNotice": "지원할 때 이 공고 전용 샘플 영상 링크가 필요해요. 샘플은 이 브랜드와 담당 매니저만 볼 수 있어요."
+    },
+    "actions": {
+      "apply": "지원하기",
+      "loginToApply": "로그인하고 지원하기",
+      "save": "관심 공고 저장",
+      "saved": "저장됨",
+      "saveShort": "저장",
+      "viewApplication": "지원 현황 보기",
+      "reapply": "다시 지원하기",
+      "cannotReapply": "다시 지원할 수 없어요",
+      "closed": "마감된 공고예요",
+      "edit": "수정",
+      "close": "마감",
+      "viewApplicants": "지원자 관리",
+      "adminOpen": "공고 관리에서 열기"
+    },
+    "conditions": {
+      "pay": "보수",
+      "headcount": "모집 인원",
+      "headcountValue": "{count}명",
+      "headcountSelected": "{count}명 · 선정 {selected}",
+      "headcountShort": "모집",
+      "deadline": "마감",
+      "platform": "플랫폼",
+      "video": "영상",
+      "videoSpec": "{seconds}초 이하 · 1인 {count}개",
+      "videosPerCreator": "1인당 영상",
+      "videosPerCreatorValue": "{count}개",
+      "face": "얼굴 노출",
+      "faceValue": {
+        "required": "필수",
+        "any": "무관",
+        "not_allowed": "불가"
+      },
+      "languageCountryLabel": "언어 · 국가",
+      "languageCountry": "{language} · {country} 타겟",
+      "shipping": "제품 배송",
+      "shippingShort": "배송",
+      "yes": "있음",
+      "no": "없음",
+      "usageRights": "사용 권한"
+    },
+    "partyNotice": "COLLAPIA 는 브랜드와 크리에이터를 연결하는 중개 플랫폼이며 협업 계약의 당사자가 아니에요. 선정되면 회사와 크리에이터가 협업 조건에 동의해야 협업이 시작돼요."
+  },
+  "creator": {
+    "face": {
+      "yes": "얼굴 노출 가능",
+      "no": "얼굴 노출 불가",
+      "any": "얼굴 노출 상관없음"
+    },
+    "rate": "희망 단가 {amount}~",
+    "card": {
+      "label": "프로필 요약",
+      "country": "국가",
+      "languages": "언어",
+      "face": "얼굴 노출",
+      "rate": "희망 단가",
+      "rateValue": "영상당 {amount}~",
+      "categories": "카테고리",
+      "sns": "SNS"
+    }
+  },
+  "apply": {
+    "title": "지원하기",
+    "backToJob": "공고로 돌아가기",
+    "manager": "담당 매니저 {name}",
+    "stepLabel": "{current} / {total}",
+    "profile": {
+      "title": "프로필 첨부",
+      "auto": "자동 첨부",
+      "hint": "연락처는 첨부되지 않아요."
+    },
+    "portfolio": {
+      "title": "포트폴리오에서 영상 선택",
+      "max": "(최대 {max}개)",
+      "selected": "선택됨",
+      "thumbnail": "썸네일",
+      "limitReached": "최대 {max}개까지 고를 수 있어요.",
+      "empty": "아직 포트폴리오에 영상이 없어요. 영상 링크를 추가하면 여기서 고를 수 있어요.",
+      "emptyAction": "포트폴리오 추가"
+    },
+    "sample": {
+      "title": "이 공고 전용 샘플 영상",
+      "required": "필수",
+      "intro": "브리프에 맞춰 이 공고용 영상 1개를 만들어 구글 드라이브 링크로 붙여 넣어 주세요.",
+      "guide1": "공유 설정을 \"링크가 있는 모든 사용자\"로 바꿔 주세요.",
+      "guide2": "이 공고 전용 파일을 따로 만들어 주세요.",
+      "guide3": "다른 곳에 링크를 공유하지 마세요.",
+      "guide4": "제출한 뒤에는 파일을 바꾸거나 지우지 마세요.",
+      "label": "구글 드라이브 링크",
+      "previewTitle": "샘플 영상 미리보기",
+      "previewFail": "재생이 안 되면 공유 설정이 \"링크가 있는 모든 사용자\"인지 확인해 주세요.",
+      "previewUnavailable": "미리보기를 만들 수 없어요. 드라이브 파일 링크가 맞는지 확인해 주세요.",
+      "usage": "샘플 사용 범위: 선정 판단용으로만 쓰고, 광고에는 쓸 수 없어요.",
+      "visibleOnly": "이 브랜드와 담당 매니저만 볼 수 있어요.",
+      "retention": "보관 기간",
+      "retentionTitle": "샘플 영상은 언제 지워지나요?",
+      "retentionItems": {
+        "rejected": "불합격·지원 취소: 확정되고 30일 뒤",
+        "closed": "공고가 끝나면: 선정되지 않은 샘플은 30일 뒤, 선정된 샘플은 90일 뒤",
+        "rolling": "상시 모집: 90일 동안 상태가 바뀌지 않으면 지원이 만료되고, 30일 뒤 삭제"
+      }
+    },
+    "questions": {
+      "title": "{org}의 질문",
+      "hint": "회사가 이 공고에 직접 넣은 질문이에요",
+      "required": "필수",
+      "optional": "선택",
+      "numberHint": "숫자",
+      "multiHint": "여러 개 선택 가능",
+      "yes": "예",
+      "no": "아니오",
+      "numberPlaceholder": "예: 3"
+    },
+    "message": {
+      "title": "회사에 남길 말",
+      "label": "회사에 남길 말",
+      "optional": "선택",
+      "placeholder": "경험, 가능한 일정 등"
+    },
+    "actions": {
+      "cancel": "취소",
+      "submit": "지원서 제출",
+      "submitting": "제출하는 중",
+      "next": "다음 · 질문 답변",
+      "previous": "이전"
+    },
+    "notice": "제출하면 상태가 \"지원 완료\"로 시작해요. 회사가 지원서를 보고 먼저 채팅을 걸면 대화할 수 있어요.",
+    "errors": {
+      "sampleRequired": "샘플 영상 링크를 붙여 넣어 주세요.",
+      "sampleInvalid": "구글 드라이브(drive.google.com) 링크만 받아요.",
+      "portfolioLimit": "포트폴리오는 최대 3개까지 고를 수 있어요.",
+      "answerRequired": "필수 질문이에요. 답을 입력해 주세요.",
+      "answerInvalid": "답변 형식을 확인해 주세요.",
+      "messageTooLong": "1,000자 이하로 적어 주세요."
+    },
+    "partyNotice": "COLLAPIA 는 중개 플랫폼이며 협업 계약의 당사자가 아니에요. 선정되면 회사가 낸 조건과 브랜드 정보를 확인하고 동의한 뒤에 협업이 시작돼요."
+  },
+  "application": {
+    "status": {
+      "applied": "지원 완료",
+      "reviewing": "검토 중",
+      "selected": "선정",
+      "rejected": "불합격",
+      "withdrawn": "지원 취소",
+      "expired": "만료",
+      "offer": "받은 제안"
+    },
+    "progress": {
+      "applied": "지원 완료",
+      "reviewing": "검토 중",
+      "result": "선정 / 불합격",
+      "selected": "선정"
+    }
+  },
+  "myApplications": {
+    "title": "내 지원 현황",
+    "manager": "담당 매니저 {name}",
+    "tabs": {
+      "label": "지원 상태",
+      "all": "전체",
+      "active": "진행 중",
+      "selected": "선정",
+      "closed": "종료",
+      "offers": "받은 제안"
+    },
+    "rules": {
+      "label": "샘플 보관 · 만료 규칙",
+      "title": "샘플은 언제 지워지고, 다시 지원할 수 있나요?",
+      "items": {
+        "sampleRejected": "불합격·지원 취소: 확정되고 30일 뒤 샘플 기록이 삭제돼요.",
+        "sampleClosed": "공고가 끝나면: 선정되지 않은 샘플은 30일 뒤, 선정된 샘플은 90일 뒤 삭제돼요.",
+        "rolling": "상시 모집: 90일 동안 상태가 바뀌지 않으면 지원이 만료돼요.",
+        "reapply": "다시 지원: 지원 취소·만료는 가능하고, 불합격이면 같은 공고에 다시 지원할 수 없어요. 처음부터 새 지원서(샘플 포함)를 내요. 채팅방이 이미 있으면 그대로 써요."
+      }
+    },
+    "meta": {
+      "applied": "지원 {applied}",
+      "withdrawn": "지원 {applied} · {ended} 지원 취소",
+      "expired": "지원 {applied} · {ended} 만료 (90일 응답 없음)",
+      "rejected": "지원 {applied} · {ended} 결과 안내",
+      "offer": "먼저 제안을 보냈어요 · {date}"
+    },
+    "notes": {
+      "selected": "선정되면 협업이 시작돼요. 해야 할 단계는 협업 상세에서 확인하세요.",
+      "withdrawn": "내가 지원을 취소했어요. 같은 공고에 다시 지원할 수 있어요.",
+      "expired": "상시 모집 공고라 다시 지원할 수 있어요.",
+      "expiredWithSample": "상시 모집 공고라 다시 지원할 수 있어요. 샘플 영상은 {date}에 삭제돼요.",
+      "rejected": "이번에는 함께하지 못하게 됐어요. 이 공고에는 다시 지원할 수 없어요."
+    },
+    "rejectionReason": {
+      "label": "회사가 남긴 사유:",
+      "not_matching": "이번 공고의 조건과 맞지 않았어요.",
+      "sample_mismatch": "샘플이 브리프와 조금 달랐어요.",
+      "headcount_filled": "모집 인원이 마감됐어요."
+    },
+    "actions": {
+      "openChat": "채팅 열기",
+      "openChatShort": "채팅",
+      "viewJob": "공고 보기",
+      "viewJobShort": "공고",
+      "collaboration": "협업 상세 · 웜업 진행",
+      "reapply": "다시 지원하기",
+      "chatHistory": "채팅 기록 보기",
+      "cannotReapply": "다시 지원할 수 없어요",
+      "acceptOffer": "제안 수락하고 지원",
+      "acceptOfferShort": "수락하고 지원",
+      "askByChat": "채팅으로 문의"
+    },
+    "withdraw": {
+      "button": "지원 취소",
+      "title": "지원을 취소할까요?",
+      "description": "취소하면 이 지원이 끝나요. 같은 공고에 다시 지원할 수 있어요.",
+      "confirm": "지원 취소",
+      "keep": "계속 지원"
+    },
+    "decline": {
+      "button": "거절",
+      "title": "제안을 거절할까요?",
+      "description": "거절하면 이 제안이 목록에서 사라져요. 이미 열린 채팅이 있으면 그대로 남아요.",
+      "confirm": "거절",
+      "keep": "닫기"
+    },
+    "empty": {
+      "all": "아직 지원하거나 받은 제안이 없어요.",
+      "active": "진행 중인 지원이 없어요.",
+      "selected": "아직 선정된 공고가 없어요.",
+      "closed": "끝난 지원이 없어요.",
+      "offers": "받은 제안이 없어요.",
+      "browse": "공고 둘러보기"
+    }
+  },
+  "org": {
+    "verified": "인증",
+    "domainVerified": "{domain} 도메인 확인",
+    "stats": {
+      "openJobs": "진행 중 공고",
+      "totalSelected": "누적 선정",
+      "avgResponse": "평균 응답",
+      "joined": "가입",
+      "people": "{count}명",
+      "days": "{days}일",
+      "notYet": "집계 전"
+    },
+    "managers": {
+      "title": "공고 담당 매니저",
+      "empty": "연결된 매니저가 없어요.",
+      "via": {
+        "invite": "브랜드 초대로 연결",
+        "request": "연결 요청으로 연결"
+      }
+    },
+    "reviews": {
+      "title": "크리에이터 후기",
+      "count": "후기 {count}개",
+      "needMore": "후기가 {min}개 이상 쌓이면 평균 별점이 보여요.",
+      "empty": "아직 후기가 없어요.",
+      "ratingLabel": "별점 {rating}점, 5점 만점",
+      "report": "신고"
+    }
+  },
+  "brandPage": {
+    "openJobs": {
+      "title": "진행 중인 공고",
+      "empty": "진행 중인 공고가 없어요."
+    },
+    "actions": {
+      "editPage": "페이지 편집",
+      "postJob": "+ 공고 등록",
+      "applyVerification": "인증 배지 신청"
+    },
+    "managers": {
+      "invite": "+ 매니저 초대 · 요청 관리",
+      "pendingRequests": "연결 요청 {count}건",
+      "viewRequests": "확인하기"
+    }
+  },
+  "editProfile": {
+    "title": "내 프로필",
+    "viewMyProfile": "내 프로필 보기",
+    "save": {
+      "button": "저장",
+      "saving": "저장하는 중",
+      "saved": "저장했어요."
+    },
+    "categories": {
+      "beauty": "뷰티",
+      "app": "앱·서비스",
+      "food": "푸드",
+      "fashion": "패션",
+      "game": "게임",
+      "education": "교육",
+      "health": "헬스",
+      "travel": "여행"
+    },
+    "basic": {
+      "title": "기본 정보",
+      "photoChange": "사진 바꾸기",
+      "photoHint": "JPG·PNG·WebP, 5MB 이하. 정사각형으로 잘려요.",
+      "photoPreview": "고른 프로필 사진 미리보기",
+      "displayName": "활동명",
+      "headline": "한 줄 소개",
+      "headlineHint": "{max}자까지",
+      "country": "거주 국가",
+      "languages": "사용 언어 (여러 개)",
+      "face": "얼굴 노출",
+      "faceOptions": {
+        "yes": "가능",
+        "no": "불가",
+        "any": "상관없음"
+      },
+      "rate": "희망 단가",
+      "rateHint": "영상 1개 기준 금액이에요. 비워 두면 보이지 않아요.",
+      "currency": "통화",
+      "categories": "카테고리 (여러 개)",
+      "handle": "프로필 주소",
+      "handleHint": "영문 소문자·숫자·_·. 만 쓰고 {min}~{max}자예요. {days}일에 한 번만 바꿀 수 있어요.",
+      "bio": "소개",
+      "bioCount": "{count}/{max}자",
+      "bioPlaceholder": "어떤 영상을 만드는지, 어떤 브랜드와 일하고 싶은지 적어 주세요",
+      "photoRemove": "사진 지우기",
+      "photoUploading": "올리는 중…",
+      "photoSaved": "사진을 바꿨어요.",
+      "photoRemoved": "사진을 지웠어요.",
+      "photoErrors": {
+        "INVALID_TYPE": "JPG·PNG·WebP 이미지만 올릴 수 있어요.",
+        "TOO_LARGE": "5MB 이하 이미지만 올릴 수 있어요.",
+        "INVALID_IMAGE": "이미지를 읽을 수 없어요. 다른 파일을 골라 주세요.",
+        "FAILED": "사진을 올리지 못했어요. 잠시 뒤 다시 시도해 주세요."
+      }
+    },
+    "sns": {
+      "title": "SNS 계정",
+      "description": "선택 사항이에요. 플랫폼마다 계정을 여러 개 등록할 수 있어요.",
+      "none": "등록한 계정이 없어요.",
+      "url": "계정 주소",
+      "urlPlaceholder": "https://www.tiktok.com/@계정",
+      "label": "계정 이름",
+      "labelPlaceholder": "예: 앱 전용 계정",
+      "accountDescription": "설명",
+      "descriptionCount": "{count}/{max}자",
+      "add": "+ {platform} 계정 추가",
+      "remove": "삭제",
+      "removeAccount": "{name} 계정 삭제"
+    },
+    "experience": {
+      "title": "경험",
+      "description": "함께한 회사와 프로젝트를 적어 주세요. 쓴 SNS 계정을 연결할 수 있어요.",
+      "add": "+ 경험 추가",
+      "empty": "등록한 경험이 없어요.",
+      "company": "회사",
+      "project": "프로젝트",
+      "start": "시작",
+      "end": "종료",
+      "current": "진행 중",
+      "descriptionLabel": "설명",
+      "descriptionCount": "{count}/{max}자",
+      "accounts": "쓴 SNS 계정",
+      "accountsHint": "최대 {max}개까지 연결할 수 있어요.",
+      "unnamedAccount": "이름 없는 계정",
+      "remove": "이 경험 삭제"
+    },
+    "portfolio": {
+      "title": "포트폴리오 영상",
+      "description": "영상은 링크로 추가해요.",
+      "add": "+ 영상 추가",
+      "empty": "등록한 영상이 없어요.",
+      "url": "영상 링크",
+      "titleLabel": "제목",
+      "allowed": "TikTok·Instagram·YouTube 링크, SNS 에 없는 영상은 구글 드라이브 링크만 받아요.",
+      "driveGuideLabel": "구글 드라이브 공유 설정",
+      "driveGuideTitle": "드라이브 영상은 이렇게 공유해 주세요",
+      "driveGuide1": "공유 설정을 \"링크가 있는 모든 사용자\"로 바꿔 주세요.",
+      "driveGuide2": "원본을 지우거나 비공개로 바꾸면 재생되지 않아요.",
+      "drive": "Google Drive",
+      "cancel": "취소",
+      "addConfirm": "추가",
+      "open": "{title} 새 탭에서 보기",
+      "remove": "삭제",
+      "removeItem": "{title} 삭제",
+      "errors": {
+        "required": "영상 링크를 입력해 주세요.",
+        "https": "https 로 시작하는 링크만 받아요.",
+        "domain": "TikTok·Instagram·YouTube·구글 드라이브 링크만 받아요."
+      }
+    },
+    "settings": {
+      "title": "설정",
+      "searchIndexable": "검색엔진에 내 프로필 노출",
+      "searchIndexableHint": "켜면 사진·활동명·한 줄 소개·국가·언어·카테고리만 검색엔진에 보여요. 포트폴리오와 SNS 계정은 검색엔진에 보이지 않아요."
+    },
+    "errors": {
+      "required": "필수 항목이에요.",
+      "tooLong": "{max}자 이하로 적어 주세요.",
+      "invalidHandle": "영문 소문자·숫자·_·. 만 쓰고 3~30자로 적어 주세요.",
+      "handleLocked": "프로필 주소는 {days}일 뒤에 다시 바꿀 수 있어요.",
+      "invalidAmount": "숫자로 입력해 주세요. (소수점 둘째 자리까지)",
+      "invalidUrl": "https 로 시작하는 주소를 입력해 주세요.",
+      "wrongPlatformUrl": "이 플랫폼의 계정 주소를 입력해 주세요.",
+      "notAllowedDomain": "TikTok·Instagram·YouTube·구글 드라이브 링크만 받아요.",
+      "invalidPeriod": "종료는 시작과 같거나 뒤여야 해요.",
+      "tooMany": "최대 {max}개까지예요.",
+      "unknownOption": "고를 수 없는 값이에요.",
+      "handleTaken": "이미 쓰고 있는 프로필 주소예요.",
+      "unsavedAccount": "새로 추가한 SNS 계정은 먼저 저장해 주세요."
+    }
+  },
+  "jobCreate": {
+    "title": "새 공고 등록",
+    "basic": {
+      "title": "브랜드 · 기본 정보",
+      "brand": "브랜드",
+      "brandPlaceholder": "브랜드를 골라 주세요",
+      "verified": "✓ 인증",
+      "jobTitle": "공고 제목",
+      "jobTitlePlaceholder": "예: 앱 리뷰 캔버스 UGC · 영상 30개",
+      "displayedAs": "게시 시 표시:",
+      "jobType": "공고 유형",
+      "jobTypes": {
+        "canvas_ugc": "캔버스 UGC (전용 계정)",
+        "single_ugc": "단건 UGC",
+        "review_unboxing": "리뷰 · 언박싱"
+      }
+    },
+    "recruit": {
+      "title": "모집 · 보수",
+      "headcount": "모집 인원",
+      "payType": "보수 방식",
+      "amount": "금액",
+      "amountHint": "통화의 기본 단위로 적어요. (달러면 20 = $20)",
+      "currency": "통화",
+      "videosPerCreator": "1인당 영상 수",
+      "videoLength": "영상 길이 (초)",
+      "videoLengthHint": "버튼을 누르면 칸에 값이 들어가요. 최대 {max}초예요.",
+      "seconds": "{seconds}초",
+      "deadline": "지원 마감일",
+      "rolling": "상시 모집 (마감일 없음)",
+      "rollingHint": "체크하면 날짜 칸이 비활성화되고, 직접 마감할 때까지 열려 있어요.",
+      "rollingRulesLabel": "상시 모집 규칙",
+      "rollingRulesTitle": "상시 모집 지원 만료",
+      "rollingRules": "지원 후 90일 동안 상태가 바뀌지 않으면 그 지원은 \"만료\"로 바뀌고 크리에이터에게 알림이 가요. 만료된 지원의 샘플 영상은 30일 뒤 삭제돼요."
+    },
+    "conditions": {
+      "title": "크리에이터 조건",
+      "platforms": "플랫폼 (여러 개)",
+      "platformsHint": "플랫폼이나 기타 플랫폼 중 하나는 있어야 게시할 수 있어요.",
+      "otherPlatforms": "기타 플랫폼",
+      "otherPlatformsHint": "목록에 없는 플랫폼은 직접 적어요. 최대 {max}개.",
+      "otherPlatformItem": "기타 플랫폼 {n}",
+      "addOtherPlatform": "+ 기타 플랫폼 추가",
+      "removeOtherPlatform": "기타 플랫폼 {n} 삭제",
+      "remove": "삭제",
+      "face": "얼굴 노출",
+      "faceOptions": {
+        "required": "필수",
+        "not_allowed": "불가",
+        "any": "무관"
+      },
+      "languages": "언어 (여러 개)",
+      "countries": "국가 (여러 개)",
+      "anyCountry": "무관"
+    },
+    "production": {
+      "title": "제작 · 권리",
+      "shipping": "제품 배송",
+      "shippingYes": "배송 있음",
+      "shippingNo": "없음 (앱·디지털)",
+      "sample": "샘플 영상 필수",
+      "sampleYes": "예 (지원 시 링크 제출)",
+      "sampleNo": "아니오",
+      "usageRights": "사용 권한",
+      "usageOptions": {
+        "organic": "오가닉 게시만",
+        "ads_30d": "광고 사용 30일",
+        "ads_90d": "광고 사용 90일",
+        "unlimited": "기간 제한 없음"
+      },
+      "brief": "브리프",
+      "briefCount": "{count}/{max}자",
+      "briefPlaceholder": "제품 설명, 꼭 넣을 내용, 금지 사항, 참고 링크",
+      "references": "레퍼런스 영상 링크",
+      "referencesHint": "TikTok·Instagram·YouTube 링크, 없으면 구글 드라이브 링크. 최대 {max}개.",
+      "referenceItem": "레퍼런스 영상 링크 {n}",
+      "addReference": "+ 링크 추가",
+      "removeReference": "레퍼런스 영상 링크 {n} 삭제",
+      "remove": "삭제",
+      "attachments": "브리프 파일",
+      "attachmentsHint": "PDF·이미지, 최대 {max}개.",
+      "addAttachment": "파일 추가",
+      "removeAttachment": "{name} 삭제"
+    },
+    "questions": {
+      "title": "지원서 질문",
+      "aside": "(선택 · 최대 {max}개)",
+      "loadPreset": "템플릿 불러오기",
+      "presets": {
+        "canvas": "캔버스 UGC 기본 질문",
+        "device": "촬영 기기"
+      },
+      "presetText": {
+        "canvas": {
+          "account": "이 앱 전용 계정을 새로 만들어 운영할 수 있나요?",
+          "daily": "하루에 몇 개까지 업로드할 수 있나요?"
+        },
+        "device": {
+          "label": "촬영 가능한 기기를 골라 주세요",
+          "iphone": "아이폰",
+          "galaxy": "갤럭시"
+        }
+      },
+      "intro": "크리에이터가 지원할 때 답하는 질문이에요. 프로필·포트폴리오에 이미 있는 정보(국가, 언어, 얼굴 노출)는 다시 묻지 않아도 돼요. 필수 조건과 자동 불합격 조건은 크리에이터에게 보이지 않아요.",
+      "canvasAuto": "이 앱 전용 계정을 운영할 수 있나요? (캔버스 UGC 에 자동으로 들어가요)",
+      "autoAdded": "자동 추가",
+      "questionLabel": "질문 {n}",
+      "kind": "답변 형식",
+      "kinds": {
+        "yes_no": "예 / 아니오",
+        "short_text": "단답형",
+        "long_text": "서술형",
+        "choice": "객관식",
+        "number": "숫자",
+        "url": "링크"
+      },
+      "optionItem": "보기 {n}",
+      "addOption": "+ 보기 추가",
+      "removeOption": "보기 {n} 삭제",
+      "allowMultiple": "여러 개 선택 허용",
+      "required": "필수",
+      "knockoutOnNo": "\"아니오\"면 자동 불합격",
+      "minValue": "최소값",
+      "moveUp": "위로",
+      "moveDown": "아래로",
+      "duplicate": "복제",
+      "remove": "삭제",
+      "add": "+ 질문 추가"
+    },
+    "warmup": {
+      "title": "선정 후 활동 계정 · 웜업",
+      "aside": "(캔버스 UGC 만 · 최대 {max}개)",
+      "autoAccount": "활동 계정 등록은 공고의 플랫폼마다 자동으로 들어가고 지울 수 없어요.",
+      "optional": "웜업 단계는 비워 둘 수 있어요. 활동 계정 등록과 회사의 활동 시작 임명은 그대로예요.",
+      "loadTemplate": "브랜드 기본 템플릿 불러오기",
+      "stepTitle": "단계 {n} 제목",
+      "platform": "플랫폼",
+      "anyPlatform": "전체",
+      "description": "설명",
+      "descriptionCount": "{count}/{max}자",
+      "required": "필요한 제출물",
+      "requireAccountLink": "계정 링크",
+      "requirePhoto": "인증 사진",
+      "requireNote": "설명",
+      "moveUp": "위로",
+      "moveDown": "아래로",
+      "remove": "삭제",
+      "add": "+ 단계 추가",
+      "templateText": {
+        "profile": {
+          "title": "프로필 세팅",
+          "description": "프로필 사진과 소개를 앱 이름에 맞게 정리해요."
+        },
+        "watch": {
+          "title": "첫 3일 시청 활동",
+          "description": "관련 영상을 3일 동안 둘러보고 좋아요·저장을 해 주세요."
+        },
+        "first": {
+          "title": "첫 영상 업로드",
+          "description": "가이드에 맞춰 첫 영상을 올리고 올린 링크와 소감을 남겨 주세요."
+        }
+      }
+    },
+    "preview": {
+      "label": "미리보기 카드",
+      "titlePlaceholder": "공고 제목",
+      "brandPlaceholder": "브랜드"
+    },
+    "footer": {
+      "note": "인증 여부와 상관없이 바로 게시할 수 있어요. 미인증 브랜드는 \"미인증 브랜드\"로 표시돼요.",
+      "unverified": "미인증 브랜드({name})를 고르면 \"미인증 브랜드\"로 표시돼요",
+      "postCount": "게시 중 {count}/{limit}",
+      "applyVerification": "인증 배지 신청"
+    },
+    "actions": {
+      "saveDraft": "임시저장",
+      "publish": "공고 게시",
+      "saving": "처리하는 중"
+    },
+    "status": {
+      "draftSaved": "임시저장했어요.",
+      "publishedTitle": "공고를 게시했어요",
+      "publishedBody": "크리에이터가 지원하면 알려 드려요.",
+      "viewMyJobs": "내 공고 보기"
+    },
+    "errors": {
+      "required": "필수 항목이에요.",
+      "tooLong": "{max}자 이하로 적어 주세요.",
+      "range": "{min}~{max} 사이로 입력해 주세요.",
+      "invalidNumber": "숫자로 입력해 주세요.",
+      "deadlinePast": "마감일은 오늘 이후여야 해요.",
+      "needPlatform": "플랫폼이나 기타 플랫폼을 하나 이상 넣어 주세요.",
+      "tooMany": "최대 {max}개까지예요.",
+      "invalidUrl": "https 로 시작하는 주소를 입력해 주세요.",
+      "notAllowedDomain": "TikTok·Instagram·YouTube·구글 드라이브 링크만 받아요.",
+      "unknownOption": "고를 수 없는 값이에요.",
+      "orgPostLimit": "미인증 브랜드는 동시에 {limit}개까지 게시할 수 있어요. 기존 공고를 마감하거나 인증 배지를 신청해 주세요.",
+      "termsAckRequired": "게시하려면 협업 계약 책임에 동의해 주세요."
+    },
+    "termsNotice": {
+      "label": "협업 계약 고지"
+    }
+  },
+  "manager": {
+    "label": "매니저 프로필 요약",
+    "typeLabel": "유형",
+    "type": {
+      "individual": "개인 매니저",
+      "individualWithAgency": "개인 매니저 (에이전시 소속)",
+      "agency": "에이전시"
+    },
+    "regionLanguage": "활동 국가 · 언어",
+    "specialties": "전문 분야",
+    "specialty": {
+      "beauty": "뷰티",
+      "app": "앱",
+      "food": "푸드",
+      "fashion": "패션",
+      "game": "게임",
+      "education": "교육",
+      "health": "헬스",
+      "travel": "여행"
+    }
+  },
+  "managerPage": {
+    "editProfile": "프로필 편집",
+    "brands": {
+      "title": "대행 중인 브랜드",
+      "empty": "연결된 브랜드가 없어요.",
+      "requestedLine": "내가 보낸 연결 요청 · {name} 확인 대기",
+      "connectedVerified": "연결됨 · 바로 공고 게시 가능 · 인증된 브랜드",
+      "connectedUnverified": "연결됨 · 바로 공고 게시 가능 · 미인증 브랜드 (게시 중 {count}/{limit})",
+      "status": {
+        "requested": "연결 요청 중",
+        "connected": "연결됨"
+      },
+      "connectBrand": "+ 브랜드 연결 · 새 브랜드 등록",
+      "applyVerification": "인증 배지 신청 (선택)"
+    },
+    "jobs": {
+      "title": "내 공고",
+      "empty": "아직 올린 공고가 없어요.",
+      "status": {
+        "draft": "임시저장",
+        "open": "게시 중"
+      }
+    }
+  },
+  "brandIdentity": {
+    "title": "브랜드 신원정보 입력",
+    "intro": "선정하려면 브랜드 신원정보가 필요해요. 크리에이터가 협업 조건에 동의하기 전에 이 정보를 보고, 한 번 입력하면 다음 선정부터는 다시 묻지 않아요.",
+    "kind": "유형",
+    "kinds": {
+      "business": "사업자",
+      "individual": "개인 (사업자 아님)"
+    },
+    "companyName": "상호",
+    "personName": "이름",
+    "representative": "대표자",
+    "address": "주소",
+    "phone": "전화번호",
+    "registrationNumber": "사업자등록번호",
+    "registrationHint": "예: 000-00-00000",
+    "shownToCreator": "입력한 정보는 선정한 크리에이터에게 조건서와 함께 보여요.",
+    "cancel": "취소",
+    "saveAndContinue": "저장하고 선정하기",
+    "saving": "저장 중...",
+    "close": "닫기",
+    "errors": {
+      "required": "입력해 주세요.",
+      "tooLong": "{max}자까지 쓸 수 있어요.",
+      "invalidRegistrationNumber": "000-00-00000 형식으로 입력해 주세요."
+    },
+    "save": "저장",
+    "saved": "저장했어요. 다음 선정부터는 다시 묻지 않아요."
+  },
+  "resetPassword": {
+    "forgot": {
+      "title": "비밀번호 찾기",
+      "subtitle": "가입한 이메일을 적으면 비밀번호를 다시 정하는 링크를 보내 드려요.",
+      "email": "이메일",
+      "submit": "재설정 메일 받기",
+      "sending": "보내는 중...",
+      "sentTitle": "재설정 메일을 보냈어요",
+      "sentBody": "{email} 로 비밀번호를 다시 정하는 링크를 보냈어요. 링크는 {hours}시간 동안만 쓸 수 있어요. 메일이 안 보이면 스팸함도 확인해 주세요.",
+      "resend": "다른 이메일로 다시 받기",
+      "backToLogin": "로그인으로 돌아가기"
+    },
+    "reset": {
+      "title": "새 비밀번호 정하기",
+      "subtitle": "앞으로 쓸 새 비밀번호를 정해 주세요.",
+      "password": "새 비밀번호",
+      "passwordPlaceholder": "{min}자 이상",
+      "passwordConfirm": "새 비밀번호 확인",
+      "hint": "바꾸면 다른 기기에서는 모두 로그아웃되고, 알림 메일이 가요.",
+      "submit": "비밀번호 바꾸기",
+      "saving": "바꾸는 중...",
+      "invalidTitle": "링크를 쓸 수 없어요",
+      "invalidBody": "링크가 없거나 시간이 지나 만료됐어요. 재설정 메일을 다시 받아 주세요.",
+      "requestAgain": "재설정 메일 다시 받기"
+    },
+    "errors": {
+      "required": "입력해 주세요.",
+      "invalidEmail": "이메일 형식이 맞지 않아요.",
+      "unknownEmail": "가입되지 않은 이메일이에요.",
+      "passwordTooShort": "비밀번호는 {min}자 이상이어야 해요.",
+      "passwordMismatch": "비밀번호가 서로 달라요.",
+      "samePassword": "지금 쓰는 비밀번호와 달라야 해요.",
+      "weakPassword": "더 안전한 비밀번호를 써 주세요. 많이 쓰이는 비밀번호는 쓸 수 없어요."
+    }
+  },
+  "sendFeedback": {
+    "title": "의견 보내기",
+    "open": "의견 보내기",
+    "kind": "종류",
+    "kinds": {
+      "bug": "버그",
+      "inconvenience": "불편한 점",
+      "suggestion": "기능 제안",
+      "other": "기타"
+    },
+    "body": "내용",
+    "bodyHint": "{count}/{max}",
+    "bodyPlaceholder": "어떤 점이 불편했는지, 어떻게 되면 좋을지 적어 주세요",
+    "screenshots": "스크린샷 (선택)",
+    "screenshotsHint": "이미지 {max}장까지, 운영팀만 볼 수 있어요",
+    "autoInfo": "문제 확인을 위해 지금 보던 화면 주소({page})와 브라우저 정보를 함께 보내요.",
+    "privacy": "연락처나 비밀번호 같은 개인정보는 적지 말아 주세요.",
+    "cancel": "취소",
+    "submit": "보내기",
+    "sending": "보내는 중...",
+    "close": "닫기",
+    "confirm": "확인",
+    "doneTitle": "의견 고마워요",
+    "doneBody": "운영팀이 읽어 볼게요. 답변이 오면 서비스 안 알림으로 알려 드리고, 프로필 메뉴의 \"내가 보낸 의견\"에서 상태와 답변을 볼 수 있어요.",
+    "errors": {
+      "kindRequired": "종류를 골라 주세요.",
+      "bodyRequired": "내용을 적어 주세요.",
+      "bodyTooLong": "{max}자까지 적을 수 있어요.",
+      "tooManyScreenshots": "스크린샷은 {max}장까지 보낼 수 있어요."
+    }
+  },
+  "myFeedback": {
+    "title": "내가 보낸 의견",
+    "subtitle": "보낸 의견의 처리 상태와 운영팀 답변을 볼 수 있어요.",
+    "kinds": {
+      "bug": "버그",
+      "inconvenience": "불편한 점",
+      "suggestion": "기능 제안",
+      "other": "기타"
+    },
+    "statuses": {
+      "new": "새 의견",
+      "reviewing": "확인 중",
+      "planned": "반영 예정",
+      "done": "반영 완료",
+      "closed": "닫음"
+    },
+    "screenshots": "스크린샷 {count}장",
+    "replyFrom": "운영팀 답변 · {date}",
+    "noReply": "아직 답변이 없어요.",
+    "empty": {
+      "title": "보낸 의견이 없어요",
+      "description": "불편한 점이나 바라는 점이 있으면 의견 보내기로 알려 주세요."
+    }
+  },
+  "brandSettings": {
+    "title": "브랜드 설정",
+    "back": "{brand} 페이지로",
+    "profile": {
+      "title": "기본 정보",
+      "description": "소개",
+      "readOnly": "기본 정보는 owner · admin 만 고칠 수 있어요.",
+      "name": "브랜드 이름",
+      "nameLocked": "인증된 브랜드의 이름은 바꿀 수 없어요. 바꿔야 하면 문의해 주세요.",
+      "descriptionHint": "{count}/{max}",
+      "website": "웹사이트",
+      "industry": "업종",
+      "industryPlaceholder": "업종을 골라 주세요",
+      "country": "국가",
+      "save": "저장",
+      "saving": "저장 중...",
+      "saved": "저장했어요",
+      "errors": {
+        "required": "입력해 주세요.",
+        "tooLong": "{max}자까지 쓸 수 있어요.",
+        "invalidUrl": "https 로 시작하는 주소를 입력해 주세요.",
+        "brandNameTaken": "이미 인증된 브랜드와 같은 이름이에요. 다른 이름을 써 주세요.",
+        "nameLocked": "인증된 브랜드의 이름은 바꿀 수 없어요."
+      }
+    },
+    "identity": {
+      "title": "신원정보",
+      "description": "크리에이터를 선정하려면 필요해요. 선정한 크리에이터가 협업 조건에 동의하기 전에 이 정보를 봐요. 미리 입력해 두면 선정할 때 다시 묻지 않아요. 브랜드 멤버 누구나 입력할 수 있어요."
+    }
+  },
+  "notificationSettings": {
+    "title": "설정",
+    "subtitle": "알림과 수신 동의, 푸시 알림, 언어를 정해요.",
+    "alwaysOn": "항상 켜짐",
+    "consentRecorded": "바꾼 날 {date} · 동의·철회 기록이 남았어요",
+    "email": {
+      "title": "이메일 알림",
+      "description": "서비스 안 알림은 모두 앱 안에서 항상 받아요. 여기서는 이메일을 정해요.",
+      "service": {
+        "title": "선정·협업 진행·인증 결과 등",
+        "description": "꼭 필요한 안내라서 서비스 안 알림은 끌 수 없어요."
+      },
+      "feedback": {
+        "title": "받은 브랜드 의견 메일",
+        "description": "브랜드가 지원서에 의견을 보내면 이메일로도 알려 드려요. 같은 지원에는 하루 한 통만 가요."
+      },
+      "security": {
+        "title": "계정·보안 메일",
+        "description": "가입 인증, 비밀번호 재설정·변경 알림은 끌 수 없어요."
+      },
+      "jobInfo": {
+        "title": "공고·지원 소식 이메일 (선택 동의)",
+        "description": "받은 채팅 요청 같은 소식을 이메일로 받아요. 켜면 수신에 동의한 것으로, 끄면 철회한 것으로 기록돼요."
+      },
+      "noPromo": "광고·이벤트 이메일은 지금 보내지 않아요. 보내게 되면 따로 동의를 받아요."
+    },
+    "privacy": {
+      "title": "개인정보",
+      "marketing": {
+        "title": "마케팅 목적 개인정보 이용 (선택 동의)",
+        "description": "맞춤 추천과 혜택 안내에 프로필 정보를 써요. 동의하지 않아도 서비스를 쓸 수 있어요."
+      }
+    },
+    "push": {
+      "title": "푸시 알림 (새 메시지)",
+      "description": "채팅에 새 메시지가 오면 이 기기로 알려 드려요. 상대가 10분 이상 접속하지 않았을 때만, 대화방마다 1시간에 한 번 보내요.",
+      "status": {
+        "unsupported": "지원 안 함",
+        "needsHomeScreen": "홈 화면 추가 필요",
+        "denied": "차단됨",
+        "default": "꺼짐",
+        "granted": "켜짐"
+      },
+      "help": {
+        "unsupported": "이 브라우저는 푸시 알림을 지원하지 않아요. 새 메시지는 서비스 안 배지로 알려 드려요.",
+        "needsHomeScreen": "iPhone 은 홈 화면에 추가한 앱에서만 푸시 알림을 받을 수 있어요. 추가한 뒤 그 아이콘으로 열고 여기서 켜 주세요.",
+        "denied": "브라우저에서 알림이 차단돼 있어요. 주소창 옆 사이트 설정(또는 기기 설정)에서 알림을 허용해 주세요.",
+        "default": "아직 켜지 않았어요. 켜면 브라우저가 알림 허용을 물어봐요.",
+        "granted": "이 기기에서 새 메시지 푸시 알림을 받고 있어요."
+      },
+      "enable": "푸시 알림 켜기",
+      "showGuide": "추가 방법 보기",
+      "close": "닫기",
+      "guide": {
+        "title": "홈 화면에 추가하면 새 메시지를 푸시로 받을 수 있어요",
+        "description": "iPhone 은 홈 화면에 추가한 앱에서만 푸시 알림이 와요.",
+        "steps": {
+          "share": "Safari 로 COLLAPIA 를 열고, 아래의 공유 버튼(네모에서 화살표가 올라가는 모양)을 눌러요.",
+          "add": "목록에서 \"홈 화면에 추가\"를 눌러요.",
+          "confirm": "오른쪽 위 \"추가\"를 눌러요.",
+          "open": "홈 화면에 생긴 COLLAPIA 아이콘으로 다시 열고, 설정에서 \"푸시 알림 켜기\"를 눌러요."
+        },
+        "note": "홈 화면 앱은 Safari 와 로그인 상태가 따로라서 처음 열 때 다시 로그인해야 할 수 있어요.",
+        "later": "확인"
+      }
+    },
+    "language": {
+      "title": "언어",
+      "description": "화면 언어를 바꿔요. 지금 보던 화면에서 다른 언어로 옮겨 가요."
+    }
+  },
+  "notifications": {
+    "bellLabel": "알림",
+    "bellLabelUnread": "알림 (안 읽은 알림 {count}개)",
+    "title": "알림",
+    "subtitle": "협업, 지원, 채팅에서 일어난 일을 모아서 보여 줘요.",
+    "markAllRead": "모두 읽음",
+    "viewAll": "알림 모두 보기",
+    "empty": "새 알림이 없어요",
+    "emptyDescription": "지원 결과나 채팅 요청 같은 소식이 생기면 여기에 쌓여요.",
+    "tabs": {
+      "label": "알림 보기",
+      "all": "전체",
+      "unread": "안 읽음"
+    },
+    "emptyUnread": "안 읽은 알림이 없어요",
+    "settings": "알림 설정",
+    "types": {
+      "unread": "안 읽음",
+      "applicationSelected": "{brand}에서 \"{job}\" 공고에 선정했어요. 협업을 시작해 보세요.",
+      "applicationStatusChanged": "\"{job}\" 지원 상태가 바뀌었어요.",
+      "applicationRejected": "\"{job}\" 지원 결과가 나왔어요.",
+      "applicationReceived": "\"{job}\" 공고에 새 지원이 들어왔어요.",
+      "offerReceived": "{name}님이 협업 제안을 보냈어요.",
+      "chatRequestReceived": "{brand}에서 채팅을 요청했어요.",
+      "agreementChangeProposed": "협업 조건 변경안이 도착했어요. 3일 안에 답해 주세요.",
+      "warmupRevisionRequested": "{brand}에서 웜업 수정을 요청했어요.",
+      "verificationApproved": "{brand} 인증이 승인됐어요.",
+      "orgInviteReceived": "{brand}에서 팀원으로 초대했어요.",
+      "feedbackReplied": "보낸 의견에 운영팀이 답변했어요.",
+      "jobDeadlineSoon": "\"{job}\" 공고 마감이 하루 남았어요."
+    }
+  },
+  "closeJob": {
+    "button": "마감하기",
+    "title": "\"{job}\" 공고를 마감할까요?",
+    "description": "마감하면 새 지원을 받지 않아요. 진행 중인 지원자에게는 마감 안내가 가고, 이미 선정한 크리에이터와의 협업은 그대로예요.",
+    "confirm": "마감하기",
+    "cancel": "취소"
+  },
+  "languageNames": {
+    "en": "영어",
+    "ko": "한국어",
+    "ja": "일본어",
+    "zh": "중국어",
+    "es": "스페인어",
+    "fr": "프랑스어",
+    "de": "독일어",
+    "vi": "베트남어",
+    "th": "태국어",
+    "id": "인도네시아어",
+    "pt": "포르투갈어",
+    "ru": "러시아어",
+    "it": "이탈리아어",
+    "ar": "아랍어",
+    "hi": "힌디어",
+    "ms": "말레이어",
+    "tl": "필리핀어(타갈로그어)"
+  },
+  "languageInput": {
+    "otherLabel": "다른 언어 추가",
+    "placeholder": "언어 이름을 입력하세요",
+    "addCustom": "\"{value}\" 추가",
+    "remove": "{language} 빼기",
+    "limitReached": "{max}개까지 넣을 수 있어요."
+  },
+  "preRegister": {
+    "metadata": {
+      "creatorTitle": "UGC 크리에이터 사전 신청",
+      "brandTitle": "기업 파트너 사전 신청"
+    },
+    "backToLanding": "처음 화면으로",
+    "optional": "선택",
+    "submit": "사전 신청하기",
+    "submitting": "보내는 중…",
+    "errors": {
+      "required": "필수 항목이에요.",
+      "invalid": "입력한 값을 다시 확인해 주세요.",
+      "invalidEmail": "이메일 형식이 맞지 않아요.",
+      "invalidUrl": "웹사이트 주소를 다시 확인해 주세요. (예: collapia.com)",
+      "tooLong": "입력할 수 있는 길이를 넘었어요.",
+      "consentRequired": "사전 신청하려면 동의가 필요해요.",
+      "tooFast": "조금 뒤에 다시 눌러 주세요."
+    },
+    "consent": {
+      "privacyLabel": "개인정보 수집·이용 동의 (필수)",
+      "marketingLabel": "광고성 정보(이벤트·혜택) 이메일 수신 동의 (선택)",
+      "detailsLabel": "내용 보기",
+      "itemsLabel": "수집 항목",
+      "purposeLabel": "이용 목적",
+      "purpose": "출시 안내 및 서비스 문의 응대",
+      "retentionLabel": "보유 기간",
+      "retention": "정식 출시 후 6개월 또는 동의 철회 시까지",
+      "refuse": "동의하지 않을 수 있어요. 다만 동의하지 않으면 사전 신청을 할 수 없어요."
+    },
+    "result": {
+      "registeredTitle": "신청이 완료됐어요",
+      "registeredDescription": "출시 소식을 {email} 주소로 가장 먼저 보내 드릴게요.",
+      "duplicateTitle": "이미 신청된 이메일이에요",
+      "duplicateDescription": "{email} 주소로 이미 사전 신청이 되어 있어요. 출시되면 이 이메일로 알려 드릴게요."
+    },
+    "creator": {
+      "eyebrow": "CREATOR",
+      "title": "UGC 크리에이터 사전 신청",
+      "lead": "UGC 협업을 시작하고 싶은 크리에이터라면 미리 등록하고 출시 소식을 받아보세요.",
+      "switchPrompt": "브랜드 담당자이신가요?",
+      "switchLink": "기업 파트너로 신청하기",
+      "fields": {
+        "name": "이름 또는 활동명",
+        "namePlaceholder": "예: 김콜라 / colla_daily",
+        "email": "이메일",
+        "platforms": "활동 플랫폼",
+        "platformsHint": "여러 개를 고를 수 있어요.",
+        "ugcExperience": "UGC 경험",
+        "faceOnCamera": "얼굴 출연 가능 여부"
+      },
+      "platform": {
+        "instagram": "Instagram",
+        "tiktok": "TikTok",
+        "youtube": "YouTube"
+      },
+      "ugcExperience": {
+        "experienced": "있음",
+        "none": "없음"
+      },
+      "faceOnCamera": {
+        "available": "가능",
+        "unavailable": "불가능",
+        "depends": "상황에 따라"
+      },
+      "privacyItems": "이름(활동명), 이메일, 활동 플랫폼, UGC 경험, 얼굴 출연 가능 여부"
+    },
+    "brand": {
+      "eyebrow": "BRAND",
+      "title": "기업 파트너 사전 신청",
+      "lead": "UGC 크리에이터를 모집하고 싶다면 기업 파트너로 먼저 등록해 보세요.",
+      "switchPrompt": "크리에이터이신가요?",
+      "switchLink": "크리에이터로 신청하기",
+      "fields": {
+        "companyName": "회사명",
+        "contactName": "담당자 이름",
+        "email": "업무용 이메일",
+        "emailPlaceholder": "name@company.com",
+        "website": "웹사이트",
+        "websitePlaceholder": "collapia.com",
+        "creatorTypes": "모집하려는 크리에이터 유형",
+        "creatorTypesHint": "여러 개를 고를 수 있어요.",
+        "creatorTypesOther": "기타 유형",
+        "otherPlaceholder": "직접 입력 (200자 이내)",
+        "expectedCreators": "예상 모집 인원",
+        "monthlyCampaigns": "예상 캠페인 수 (월 기준)",
+        "recruitingMethods": "현재 크리에이터 모집 방식",
+        "recruitingMethodsHint": "여러 개를 고를 수 있어요.",
+        "recruitingMethodsOther": "기타 모집 방식",
+        "selectPlaceholder": "선택해 주세요"
+      },
+      "creatorType": {
+        "review_unboxing": "리뷰·언박싱",
+        "beauty": "뷰티",
+        "fashion": "패션",
+        "food": "푸드",
+        "tech_app": "테크·앱",
+        "lifestyle": "라이프스타일",
+        "other": "기타"
+      },
+      "expectedCreators": {
+        "1_5": "1–5명",
+        "6_20": "6–20명",
+        "21_50": "21–50명",
+        "50_plus": "50명 이상",
+        "undecided": "미정"
+      },
+      "monthlyCampaigns": {
+        "1": "1건",
+        "2_3": "2–3건",
+        "4_plus": "4건 이상",
+        "undecided": "미정"
+      },
+      "recruitingMethod": {
+        "direct_dm": "직접 DM·섭외",
+        "agency": "에이전시",
+        "other_platform": "다른 플랫폼",
+        "none": "아직 없음",
+        "other": "기타"
+      },
+      "privacyItems": "회사명, 담당자 이름, 업무용 이메일, 웹사이트, 모집 계획(크리에이터 유형 · 인원 · 캠페인 수 · 모집 방식)"
+    }
+  }
+}

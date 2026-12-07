@@ -1,0 +1,67 @@
+import 'server-only';
+
+import { isUuid } from '@/shared/lib';
+
+import type { BrandLinks, BrandSearchResult } from '../model/brandLinks';
+import type { OrgConnections } from '../model/connections';
+import type { OrgProfile } from '../model/types';
+
+import { getMockBrandLinks, searchMockBrandsByName } from './brandLinks.query';
+import { listMockOrgConnections } from './listOrgConnections.query';
+import { MOCK_BRAND_DIRECTORY } from './mockBrandDirectory';
+import { MOCK_ORGS } from './mockOrgs';
+import { readBrandCards } from './readBrandCards';
+import { readBrandsByName, readMyBrandLinks, readOrgConnections } from './readConnections';
+import { filterBrands, type BrandSearchPage } from './searchBrands.query';
+import type { BrandFilters } from '../model/brandDirectory';
+import {
+  readOrganizationById,
+  readOrganizationBySlug,
+  readOrganizationMeta,
+} from './readOrganization';
+
+// 목업 브랜드면 가짜 데이터, 아니면 DB(organizations)에서 읽는다. 쿠키를 읽으므로 <Suspense> 안에서 부른다.
+export async function getOrganizationBySlug(slug: string): Promise<OrgProfile | null> {
+  return MOCK_ORGS.find((org) => org.slug === slug) ?? readOrganizationBySlug(slug);
+}
+
+export async function getOrganizationById(id: string): Promise<OrgProfile | null> {
+  const mock = MOCK_ORGS.find((org) => org.id === id);
+  if (mock) return mock;
+  return isUuid(id) ? readOrganizationById(id) : null;
+}
+
+// 검색엔진용 메타데이터. 쿠키를 읽지 않는다.
+export async function getOrganizationMeta(slug: string) {
+  const mock = MOCK_ORGS.find((org) => org.slug === slug);
+  if (mock) return { name: mock.name, description: mock.description };
+  return readOrganizationMeta(slug);
+}
+
+// 브랜드 둘러보기: 목업 브랜드와 DB 브랜드를 합쳐 거르고 정렬한다.
+export async function searchBrandDirectory(filters: BrandFilters): Promise<BrandSearchPage> {
+  const real = await readBrandCards();
+  return filterBrands([...MOCK_BRAND_DIRECTORY, ...real], filters);
+}
+
+// 내가 받은 브랜드 초대·보낸 연결 요청 (매니저). 미리보기 역할(가짜 id)은 목업, 실제 계정은 DB.
+export async function getMyBrandLinks(viewerId: string): Promise<BrandLinks> {
+  return isUuid(viewerId) ? readMyBrandLinks(viewerId) : getMockBrandLinks();
+}
+
+// 한 브랜드의 연결 요청·초대·담당 매니저 (owner·admin 화면).
+export async function listOrgConnections(orgId: string): Promise<OrgConnections> {
+  return isUuid(orgId) ? readOrgConnections(orgId) : listMockOrgConnections(orgId);
+}
+
+// 연결 요청할 브랜드 찾기: 목업 브랜드와 DB 브랜드를 같이 찾는다.
+export async function searchBrandsByName(
+  query: string,
+  connectedSlugs: string[],
+): Promise<BrandSearchResult[]> {
+  const [mock, real] = await Promise.all([
+    searchMockBrandsByName(query, connectedSlugs),
+    readBrandsByName(query, connectedSlugs),
+  ]);
+  return [...real, ...mock].slice(0, 8);
+}

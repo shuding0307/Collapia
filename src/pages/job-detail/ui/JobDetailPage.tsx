@@ -1,0 +1,53 @@
+import { ArrowLeft } from 'lucide-react';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { notFound } from 'next/navigation';
+
+import { JobActionBar, JobActionCard } from '@/widgets/job-action-panel';
+import { JobTranslationProvider } from '@/features/translate-job-content';
+import { JobSummaryList } from '@/entities/job';
+import { getJobById } from '@/entities/job/server';
+import { Link, type Locale } from '@/shared/i18n';
+import { Notice, PageContainer } from '@/shared/ui';
+
+import { JobBriefCard } from './JobBriefCard';
+import { JobHeader } from './JobHeader';
+import { JobQuestionsCard } from './JobQuestionsCard';
+
+interface Props {
+  params: Promise<{ locale: string; id: string }>;
+}
+
+// 09 공고 상세. params 는 URL 데이터라 호출하는 쪽의 <Suspense> 안에서 읽는다. 보는 사람에 따라 달라지는 버튼은 한 번 더 Suspense 로 나눈다.
+export async function JobDetailPage({ params }: Props) {
+  const { locale, id } = await params;
+  setRequestLocale(locale as Locale);
+  const [job, t] = await Promise.all([getJobById(id), getTranslations('jobDetail')]);
+  if (!job) notFound();
+
+  return (
+    <PageContainer className="flex flex-col gap-4">
+      <Link
+        href="/jobs"
+        className="inline-flex items-center gap-1.5 self-start text-sm text-neutral-600 underline-offset-2 hover:text-neutral-900 hover:underline"
+      >
+        <ArrowLeft aria-hidden size={16} strokeWidth={1.5} />
+        {t('back')}
+      </Link>
+
+      <JobTranslationProvider>
+        <div className="grid items-start gap-4 md:gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+          <div className="flex min-w-0 flex-col gap-4 md:gap-6">
+            <JobHeader job={job} />
+            <JobSummaryList job={job} />
+            <Notice>{t('partyNotice')}</Notice>
+            <JobBriefCard job={job} />
+            <JobQuestionsCard job={job} />
+          </div>
+          <JobActionCard job={job} />
+        </div>
+      </JobTranslationProvider>
+
+      <JobActionBar job={job} />
+    </PageContainer>
+  );
+}

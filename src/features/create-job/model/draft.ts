@@ -1,0 +1,128 @@
+import type { FaceRequirement, JobPlatform, JobType, PayType } from '@/entities/job';
+import type { CurrencyCode } from '@/shared/lib';
+import type { Database } from '@/shared/types/database';
+
+type UsageRights = Database['public']['Enums']['usage_rights'];
+
+export type QuestionDraftKind = 'yes_no' | 'short_text' | 'long_text' | 'choice' | 'number' | 'url';
+
+export interface QuestionDraft {
+  id: string;
+  kind: QuestionDraftKind;
+  label: string;
+  required: boolean;
+  /** 예/아니오 질문: "아니오"면 자동 불합격 (크리에이터에게는 보이지 않는다) */
+  knockoutOnNo: boolean;
+  /** 숫자 질문: 최소값 (이보다 작으면 자동 불합격) */
+  minValue: string;
+  options: string[];
+  allowMultiple: boolean;
+}
+
+export interface WarmupStepDraft {
+  id: string;
+  title: string;
+  description: string;
+  platform: '' | JobPlatform;
+  requireAccountLink: boolean;
+  requirePhoto: boolean;
+  requireNote: boolean;
+}
+
+// 07 공고 등록 폼의 값. 숫자·날짜는 입력 그대로 글자로 들고 있다가 저장할 때 검사한다.
+export interface JobDraft {
+  orgId: string;
+  /** "이 공고의 협업 계약은 우리 브랜드가 책임집니다" (게시할 때마다 필수, 임시저장에는 필요 없다) */
+  termsAck: boolean;
+  title: string;
+  jobType: JobType;
+  headcount: string;
+  payType: PayType;
+  /** 통화의 기본 단위 금액 (달러면 20 = $20) */
+  payAmount: string;
+  currency: CurrencyCode;
+  videosPerCreator: string;
+  videoLengthSec: string;
+  isRolling: boolean;
+  /** YYYY-MM-DD */
+  deadline: string;
+  /** 마감까지 남은 날 (미리보기용, 마감일을 고를 때 계산) */
+  deadlineDaysLeft: number | null;
+  platforms: JobPlatform[];
+  otherPlatforms: string[];
+  faceRequirement: FaceRequirement;
+  languages: string[];
+  /** 비어 있으면 국가 무관 */
+  countries: string[];
+  productShipping: boolean;
+  sampleRequired: boolean;
+  usageRights: UsageRights;
+  brief: string;
+  referenceUrls: string[];
+  attachmentNames: string[];
+  questions: QuestionDraft[];
+  warmupSteps: WarmupStepDraft[];
+}
+
+export const EMPTY_JOB_DRAFT: JobDraft = {
+  termsAck: false,
+  orgId: '',
+  title: '',
+  jobType: 'canvas_ugc',
+  headcount: '',
+  payType: 'per_video',
+  payAmount: '',
+  currency: 'USD',
+  videosPerCreator: '',
+  videoLengthSec: '30',
+  isRolling: false,
+  deadline: '',
+  deadlineDaysLeft: null,
+  platforms: [],
+  otherPlatforms: [],
+  faceRequirement: 'any',
+  languages: [],
+  countries: [],
+  productShipping: false,
+  sampleRequired: true,
+  usageRights: 'organic',
+  brief: '',
+  referenceUrls: [],
+  attachmentNames: [],
+  questions: [],
+  warmupSteps: [],
+};
+
+// 입력값 한도. DB check 와 API 3-5 에 있는 값을 그대로 쓴다.
+export const JOB_LIMITS = {
+  title: 100,
+  brief: 5000,
+  headcountMax: 100,
+  videosMax: 50,
+  videoLengthMax: 90,
+  otherPlatformsMax: 3,
+  otherPlatformLength: 30,
+  countriesMax: 30,
+  referenceUrlsMax: 5,
+  attachmentsMax: 5,
+  questionsMax: 10,
+  questionLabel: 200,
+  questionOptionsMax: 10,
+  optionLabel: 100,
+  warmupStepsMax: 10,
+  warmupTitle: 100,
+  warmupDescription: 500,
+} as const;
+
+// 미인증 브랜드가 동시에 게시할 수 있는 공고 수 (policy/brand-verification 미인증 브랜드 안전장치)
+export const UNVERIFIED_POST_LIMIT = 3;
+
+export const VIDEO_LENGTH_PRESETS = [15, 30, 60] as const;
+
+export interface PostingOrg {
+  id: string;
+  name: string;
+  isVerified: boolean;
+  /** 지금 게시 중인 공고 수 */
+  openJobCount: number;
+}

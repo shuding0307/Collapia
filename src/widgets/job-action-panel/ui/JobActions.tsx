@@ -1,0 +1,128 @@
+import { getTranslations } from 'next-intl/server';
+
+import { SaveJobButton } from '@/features/save-job';
+import { getMyApplicationForJob } from '@/entities/application/server';
+import { getViewer } from '@/entities/viewer';
+import { Link } from '@/shared/i18n';
+import { buttonStyles } from '@/shared/ui';
+
+import type { JobStatus } from '@/entities/job';
+
+interface Props {
+  jobId: string;
+  /** 이 공고를 올린 브랜드 (회사·매니저가 그 브랜드 멤버인지 확인한다) */
+  orgSlug: string;
+  jobStatus: JobStatus;
+  /** card: PC 오른쪽 카드 (세로로 쌓음) / bar: 모바일 하단 고정 바 (저장 + 주 버튼) */
+  variant: 'card' | 'bar';
+}
+
+// 보는 사람(비로그인·크리에이터·회사/매니저·관리자)과 지원 상태에 따라 버튼이 달라진다 (spec/jobs.md 09, M3).
+// 쿠키를 읽으므로 호출하는 쪽에서 <Suspense> 로 감싼다.
+export async function JobActions({ jobId, orgSlug, jobStatus, variant }: Props) {
+  const [t, viewer] = await Promise.all([getTranslations('jobDetail.actions'), getViewer()]);
+  const isBar = variant === 'bar';
+  const mainClass = isBar ? 'flex-1' : 'w-full';
+  const wrapClass = isBar ? 'flex gap-2' : 'flex flex-col gap-2';
+
+  // 지원자 관리는 이 공고 브랜드의 회사·매니저와 관리자에게만 보인다. 크리에이터·비로그인에게는 없다.
+  if (viewer && (viewer.role === 'company' || viewer.role === 'manager')) {
+    // 다른 브랜드의 회사·매니저는 이 공고에 할 수 있는 일이 없다.
+    if (!viewer.orgs.some((org) => org.slug === orgSlug)) return null;
+    return (
+      <div className={wrapClass}>
+        <Link
+          href={`/studio/jobs/${jobId}/applicants`}
+          className={buttonStyles({ variant: 'primary', className: mainClass })}
+        >
+          {t('viewApplicants')}
+        </Link>
+        <div className="flex gap-2">
+          <Link
+            href={`/studio/jobs/${jobId}/edit`}
+            className={buttonStyles({ className: 'flex-1' })}
+          >
+            {t('edit')}
+          </Link>
+          {/* TODO(5단계): closeJob Server Action 과 확인 창 */}
+          <button type="button" className={buttonStyles({ className: 'flex-1' })}>
+            {t('close')}
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (viewer?.role === 'admin') {
+    return (
+      <div className={wrapClass}>
+        <Link
+          href={`/studio/jobs/${jobId}/applicants`}
+          className={buttonStyles({ variant: 'primary', className: mainClass })}
+        >
+          {t('viewApplicants')}
+        </Link>
+        <Link href="/admin/jobs" className={buttonStyles({ className: mainClass })}>
+          {t('adminOpen')}
+        </Link>
+      </div>
+    );
+  }
+
+  const application = viewer ? await getMyApplicationForJob(viewer.id, jobId) : null;
+  const status = application?.status;
+  const isClosed = jobStatus !== 'open';
+
+  let main: React.ReactNode;
+  if (status === 'applied' || status === 'reviewing' || status === 'selected') {
+    main = (
+      <Link
+        href="/me/applications"
+        className={buttonStyles({ variant: 'primary', className: mainClass })}
+      >
+        {t('viewApplication')}
+      </Link>
+    );
+  } else if (status === 'rejected') {
+    main = (
+      <button type="button" disabled className={buttonStyles({ className: mainClass })}>
+        {t('cannotReapply')}
+      </button>
+    );
+  } else if (isClosed) {
+    main = (
+      <button type="button" disabled className={buttonStyles({ className: mainClass })}>
+        {t('closed')}
+      </button>
+    );
+  } else {
+    main = (
+      <Link
+        href={viewer ? `/jobs/${jobId}/apply` : '/login'}
+        className={buttonStyles({ variant: 'primary', className: mainClass })}
+      >
+        {status ? t('reapply') : viewer ? t('apply') : t('loginToApply')}
+      </Link>
+    );
+  }
+
+  const save = viewer ? (
+    <SaveJobButton isCompact={isBar} className={isBar ? undefined : 'w-full'} />
+  ) : (
+    <Link href="/login" className={buttonStyles({ className: isBar ? undefined : 'w-full' })}>
+      {isBar ? t('saveShort') : t('save')}
+    </Link>
+  );
+
+  return isBar ? (
+    <div className="flex gap-2">
+      {save}
+      {main}
+    </div>
+  ) : (
+    <div className="flex flex-col gap-2">
+      {main}
+      {save}
+    </div>
+  );
+}

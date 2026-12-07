@@ -1,0 +1,131 @@
+# COLLAPIA 정책
+
+> 2026-12-05 에 [mvp-spec](../archive/mvp-spec-2026-12-05.md) 의 규칙과 결정 기록을 옮겨 만듦. 화면 설명은 [spec/](../spec/README.md).
+
+## 이 폴더에 넣는 것
+
+- 화면과 상관없이 지켜야 하는 **규칙과 숫자**: 한도, 기간, 허용 여부, 누가 무엇을 할 수 있는지.
+- 규칙마다 **언제 정했는지** 날짜를 붙인다. 바꾸면 날짜를 고치고 이유를 한 줄 남긴다.
+- 숫자는 여기에만 적고 명세·설계 문서는 링크한다.
+- 구현 방법(테이블, RLS, 크론)은 [architecture/](../architecture/ARCHITECTURE.md) 에 둔다. 되돌리기 어려운 기술 결정은 [ADR](../adr/README.md).
+
+## 정책 목록
+
+| 문서 | 내용 |
+|---|---|
+| [accounts.md](./accounts.md) | 가입, 역할, 연락처 공개 범위, 조회수, 탈퇴 |
+| [brand-verification.md](./brand-verification.md) | 브랜드 연결, 인증 배지, 도메인 자동 승인, 미인증 안전장치, 브랜드 넘겨받기 |
+| [jobs-and-applications.md](./jobs-and-applications.md) | 공고 입력 규칙, 상시모집, 지원 상태, 재지원, 샘플 사용 범위 |
+| [chat.md](./chat.md) | 채팅방 개설 조건, 채팅 요청, 연락처, 차단 |
+| [content-and-retention.md](./content-and-retention.md) | 영상 링크 규칙, 업로드 제한, 보관 기간과 삭제 |
+| [reports-and-sanctions.md](./reports-and-sanctions.md) | 신고, 경고·정지, 관리자 열람, 이용 한도 |
+| [crawling.md](./crawling.md) | 검색엔진 색인 범위, AI·수집 크롤러 차단, 수집 방지 장치 |
+| [feedback-and-reviews.md](./feedback-and-reviews.md) | 서비스 의견, 브랜드↔크리에이터 후기, 지원자에게 주는 브랜드 의견 |
+| [language-and-translation.md](./language-and-translation.md) | UI 언어(한국어·영어), 사용자 글 번역 대상·한도·개인정보 |
+| [collaboration.md](./collaboration.md) | 선정 이후 협업 단계, 웜업 요구사항·제출·확인, 활동 시작 임명 |
+| [ad-disclosure.md](./ad-disclosure.md) | 광고 표기: 원칙, 책임 구조, 회사 고지, 위반 처리. **MVP 이후 검토로 보관 중** (2026-12-07) |
+| [이용약관 초안](../legal/terms.md) | 가입 때 동의하는 약관 본문 (운영자 지위, 협업 계약, 게시물 권리, 금지 행위, 이용 제한). 정책이 바뀌면 같이 고침 |
+| [collaboration-agreement.md](./collaboration-agreement.md) | 표준 협업 조건(계약): 동의 흐름, 표기 책임·계정·권리·보수 조항 |
+| [NOTIFICATIONS 1-1·2-1장](../architecture/NOTIFICATIONS.md) | MVP 발송 범위, 알림 분류, 수신 동의, 광고성 정보 규칙 (설계 문서 안에 있음) |
+
+## 결정 기록
+
+### 열린 결정
+
+- [ ] **채팅 요청 유료화·횟수 제한 (검토 중, 2026-12-05)**: 지금은 브랜드당 하루 20건 한도만 있다 ([reports-and-sanctions](./reports-and-sanctions.md#이용-한도)). 유료로 바꾼다면 어떤 채팅부터인지(프로필에서 거는 요청만 / 지원자·선정 크리에이터 채팅 포함), 횟수와 요금, 미인증 브랜드 취급을 정해야 한다 ([chat.md](./chat.md#채팅-요청-길-1))
+- [ ] **가입·온보딩 입력 한도 (임시 값, 2026-12-05)**: 목업에서 활동명 30자, 담당자·매니저 이름 30자, 회사·브랜드명 80자, 에이전시명 80자로 임시 적용했다. 정책으로 확정하고 DB check 와 맞춘다 ([spec/onboarding](../spec/onboarding.md))
+- [ ] **인증 신청 입력 숫자·목록 (임시, 2026-12-05)**: 목업에서 기타 증빙 설명 500자, 증빙 파일 5개(파일당 10MB), 무료 메일 도메인 목록(gmail·naver·daum·hanmail·kakao·nate·outlook·hotmail·yahoo·icloud)으로 임시 적용했다 ([brand-verification](./brand-verification.md#도메인-이메일-자동-승인))
+- [ ] **연결 요청이 거절된 뒤 재요청 대기 (와이어프레임 값, 임시, 2026-12-05)**: 같은 브랜드에는 7일 뒤 다시 요청할 수 있게 목업에 넣었다. 정책으로 확정할지 정해야 한다 ([spec/brands](../spec/brands.md#05-1-매니저-초대--연결-요청-관리-회사용-brandinvite))
+- [ ] **단건 UGC·리뷰 협업 흐름 (MVP 이후 기획)**: 회사가 기획 방향을 알려 주고 → 크리에이터가 대본을 주고 → 영상을 올려 검토받고 → 피드백 → 수정 → 업로드 완료 후 게시 링크를 남기는 흐름으로 가려 한다. 단계 이름·화면·알림·종료 조건은 따로 기획한다. MVP 에서는 선정되면 바로 활동 중, 회사가 종료 ([collaboration](./collaboration.md#단건-협업))
+- [ ] **채팅 연락처를 가릴지**: MVP 는 가리지 않음. 수수료를 받기 시작하면 플랫폼 밖 직거래를 막을 방법(연락처 가림, 선정 후 공개 등)을 다시 정한다 ([chat.md](./chat.md#연락처))
+- [ ] **크리에이터 열람 한도 숫자**: 초안 프로필 전체 열람 하루 100명, 검색 결과 하루 50페이지, 1분 20명 초과 시 확인. 출시 전 확정 ([crawling.md](./crawling.md#크리에이터-열람-한도))
+- [ ] **공개 페이지 IP 한도 숫자**: 초안 IP 당 1분 60페이지, 넘으면 확인 화면. 처음 몇 주는 기록만 하고 조정 ([crawling.md](./crawling.md#공개-페이지-ip-한도))
+- [ ] **웜업 숫자**: 초안 공고당 웜업 단계 최대 10개, 인증 사진 단계당 3장, 설명 500자, 인증 사진은 협업 종료 후 90일 삭제 ([collaboration.md](./collaboration.md))
+- [ ] **웜업 단계 제출 이력 (2026-12-05)**: 지금은 단계의 제출·확인 시각이 마지막 값만 남는다. 처음 제출한 시각과 보완 요청 횟수를 남기는 이력 표를 둘지 ([collaboration.md](./collaboration.md#제출과-확인))
+- [ ] **후기 숫자**: 초안 협업 종료 후 14일까지 작성·그때 공개, 평균 별점은 후기 3개 이상부터 ([feedback-and-reviews.md](./feedback-and-reviews.md#후기))
+- [ ] **서비스 의견 보관 기간**: 초안 처리 후 1년 ([feedback-and-reviews.md](./feedback-and-reviews.md#서비스-의견))
+- [ ] **번역 사용자당 하루 한도**: 초안 100회 ([language-and-translation.md](./language-and-translation.md#번역-보기))
+- [ ] **표준 협업 조건 숫자 (초안, 2026-12-06)**: 크리에이터 동의 기한 7일, 수정 요청 영상당 2회, 보수 지급 기한 승인 뒤 14일, 크리에이터 쪽 종료 예고 14일, 협업 종료 뒤 계정의 브랜드 표시 정리 30일, 회사 추가 조건 2,000자 ([collaboration-agreement](./collaboration-agreement.md))
+- [ ] **통신판매중개자 해당 여부 (2026-12-06)**: B2B 중심·결제 없음이라 전자상거래법 적용이 불확실. 변호사에게 해당 여부와 통신판매업 신고 필요성 확인
+- [ ] **이용약관 시행 준비 (2026-12-06 초안)**: 변호사 검토, 개인정보 처리방침, 운영정책 공개 페이지, 영어 번역본, 사업자 등록 뒤 운영자 정보 ([legal/terms](../legal/terms.md#시행-전-할-일))
+- [ ] **협업 계약 고지·조항 법률 검토 (출시 전)**: 회사 고지 문구, 이용약관의 협업 계약 조항, 표준 협업 조건을 변호사에게 검토받는다 ([collaboration-agreement](./collaboration-agreement.md)). 광고 표기 조항은 MVP 이후 검토라 이번 검토에서 빠짐 (2026-12-07)
+- [ ] **.com 도메인 확보** (서비스명은 COLLAPIA 로 확정)
+
+### 정한 것
+
+| 날짜 | 결정 | 문서 |
+|---|---|---|
+| 2026-12-04 | 회사 인증은 필수가 아니라 선택 (인증 배지) | [brand-verification](./brand-verification.md), [ADR-0009](../adr/0009-optional-company-verification.md) |
+| 2026-12-04 | "최종 후보" 단계 없음 | [jobs-and-applications](./jobs-and-applications.md#지원-상태) |
+| 2026-12-05 | 한 계정 한 역할 (여러 역할은 MVP 이후) | [accounts](./accounts.md#역할) |
+| 2026-12-05 | 도메인 이메일 인증은 자동 승인 + 관리자 사후 확인 | [brand-verification](./brand-verification.md#도메인-이메일-자동-승인) |
+| 2026-12-05 | 미인증 브랜드 동시 게시 3개 | [brand-verification](./brand-verification.md#미인증-브랜드-안전장치) |
+| 2026-12-05 | 검색 기본 정렬에서 인증 브랜드를 위로 올리지 않음 | [brand-verification](./brand-verification.md#미인증-브랜드-안전장치) |
+| 2026-12-05 | 매니저가 만든 브랜드를 실제 회사가 넘겨받는 기능은 MVP 이후 | [brand-verification](./brand-verification.md#브랜드-넘겨받기) |
+| 2026-12-05 | 선정 뒤 계약·정산은 MVP 제외 (→ 2026-12-06 계약은 MVP 에 넣음, 정산만 제외) | [jobs-and-applications](./jobs-and-applications.md#계약정산) |
+| 2026-12-05 | 채팅 연락처는 MVP 에서 가리지 않음 | [chat](./chat.md#연락처) |
+| 2026-12-05 | 채팅 요청 자동 만료 14일 | [chat](./chat.md#채팅-요청-길-1) |
+| 2026-12-05 | 취소·만료는 재지원 가능, 불합격은 불가 | [jobs-and-applications](./jobs-and-applications.md#재지원) |
+| 2026-12-05 | 샘플 영상은 지원 단위로 삭제 | [content-and-retention](./content-and-retention.md#샘플-영상) |
+| 2026-12-05 | 조회수는 입력·표시하지 않음 | [accounts](./accounts.md#조회수) |
+| 2026-12-05 | 영상 최대 길이는 초 단위 직접 입력 | [jobs-and-applications](./jobs-and-applications.md#공고) |
+| 2026-12-05 | 프로필 채팅 요청은 크리에이터가 수락해야 열림, 14일 무응답이면 만료 (만료 후 다시 요청 가능) | [chat](./chat.md#채팅-요청-길-1) |
+| 2026-12-05 | 일반인이 올리는 것은 공고가 아니라 게시물 (MVP 이후) | [spec/README](../spec/README.md#일반인-게시물) |
+| 2026-12-05 | 지원서 임시저장·"답변 미리 채워 넣기"는 MVP 이후 (지원서는 한 번에 써서 제출) | [spec/README](../spec/README.md#지원서-임시저장과-답변-미리-채우기) |
+| 2026-12-05 | 영상 직접 업로드와 진행률·이어올리기는 MVP 이후 (지금은 링크만, ADR-0011 재확인) | [content-and-retention](./content-and-retention.md#영상은-링크로-받아요-mvp) |
+| 2026-12-05 | 지원할 때 계정 링크를 따로 골라 붙이지 않음. 회사는 지원자 상세의 프로필에서 SNS 계정 링크를 봄 | [spec/applications](../spec/applications.md#10-지원--샘플-제출-apply) |
+| 2026-12-05 | 회사→크리에이터 채팅은 두 길만: ① 크리에이터 찾기 → 프로필에서 채팅 요청(인증 브랜드, 크리에이터 수락 필요) ② 공고에서 선정된 뒤 회사가 연락(14 크리에이터 관리, 수락 불필요, 미인증 브랜드도 가능). 선정 전 지원자 관리(13)에서는 채팅하지 않음 (같은 날 앞선 "13 에서 채팅 요청 허용" 결정을 대체) | [chat](./chat.md#채팅방이-열리는-경우) |
+| 2026-12-05 | 활동 중인 크리에이터에게 전체 메시지 보내기는 MVP 에서 빼고 다음에 추가할 기능으로 | [spec/README](../spec/README.md#활동-크리에이터에게-전체-메시지) |
+| 2026-12-05 | 채팅은 회사가 직접 걸었을 때만 가능. 지원·제안은 채팅방을 열지 않고, 크리에이터가 먼저 거는 기능도 없음. 제안은 채팅과 별개이고 제안을 거절해도 이미 있는 방은 남음 | [ADR-0020](../adr/0020-chat-only-when-brand-starts.md), [chat](./chat.md#채팅방이-열리는-경우) |
+| 2026-12-05 | 내 지원 현황의 탭은 전체·진행 중·선정·종료·받은 제안 (종료 = 불합격·지원 취소·만료) | [spec/applications](../spec/applications.md#12-내-지원-현황-크리에이터용-myapplications) |
+| 2026-12-05 | "내 지원서 보기" 화면은 MVP 이후 | [spec/README](../spec/README.md#내-지원서-보기) |
+| 2026-12-05 | 불합격 사유에서 "다른 지원자와 진행하기로 했어요" 삭제. 기타는 회사가 직접 입력 | [spec/feedback](../spec/feedback.md#3-1-불합격-사유) |
+| 2026-12-05 | 검색엔진 색인은 공고·브랜드·크리에이터 기본 정보만 (크리에이터는 검색 노출 끄기 가능), 매니저 프로필 제외, AI·수집 크롤러 차단 | [crawling](./crawling.md), [ADR-0010](../adr/0010-crawling-scope.md) |
+| 2026-12-05 | 크리에이터 프로필 전체는 본인·인증된 회사·매니저·관리자만 (로그인만으로는 기본 정보) | [crawling](./crawling.md#크리에이터-정보를-누가-보나) |
+| 2026-12-05 | MVP 영상은 링크로: 포트폴리오는 SNS·구글 드라이브, 샘플은 구글 드라이브, 직접 업로드 없음 | [content-and-retention](./content-and-retention.md#영상은-링크로-받아요-mvp), [ADR-0011](../adr/0011-mvp-video-links.md) |
+| 2026-12-05 | MVP 메일은 가입 인증·비밀번호·받은 채팅 요청만, 새 메시지는 웹 푸시, 광고 메일 없음 | [NOTIFICATIONS 1-1장](../architecture/NOTIFICATIONS.md), [ADR-0012](../adr/0012-mvp-notifications-minimal.md) |
+| 2026-12-05 | iPhone 은 홈 화면에 추가해야 푸시를 받으므로, 안내와 추가 방법 화면을 MVP 에 넣음 | [NOTIFICATIONS 1-2장](../architecture/NOTIFICATIONS.md#1-2-iphone-홈-화면-추가-안내-2026-12-05-mvp-필수), [모바일](../spec/mobile.md#iphone-푸시-알림-안내) |
+| 2026-12-05 | 파일 저장소는 Supabase, 코드는 R2·AWS S3 로 바꿀 수 있게 한 곳에 모음 | [ADR-0011](../adr/0011-mvp-video-links.md) |
+| 2026-12-05 | 피드백 3종(서비스 의견, 선정 협업 후기, 지원자에게 주는 브랜드 의견) 모두 MVP. 후기는 서로 모르게 쓰고 동시 공개 | [feedback-and-reviews](./feedback-and-reviews.md) |
+| 2026-12-05 | 채팅방은 공고 단위가 아니라 브랜드 ↔ 크리에이터 단위로 하나. 브랜드 멤버 전원이 같은 방, 차단도 방 단위 | [chat](./chat.md#채팅방-단위), [ADR-0015](../adr/0015-chat-room-per-brand-creator.md) |
+| 2026-12-05 | 크리에이터 국가는 거주 국가 하나(필수). 활동 국가(여러 개)는 MVP 이후, 국적은 받지 않음 | [accounts](./accounts.md#국가) |
+| 2026-12-05 | UI 는 한국어·영어 두 언어, 영어는 `/en` 주소 | [language-and-translation](./language-and-translation.md), [ADR-0016](../adr/0016-ui-ko-en-locale-prefix.md) |
+| 2026-12-05 | 채팅·공고 본문만 "번역 보기" (Chrome 내장 번역 + Azure 무료 구간, 월 한도 90% 에서 서버 번역 중단) | [language-and-translation](./language-and-translation.md#번역-보기), [ADR-0017](../adr/0017-user-content-translation.md) |
+| 2026-12-05 | 선정 이후 협업 단계(웜업 → 회사 확인 → 활동 중 → 종료). 웜업 요구사항은 브랜드 기본 템플릿 + 공고별 수정, 활동 시작은 회사가 임명. 회사용 크리에이터 관리 화면 | [collaboration](./collaboration.md), [ADR-0018](../adr/0018-collaboration-warmup-stage.md) |
+| 2026-12-05 | 협업 형태는 공고 유형으로: 캔버스 UGC = 장기(활동 계정 등록 필수 + 웜업 선택 + 활동 시작 임명), 단건 UGC·리뷰 = 선정 즉시 활동 중 | [collaboration](./collaboration.md#협업-형태) |
+| 2026-12-05 | 후기는 협업이 활동 중이면 언제든, 종료 후 14일까지 (서로 모르게 쓰고 동시 공개 유지) | [feedback-and-reviews](./feedback-and-reviews.md#후기를-쓰는-때) |
+| 2026-12-05 | 크리에이터용 "내 협업" 목록과 브랜드 둘러보기 화면 추가 | [collaboration](./collaboration.md#크리에이터가-보는-회사-목록) |
+| 2026-12-05 | 서버 위치는 서울 (Supabase `ap-northeast-2`, Vercel `icn1`). 글로벌 확장 때 다시 검토 | [ARCHITECTURE 12장](../architecture/ARCHITECTURE.md) |
+| 2026-12-05 | 관리자 계정 지정 (이메일은 저장소에 적지 않고 환경변수 `ADMIN_EMAILS`) | [accounts](./accounts.md#역할) |
+| 2026-12-05 | 다크 모드는 MVP 제외 | [DESIGN.md 7장](../DESIGN.md) |
+| 2026-12-05 | 플랫폼은 TikTok · Instagram · YouTube 3개 (Facebook · 네이버 클립 제외). 공고는 그 밖의 플랫폼을 "기타 플랫폼"으로 직접 입력 (최대 3개) | [jobs-and-applications](./jobs-and-applications.md#공고), [content-and-retention](./content-and-retention.md#영상은-링크로-받아요-mvp) |
+| 2026-12-05 | 크리에이터 프로필 주소(handle)는 온보딩 때 활동명으로 자동으로 만들고, 프로필에서 바꿀 수 있음 (30일에 1번) | [accounts](./accounts.md#프로필-주소) |
+| 2026-12-06 | **번역 보기 대상에 지원서 자유 입력 답변과 공고의 지원서 질문 제목 추가** (수현). 프로필 소개·후기는 계속 나중 | [language-and-translation](./language-and-translation.md#번역-보기) |
+| 2026-12-06 | **변경: 크리에이터 프로필 주소(handle)는 활동명과 상관없이 임의로 만듦** (`creator_` + 임의 문자 10자, 수현). 프로필 편집에서 원하는 주소로 바꿀 수 있음(30일에 1번). 활동명이 한글이면 주소가 `creator` 뿐이던 문제도 없어짐 | [accounts](./accounts.md#프로필-주소) |
+| 2026-12-05 | SNS 계정은 프로필 정보에서만 입력, 계정 설명은 최대 300자 | [accounts](./accounts.md#sns-계정) |
+| 2026-12-05 | 인증 배지는 인증된 브랜드에만 붙이고, 사람(매니저·담당자) 이름 옆에는 붙이지 않음. 브랜드 목록에서 미인증 브랜드는 아무 표시 없음 | [brand-verification](./brand-verification.md#인증-배지-선택) |
+| 2026-12-05 | **지원자·샘플에 주는 "브랜드 의견"은 일방 전달**: 회사가 보내면 끝이고 크리에이터가 답하는 기능·채팅은 열리지 않는다 (이어서 이야기하려면 선정 뒤 채팅). 크리에이터에게는 12 내 지원 현황 카드 + 서비스 안 알림 + **이메일 1통** (MVP 이메일 3종 → 4종) | [feedback-and-reviews](./feedback-and-reviews.md#지원자에게-주는-브랜드-의견), [ADR-0012](../adr/0012-mvp-notifications-minimal.md) |
+| 2026-12-05 | **브랜드 의견을 받은 지원은 취소할 수 없다.** 대신 의견 카드에서 새 샘플 링크를 보낼 수 있다 (마지막 의견 뒤 1개, 링크만). 크리에이터가 의견을 처음 연 날짜를 저장하고 회사에 보여 준다. 카드 구성은 [spec/feedback 3-2](../spec/feedback.md). **DB 변경은 최소로**: 새 테이블 1개(`application_feedback`)와 함수 몇 개만, 샘플은 기존 `application_samples` 재사용 | [feedback-and-reviews](./feedback-and-reviews.md#지원자에게-주는-브랜드-의견), [jobs-and-applications](./jobs-and-applications.md#지원-상태) |
+| 2026-12-05 | 매니저 초대 유효기간은 14일 (DB 기본값 그대로). 매니저 연결 요청에는 남길 말이 없다. 매니저에게 맡길 권한을 나누는 기능(공고 등록·수정 / 지원자 관리·채팅 / 먼저 제안)과 "권한 변경"은 MVP 이후 | [spec/brands](../spec/brands.md#05-1-매니저-초대--연결-요청-관리-회사용-brandinvite) |
+| 2026-12-05 | 브랜드 자료(정책·가이드라인·FAQ) 올리기는 MVP 이후 | [spec/README](../spec/README.md#브랜드-자료-올리기) |
+| 2026-12-06 | **관리자의 지원 샘플 열람**: 평소에는 못 보고, 신고·분쟁이 접수된 지원에 한해 "샘플 보기"(사유 필수)로만 열며 감사 로그에 남긴다. 팀 메모는 관리자에게도 열지 않는다. DB 는 지원 데이터 읽기 권한을 넓히지 않고 사유를 받아 `audit_logs` 에 기록한 뒤 샘플만 돌려주는 함수 하나로 처리 | [jobs-and-applications](./jobs-and-applications.md#샘플-영상-사용-범위), [spec/admin A5](../spec/admin.md) |
+| 2026-12-05 | 단건 UGC·리뷰 협업은 선정 뒤 활동 계정 링크를 받지 않는다 (계정 링크는 캔버스 UGC 장기만). 단건의 기획→대본→영상 검토→게시 링크 흐름은 MVP 제외, 따로 기획 | [collaboration](./collaboration.md#단건-협업) |
+| 2026-12-05 | 선정 뒤 채팅은 크리에이터의 수락 없이 회사가 첫 메시지를 보내면 열린다 (확인) | [chat](./chat.md#선정-뒤-채팅-길-2) |
+| 2026-12-05 | 가입 정보 입력은 PNG 가 아니라 [spec/onboarding](../spec/onboarding.md) 을 따른다 (크리에이터: 활동명·국가·언어·카테고리 / 회사: 회사명·웹사이트·업종·국가 / 매니저: 이름·소속·유형) | [spec/onboarding](../spec/onboarding.md) |
+| 2026-12-05 | 웜업 기본 항목은 하루 이용 시간·좋아요·팔로우·리포스트 4개, 회사가 목표 수치를 정하고 고침. 계정 넘겨받기·세팅 템플릿·웜업 보수 등 그다음 단계는 미정 | [collaboration](./collaboration.md#웜업-요구사항-장기-협업만) |
+| 2026-12-05 | 첫 게시 링크·시각과 활동 계정 제재 기록은 MVP 이후. 베타 동안 첫 업로드 전 이탈률·첫 업로드까지 걸린 시간·90일 계정 생존율은 회사에 직접 확인, 게이트 통과율은 활동 시작 비율로 잼 | [사업계획서 5-1](../business/business-plan.md#5-1-핵심-지표-가설) |
+| 2026-12-06 | **광고 표기는 끌 수 없는 기본 규칙.** COLLAPIA 협업 게시물은 모두 광고이고, 게시 국가 법령과 플랫폼 규칙에 맞게 분명히 표기. 계정 소유·얼굴 노출과 상관없음. 회사는 표기 삭제를 요구할 수 없음 | [ad-disclosure](./ad-disclosure.md), [ADR-0021](../adr/0021-collaboration-agreement-and-ad-disclosure.md) |
+| 2026-12-06 | 회사에 분명히 고지: "한국 크리에이터와 협업하려면 광고 표기와 계약이 필수". 회사·매니저 가입 때 동의(필수), 브랜드별 첫 공고 게시 때 다시 확인, 공개 안내 페이지 | [ad-disclosure](./ad-disclosure.md#회사에-알리기) |
+| 2026-12-06 | **변경: 계약은 MVP 에 넣음.** 선정하면 협업이 "조건 확인" 단계로 시작하고, 표준 협업 조건에 크리에이터가 동의해야 진행. 결제·정산은 계속 MVP 제외 | [collaboration-agreement](./collaboration-agreement.md), [ADR-0021](../adr/0021-collaboration-agreement-and-ad-disclosure.md) |
+| 2026-12-06 | **책임 구조 (viral.app 방식)**: 표기 의무는 크리에이터(이용약관), 협업 계약의 내용·체결·이행과 표기 의무 준수 책임은 브랜드 단독, COLLAPIA 는 당사자·대리인 아님. 브랜드 지시로 표기가 빠져 생긴 COLLAPIA 손해는 브랜드 배상, COLLAPIA 는 기준 위반 공고·게시물 거절·숨김 가능. 회사 동의는 공고마다 받고 기록 | [ad-disclosure](./ad-disclosure.md#누가-무엇을-책임지나), [collaboration-agreement](./collaboration-agreement.md#1-당사자와-collapia) |
+| 2026-12-06 | 이용약관 초안 작성 (UGC KOREA 약관 참고). 회원 콘텐츠를 서비스 홍보에 쓰는 것은 필수 약관이 아니라 **별도 선택 동의**, 운영자는 협업 계약 당사자·대리인 아님, 광고 표기 조항(크리에이터 의무·브랜드 책임·배상·운영자 조치권), 고의·과실 책임은 면제하지 않음, 이의 신청 14일 | [legal/terms](../legal/terms.md) |
+| 2026-12-06 | **변경: 구체적인 표기 방법은 정하지 않음.** 영상마다 3가지(플랫폼 설정·캡션 맨 앞·첫 화면 자막), 플랫폼별 설정 안내, 계정 소개글 요건, 표기 키트·자동 삽입·게시 링크 자동 확인 기능을 모두 뺌. 신고 사유만 남김 (공고에 "광고 표기 필수"를 자동으로 넣는 것도 뺌, 아래 같은 날 변경) | [ad-disclosure](./ad-disclosure.md#collapia-가-하는-것) |
+| 2026-12-06 | **변경: 공고에 "광고 표기 필수"를 자동으로 넣지 않음** (수현). 광고 표기는 가입·공고 게시·협업 조건서의 고지로 명시만 하고, COLLAPIA 는 공고나 게시물에 표기를 넣거나 고치지 않음. 신고 사유(광고 표기 없음·삭제 요구)와 위반 처리는 그대로 | [ad-disclosure](./ad-disclosure.md#collapia-가-하는-것) |
+| 2026-12-06 | 조건 변경·재동의 세부: 크리에이터와 회사 어느 쪽이든 변경안을 낼 수 있고(한 번에 하나), 보수·영상 수·길이·사용 권한·제품 배송·추가 조건만 바꿀 수 있고(플랫폼·통화·광고 표기는 불가), 이유는 필수, 상대가 동의·거절하고 제안한 쪽은 거둘 수 있음. 동의하면 조건서 버전이 오르고 이전 버전은 남김. |
+| 2026-12-06 | **조건 변경안 응답 기한 3일**: 기한 안에 응답이 없으면 만료되고 제안한 쪽이 다시 제안할 수 있음. 거절당한 같은 내용은 7일 동안 다시 제안할 수 없고 새 제안(내용이 다름)은 가능 (수현). | [collaboration-agreement](./collaboration-agreement.md#흐름) |
+| 2026-12-06 | **로그인 실패 문구**: 가입되지 않은 이메일인지, 비밀번호가 틀렸는지를 따로 알려 줌 (수현). 이메일로 가입 여부를 알아낼 수 있게 되는 대신 로그인 한도(IP 당 분당 5회)로 막음. | [spec/onboarding](../spec/onboarding.md) |
+| 2026-12-06 | **인증된 브랜드는 이름을 바꿀 수 없음** (수현 확정, 이름 변경으로 인증을 피하지 못하게). 브랜드 소개는 **1,000자**까지. | [brand-verification](./brand-verification.md#인증-배지-선택) |
+| 2026-12-06 | 중개자 의무 반영: "당사자가 아니다" 고지를 가입·공고 상세·지원·조건 동의 화면에 표시, 브랜드 신원정보(사업자: 상호·대표자·주소·전화·사업자번호 / 개인: 이름·연락처)를 선정 전에 등록하고 크리에이터가 동의 전에 봄, 분쟁 접수 절차(접수 확인 3영업일·결과 14일, 초안). 표준 조건은 양식이고 가격·조건은 당사자가 정함 | [legal/terms 제14~15조의2](../legal/terms.md), [reports-and-sanctions](./reports-and-sanctions.md#분쟁-접수) |
+| 2026-12-08 | **조건 동의는 정식 계약서가 아님** (수현). 표준 협업 조건 동의는 조건을 확인·기록하는 양식이고 정식 계약서를 대신하지 않음. 필요하면 당사자끼리 따로 계약서를 쓰라고 조건서 화면과 공고 게시 고지에 안내 | [collaboration-agreement](./collaboration-agreement.md#무엇인가), [legal/terms 제15조](../legal/terms.md) |
+| 2026-12-07 | **변경: 광고 표기를 끌 수 없는 기본 규칙으로 두지 않음 → MVP 이후 검토** (수현). 2026-12-06 의 광고 표기 결정(기본 규칙, 회사 고지, 책임 구조의 표기 부분, 신고 사유 2개, 위반 처리, 약관 제17~19조)을 MVP 에 적용하지 않음. 가입·공고 게시 동의는 표준 협업 조건·계약 책임만, 조건서에서 4조(광고 표기)와 크리에이터 표기 체크를 뺌, 회사용 안내 페이지 삭제. 협업 계약(조건 확인)과 "COLLAPIA 는 당사자 아님"은 그대로 | [ad-disclosure](./ad-disclosure.md) (보관), [ADR-0021](../adr/0021-collaboration-agreement-and-ad-disclosure.md#변경-기록), [dev-plan 6-1](../dev-plan.md#6-1-mvp-이후로-넘긴-것-2026-12-06-수현) |
+| 2026-12-07 | **사용 언어 입력 변경** (수현): 영어·한국어 칩 + 다른 언어는 후보 검색 또는 직접 입력. 최대 10개, 직접 입력은 30자. 목록 언어는 코드, 직접 입력은 원문으로 저장 | [accounts](./accounts.md#사용-언어) |
