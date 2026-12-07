@@ -12,7 +12,13 @@ export async function CreatorCtaSection() {
 
   return (
     <LandingSection id="creator-cta" tone="surface">
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+      <div
+        className={
+          isPrelaunch
+            ? 'flex flex-col items-center gap-8 text-center'
+            : 'flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between'
+        }
+      >
         <div className="flex max-w-2xl flex-col gap-2">
           <h2
             id="creator-cta-title"
@@ -27,7 +33,7 @@ export async function CreatorCtaSection() {
         {isPrelaunch ? (
           <Link
             href={PRE_REGISTER_PATHS.creator}
-            className={buttonStyles({ variant: 'primary', className: 'self-start lg:self-auto' })}
+            className={buttonStyles({ variant: 'primary', size: 'lg' })}
           >
             {t('preRegister')}
           </Link>

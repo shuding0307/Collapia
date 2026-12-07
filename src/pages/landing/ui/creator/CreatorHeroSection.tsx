@@ -23,7 +23,7 @@ export async function CreatorHeroSection() {
           <div className="flex flex-col items-start gap-3">
             <Link
               href={PRE_REGISTER_PATHS.creator}
-              className={buttonStyles({ variant: 'primary' })}
+              className={buttonStyles({ variant: 'primary', size: 'lg' })}
             >
               {t('preRegister')}
             </Link>

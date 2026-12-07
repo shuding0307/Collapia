@@ -22,7 +22,10 @@ export async function BrandHeroSection() {
         </p>
         {isPrelaunchMode() ? (
           <div className="flex flex-col items-start gap-3">
-            <Link href={PRE_REGISTER_PATHS.brand} className={buttonStyles({ variant: 'primary' })}>
+            <Link
+              href={PRE_REGISTER_PATHS.brand}
+              className={buttonStyles({ variant: 'primary', size: 'lg' })}
+            >
               {t('preRegister')}
             </Link>
             <p className="text-sm text-neutral-500">{t('prelaunchNote')}</p>

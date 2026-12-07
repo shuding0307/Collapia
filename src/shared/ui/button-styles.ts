@@ -1,7 +1,7 @@
 import { cn } from '../lib';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
-export type ButtonSize = 'md' | 'sm';
+export type ButtonSize = 'lg' | 'md' | 'sm';
 
 interface Options {
   variant?: ButtonVariant;
@@ -20,6 +20,8 @@ const VARIANT_CLASS: Record<ButtonVariant, string> = {
 };
 
 const SIZE_CLASS: Record<ButtonSize, string> = {
+  /** 랜딩의 대표 행동 하나 (사전 신청하기 등) */
+  lg: 'h-13 px-7 text-base',
   md: 'h-11 px-4 text-sm',
   sm: 'h-9 px-3 text-sm',
 };

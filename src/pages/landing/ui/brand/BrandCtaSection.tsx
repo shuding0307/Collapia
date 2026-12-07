@@ -12,7 +12,13 @@ export async function BrandCtaSection() {
 
   return (
     <LandingSection id="brand-cta" tone="surface">
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+      <div
+        className={
+          isPrelaunch
+            ? 'flex flex-col items-center gap-8 text-center'
+            : 'flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between'
+        }
+      >
         <div className="flex max-w-2xl flex-col gap-2">
           <h2 id="brand-cta-title" className="text-2xl font-semibold text-neutral-900 md:text-3xl">
             {t('title')}
@@ -24,7 +30,7 @@ export async function BrandCtaSection() {
         {isPrelaunch ? (
           <Link
             href={PRE_REGISTER_PATHS.brand}
-            className={buttonStyles({ variant: 'primary', className: 'self-start lg:self-auto' })}
+            className={buttonStyles({ variant: 'primary', size: 'lg' })}
           >
             {t('preRegister')}
           </Link>
