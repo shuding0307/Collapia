@@ -20,7 +20,7 @@ import {
 } from '@/features/change-application-status';
 import { TeamNotes } from '@/features/manage-team-notes';
 import { FeedbackForm } from '@/features/send-application-feedback';
-import { Link } from '@/shared/i18n';
+import { Link, useLanguageLabel } from '@/shared/i18n';
 import { getDriveFileId } from '@/shared/lib';
 import { Avatar, Badge, Button, buttonStyles } from '@/shared/ui';
 
@@ -69,7 +69,7 @@ export function ApplicantDetail({
   const tReject = useTranslations('chat.status.reason');
   const locale = useLocale();
   const [isPending, startTransition] = useTransition();
-  const languageNames = new Intl.DisplayNames(locale, { type: 'language' });
+  const languageLabel = useLanguageLabel();
   const regionNames = new Intl.DisplayNames(locale, { type: 'region' });
   const { creator } = applicant;
   const failed = applicant.requirements.failed;
@@ -87,7 +87,7 @@ export function ApplicantDetail({
           <p className="text-base font-semibold text-neutral-900">{creator.name}</p>
           <p className="text-sm text-neutral-600">
             {regionNames.of(creator.country) ?? creator.country} ·{' '}
-            {creator.languages.map((code) => languageNames.of(code) ?? code).join(', ')} ·{' '}
+            {creator.languages.map((code) => languageLabel(code)).join(', ')} ·{' '}
             {tFace(creator.faceVisibility)}
           </p>
         </div>

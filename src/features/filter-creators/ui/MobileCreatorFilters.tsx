@@ -10,6 +10,7 @@ import {
   serializeCreatorFilters,
   type CreatorSearchFilters,
 } from '@/entities/creator';
+import { useLanguageLabel } from '@/shared/i18n';
 import { cn } from '@/shared/lib';
 import { BottomSheet, buttonStyles } from '@/shared/ui';
 
@@ -34,7 +35,7 @@ function useActiveChips(filters: CreatorSearchFilters): ActiveChip[] {
   const tCategory = useTranslations('editProfile.categories');
   const tPlatform = useTranslations('job.platform');
   const locale = useLocale();
-  const languageNames = new Intl.DisplayNames(locale, { type: 'language' });
+  const languageLabel = useLanguageLabel();
   const regionNames = new Intl.DisplayNames(locale, { type: 'region' });
   const chips: ActiveChip[] = [];
 
@@ -62,7 +63,7 @@ function useActiveChips(filters: CreatorSearchFilters): ActiveChip[] {
   if (filters.language) {
     chips.push({
       key: 'language',
-      label: languageNames.of(filters.language) ?? filters.language,
+      label: languageLabel(filters.language),
       next: { ...filters, language: null },
     });
   }

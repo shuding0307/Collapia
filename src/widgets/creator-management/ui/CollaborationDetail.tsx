@@ -23,7 +23,7 @@ import { AgreementChangeSection } from '@/features/change-agreement-terms';
 import { ReportButton } from '@/features/report-content';
 import { StartChatButton } from '@/features/start-chat-with-creator';
 import { WriteReviewButton } from '@/features/write-review';
-import { Link } from '@/shared/i18n';
+import { Link, useLanguageLabel } from '@/shared/i18n';
 import { cn } from '@/shared/lib';
 import { Avatar, Badge, Button, buttonStyles, Dialog } from '@/shared/ui';
 
@@ -158,7 +158,7 @@ export function CollaborationDetail({
   const t = useTranslations('collabs.detail');
   const tForm = useTranslations('collabs.form');
   const locale = useLocale();
-  const languageNames = new Intl.DisplayNames(locale, { type: 'language' });
+  const languageLabel = useLanguageLabel();
   const regionNames = new Intl.DisplayNames(locale, { type: 'region' });
   const isLong = collaboration.form === 'long';
   const segments = isLong
@@ -187,7 +187,7 @@ export function CollaborationDetail({
           <p className="text-base font-semibold text-neutral-900">{creator.name}</p>
           <p className="text-sm text-neutral-600">
             {regionNames.of(creator.country) ?? creator.country} ·{' '}
-            {creator.languages.map((code) => languageNames.of(code) ?? code).join(', ')} ·{' '}
+            {creator.languages.map((code) => languageLabel(code)).join(', ')} ·{' '}
             <Link href={`/creators/${creator.handle}`} className="underline underline-offset-2">
               {t('profile')}
             </Link>

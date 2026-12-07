@@ -7,7 +7,6 @@ export { searchCreators, type CreatorSearchResult } from './api/searchCreators.q
 export {
   CREATOR_CATEGORIES,
   PROFILE_COUNTRY_OPTIONS,
-  PROFILE_LANGUAGE_OPTIONS,
   SOCIAL_PLATFORMS,
   type CreatorCategory,
   type CreatorProfile,

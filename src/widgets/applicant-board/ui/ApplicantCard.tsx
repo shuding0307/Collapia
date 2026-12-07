@@ -6,7 +6,7 @@ import { useTransition } from 'react';
 
 import { isRejectionUndoable, type Applicant, type ApplicantStatus } from '@/entities/applicant';
 import { changeApplicationStatus } from '@/features/change-application-status';
-import { Link } from '@/shared/i18n';
+import { Link, useLanguageLabel } from '@/shared/i18n';
 import { cn } from '@/shared/lib';
 import { Avatar, Badge, Button, buttonStyles, Tag } from '@/shared/ui';
 
@@ -40,7 +40,7 @@ export function ApplicantCard({
   const tFace = useTranslations('creator.face');
   const locale = useLocale();
   const [isPending, startTransition] = useTransition();
-  const languageNames = new Intl.DisplayNames(locale, { type: 'language' });
+  const languageLabel = useLanguageLabel();
   const regionNames = new Intl.DisplayNames(locale, { type: 'region' });
   const { creator } = applicant;
   const formatDay = (date: string) =>
@@ -49,7 +49,7 @@ export function ApplicantCard({
     );
   const meta = [
     regionNames.of(creator.country) ?? creator.country,
-    creator.languages.map((code) => languageNames.of(code) ?? code).join(', '),
+    creator.languages.map((code) => languageLabel(code)).join(', '),
     tFace(creator.faceVisibility),
   ].join(' · ');
   const failed = applicant.requirements.failed;

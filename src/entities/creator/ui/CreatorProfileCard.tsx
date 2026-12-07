@@ -1,5 +1,6 @@
 import { useLocale, useTranslations } from 'next-intl';
 
+import { useLanguageLabel } from '@/shared/i18n';
 import { formatMoney } from '@/shared/lib';
 import { Avatar, Card, Tag } from '@/shared/ui';
 
@@ -19,12 +20,12 @@ export function CreatorProfileCard({ profile, footer }: Props) {
   const tFace = useTranslations('creator.face');
   const tPlatform = useTranslations('job.platform');
   const locale = useLocale();
-  const languageNames = new Intl.DisplayNames(locale, { type: 'language' });
+  const languageLabel = useLanguageLabel();
   const regionNames = new Intl.DisplayNames(locale, { type: 'region' });
 
   const rows: [string, string][] = [
     [t('country'), regionNames.of(profile.country) ?? profile.country],
-    [t('languages'), profile.languages.map((code) => languageNames.of(code) ?? code).join(', ')],
+    [t('languages'), profile.languages.map((code) => languageLabel(code)).join(', ')],
     [t('face'), tFace(profile.faceVisibility)],
     ...(profile.rate
       ? ([
