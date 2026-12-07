@@ -1,4 +1,3 @@
-export { getBrandIdentity } from './api/mockBrandIdentities';
 export {
   getCollaborationById,
   getCreatorCollaboration,

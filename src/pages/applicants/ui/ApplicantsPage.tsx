@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 
 import { listApplicants } from '@/entities/applicant/server';
 import { getJobById, listOrgJobs } from '@/entities/job/server';
-import { getBrandIdentity } from '@/entities/collaboration';
+import { getBrandIdentity } from '@/entities/collaboration/server';
 import { getOrganizationBySlug } from '@/entities/org/server';
 import { getViewer } from '@/entities/viewer';
 import { ApplicantJobSelect } from '@/features/filter-applicants';
