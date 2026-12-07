@@ -6,6 +6,22 @@
 
 ---
 
+## 2026-12-08
+
+### 7단계: 선정 → 조건 확인 DB ([ADR-0021](./adr/0021-collaboration-agreement-and-ad-disclosure.md), [policy/collaboration-agreement](./policy/collaboration-agreement.md))
+
+- **DB 마이그레이션 2개**: `20261207000200` 은 협업 단계에 `agreement`(조건 확인)를 더함(새 enum 값은 같은 트랜잭션에서 쓸 수 없어 파일을 나눔). `20261207000300` 은 `brand_identities`(브랜드당 한 행)·`collaboration_agreements`(조건서, 변경안도 한 행씩)·`collaborations.end_reason` 과 RPC(`save_brand_identity`, `accept_agreement`/`decline_agreement`, `propose_agreement_change`/`respond_agreement_change`/`withdraw_agreement_change`).
+- 선정(`change_application_status`)이 이제 신원정보가 없으면 막고(`VALIDATION_FAILED`/`identity`), 협업을 바로 시작하지 않고 `agreement` 단계로 만들며 공고 값으로 채운 조건서(브랜드 신원정보 스냅샷 포함)와 크리에이터 `agreement.requested` 알림을 만듦. 크리에이터가 동의하면 `active`(장기는 `warmup`)로 넘어감.
+- 기한 지난 조건서 정리 `private.expire_agreements()` 는 만들기만 하고 pg_cron 등록은 계획대로 10단계.
+- 앱: 신원정보 저장·조회를 DB 에 연결(조회는 `entities/collaboration/server` 로 나눠 클라이언트 번들에 서버 코드가 안 들어가게 함). 목업 브랜드(핏플랜)는 목업 신원정보 유지. 선정 때 서버가 신원정보 없음을 돌려주면 입력 창 안내로 바꿔 보여줌.
+- 검증: 로컬 DB(`db:reset`)에 적용, pgTAP 새 파일 `035_agreements` 와 `030` 수정분 포함 9개 파일 143개 통과, `db:types` 재생성, typecheck·lint·check:rls·check:messages·build 통과. (12-07 에는 Docker 가 응답하지 않아 검증하지 못했고, 오늘 Docker 를 다시 켜서 돌림.)
+
+### 남은 일
+
+- **직접 필요**: 이 두 마이그레이션을 클라우드 `collapia-dev` 에 적용(`supabase db push`).
+- 크리에이터 쪽 조건 확인 화면(동의·거절·변경 요청)과 브랜드 쪽 조건 변경 화면을 새 RPC 에 연결. 지금 화면은 목업 데이터.
+- `expire_agreements` pg_cron 등록(10단계).
+
 ## 2026-12-07
 
 ### 정한 것
