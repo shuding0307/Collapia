@@ -8,7 +8,7 @@ import {
   listConversations,
   type ChatTab,
 } from '@/entities/chat';
-import { getBrandIdentity } from '@/entities/collaboration';
+import { getBrandIdentity } from '@/entities/collaboration/server';
 import { getViewer } from '@/entities/viewer';
 import { redirect, type Locale } from '@/shared/i18n';
 import { PageContainer } from '@/shared/ui';

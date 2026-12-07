@@ -1,6 +1,6 @@
 import { useLocale, useTranslations } from 'next-intl';
 
-import { Link } from '@/shared/i18n';
+import { Link, useLanguageLabel } from '@/shared/i18n';
 import { Avatar, Tag } from '@/shared/ui';
 
 import type { CreatorSearchCard } from '../model/search';
@@ -14,8 +14,8 @@ export function CreatorSearchCardItem({ creator }: Props) {
   const tCategory = useTranslations('editProfile.categories');
   const locale = useLocale();
   const regionNames = new Intl.DisplayNames(locale, { type: 'region' });
-  const languageNames = new Intl.DisplayNames(locale, { type: 'language' });
-  const languages = creator.languages.map((code) => languageNames.of(code) ?? code).join(', ');
+  const languageLabel = useLanguageLabel();
+  const languages = creator.languages.map((code) => languageLabel(code)).join(', ');
 
   return (
     <Link

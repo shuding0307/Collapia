@@ -11,6 +11,7 @@ import {
   type SentFeedback,
   type TeamNote,
 } from '@/entities/applicant';
+import type { StatusChange } from '@/features/change-application-status';
 import { ApplicantToolbar, useApplicantFilters } from '@/features/filter-applicants';
 import { useBrandIdentityGate } from '@/features/register-brand-identity';
 import { Link } from '@/shared/i18n';
@@ -75,14 +76,23 @@ export function ApplicantBoard({
     setApplicants((current) => current.map((item) => (item.id === id ? patch(item) : item)));
   }
 
-  function handleStatusChanged(applicant: Applicant, status: ApplicantStatus) {
+  function handleStatusChanged(
+    applicant: Applicant,
+    status: ApplicantStatus,
+    change: StatusChange,
+  ) {
     update(applicant.id, (item) => ({
       ...item,
       status,
-      selectedOn: status === 'selected' ? '2026-12-05' : item.selectedOn,
+      selectedOn: status === 'selected' ? change.changedAt.slice(0, 10) : item.selectedOn,
       rejection:
         status === 'rejected'
-          ? { code: item.rejection?.code ?? 'other', note: null, at: '2026-12-05T18:00' }
+          ? {
+              code: change.rejection?.code ?? null,
+              note: change.rejection?.note ?? null,
+              at: change.changedAt,
+              canReopen: true,
+            }
           : null,
     }));
     setRejectIntent(false);

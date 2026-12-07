@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+import { LANGUAGE_CODES } from '@/shared/config/languages';
+
 import {
   APPLICANT_STATUSES,
   type Applicant,
@@ -11,7 +13,6 @@ import {
 export const APPLICANT_VIEWS: readonly ApplicantView[] = ['board', 'list'];
 export const SAMPLE_FILTERS: readonly SampleFilter[] = ['submitted', 'missing'];
 export const FACE_FILTERS = ['yes', 'no'] as const;
-export const APPLICANT_LANGUAGE_OPTIONS = ['ko', 'en', 'ja'] as const;
 
 export const DEFAULT_APPLICANT_FILTERS: ApplicantFilters = {
   view: null,
@@ -31,7 +32,7 @@ export function parseApplicantFilters(params: URLSearchParams): ApplicantFilters
     view: pickOne(params, 'view', APPLICANT_VIEWS),
     status: pickOne(params, 'status', APPLICANT_STATUSES),
     face: pickOne(params, 'face', FACE_FILTERS),
-    language: pickOne(params, 'lang', APPLICANT_LANGUAGE_OPTIONS),
+    language: pickOne(params, 'lang', LANGUAGE_CODES),
     sample: pickOne(params, 'sample', SAMPLE_FILTERS),
   };
 }

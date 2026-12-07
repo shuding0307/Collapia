@@ -10,6 +10,7 @@ import {
   serializeJobFilters,
   type JobFilters,
 } from '@/entities/job';
+import { useLanguageLabel } from '@/shared/i18n';
 import { cn } from '@/shared/lib';
 import { BottomSheet, buttonStyles } from '@/shared/ui';
 
@@ -33,7 +34,7 @@ function useActiveChips(filters: JobFilters): ActiveChip[] {
   const t = useTranslations('jobList.filter');
   const tJob = useTranslations('job');
   const locale = useLocale();
-  const languageNames = new Intl.DisplayNames(locale, { type: 'language' });
+  const languageLabel = useLanguageLabel();
   const regionNames = new Intl.DisplayNames(locale, { type: 'region' });
   const chips: ActiveChip[] = [];
 
@@ -61,7 +62,7 @@ function useActiveChips(filters: JobFilters): ActiveChip[] {
   if (filters.language) {
     chips.push({
       key: 'language',
-      label: languageNames.of(filters.language) ?? filters.language,
+      label: languageLabel(filters.language),
       next: { ...filters, language: null },
     });
   }

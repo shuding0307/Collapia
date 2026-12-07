@@ -1,7 +1,7 @@
 import { BadgeCheck } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 
-import { Link } from '@/shared/i18n';
+import { Link, useLanguageLabel } from '@/shared/i18n';
 import { cn, formatMoney } from '@/shared/lib';
 import { Avatar, Badge, Tag } from '@/shared/ui';
 
@@ -13,15 +13,12 @@ interface Props {
   isCompact?: boolean;
 }
 
-function getLanguageName(code: string, locale: string) {
-  return new Intl.DisplayNames(locale, { type: 'language' }).of(code) ?? code;
-}
-
 // 공고 목록 카드 (08). 서버·클라이언트 어디서든 쓸 수 있게 useTranslations 를 쓴다.
 // 제목 링크가 카드 전체를 덮어 카드 어디를 눌러도 상세로 간다.
 export function JobCard({ job, isCompact = false }: Props) {
   const t = useTranslations('job');
   const locale = useLocale();
+  const languageLabel = useLanguageLabel();
   const pay = `${t(`payType.${job.payType}`)} ${formatMoney(job.payAmount, job.currency, locale)}`;
 
   const deadline =
@@ -36,7 +33,7 @@ export function JobCard({ job, isCompact = false }: Props) {
     ...job.platforms.map((platform) => t(`platform.${platform}`)),
     ...job.otherPlatforms,
     t(`face.${job.faceRequirement}`),
-    ...job.languages.map((code) => getLanguageName(code, locale)),
+    ...job.languages.map(languageLabel),
     t('videoLength', { seconds: job.videoLengthSec }),
     ...(job.sampleRequired ? [t('sampleRequired')] : []),
     ...(job.productShipping ? [t('productShipping')] : []),

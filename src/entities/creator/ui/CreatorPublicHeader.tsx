@@ -1,5 +1,6 @@
 import { useLocale, useTranslations } from 'next-intl';
 
+import { useLanguageLabel } from '@/shared/i18n';
 import { formatMoney } from '@/shared/lib';
 import { Avatar, Card, Tag } from '@/shared/ui';
 
@@ -17,11 +18,11 @@ export function CreatorPublicHeader({ profile, showRate }: Props) {
   const tCategory = useTranslations('editProfile.categories');
   const tFace = useTranslations('creator.face');
   const locale = useLocale();
-  const languageNames = new Intl.DisplayNames(locale, { type: 'language' });
+  const languageLabel = useLanguageLabel();
   const regionNames = new Intl.DisplayNames(locale, { type: 'region' });
   const meta = [
     regionNames.of(profile.country) ?? profile.country,
-    profile.languages.map((code) => languageNames.of(code) ?? code).join(', '),
+    profile.languages.map((code) => languageLabel(code)).join(', '),
     tFace(profile.faceVisibility),
   ].join(' · ');
 

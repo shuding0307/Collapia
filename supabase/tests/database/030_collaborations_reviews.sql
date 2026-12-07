@@ -6,14 +6,18 @@ select tests.create_fixtures();
 create temp table app as select tests.apply_canvas_as_creator_a() as id;
 grant select on app to authenticated, anon;
 
--- 캔버스 UGC 선정 → 장기 협업 (플랫폼별 활동 계정 단계 + 공고 웜업 단계 복사)
+-- 캔버스 UGC 선정 → 장기 협업 (플랫폼별 활동 계정 단계 + 공고 웜업 단계 복사). 조건 확인은 040 에서 자세히
 select tests.authenticate_as('owner_u');
+select public.save_brand_identity(tests.uid('org_u'), 'individual', 'Unverified Brand', '010-0000-0000');
 select lives_ok($$ select public.change_application_status((select id from app), 'selected') $$, '선정');
 select tests.as_postgres();
 create temp table collab as select id from public.collaborations where application_id = (select id from app);
 grant select on collab to authenticated, anon;
-select is((select kind::text || '/' || stage::text from public.collaborations where id = (select id from collab)), 'long_term/warmup',
-  '장기 협업이 warmup 에서 시작');
+select tests.authenticate_as('creator_a');
+select is(public.accept_agreement(
+            (select id from public.collaboration_agreements where collaboration_id = (select id from collab)))::text,
+  'warmup', '조건에 동의하면 장기 협업이 warmup 으로');
+select tests.as_postgres();
 select is((select count(*)::int from public.collaboration_steps where collaboration_id = (select id from collab)), 2,
   '활동 계정 1 + 웜업 1 단계');
 

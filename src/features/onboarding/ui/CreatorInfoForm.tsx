@@ -3,12 +3,17 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
 
+import { CREATOR_CATEGORIES, PROFILE_COUNTRY_OPTIONS } from '@/entities/creator';
 import {
-  CREATOR_CATEGORIES,
-  PROFILE_COUNTRY_OPTIONS,
-  PROFILE_LANGUAGE_OPTIONS,
-} from '@/entities/creator';
-import { Button, Chip, Field, FieldGroup, Input, Notice, Select } from '@/shared/ui';
+  Button,
+  Chip,
+  Field,
+  FieldGroup,
+  Input,
+  LanguageSelect,
+  Notice,
+  Select,
+} from '@/shared/ui';
 
 import { completeCreatorOnboarding } from '../api/completeOnboarding.action';
 import { useOnboardingSubmit } from '../model/useOnboardingSubmit';
@@ -29,7 +34,6 @@ export function CreatorInfoForm({ defaultCountry, defaultLanguage }: Props) {
   const tCategory = useTranslations('editProfile.categories');
   const locale = useLocale();
   const regionNames = new Intl.DisplayNames(locale, { type: 'region' });
-  const languageNames = new Intl.DisplayNames(locale, { type: 'language' });
   const [displayName, setDisplayName] = useState('');
   const [country, setCountry] = useState(defaultCountry);
   const [languages, setLanguages] = useState<string[]>([defaultLanguage]);
@@ -80,19 +84,14 @@ export function CreatorInfoForm({ defaultCountry, defaultLanguage }: Props) {
         </Select>
       </Field>
       <FieldGroup legend={t('languages')} hint={t('languagesHint')}>
-        <div className="flex flex-wrap gap-2">
-          {PROFILE_LANGUAGE_OPTIONS.map((code) => (
-            <Chip
-              key={code}
-              label={languageNames.of(code)}
-              checked={languages.includes(code)}
-              onChange={() => {
-                setLanguages(toggle(languages, code));
-                form.clearError('languages');
-              }}
-            />
-          ))}
-        </div>
+        <LanguageSelect
+          value={languages}
+          hasError={Boolean(form.errors.languages)}
+          onChange={(next) => {
+            setLanguages(next);
+            form.clearError('languages');
+          }}
+        />
         {form.errors.languages && (
           <p role="alert" className="text-xs text-danger">
             {form.errors.languages}

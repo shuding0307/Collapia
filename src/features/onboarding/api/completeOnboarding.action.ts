@@ -5,6 +5,7 @@ import { getLocale, getTranslations } from 'next-intl/server';
 
 import { getAuthUser } from '@/entities/viewer';
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
+import { normalizeLanguages } from '@/shared/config/languages';
 import { redirect, type Locale } from '@/shared/i18n';
 import { fail, type ActionResult } from '@/shared/lib';
 
@@ -101,8 +102,9 @@ async function saveOnboarding(params: RpcParams, nextHref: string): Promise<Acti
 
 // 크리에이터: 프로필 주소(handle)는 묻지 않고 DB 가 임의로 만든다 (나중에 프로필 편집에서 바꾼다). 다음은 프로필 작성(02).
 export async function completeCreatorOnboarding(
-  input: CreatorInfoInput,
+  raw: CreatorInfoInput,
 ): Promise<ActionResult<null>> {
+  const input = { ...raw, languages: normalizeLanguages(raw.languages) };
   const issues = validateCreatorInfo(input);
   if (Object.keys(issues).length > 0) return failure(issues);
   return saveOnboarding(

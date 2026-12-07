@@ -1,5 +1,6 @@
 import { useLocale, useTranslations } from 'next-intl';
 
+import { useLanguageLabel } from '@/shared/i18n';
 import { Avatar, Card, Tag } from '@/shared/ui';
 
 import type { ManagerProfile } from '../model/types';
@@ -14,7 +15,7 @@ interface Props {
 export function ManagerProfileCard({ manager, footer }: Props) {
   const t = useTranslations('manager');
   const locale = useLocale();
-  const languageNames = new Intl.DisplayNames(locale, { type: 'language' });
+  const languageLabel = useLanguageLabel();
   const regionNames = new Intl.DisplayNames(locale, { type: 'region' });
   const typeLabel =
     manager.type === 'agency'
@@ -43,7 +44,7 @@ export function ManagerProfileCard({ manager, footer }: Props) {
           <dd className="text-neutral-900">
             {[
               manager.countries.map((code) => regionNames.of(code) ?? code).join(', '),
-              manager.languages.map((code) => languageNames.of(code) ?? code).join(', '),
+              manager.languages.map((code) => languageLabel(code)).join(', '),
             ].join(' · ')}
           </dd>
         </div>

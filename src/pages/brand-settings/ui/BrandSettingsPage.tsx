@@ -2,7 +2,7 @@ import { ArrowLeft } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 
-import { getBrandIdentity } from '@/entities/collaboration';
+import { getBrandIdentity } from '@/entities/collaboration/server';
 import { getOrganizationById } from '@/entities/org/server';
 import { getViewer } from '@/entities/viewer';
 import { BrandProfileForm } from '@/features/edit-brand-profile';

@@ -5,6 +5,7 @@ import { getTranslations } from 'next-intl/server';
 import { listOrgJobs } from '@/entities/job/server';
 import { getOrganizationBySlug } from '@/entities/org/server';
 import { getViewer } from '@/entities/viewer';
+import { normalizeLanguages } from '@/shared/config/languages';
 import { fail, isUuid, ok, type ActionResult } from '@/shared/lib';
 
 import type { JobDraft, PostingOrg } from '../model/draft';
@@ -57,10 +58,11 @@ type JobSaved = { jobId: string | null };
 // 실제 로그인 계정이면 DB 에 저장하고, 미리보기 역할(가짜 id)은 검증까지만 하는 목업이다.
 // 저장은 했는데 게시가 막힌 경우에도 임시저장된 공고 id 를 fieldErrors.jobId 로 알려서, 다음 저장이 새 공고를 또 만들지 않게 한다.
 async function run(
-  draft: JobDraft,
+  raw: JobDraft,
   jobId: string | null,
   mode: 'draft' | 'publish',
 ): Promise<ActionResult<JobSaved>> {
+  const draft = { ...raw, languages: normalizeLanguages(raw.languages) };
   const checked = await guard(draft.orgId);
   if (checked.failure) return checked.failure;
   const today = new Date().toISOString().slice(0, 10);

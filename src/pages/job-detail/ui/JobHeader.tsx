@@ -5,7 +5,7 @@ import { ReportButton } from '@/features/report-content';
 import { TranslatableText, TranslateToggleButton } from '@/features/translate-job-content';
 import { JobConditionGrid, type JobDetail } from '@/entities/job';
 import { formatMoney } from '@/shared/lib';
-import { Link } from '@/shared/i18n';
+import { Link, toLanguageLabel } from '@/shared/i18n';
 import { Avatar, Badge, Notice, Tag } from '@/shared/ui';
 
 interface Props {
@@ -14,9 +14,10 @@ interface Props {
 
 // 제목 · 브랜드 · 담당 매니저 · 인증 배지, 그 아래 PC 는 조건표, 모바일은 요약 칩 (09, M3).
 export async function JobHeader({ job }: Props) {
-  const [t, tJob, locale] = await Promise.all([
+  const [t, tJob, tLanguage, locale] = await Promise.all([
     getTranslations('jobDetail'),
     getTranslations('job'),
+    getTranslations('languageNames'),
     getLocale(),
   ]);
   const hasTranslation = job.translation !== null && locale !== job.contentLang;
@@ -27,9 +28,7 @@ export async function JobHeader({ job }: Props) {
     ...job.platforms.map((platform) => tJob(`platform.${platform}`)),
     ...job.otherPlatforms,
     tJob(`face.${job.faceRequirement}`),
-    ...job.languages.map(
-      (code) => new Intl.DisplayNames(locale, { type: 'language' }).of(code) ?? code,
-    ),
+    ...job.languages.map(toLanguageLabel((code) => tLanguage(code))),
   ];
 
   return (
