@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { useState, useTransition } from 'react';
 
-import { HONEYPOT_FIELD, toIssueCodes, useFormGuard } from '@/shared/lib';
+import { HONEYPOT_FIELD, pushDataLayerEvent, toIssueCodes, useFormGuard } from '@/shared/lib';
 import { Button, ConsentCheckbox, HoneypotField, Notice } from '@/shared/ui';
 
 import { preRegisterBrand } from '../api/preRegisterBrand.action';
@@ -53,7 +53,12 @@ export function BrandPreRegisterForm({ onDone }: Props) {
     }
     startTransition(async () => {
       const result = await preRegisterBrand(draft, getGuard());
-      if (result.ok) return onDone(result.data, parsed.data.email);
+      if (result.ok) {
+        // 신청 수만 센다. 개인정보는 보내지 않는다
+        if (result.data === 'registered')
+          pushDataLayerEvent({ event: 'pre_register_submit', role: 'brand' });
+        return onDone(result.data, parsed.data.email);
+      }
       setErrors(result.fieldErrors ?? {});
       setMessage(result.message);
     });

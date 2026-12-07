@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { useState, useTransition } from 'react';
 
-import { HONEYPOT_FIELD, toIssueCodes, useFormGuard } from '@/shared/lib';
+import { HONEYPOT_FIELD, pushDataLayerEvent, toIssueCodes, useFormGuard } from '@/shared/lib';
 import {
   Button,
   ChipGroup,
@@ -67,7 +67,12 @@ export function CreatorPreRegisterForm({ onDone }: Props) {
     }
     startTransition(async () => {
       const result = await preRegisterCreator(draft, getGuard());
-      if (result.ok) return onDone(result.data, parsed.data.email);
+      if (result.ok) {
+        // 신청 수만 센다. 개인정보는 보내지 않는다
+        if (result.data === 'registered')
+          pushDataLayerEvent({ event: 'pre_register_submit', role: 'creator' });
+        return onDone(result.data, parsed.data.email);
+      }
       setErrors(result.fieldErrors ?? {});
       setMessage(result.message);
     });
