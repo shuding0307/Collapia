@@ -8,7 +8,7 @@ import {
   type Agreement,
   type CollaborationStage,
 } from '@/entities/collaboration';
-import { Button, Card, Checkbox, ConfirmActionButton } from '@/shared/ui';
+import { Button, Card, ConfirmActionButton } from '@/shared/ui';
 
 import { acceptAgreement, declineAgreement } from '../api/agreement.action';
 
@@ -19,12 +19,11 @@ interface Props {
   onDeclined: () => void;
 }
 
-// 15 조건 확인 (처음 들어오면): "COLLAPIA 는 당사자가 아니에요" 고지, 브랜드 신원정보, 조건서, 광고 표기 체크, 동의 / 거절, 남은 일수.
+// 15 조건 확인 (처음 들어오면): "COLLAPIA 는 당사자가 아니에요" 고지, 브랜드 신원정보, 조건서, 동의 / 거절, 남은 일수.
 // 동의해야 아래 단계가 열린다.
 export function AgreementCard({ collaborationId, agreement, onAccepted, onDeclined }: Props) {
   const t = useTranslations('myCollabs.agreement');
   const locale = useLocale();
-  const [acknowledged, setAcknowledged] = useState(false);
   const [error, setError] = useState('');
   const [isPending, startTransition] = useTransition();
   const expires = agreement.expiresOn
@@ -35,9 +34,9 @@ export function AgreementCard({ collaborationId, agreement, onAccepted, onDeclin
 
   function accept() {
     startTransition(async () => {
-      const result = await acceptAgreement(collaborationId, acknowledged);
+      const result = await acceptAgreement(collaborationId);
       if (result.ok) onAccepted(result.data.stage);
-      else setError(result.fieldErrors?.adAck ?? result.message);
+      else setError(result.message);
     });
   }
 
@@ -51,14 +50,6 @@ export function AgreementCard({ collaborationId, agreement, onAccepted, onDeclin
       </div>
       <AgreementTermsView agreement={agreement} />
       <div className="flex flex-col gap-3 border-t border-neutral-200 pt-4">
-        <Checkbox
-          label={t('acknowledge')}
-          checked={acknowledged}
-          onChange={(event) => {
-            setAcknowledged(event.target.checked);
-            setError('');
-          }}
-        />
         {error && (
           <p role="alert" className="text-xs text-danger">
             {error}

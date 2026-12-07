@@ -1,5 +1,6 @@
 import { useLocale, useTranslations } from 'next-intl';
 
+import { useLanguageLabel } from '@/shared/i18n';
 import { formatMoney } from '@/shared/lib';
 
 import { formatDeadlineDate, formatLanguageAndCountry } from '../lib/jobFacts';
@@ -13,6 +14,7 @@ function useConditionValues(job: JobDetail) {
   const t = useTranslations('jobDetail.conditions');
   const tJob = useTranslations('job');
   const locale = useLocale();
+  const languageLabel = useLanguageLabel();
 
   return {
     pay: `${tJob(`payType.${job.payType}`)} ${formatMoney(job.payAmount, job.currency, locale)} (${job.currency})`,
@@ -32,6 +34,7 @@ function useConditionValues(job: JobDetail) {
       job.languages,
       job.countries,
       locale,
+      languageLabel,
       (language, country) => t('languageCountry', { language, country }),
     ),
     shipping: job.productShipping ? t('yes') : t('no'),

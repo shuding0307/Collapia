@@ -2,9 +2,9 @@ import { ArrowLeft } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 
-import { listApplicants } from '@/entities/applicant';
+import { listApplicants } from '@/entities/applicant/server';
 import { getJobById, listOrgJobs } from '@/entities/job/server';
-import { getBrandIdentity } from '@/entities/collaboration';
+import { getBrandIdentity } from '@/entities/collaboration/server';
 import { getOrganizationBySlug } from '@/entities/org/server';
 import { getViewer } from '@/entities/viewer';
 import { ApplicantJobSelect } from '@/features/filter-applicants';
@@ -41,7 +41,7 @@ export async function ApplicantsPage({ params }: Props) {
   const [t, identity, applicants, jobLists] = await Promise.all([
     getTranslations('applicants'),
     getBrandIdentity(job.org.slug),
-    listApplicants(job.id),
+    listApplicants(job.id, viewer.id),
     Promise.all(orgs.map((org) => (org ? listOrgJobs(org.id) : []))),
   ]);
   // 관리자는 브랜드에 속하지 않아서 지금 보는 공고만 고를 수 있다.

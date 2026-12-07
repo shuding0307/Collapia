@@ -388,7 +388,7 @@
       "unknownOption": "Choose a value from the list.",
       "brandNameTaken": "This matches an already verified brand. Please use a different name.",
       "tooMany": "You can pick up to {max}.",
-      "adAckRequired": "Please agree to follow ad disclosure and the standard collaboration terms.",
+      "termsAckRequired": "Please agree to follow the standard collaboration terms.",
       "consentMissing": "We couldn't find the consents from sign-up. Please log out and sign up again."
     }
   },
@@ -1132,6 +1132,10 @@
       },
       "report": "Report a problem"
     },
+    "accountStep": {
+      "title": "Register your {platform} activity account",
+      "description": "The account for this job · Required · Cannot be removed"
+    },
     "step": {
       "status": {
         "todo": "Not submitted",
@@ -1202,6 +1206,7 @@
     }
   },
   "agreementTerms": {
+    "formalContractNotice": "Accepting these terms confirms and records them on a standard form. It does not replace a formal written contract. If the amount is large, or you need rights transferred or tax invoices issued, please sign a separate contract with each other.",
     "partyNotice": "COLLAPIA is not a party to this agreement. It is made directly between the brand and the creator, who set the terms and pay. COLLAPIA only provides the form and keeps the consent record, and is not responsible for payment.",
     "identity": {
       "title": "Brand details",
@@ -1227,15 +1232,12 @@
       "shipping": "Product shipping",
       "shippingYes": "Yes",
       "shippingNo": "No",
-      "adNotice": "Ad disclosure",
-      "adNoticeValue": "Required · every collaboration post must clearly be marked as an ad",
       "additional": "Brand's extra terms",
       "noAdditional": "None"
     },
     "standard": {
       "title": "Standard terms (summary)",
       "items": {
-        "adNotice": "Ad disclosure: every post must be clearly marked as an ad as required by law and platform rules. The brand can't ask you to remove it.",
         "revisions": "Up to 2 revision requests per video are included in the pay. New requests outside the brief need extra pay.",
         "payment": "Pay is made directly between you within 14 days of video approval (or posting).",
         "rights": "You keep the copyright; the brand may only use the video within the agreed usage rights.",
@@ -1325,15 +1327,11 @@
     "agreement": {
       "title": "Review the terms",
       "intro": "Read the standard terms and agree. If you don't respond by {date}, the collaboration ends.",
-      "acknowledge": "I will clearly mark every collaboration post as an ad",
       "accept": "Agree and start",
       "decline": "Decline",
       "declineTitle": "Decline the terms?",
       "declineBody": "The collaboration ends and can't be reopened. Your application stays \"selected\".",
-      "close": "Close",
-      "errors": {
-        "adAck": "Please confirm the ad disclosure."
-      }
+      "close": "Close"
     },
     "step": {
       "link": "Account link",
@@ -1973,8 +1971,6 @@
       "externalPayment": "Asking for outside payment",
       "inappropriate": "Inappropriate content",
       "impersonation": "Impersonation",
-      "adMissing": "Missing ad disclosure",
-      "adRemoval": "Asked to remove ad disclosure",
       "other": "Other",
       "spam": "Spam messages",
       "unpaid": "Unpaid",
@@ -2275,57 +2271,16 @@
       "kakaoUnavailable": "Kakao login isn't available right now. Please log in with email."
     }
   },
-  "adDisclosure": {
+  "brandTerms": {
     "notice": {
-      "title": "To work with creators on COLLAPIA, ad disclosure and a written agreement are required",
-      "body": "Every post made through COLLAPIA must be clearly disclosed as an ad, following the laws of the country where it is posted and each platform's rules. Brands may not ask creators to remove or hide disclosures, and every collaboration starts with both sides accepting COLLAPIA's standard collaboration terms. The agreement is between the brand and the creator; COLLAPIA is not a party. The brand is responsible for the agreement's content and performance and for making sure disclosures are followed. Violations can lead to jobs being hidden or accounts suspended.",
-      "bodyShort": "All posts from COLLAPIA collaborations must be disclosed as ads, and brands may not ask to remove disclosures. The agreement is between the brand and the creator; COLLAPIA is not a party.",
-      "guideLink": "Learn more"
+      "title": "To work with creators on COLLAPIA, you need to accept the standard collaboration terms",
+      "body": "Every collaboration starts with you and the selected creator accepting COLLAPIA's standard collaboration terms. The agreement is between the brand and the creator; COLLAPIA is not a party. The brand is responsible for the agreement's content and performance. Accepting the terms does not replace a formal written contract, so sign a separate contract with the creator if you need one.",
+      "bodyShort": "The agreement is between the brand and the creator; COLLAPIA is not a party. The brand is responsible for the agreement's content and performance."
     },
     "ack": {
-      "onboarding": "We will follow ad disclosure rules and the standard collaboration terms",
-      "publish": "Our brand is responsible for this job's agreement and ad disclosure obligations"
+      "onboarding": "We will follow the standard collaboration terms",
+      "publish": "Our brand is responsible for this job's collaboration agreement"
     }
-  },
-  "adGuide": {
-    "title": "Ad disclosure and collaboration agreements (for brands)",
-    "lead": "To work with creators on COLLAPIA, ad disclosure and a written agreement are required. Here are the rules in one place.",
-    "sections": {
-      "rule": {
-        "title": "The basics",
-        "items": [
-          "Every post from a COLLAPIA collaboration is an ad, whether the creator is paid or only receives product.",
-          "It makes no difference whose account it is or whether a face appears. Each post is disclosed.",
-          "How to disclose follows the law of the country where it is posted and each platform's rules. COLLAPIA doesn't prescribe a method."
-        ]
-      },
-      "responsibility": {
-        "title": "Who is responsible for what",
-        "items": [
-          "Creators disclose each post clearly and do not remove or hide it afterward.",
-          "Brands are solely responsible for the agreement's content, conclusion and performance, including pay, content rights and disclosure. They never ask to remove disclosures and don't approve posts without one.",
-          "COLLAPIA is not a party to or agent of the agreement and does not guarantee creators' performance or brands' payment."
-        ]
-      },
-      "whatWeDo": {
-        "title": "What COLLAPIA does",
-        "items": [
-          "COLLAPIA doesn't add or edit ad disclosures for you, and doesn't add them to jobs. We state the rules clearly at sign-up, when posting a job and in the agreement.",
-          "When you select a creator, a standard agreement is generated and the collaboration starts only after the creator accepts. Acceptance is recorded.",
-          "We handle reports for missing disclosure or requests to remove it, and accept dispute filings."
-        ]
-      },
-      "violation": {
-        "title": "If rules are broken",
-        "items": [
-          "If a creator misses a disclosure for the first time, we ask for a fix within 24 hours or the post must come down.",
-          "Repeat violations lead to warnings; three warnings trigger a suspension review.",
-          "If a brand is found to have asked for a disclosure to be removed or hidden, it is warned; repeated or serious cases lead to hidden jobs or suspension."
-        ]
-      }
-    },
-    "disclaimer": "This is not legal advice. Laws and platform rules vary by country and change over time.",
-    "cta": "Sign up as a brand"
   },
   "reportDialog": {
     "title": "Report",
@@ -2339,8 +2294,6 @@
       "externalPayment": "Asking for outside payment",
       "inappropriate": "Inappropriate content",
       "impersonation": "Impersonation",
-      "adMissing": "Missing ad disclosure",
-      "adRemoval": "Asked to remove ad disclosure",
       "other": "Other",
       "unpaid": "I wasn't paid",
       "termsMismatch": "I was asked for more than agreed",
@@ -2412,7 +2365,7 @@
       "productShipping": "Product is shipped",
       "additional": "Additional terms",
       "additionalHint": "{count}/{max}",
-      "fixedHint": "Platforms and currency come from the job, and the ad disclosure clause is standard, so they can't be changed.",
+      "fixedHint": "Platforms and currency come from the job, so they can't be changed.",
       "note": "Why you want this change",
       "noteHint": "{count}/{max} · shown to the other side",
       "notePlaceholder": "e.g. My schedule changed, so I'd like fewer videos",
@@ -2425,8 +2378,8 @@
       "unavailable": "You can't propose a change right now: a proposal is still waiting or the collaboration has ended.",
       "closed": "This proposal was already handled. Please refresh.",
       "invalidPay": "Pay must be greater than zero.",
-      "invalidVideos": "Enter a whole number between 1 and 100.",
-      "invalidLength": "Enter a whole number of seconds between 5 and 600.",
+      "invalidVideos": "Enter a whole number between 1 and 50.",
+      "invalidLength": "Enter a whole number of seconds between 1 and 90.",
       "additionalTooLong": "Additional terms can be up to {max} characters.",
       "noteRequired": "Please explain the change.",
       "noteTooLong": "Up to {max} characters.",
@@ -3067,10 +3020,10 @@
       "notAllowedDomain": "Only TikTok, Instagram, YouTube and Google Drive links are accepted.",
       "unknownOption": "That value isn’t available.",
       "orgPostLimit": "An unverified brand can have {limit} jobs open at a time. Close an existing job or apply for verification.",
-      "adAckRequired": "To publish, please accept responsibility for the agreement and ad disclosure."
+      "termsAckRequired": "To publish, please accept responsibility for the collaboration agreement."
     },
-    "adNotice": {
-      "label": "Ad disclosure and agreement notice"
+    "termsNotice": {
+      "label": "Collaboration agreement notice"
     }
   },
   "manager": {
@@ -3375,5 +3328,31 @@
     "description": "A closed job stops accepting applications. Applicants still in review are notified, and collaborations with creators you already selected continue.",
     "confirm": "Close job",
     "cancel": "Cancel"
+  },
+  "languageNames": {
+    "en": "English",
+    "ko": "Korean",
+    "ja": "Japanese",
+    "zh": "Chinese",
+    "es": "Spanish",
+    "fr": "French",
+    "de": "German",
+    "vi": "Vietnamese",
+    "th": "Thai",
+    "id": "Indonesian",
+    "pt": "Portuguese",
+    "ru": "Russian",
+    "it": "Italian",
+    "ar": "Arabic",
+    "hi": "Hindi",
+    "ms": "Malay",
+    "tl": "Filipino (Tagalog)"
+  },
+  "languageInput": {
+    "otherLabel": "Add another language",
+    "placeholder": "Type a language",
+    "addCustom": "Add \"{value}\"",
+    "remove": "Remove {language}",
+    "limitReached": "You can add up to {max}."
   }
 }

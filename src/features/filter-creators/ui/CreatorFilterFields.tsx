@@ -6,10 +6,11 @@ import {
   CREATOR_CATEGORIES,
   FACE_FILTERS,
   PROFILE_COUNTRY_OPTIONS,
-  PROFILE_LANGUAGE_OPTIONS,
   SOCIAL_PLATFORMS,
   type CreatorSearchFilters,
 } from '@/entities/creator';
+import { LANGUAGE_CODES } from '@/shared/config/languages';
+import { useLanguageLabel } from '@/shared/i18n';
 import { Chip, FieldGroup, Select } from '@/shared/ui';
 
 interface Props {
@@ -29,7 +30,7 @@ export function CreatorFilterFields({ value, onChange, idPrefix }: Props) {
   const tCategory = useTranslations('editProfile.categories');
   const tPlatform = useTranslations('job.platform');
   const locale = useLocale();
-  const languageNames = new Intl.DisplayNames(locale, { type: 'language' });
+  const languageLabel = useLanguageLabel();
   const regionNames = new Intl.DisplayNames(locale, { type: 'region' });
 
   return (
@@ -90,9 +91,9 @@ export function CreatorFilterFields({ value, onChange, idPrefix }: Props) {
           onChange={(event) => onChange({ ...value, language: event.target.value || null })}
         >
           <option value="">{t('all')}</option>
-          {PROFILE_LANGUAGE_OPTIONS.map((code) => (
+          {LANGUAGE_CODES.map((code) => (
             <option key={code} value={code}>
-              {languageNames.of(code)}
+              {languageLabel(code)}
             </option>
           ))}
         </Select>

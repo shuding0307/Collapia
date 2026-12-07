@@ -34,3 +34,6 @@ export { ListDetail } from './ListDetail';
 export { BarList, type BarListItem } from './chart/BarList';
 export { TimeChart, type ChartCategory, type ChartSeries } from './chart/TimeChart';
 export { Switch } from './Switch';
+export { CreatableCombobox, type ComboboxOption } from './CreatableCombobox';
+export { LanguageSelect } from './LanguageSelect';
+export { RemovableChip } from './RemovableChip';

@@ -1,5 +1,6 @@
 import { useLocale, useTranslations } from 'next-intl';
 
+import { useLanguageLabel } from '@/shared/i18n';
 import { formatMoney } from '@/shared/lib';
 import { Avatar } from '@/shared/ui';
 
@@ -15,11 +16,11 @@ interface Props {
 export function CreatorSummaryCard({ creator, trailing }: Props) {
   const t = useTranslations('creator');
   const locale = useLocale();
-  const languageNames = new Intl.DisplayNames(locale, { type: 'language' });
+  const languageLabel = useLanguageLabel();
   const regionNames = new Intl.DisplayNames(locale, { type: 'region' });
   const parts = [
     regionNames.of(creator.country) ?? creator.country,
-    creator.languages.map((code) => languageNames.of(code) ?? code).join(', '),
+    creator.languages.map((code) => languageLabel(code)).join(', '),
     t(`face.${creator.faceVisibility}`),
     ...(creator.rate
       ? [t('rate', { amount: formatMoney(creator.rate.amount, creator.rate.currency, locale) })]

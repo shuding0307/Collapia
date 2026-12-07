@@ -2,7 +2,7 @@ import { ArrowLeft } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 
-import { getCreatorCollaboration } from '@/entities/collaboration';
+import { getCreatorCollaboration } from '@/entities/collaboration/server';
 import { getViewer } from '@/entities/viewer';
 import { Link, redirect, type Locale } from '@/shared/i18n';
 import { PageContainer } from '@/shared/ui';
@@ -25,7 +25,10 @@ export async function MyCollaborationPage({ params }: Props) {
 
   const [t, collaboration] = await Promise.all([
     getTranslations('myCollabs.detail'),
-    getCreatorCollaboration(id, viewer.profileHref?.split('/').pop() ?? ''),
+    getCreatorCollaboration(id, {
+      id: viewer.id,
+      handle: viewer.profileHref?.split('/').pop() ?? '',
+    }),
   ]);
   if (!collaboration) notFound();
 

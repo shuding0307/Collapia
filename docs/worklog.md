@@ -6,6 +6,97 @@
 
 ---
 
+## 2026-12-08
+
+### 7단계: 선정 → 조건 확인 DB ([ADR-0021](./adr/0021-collaboration-agreement-and-ad-disclosure.md), [policy/collaboration-agreement](./policy/collaboration-agreement.md))
+
+- **DB 마이그레이션 2개**: `20261207000200` 은 협업 단계에 `agreement`(조건 확인)를 더함(새 enum 값은 같은 트랜잭션에서 쓸 수 없어 파일을 나눔). `20261207000300` 은 `brand_identities`(브랜드당 한 행)·`collaboration_agreements`(조건서, 변경안도 한 행씩)·`collaborations.end_reason` 과 RPC(`save_brand_identity`, `accept_agreement`/`decline_agreement`, `propose_agreement_change`/`respond_agreement_change`/`withdraw_agreement_change`).
+- 선정(`change_application_status`)이 이제 신원정보가 없으면 막고(`VALIDATION_FAILED`/`identity`), 협업을 바로 시작하지 않고 `agreement` 단계로 만들며 공고 값으로 채운 조건서(브랜드 신원정보 스냅샷 포함)와 크리에이터 `agreement.requested` 알림을 만듦. 크리에이터가 동의하면 `active`(장기는 `warmup`)로 넘어감.
+- 기한 지난 조건서 정리 `private.expire_agreements()` 는 만들기만 하고 pg_cron 등록은 계획대로 10단계.
+- 앱: 신원정보 저장·조회를 DB 에 연결(조회는 `entities/collaboration/server` 로 나눠 클라이언트 번들에 서버 코드가 안 들어가게 함). 목업 브랜드(핏플랜)는 목업 신원정보 유지. 선정 때 서버가 신원정보 없음을 돌려주면 입력 창 안내로 바꿔 보여줌.
+- 검증: 로컬 DB(`db:reset`)에 적용, pgTAP 새 파일 `035_agreements` 와 `030` 수정분 포함 9개 파일 143개 통과, `db:types` 재생성, typecheck·lint·check:rls·check:messages·build 통과. (12-07 에는 Docker 가 응답하지 않아 검증하지 못했고, 오늘 Docker 를 다시 켜서 돌림.)
+
+### 남은 일
+
+- **직접 필요**: 이 두 마이그레이션을 클라우드 `collapia-dev` 에 적용(`supabase db push`).
+- 크리에이터 쪽 조건 확인 화면(동의·거절·변경 요청)과 브랜드 쪽 조건 변경 화면을 새 RPC 에 연결. 지금 화면은 목업 데이터.
+- `expire_agreements` pg_cron 등록(10단계).
+
+### 정한 것: 조건 동의는 정식 계약서가 아님 (수현, [policy/collaboration-agreement](./policy/collaboration-agreement.md#무엇인가))
+
+- 표준 협업 조건 동의는 조건을 확인·기록하는 양식이고 정식 계약서를 대신하지 않음. 필요하면(금액이 크거나 권리 양도·세금계산서 발행 등) 당사자끼리 따로 계약서를 쓰라고 안내.
+- 화면: 조건서(`AgreementTermsView`, 크리에이터 동의 카드·회사 협업 상세)의 당사자 고지 아래에 안내 한 줄, 공고 게시 고지(`brandTerms.notice.body`)에 한 문장. 문서: 정책·결정 기록·ADR-0021 변경 기록·약관 제15조 5항(이후 항 번호 하나씩 밀림)·명세(creator-management).
+- 논의 필요: 문서·화면이 여전히 "협업 계약", "이 계약의 당사자" 라고 부름. "조건 확인"·"협업 조건"으로 용어를 바꿀지는 출시 전 변호사 검토 때 함께 정하면 좋겠음.
+
+### 나중에 할 일 추가 (수현, [dev-plan 6-2](./dev-plan.md#6-2-나중에-할-일-2026-12-08-수현))
+
+- 협업 조건 용어 정리("협업 계약" → "협업 조건" 등)와 `messages` 를 화면·기능 위치별 파일로 나누기.
+
+### 7단계: 크리에이터 내 협업(16) · 협업 상세(15) 조건 확인 DB 연결
+
+- 로그인한 크리에이터(uuid)의 협업 목록·상세를 DB 에서 읽음(`entities/collaboration/server`): 조건서(지금 조건 = 마지막으로 동의된 버전, 동의 전이면 처음 조건서, 신원정보 스냅샷), 변경안 기록, 활동 계정·웜업 단계, 활동 계정 링크, 그 브랜드와의 채팅방, 내 후기 여부. 미리보기 역할·목업 협업(`c-101` …)은 목업 그대로.
+- 조건 동의·거절을 `accept_agreement`/`decline_agreement` RPC 에 연결. 활동 계정 단계 제목은 DB 에 플랫폼 값만 있어 메시지(`collabs.accountStep`)로 만듦.
+- 검증: typecheck·lint·prettier·test:db(143)·build 통과, 임베드 select 를 캐스트 없이 타입으로 확인(`jobs.title` 이 null 가능이라 처리). **화면을 실제 계정으로 눌러 보지는 못함**: 로컬 Supabase 의 REST 이미지(`postgrest:v17.1`)를 받지 못해 로컬 API 가 뜨지 않음(Supabase CLI v2.120 → 업데이트 필요해 보임). 지금 로컬은 DB 만 띄워 둠.
+
+### 남은 일
+
+- 실제 협업에서 아직 저장되지 않는 것: 웜업·활동 계정 제출, 조건 변경 제안·응답·거두기, 후기. 다음 PR 에서 조건 변경(양쪽)부터 RPC 에 연결.
+- 브랜드 쪽 14 크리에이터 관리(`listCollaborations`·`getCollaborationById`)는 아직 목업.
+- 로컬 Supabase CLI 업데이트 뒤 실제 계정으로 선정 → 조건 확인 → 동의 화면 흐름 확인.
+
+### 로컬 Supabase API 가 안 뜨던 원인
+
+- CLI 버전 문제가 아니었음. `collapia-dev` 를 link 할 때 CLI 가 받아 둔 캐시 `supabase/.temp/rest-version`(git 무시 파일)에 `v17.1` 이 적혀 있었는데, 그 태그의 PostgREST 이미지가 없어서 로컬 API 를 띄우지 못했음. 이 파일을 `rest-version.bak` 으로 옮기니 CLI 기본 버전으로 전체 스택이 뜸. 다시 link 하면 같은 파일이 생길 수 있으니 같은 오류가 나면 이 파일부터 확인.
+- 변경: PR #90 은 이걸로 실제 세션 확인을 함. 시드 회사가 creator1 을 선정 → creator1 로그인 쿠키로 `/me/collaborations` 와 상세를 열어 조건서·신원정보 스냅샷·"정식 계약서 아님" 안내·활동 계정/웜업 단계 표시를 확인 → 동의 뒤 "웜업 중" 으로 바뀜.
+
+### 7단계: 조건 변경(제안·응답·거두기) DB 연결
+
+- 실제 협업(uuid)의 조건 변경 액션을 `propose_agreement_change`·`respond_agreement_change`·`withdraw_agreement_change` RPC 에 연결. 권한과 어느 쪽인지(브랜드·크리에이터)는 RPC 가 판단하고, 화면이 넘긴 기록으로 하는 사전 검사(대기 중 변경안, 바꾼 것 없음, 거절된 같은 내용 7일)는 오늘 날짜로 그대로 둠. 목업 협업은 저장하지 않음.
+- 기한(3일)이 지났는데 아직 정리되지 않은 변경안은 읽을 때 "만료"로 보여줌 (정리 예약 작업은 10단계).
+- **고친 것**: 조건 변경 입력의 한도가 공고와 달랐음(영상 1~100개, 길이 5~600초). 공고·DB 와 같은 **영상 1~50개, 길이 1~90초**로 맞춤([policy/jobs-and-applications](./policy/jobs-and-applications.md#공고)). 이전에는 이 범위를 넘는 값이 화면 검사를 통과해도 RPC 에서 막혔을 것.
+- 검증: 로컬에서 creator1 이 보수 변경을 제안 → 상세에 대기 중 변경안 표시 → 시드 회사가 동의 → 버전 1 → 2, 지금 보수 20,000 → 30,000 으로 표시. 화면 버튼은 직접 누르지 않고 같은 RPC 를 같은 인자로 불러 확인. typecheck·lint·prettier·check:messages·test:db(143)·build 통과.
+
+### 남은 일
+
+- 브랜드 쪽 14 크리에이터 관리가 아직 목업이라, 브랜드가 실제 협업의 변경안을 내거나 응답하는 화면 경로는 14 를 DB 에 연결한 뒤에 열림. 다음 PR.
+- 실제 협업의 웜업·활동 계정 제출과 후기는 아직 저장되지 않음.
+
+## 2026-12-07
+
+### 정한 것
+
+- **사용 언어 입력 변경** (수현, [policy/accounts](./policy/accounts.md#사용-언어)): 영어·한국어는 칩, 그 밖의 언어는 후보 검색 또는 직접 입력. 최대 10개, 직접 입력 30자. 목록 언어는 코드, 직접 입력은 원문 저장.
+- **변경: 광고 표기는 끌 수 없는 기본 규칙으로 두지 않고 MVP 이후 검토** (수현, [ADR-0021 변경 기록](./adr/0021-collaboration-agreement-and-ad-disclosure.md#변경-기록), [dev-plan 6-1](./dev-plan.md#6-1-mvp-이후로-넘긴-것-2026-12-06-수현)). 광고 표기 관련은 전부 MVP 에서 뺌. 협업 계약(조건 확인)과 "COLLAPIA 는 당사자 아님"은 그대로.
+  - 화면: 가입·공고 게시 고지와 동의 체크를 표준 협업 조건·계약 책임만으로 바꿈(`CollaborationTermsNotice`, `termsAck`), 회사용 안내 페이지 삭제, 조건서의 광고 표기 줄·조항과 크리에이터 표기 체크 삭제, 신고 사유 2개 삭제. DB 에는 광고 표기 저장·신고 사유 값이 원래 없어 마이그레이션 없음.
+  - 문서: [policy/ad-disclosure](./policy/ad-disclosure.md) 는 보관용 표시, 조건서 4조·약관 제17~19조는 번호를 유지하려고 비움, 금지 행위에서 표기 항목을 빼고 번호를 당김. 출시 전 법률 검토 항목에서 광고 표기를 뺌.
+
+### 한 일
+
+- 공용 입력 `LanguageSelect`(칩 + 직접 입력 콤보박스 `CreatableCombobox` + 뺄 수 있는 칩 `RemovableChip`)를 만들고 온보딩·프로필 편집·공고 등록에 적용. 언어 목록·한도·검사는 `shared/config/languages.ts` 하나로 모으고, 화면·필터별로 따로 있던 언어 선택지 상수 3개를 없앰.
+- 표시는 `Intl.DisplayNames` 대신 메시지(`languageNames`)로 바꿈. 직접 입력한 글자를 `Intl.DisplayNames` 에 넣으면 오류가 나기 때문. 필터 선택지는 목록 언어 17개로 통일.
+- DB 변경 없음: `languages text[]` 에 개수 10 제한만 있고 값 제한이 없어 그대로 받음.
+
+### 남은 일
+
+- 직접 입력한 언어의 길이(30자)는 앱에서만 검사함. `profiles.languages` 는 사용자가 직접 update 할 수 있는 칼럼이라 DB check 로도 막을지 결정 필요.
+- 직접 입력한 언어는 필터로 찾을 수 없음. 많이 쓰이는 값이 보이면 후보 목록에 추가.
+
+### 7단계 시작: 지원자 관리(13) DB 연결
+
+- 실제 공고의 지원자 보드를 DB 에서 읽음 (샘플·포트폴리오·답변·필수 조건 불일치·재지원·팀 메모·보낸 의견). 필수 조건은 공고의 언어·국가·얼굴 노출과 질문 탈락 조건을 크리에이터 프로필·답변과 비교해 화면에서 계산.
+- 상태 바꾸기·불합격 사유·24시간 되돌리기는 `change_application_status` RPC, 팀 메모는 `application_notes`(RLS, 지우기는 작성자만이라 내 메모에만 지우기 버튼), 의견 보내기는 `send_application_feedback` RPC 에 연결. 불합격 되돌리기 가능 여부는 서버가 판단.
+- **DB 마이그레이션 `20261207000100_application_feedback`**: 12-05 결정(브랜드 의견은 일방 전달) 대로 의견을 채팅 메시지 대신 새 테이블 `application_feedback` 에 저장. 방이 없어도 보낼 수 있고, 알림은 의견마다·메일(outbox)은 같은 지원에 하루 1통, 의견을 받은 지원은 크리에이터가 취소 불가. pgTAP 020 에 9개 추가.
+- 임시 회사·크리에이터 계정으로 개발 DB 에서 확인 후 삭제: 지원 → 보드 표시 → 메모 저장 → 검토 → 불합격(사유) → 되돌리기 → 신원정보 입력 → 선정(협업 생성, 크리에이터 알림, 인원 마감 안내), 크리에이터의 내 지원 현황에 상태 반영. 의견 보내기는 마이그레이션 적용 뒤 확인.
+
+### 남은 일 (7단계)
+
+- **선정 → 조건 확인**(ADR-0021): 지금 선정은 협업을 바로 `active`(장기는 `warmup`)로 만들고, 브랜드 신원정보는 목업이라 저장되지 않음. 다음 PR 에서 `collaboration_agreements`·`agreement` 단계·브랜드 신원정보 테이블과 RPC.
+- 그다음: 14 크리에이터 관리 · 15/16 협업·웜업 DB 연결, 후기.
+- 크리에이터 쪽 받은 의견 보기·읽음 표시·새 샘플 보내기(`mark_application_feedback_read`, `add_application_sample`)는 12 에 화면이 아직 없음.
+- 지원서 답변 번역은 번역 연결(MVP 이후) 전이라 실제 지원에서는 "번역할 수 없음".
+
+---
+
 ## 2026-12-06
 
 ### 정한 것

@@ -112,7 +112,7 @@ iPhone(iOS 16.4 이상)의 Safari 는 일반 탭에서는 웹 푸시를 받을 �
 | 이벤트 `type` | 분류 | 받는 사람 | 문구 (예) | 앱 | 이메일 | 알림톡(나중) |
 |---|---|---|---|---|---|---|
 | ★ `job.matched` | 공고·지원 정보 | 조건이 맞는 크리에이터 | 새로운 캠페인이 등록되었어요. | ✅ | 동의 시 하루 1번 요약 | — |
-| ★ `application.selected` | 필수 서비스 | 크리에이터 | 지원한 캠페인에 선정되었어요. | ✅ | ✅ 즉시 | ✅ |
+| ★ `application.selected` → `agreement.requested` | 필수 서비스 | 크리에이터 | 지원한 캠페인에 선정되었어요. 협업 조건을 확인하고 7일 안에 동의해 주세요. | ✅ | ✅ 즉시 | ✅ |
 | ★ `offer.received` | 공고·지원 정보 | 크리에이터 | 브랜드가 협업 제안을 보냈어요. | ✅ | 동의 시 즉시 | ✅ |
 | ★ `deliverable.revision_requested` | 필수 서비스 | 크리에이터 | 제출한 영상에 수정 요청이 도착했어요. | ✅ | ✅ 즉시 | ✅ |
 | ★ `deliverable.approved` | 필수 서비스 | 크리에이터 | 브랜드가 콘텐츠를 승인했어요. | ✅ | ✅ 즉시 | ✅ |
@@ -132,7 +132,10 @@ iPhone(iOS 16.4 이상)의 Safari 는 일반 탭에서는 웹 푸시를 받을 �
 | `verification.approved` / `rejected` / `needs_info` | 필수 서비스 | 신청자 | 브랜드 인증이 승인되었어요. | ✅ | ✅ | — |
 | `org.invite_received` | 필수 서비스 | 초대받은 매니저 | ○○ 브랜드가 매니저로 초대했어요. | ✅ | ✅ | — |
 | `account.security` | 필수 서비스 | 본인 | 비밀번호가 변경되었어요. | — | ✅ (끌 수 없음) | — |
-| `warmup.assigned` | 필수 서비스 | 선정된 크리에이터 (장기 협업만) | 선정되었어요. 활동 계정을 등록하고 웜업 단계를 확인해 주세요. | ✅ | — (MVP) | — |
+| `agreement.accepted` / `agreement.declined` | 필수 서비스 | 그 브랜드 멤버 | 크리에이터가 협업 조건에 동의했어요 / 동의하지 않았어요. | ✅ | — (MVP) | — |
+| `agreement.expired` | 필수 서비스 | 크리에이터 + 그 브랜드 멤버 | 7일 동안 조건 동의가 없어 협업이 종료되었어요. | ✅ | — (MVP) | — |
+| `agreement.change_proposed` | 필수 서비스 | 변경안을 받은 쪽 | 협업 조건 변경 제안이 왔어요. 3일 안에 응답해 주세요. | ✅ | — (MVP) | — |
+| `agreement.change_accepted` / `agreement.change_declined` | 필수 서비스 | 변경안을 낸 쪽 | 상대가 조건 변경에 동의했어요 / 동의하지 않았어요. | ✅ | — (MVP) | — |
 | `warmup.submitted` | 필수 서비스 | 그 브랜드 멤버 | 크리에이터가 웜업을 제출했어요. | ✅ | — (MVP) | — |
 | `warmup.revision_requested` | 필수 서비스 | 크리에이터 | 웜업 단계에 보완 요청이 왔어요. | ✅ | — (MVP) | — |
 | `collaboration.activated` | 필수 서비스 | 크리에이터 | 정식 활동이 시작되었어요. | ✅ | — (MVP) | — |

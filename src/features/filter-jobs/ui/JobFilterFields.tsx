@@ -6,12 +6,13 @@ import { useState } from 'react';
 import {
   FACE_REQUIREMENTS,
   JOB_COUNTRY_OPTIONS,
-  JOB_LANGUAGE_OPTIONS,
   JOB_PLATFORMS,
   JOB_TYPES,
   PAY_TYPES,
   type JobFilters,
 } from '@/entities/job';
+import { LANGUAGE_CODES } from '@/shared/config/languages';
+import { useLanguageLabel } from '@/shared/i18n';
 import { Checkbox, Chip, FieldGroup, Input, Select } from '@/shared/ui';
 
 interface Props {
@@ -79,7 +80,7 @@ export function JobFilterFields({ value, onChange, idPrefix }: Props) {
   const t = useTranslations('jobList.filter');
   const tJob = useTranslations('job');
   const locale = useLocale();
-  const languageNames = new Intl.DisplayNames(locale, { type: 'language' });
+  const languageLabel = useLanguageLabel();
   const regionNames = new Intl.DisplayNames(locale, { type: 'region' });
 
   return (
@@ -131,9 +132,9 @@ export function JobFilterFields({ value, onChange, idPrefix }: Props) {
           onChange={(event) => onChange({ ...value, language: event.target.value || null })}
         >
           <option value="">{t('all')}</option>
-          {JOB_LANGUAGE_OPTIONS.map((code) => (
+          {LANGUAGE_CODES.map((code) => (
             <option key={code} value={code}>
-              {languageNames.of(code)}
+              {languageLabel(code)}
             </option>
           ))}
         </Select>

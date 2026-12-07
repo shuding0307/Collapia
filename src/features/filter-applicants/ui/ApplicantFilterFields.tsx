@@ -1,13 +1,10 @@
 'use client';
 
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 
-import {
-  APPLICANT_LANGUAGE_OPTIONS,
-  FACE_FILTERS,
-  SAMPLE_FILTERS,
-  type ApplicantFilters,
-} from '@/entities/applicant';
+import { FACE_FILTERS, SAMPLE_FILTERS, type ApplicantFilters } from '@/entities/applicant';
+import { LANGUAGE_CODES } from '@/shared/config/languages';
+import { useLanguageLabel } from '@/shared/i18n';
 import { Chip, FieldGroup, Select } from '@/shared/ui';
 
 interface Props {
@@ -19,8 +16,7 @@ interface Props {
 // 필터 입력 묶음: 얼굴 노출, 언어, 샘플 제출 여부. PC 상단 줄과 모바일 시트가 같이 쓴다.
 export function ApplicantFilterFields({ value, onChange, idPrefix }: Props) {
   const t = useTranslations('applicants.filter');
-  const locale = useLocale();
-  const languageNames = new Intl.DisplayNames(locale, { type: 'language' });
+  const languageLabel = useLanguageLabel();
 
   return (
     <div className="flex flex-col gap-4 md:flex-row md:flex-wrap md:items-end md:gap-6">
@@ -47,9 +43,9 @@ export function ApplicantFilterFields({ value, onChange, idPrefix }: Props) {
           onChange={(event) => onChange({ ...value, language: event.target.value || null })}
         >
           <option value="">{t('all')}</option>
-          {APPLICANT_LANGUAGE_OPTIONS.map((code) => (
+          {LANGUAGE_CODES.map((code) => (
             <option key={code} value={code}>
-              {languageNames.of(code)}
+              {languageLabel(code)}
             </option>
           ))}
         </Select>

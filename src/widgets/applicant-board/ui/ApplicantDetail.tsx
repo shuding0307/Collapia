@@ -7,7 +7,6 @@ import { useTransition } from 'react';
 import { ApplicationStatusBadge } from '@/entities/application';
 import {
   isApplicantStatus,
-  isRejectionUndoable,
   type Applicant,
   type ApplicantStatus,
   type SentFeedback,
@@ -17,10 +16,11 @@ import {
   canChangeStatus,
   changeApplicationStatus,
   StatusChangeForm,
+  type StatusChange,
 } from '@/features/change-application-status';
 import { TeamNotes } from '@/features/manage-team-notes';
 import { FeedbackForm } from '@/features/send-application-feedback';
-import { Link } from '@/shared/i18n';
+import { Link, useLanguageLabel } from '@/shared/i18n';
 import { getDriveFileId } from '@/shared/lib';
 import { Avatar, Badge, Button, buttonStyles } from '@/shared/ui';
 
@@ -36,7 +36,7 @@ interface Props {
   /** 브랜드 신원정보가 등록돼 있는지 · 선정 전 관문 (신원정보가 없으면 입력 창이 먼저 뜬다) */
   identityRegistered: boolean;
   requestSelect: (proceed: () => void) => void;
-  onStatusChanged: (applicant: Applicant, status: ApplicantStatus) => void;
+  onStatusChanged: (applicant: Applicant, status: ApplicantStatus, change: StatusChange) => void;
   onFeedbackSent: (applicant: Applicant, feedback: SentFeedback) => void;
   onNoteAdded: (applicant: Applicant, note: TeamNote) => void;
   onNoteDeleted: (applicant: Applicant, noteId: string) => void;
@@ -69,15 +69,12 @@ export function ApplicantDetail({
   const tReject = useTranslations('chat.status.reason');
   const locale = useLocale();
   const [isPending, startTransition] = useTransition();
-  const languageNames = new Intl.DisplayNames(locale, { type: 'language' });
+  const languageLabel = useLanguageLabel();
   const regionNames = new Intl.DisplayNames(locale, { type: 'region' });
   const { creator } = applicant;
   const failed = applicant.requirements.failed;
   const canFeedback = applicant.status === 'applied' || applicant.status === 'reviewing';
-  const canReopen =
-    applicant.status === 'rejected' &&
-    applicant.rejection !== null &&
-    isRejectionUndoable(applicant.rejection.at);
+  const canReopen = applicant.status === 'rejected' && applicant.rejection?.canReopen === true;
 
   return (
     <div className="flex flex-col gap-5">
@@ -87,7 +84,7 @@ export function ApplicantDetail({
           <p className="text-base font-semibold text-neutral-900">{creator.name}</p>
           <p className="text-sm text-neutral-600">
             {regionNames.of(creator.country) ?? creator.country} ·{' '}
-            {creator.languages.map((code) => languageNames.of(code) ?? code).join(', ')} ·{' '}
+            {creator.languages.map((code) => languageLabel(code)).join(', ')} ·{' '}
             {tFace(creator.faceVisibility)}
           </p>
         </div>
@@ -189,12 +186,17 @@ export function ApplicantDetail({
       )}
 
       <Section title={t('status.title')}>
-        {applicant.status === 'rejected' && applicant.rejection && (
-          <p className="text-sm text-neutral-600">
-            {tReject(applicant.rejection.code as 'other')}
-            {applicant.rejection.note ? ` · ${applicant.rejection.note}` : ''}
-          </p>
-        )}
+        {applicant.status === 'rejected' &&
+          (applicant.rejection?.code || applicant.rejection?.note) && (
+            <p className="text-sm text-neutral-600">
+              {[
+                applicant.rejection.code ? tReject(applicant.rejection.code as 'other') : null,
+                applicant.rejection.note,
+              ]
+                .filter(Boolean)
+                .join(' · ')}
+            </p>
+          )}
         {readOnly && <p className="text-sm text-neutral-600">{t('readOnly')}</p>}
         {!readOnly && canChangeStatus(applicant.status) && applicant.status !== 'rejected' && (
           <StatusChangeForm
@@ -207,8 +209,8 @@ export function ApplicantDetail({
             identityRegistered={identityRegistered}
             requestSelect={requestSelect}
             onCancel={() => {}}
-            onChanged={(next) => {
-              if (isApplicantStatus(next)) onStatusChanged(applicant, next);
+            onChanged={(next, change) => {
+              if (isApplicantStatus(next)) onStatusChanged(applicant, next, change);
             }}
           />
         )}
@@ -228,7 +230,7 @@ export function ApplicantDetail({
                     null,
                     identityRegistered,
                   );
-                  if (result.ok) onStatusChanged(applicant, 'reviewing');
+                  if (result.ok) onStatusChanged(applicant, 'reviewing', result.data);
                 })
               }
             >

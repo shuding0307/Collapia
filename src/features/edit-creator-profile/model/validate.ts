@@ -1,11 +1,11 @@
 import {
   CREATOR_CATEGORIES,
   PROFILE_COUNTRY_OPTIONS,
-  PROFILE_LANGUAGE_OPTIONS,
   SOCIAL_PLATFORMS,
   type FaceVisibility,
   type SocialPlatform,
 } from '@/entities/creator';
+import { checkLanguages } from '@/shared/config/languages';
 
 import { classifyPortfolioUrl, isSocialAccountUrl } from './links';
 
@@ -107,12 +107,9 @@ export function validateBasicInfo(
   if (bioIssue) issues.bio = bioIssue;
   if (!(PROFILE_COUNTRY_OPTIONS as readonly string[]).includes(input.country))
     issues.country = { code: 'required' };
-  if (input.languages.length === 0) issues.languages = { code: 'required' };
-  else if (
-    input.languages.some((code) => !(PROFILE_LANGUAGE_OPTIONS as readonly string[]).includes(code))
-  ) {
-    issues.languages = { code: 'unknownOption' };
-  }
+  // 사용 언어는 목록 코드나 직접 입력한 글자 모두 받는다 (shared/config/languages).
+  const languageIssue = checkLanguages(input.languages, { isRequired: true });
+  if (languageIssue) issues.languages = languageIssue;
   if (input.rateAmount.trim() !== '' && !/^\d{1,9}(\.\d{1,2})?$/.test(input.rateAmount.trim())) {
     issues.rateAmount = { code: 'invalidAmount' };
   }

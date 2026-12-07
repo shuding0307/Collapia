@@ -4,9 +4,9 @@ import { Play } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useTransition } from 'react';
 
-import { isRejectionUndoable, type Applicant, type ApplicantStatus } from '@/entities/applicant';
-import { changeApplicationStatus } from '@/features/change-application-status';
-import { Link } from '@/shared/i18n';
+import type { Applicant, ApplicantStatus } from '@/entities/applicant';
+import { changeApplicationStatus, type StatusChange } from '@/features/change-application-status';
+import { Link, useLanguageLabel } from '@/shared/i18n';
 import { cn } from '@/shared/lib';
 import { Avatar, Badge, Button, buttonStyles, Tag } from '@/shared/ui';
 
@@ -14,7 +14,7 @@ interface Props {
   applicant: Applicant;
   /** 카드를 누르면 상세 패널을 연다. reject 는 "불합격" 버튼으로 열었을 때 */
   onOpen: (applicant: Applicant, intent?: 'reject') => void;
-  onStatusChanged: (applicant: Applicant, status: ApplicantStatus) => void;
+  onStatusChanged: (applicant: Applicant, status: ApplicantStatus, change: StatusChange) => void;
   isFull: boolean;
   readOnly: boolean;
   /** 목록 보기의 한 줄 모양 */
@@ -40,7 +40,7 @@ export function ApplicantCard({
   const tFace = useTranslations('creator.face');
   const locale = useLocale();
   const [isPending, startTransition] = useTransition();
-  const languageNames = new Intl.DisplayNames(locale, { type: 'language' });
+  const languageLabel = useLanguageLabel();
   const regionNames = new Intl.DisplayNames(locale, { type: 'region' });
   const { creator } = applicant;
   const formatDay = (date: string) =>
@@ -49,7 +49,7 @@ export function ApplicantCard({
     );
   const meta = [
     regionNames.of(creator.country) ?? creator.country,
-    creator.languages.map((code) => languageNames.of(code) ?? code).join(', '),
+    creator.languages.map((code) => languageLabel(code)).join(', '),
     tFace(creator.faceVisibility),
   ].join(' · ');
   const failed = applicant.requirements.failed;
@@ -58,16 +58,13 @@ export function ApplicantCard({
     const run = (registered: boolean) =>
       startTransition(async () => {
         const result = await changeApplicationStatus(applicant.id, from, next, null, registered);
-        if (result.ok) onStatusChanged(applicant, next);
+        if (result.ok) onStatusChanged(applicant, next, result.data);
       });
     if (next === 'selected') requestSelect(() => run(true));
     else run(identityRegistered);
   }
 
-  const canReopen =
-    applicant.status === 'rejected' &&
-    applicant.rejection !== null &&
-    isRejectionUndoable(applicant.rejection.at);
+  const canReopen = applicant.status === 'rejected' && applicant.rejection?.canReopen === true;
 
   const actions = readOnly ? null : (
     <div className="flex flex-wrap gap-2">

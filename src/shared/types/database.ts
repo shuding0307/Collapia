@@ -84,6 +84,49 @@ export type Database = {
           },
         ];
       };
+      application_feedback: {
+        Row: {
+          application_id: string;
+          author_id: string;
+          body: string;
+          created_at: string;
+          id: string;
+          read_at: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          application_id: string;
+          author_id: string;
+          body: string;
+          created_at?: string;
+          id?: string;
+          read_at?: string | null;
+        };
+        Update: {
+          application_id?: string;
+          author_id?: string;
+          body?: string;
+          created_at?: string;
+          id?: string;
+          read_at?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'application_feedback_application_id_fkey';
+            columns: ['application_id'];
+            isOneToOne: false;
+            referencedRelation: 'applications';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'application_feedback_author_id_fkey';
+            columns: ['author_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       application_notes: {
         Row: {
           application_id: string;
@@ -353,6 +396,145 @@ export type Database = {
           },
         ];
       };
+      brand_identities: {
+        Row: {
+          address: string | null;
+          created_at: string;
+          kind: Database['public']['Enums']['brand_identity_kind'];
+          name: string;
+          org_id: string;
+          phone: string;
+          registration_number: string | null;
+          representative: string | null;
+          updated_at: string;
+          updated_by: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          address?: string | null;
+          created_at?: string;
+          kind: Database['public']['Enums']['brand_identity_kind'];
+          name: string;
+          org_id: string;
+          phone: string;
+          registration_number?: string | null;
+          representative?: string | null;
+          updated_at?: string;
+          updated_by?: string | null;
+        };
+        Update: {
+          address?: string | null;
+          created_at?: string;
+          kind?: Database['public']['Enums']['brand_identity_kind'];
+          name?: string;
+          org_id?: string;
+          phone?: string;
+          registration_number?: string | null;
+          representative?: string | null;
+          updated_at?: string;
+          updated_by?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'brand_identities_org_id_fkey';
+            columns: ['org_id'];
+            isOneToOne: true;
+            referencedRelation: 'organizations';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'brand_identities_updated_by_fkey';
+            columns: ['updated_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      collaboration_agreements: {
+        Row: {
+          base_id: string | null;
+          brand_identity: NonNullable<Json>;
+          clauses_version: string;
+          collaboration_id: string;
+          created_at: string;
+          expires_at: string;
+          id: string;
+          note: string | null;
+          proposed_by: string | null;
+          proposed_side: Database['public']['Enums']['agreement_side'];
+          responded_at: string | null;
+          responded_by: string | null;
+          status: Database['public']['Enums']['agreement_status'];
+          terms: NonNullable<Json>;
+          version: number | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          base_id?: string | null;
+          brand_identity: NonNullable<Json>;
+          clauses_version: string;
+          collaboration_id: string;
+          created_at?: string;
+          expires_at: string;
+          id?: string;
+          note?: string | null;
+          proposed_by?: string | null;
+          proposed_side: Database['public']['Enums']['agreement_side'];
+          responded_at?: string | null;
+          responded_by?: string | null;
+          status?: Database['public']['Enums']['agreement_status'];
+          terms: NonNullable<Json>;
+          version?: number | null;
+        };
+        Update: {
+          base_id?: string | null;
+          brand_identity?: NonNullable<Json>;
+          clauses_version?: string;
+          collaboration_id?: string;
+          created_at?: string;
+          expires_at?: string;
+          id?: string;
+          note?: string | null;
+          proposed_by?: string | null;
+          proposed_side?: Database['public']['Enums']['agreement_side'];
+          responded_at?: string | null;
+          responded_by?: string | null;
+          status?: Database['public']['Enums']['agreement_status'];
+          terms?: NonNullable<Json>;
+          version?: number | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'collaboration_agreements_base_id_fkey';
+            columns: ['base_id'];
+            isOneToOne: false;
+            referencedRelation: 'collaboration_agreements';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'collaboration_agreements_collaboration_id_fkey';
+            columns: ['collaboration_id'];
+            isOneToOne: false;
+            referencedRelation: 'collaborations';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'collaboration_agreements_proposed_by_fkey';
+            columns: ['proposed_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'collaboration_agreements_responded_by_fkey';
+            columns: ['responded_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       collaboration_steps: {
         Row: {
           account_url: string | null;
@@ -439,6 +621,7 @@ export type Database = {
           application_id: string;
           created_at: string;
           creator_id: string;
+          end_reason: Database['public']['Enums']['collaboration_end_reason'] | null;
           ended_at: string | null;
           ended_by: string | null;
           id: string;
@@ -455,6 +638,7 @@ export type Database = {
           application_id: string;
           created_at?: string;
           creator_id: string;
+          end_reason?: Database['public']['Enums']['collaboration_end_reason'] | null;
           ended_at?: string | null;
           ended_by?: string | null;
           id?: string;
@@ -470,6 +654,7 @@ export type Database = {
           application_id?: string;
           created_at?: string;
           creator_id?: string;
+          end_reason?: Database['public']['Enums']['collaboration_end_reason'] | null;
           ended_at?: string | null;
           ended_by?: string | null;
           id?: string;
@@ -2439,6 +2624,10 @@ export type Database = {
       };
     };
     Functions: {
+      accept_agreement: {
+        Args: { p_agreement_id: string };
+        Returns: Database['public']['Enums']['collaboration_stage'];
+      };
       accept_member: { Args: { p_org_id: string; p_profile_id: string }; Returns: undefined };
       accept_org_invite: { Args: { p_accept: boolean; p_invite_id: string }; Returns: undefined };
       activate_collaboration: { Args: { p_collaboration_id: string }; Returns: undefined };
@@ -2489,6 +2678,7 @@ export type Database = {
         Args: { p_country?: string; p_industry?: string; p_name: string; p_website?: string };
         Returns: string;
       };
+      decline_agreement: { Args: { p_agreement_id: string }; Returns: undefined };
       decline_offer: { Args: { p_offer_id: string }; Returns: undefined };
       end_collaboration: { Args: { p_collaboration_id: string }; Returns: undefined };
       get_job_questions_for_brand: {
@@ -2514,13 +2704,43 @@ export type Database = {
         };
       };
       mark_conversation_read: { Args: { p_conversation_id: string }; Returns: undefined };
+      propose_agreement_change: {
+        Args: {
+          p_additional: string;
+          p_collaboration_id: string;
+          p_max_length_sec: number;
+          p_note: string;
+          p_pay_amount: number;
+          p_pay_type: Database['public']['Enums']['pay_type'];
+          p_product_shipping: boolean;
+          p_usage_rights: Database['public']['Enums']['usage_rights'];
+          p_video_count: number;
+        };
+        Returns: string;
+      };
       publish_job: { Args: { p_job_id: string }; Returns: undefined };
+      respond_agreement_change: {
+        Args: { p_accept: boolean; p_agreement_id: string };
+        Returns: number;
+      };
       respond_to_chat_request: {
         Args: { p_accept: boolean; p_conversation_id: string };
         Returns: undefined;
       };
       review_warmup_step: {
         Args: { p_approve: boolean; p_review_note?: string; p_step_id: string };
+        Returns: undefined;
+      };
+      save_brand_identity: {
+        Args: {
+          p_address?: string;
+          p_kind: Database['public']['Enums']['brand_identity_kind'];
+          p_name: string;
+          p_org_id: string;
+          p_phone: string;
+          p_registration_number?: string;
+          p_representative?: string;
+        };
         Returns: undefined;
       };
       send_application_feedback: {
@@ -2564,15 +2784,20 @@ export type Database = {
         Returns: Database['public']['Enums']['collaboration_stage'];
       };
       unblock_conversation: { Args: { p_conversation_id: string }; Returns: undefined };
+      withdraw_agreement_change: { Args: { p_agreement_id: string }; Returns: undefined };
       withdraw_application: { Args: { p_application_id: string }; Returns: undefined };
     };
     Enums: {
       account_type: 'creator' | 'company' | 'manager';
+      agreement_side: 'brand' | 'creator';
+      agreement_status: 'pending' | 'accepted' | 'declined' | 'withdrawn' | 'expired';
       application_status:
         'applied' | 'reviewing' | 'selected' | 'rejected' | 'withdrawn' | 'expired';
       block_side: 'creator' | 'brand';
+      brand_identity_kind: 'business' | 'individual';
+      collaboration_end_reason: 'agreement_declined' | 'agreement_expired';
       collaboration_kind: 'long_term' | 'single';
-      collaboration_stage: 'warmup' | 'review' | 'active' | 'ended';
+      collaboration_stage: 'agreement' | 'warmup' | 'review' | 'active' | 'ended';
       collaboration_step_kind: 'activity_account' | 'warmup';
       collaboration_step_status: 'todo' | 'submitted' | 'approved' | 'needs_revision';
       consent_source: 'signup' | 'settings' | 'unsubscribe_link' | 'reconfirm';
@@ -2748,10 +2973,14 @@ export const Constants = {
   public: {
     Enums: {
       account_type: ['creator', 'company', 'manager'],
+      agreement_side: ['brand', 'creator'],
+      agreement_status: ['pending', 'accepted', 'declined', 'withdrawn', 'expired'],
       application_status: ['applied', 'reviewing', 'selected', 'rejected', 'withdrawn', 'expired'],
       block_side: ['creator', 'brand'],
+      brand_identity_kind: ['business', 'individual'],
+      collaboration_end_reason: ['agreement_declined', 'agreement_expired'],
       collaboration_kind: ['long_term', 'single'],
-      collaboration_stage: ['warmup', 'review', 'active', 'ended'],
+      collaboration_stage: ['agreement', 'warmup', 'review', 'active', 'ended'],
       collaboration_step_kind: ['activity_account', 'warmup'],
       collaboration_step_status: ['todo', 'submitted', 'approved', 'needs_revision'],
       consent_source: ['signup', 'settings', 'unsubscribe_link', 'reconfirm'],
