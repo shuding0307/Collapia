@@ -1145,6 +1145,7 @@
     }
   },
   "agreementTerms": {
+    "formalContractNotice": "Accepting these terms confirms and records them on a standard form. It does not replace a formal written contract. If the amount is large, or you need rights transferred or tax invoices issued, please sign a separate contract with each other.",
     "partyNotice": "COLLAPIA is not a party to this agreement. It is made directly between the brand and the creator, who set the terms and pay. COLLAPIA only provides the form and keeps the consent record, and is not responsible for payment.",
     "identity": {
       "title": "Brand details",
@@ -2212,7 +2213,7 @@
   "brandTerms": {
     "notice": {
       "title": "To work with creators on COLLAPIA, you need to accept the standard collaboration terms",
-      "body": "Every collaboration starts with you and the selected creator accepting COLLAPIA's standard collaboration terms. The agreement is between the brand and the creator; COLLAPIA is not a party. The brand is responsible for the agreement's content and performance.",
+      "body": "Every collaboration starts with you and the selected creator accepting COLLAPIA's standard collaboration terms. The agreement is between the brand and the creator; COLLAPIA is not a party. The brand is responsible for the agreement's content and performance. Accepting the terms does not replace a formal written contract, so sign a separate contract with the creator if you need one.",
       "bodyShort": "The agreement is between the brand and the creator; COLLAPIA is not a party. The brand is responsible for the agreement's content and performance."
     },
     "ack": {
