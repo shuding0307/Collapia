@@ -17,7 +17,7 @@ export interface Issue {
     | 'invalidUrl'
     | 'unknownOption'
     | 'brandNameTaken'
-    | 'adAckRequired';
+    | 'termsAckRequired';
   params?: Record<string, number>;
 }
 export type Issues = Record<string, Issue>;
@@ -69,7 +69,7 @@ export function validateCompanyInfo(input: CompanyInfoInput): Issues {
   if (!(INDUSTRY_KEYS as readonly string[]).includes(input.industry))
     issues.industry = { code: 'required' };
   checkCountry(issues, input.country);
-  if (!input.adAck) issues.adAck = { code: 'adAckRequired' };
+  if (!input.termsAck) issues.termsAck = { code: 'termsAckRequired' };
   return issues;
 }
 
@@ -79,6 +79,6 @@ export function validateManagerInfo(input: ManagerInfoInput): Issues {
   checkText(issues, 'agencyName', input.agencyName, ONBOARDING_LIMITS.agencyName, false);
   if (input.type !== 'individual' && input.type !== 'agency')
     issues.type = { code: 'unknownOption' };
-  if (!input.adAck) issues.adAck = { code: 'adAckRequired' };
+  if (!input.termsAck) issues.termsAck = { code: 'termsAckRequired' };
   return issues;
 }
