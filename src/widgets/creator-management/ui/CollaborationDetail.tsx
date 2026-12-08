@@ -112,14 +112,29 @@ function StepCard({
               className="flex gap-2"
               aria-label={t('photos', { count: step.submission.photoCount })}
             >
-              {Array.from({ length: step.submission.photoCount }, (_, index) => (
-                <li
-                  key={index}
-                  className="flex size-14 items-center justify-center rounded-md border border-dashed border-neutral-300 text-xs text-neutral-500"
-                >
-                  {t('photo')}
-                </li>
-              ))}
+              {Array.from({ length: step.submission.photoCount }, (_, index) => {
+                const url = step.submission?.photoUrls?.[index];
+                return url ? (
+                  <li key={index}>
+                    <a href={url} target="_blank" rel="noopener noreferrer">
+                      {/* 비공개 버킷의 10분짜리 서명 URL 이라 이미지 최적화를 거치지 않는다 */}
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={url}
+                        alt={t('photoAlt', { index: index + 1 })}
+                        className="size-14 rounded-md border border-neutral-200 object-cover"
+                      />
+                    </a>
+                  </li>
+                ) : (
+                  <li
+                    key={index}
+                    className="flex size-14 items-center justify-center rounded-md border border-dashed border-neutral-300 text-xs text-neutral-500"
+                  >
+                    {t('photo')}
+                  </li>
+                );
+              })}
             </ul>
           )}
           {step.submission.note && (

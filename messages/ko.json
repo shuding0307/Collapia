@@ -1119,6 +1119,7 @@
       "submittedOn": "{date} 제출",
       "photos": "인증 사진 {count}장",
       "photo": "사진",
+      "photoAlt": "인증 사진 {index}",
       "revisionReason": "보완 요청: {reason}",
       "reviewed": "후기를 남겼어요",
       "agreement": {

@@ -1119,6 +1119,7 @@
       "submittedOn": "Submitted {date}",
       "photos": "{count} photos",
       "photo": "Photo",
+      "photoAlt": "Proof photo {index}",
       "revisionReason": "Changes requested: {reason}",
       "reviewed": "Review submitted",
       "agreement": {
