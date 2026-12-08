@@ -12,6 +12,23 @@ export const NOTIFICATION_TYPES = [
   'orgInviteReceived',
   'feedbackReplied',
   'jobDeadlineSoon',
+  'agreementRequested',
+  'agreementAccepted',
+  'agreementDeclined',
+  'agreementExpired',
+  'agreementChangeAccepted',
+  'agreementChangeDeclined',
+  'chatStarted',
+  'chatRequestAccepted',
+  'collaborationActivated',
+  'jobClosed',
+  'jobHeadcountFilled',
+  'memberAccepted',
+  'offerDeclined',
+  'reviewRequested',
+  'reviewPublished',
+  'warmupSubmitted',
+  'generic',
 ] as const;
 export type NotificationType = (typeof NOTIFICATION_TYPES)[number];
 

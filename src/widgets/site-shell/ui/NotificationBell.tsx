@@ -6,23 +6,44 @@ import { useEffect, useId, useRef, useState, useTransition } from 'react';
 
 import { NotificationItem, type AppNotification } from '@/entities/notification';
 import { markAllNotificationsRead, markNotificationRead } from '@/features/mark-notification-read';
+import { listRecentNotifications, useNewNotifications } from '@/features/receive-notifications';
 import { Link } from '@/shared/i18n';
 
 interface Props {
-  notifications: AppNotification[];
+  /** 안 읽은 알림 수 (서버가 페이지를 그릴 때 센 값) */
+  unreadCount: number;
+  /** 로그인한 사람 id (실시간 새 알림 구독) */
+  viewerId: string;
 }
 
-const PREVIEW_COUNT = 6;
-
 // 헤더 알림 종: 안 읽은 수 배지 + 최근 알림 드롭다운. 알림을 누르면 읽음 처리하고 해당 화면으로 이동한다 (spec/notifications.md).
-export function NotificationBell({ notifications }: Props) {
+// 페이지마다 배지 수만 받고, 최근 알림 목록은 종을 열 때 읽는다. 새 알림은 실시간으로 수를 올리고 (열어 둔 목록이면) 맨 위에 붙인다.
+export function NotificationBell({ unreadCount, viewerId }: Props) {
   const t = useTranslations('notifications');
-  const [items, setItems] = useState(notifications);
+  const [unread, setUnread] = useState(unreadCount);
+  const [items, setItems] = useState<AppNotification[] | null>(null);
   const [isOpen, setIsOpen] = useState(false);
+  const [isLoading, startLoading] = useTransition();
   const [, startTransition] = useTransition();
   const containerRef = useRef<HTMLDivElement>(null);
   const panelId = useId();
-  const unread = items.filter((item) => !item.isRead).length;
+
+  useNewNotifications(viewerId, (notification) => {
+    setItems((prev) => {
+      if (prev?.some((item) => item.id === notification.id)) return prev;
+      return prev ? [notification, ...prev] : prev;
+    });
+    if (!notification.isRead) setUnread((count) => count + 1);
+  });
+
+  function toggle() {
+    const next = !isOpen;
+    setIsOpen(next);
+    if (!next) return;
+    startLoading(async () => {
+      setItems(await listRecentNotifications());
+    });
+  }
 
   useEffect(() => {
     if (!isOpen) return;
@@ -42,14 +63,20 @@ export function NotificationBell({ notifications }: Props) {
 
   function read(id: string) {
     setIsOpen(false);
-    setItems((prev) => prev.map((item) => (item.id === id ? { ...item, isRead: true } : item)));
+    if (items?.some((item) => item.id === id && !item.isRead)) {
+      setUnread((count) => Math.max(0, count - 1));
+    }
+    setItems((prev) =>
+      prev ? prev.map((item) => (item.id === id ? { ...item, isRead: true } : item)) : prev,
+    );
     startTransition(async () => {
       await markNotificationRead(id);
     });
   }
 
   function readAll() {
-    setItems((prev) => prev.map((item) => ({ ...item, isRead: true })));
+    setUnread(0);
+    setItems((prev) => (prev ? prev.map((item) => ({ ...item, isRead: true })) : prev));
     startTransition(async () => {
       await markAllNotificationsRead();
     });
@@ -62,7 +89,7 @@ export function NotificationBell({ notifications }: Props) {
         aria-label={unread > 0 ? t('bellLabelUnread', { count: unread }) : t('bellLabel')}
         aria-expanded={isOpen}
         aria-controls={panelId}
-        onClick={() => setIsOpen((prev) => !prev)}
+        onClick={toggle}
         className="relative flex size-9 items-center justify-center rounded-full text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         <Bell aria-hidden size={18} strokeWidth={1.5} />
@@ -91,11 +118,15 @@ export function NotificationBell({ notifications }: Props) {
               {t('markAllRead')}
             </button>
           </div>
-          {items.length === 0 ? (
+          {items === null || (isLoading && items.length === 0) ? (
+            <p role="status" className="px-4 py-8 text-center text-sm text-neutral-500">
+              {t('loading')}
+            </p>
+          ) : items.length === 0 ? (
             <p className="px-4 py-8 text-center text-sm text-neutral-500">{t('empty')}</p>
           ) : (
             <ul className="max-h-96 overflow-y-auto p-1.5">
-              {items.slice(0, PREVIEW_COUNT).map((item) => (
+              {items.map((item) => (
                 <li key={item.id}>
                   <Link
                     href={item.link}
