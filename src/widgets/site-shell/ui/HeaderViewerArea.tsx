@@ -1,6 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 
-import { listNotifications } from '@/entities/notification';
+import { listNotifications } from '@/entities/notification/server';
 import type { Viewer } from '@/entities/viewer';
 import { Link } from '@/shared/i18n';
 import { buttonStyles } from '@/shared/ui';

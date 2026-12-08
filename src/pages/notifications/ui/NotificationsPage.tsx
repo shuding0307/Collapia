@@ -1,6 +1,6 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
-import { listNotifications } from '@/entities/notification';
+import { listNotifications } from '@/entities/notification/server';
 import { getViewer } from '@/entities/viewer';
 import { Link, redirect, type Locale } from '@/shared/i18n';
 import { PageContainer, PageHeader, buttonStyles } from '@/shared/ui';

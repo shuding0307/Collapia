@@ -1,6 +1,6 @@
 import type { AppNotification } from '../model/types';
 
-// TODO(9단계 알림): notifications 테이블 + Realtime 로 바꾼다. 지금은 화면 퍼블리싱용 목업이다 (미리보기 역할의 가짜 사용자 기준).
+// 미리보기 역할(가짜 사용자)용 목업. 로그인한 실제 계정은 readNotifications 가 DB 를 읽는다.
 const BY_VIEWER: Record<string, AppNotification[]> = {
   'c-1': [
     {
@@ -116,8 +116,8 @@ const BY_VIEWER: Record<string, AppNotification[]> = {
       type: 'offerReceived',
       createdAt: '2026-12-04T10:00',
       isRead: true,
-      link: '/messages',
-      params: { name: '김하늘' },
+      link: '/me/applications',
+      params: { brand: '글로우랩' },
     },
     {
       id: 'n-m-4',
