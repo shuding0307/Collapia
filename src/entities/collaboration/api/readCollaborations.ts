@@ -5,15 +5,16 @@ import { getTranslations } from 'next-intl/server';
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
 import { signWarmupProofUrls } from '@/shared/api/uploads/warmupProof.server';
 
-import type {
-  Agreement,
-  AgreementChange,
-  AgreementTerms,
-  BrandIdentity,
-  Collaboration,
-  CollaborationStep,
-  StepStatus,
-  Submittable,
+import {
+  REVIEW_WINDOW_DAYS,
+  type Agreement,
+  type AgreementChange,
+  type AgreementTerms,
+  type BrandIdentity,
+  type Collaboration,
+  type CollaborationStep,
+  type StepStatus,
+  type Submittable,
 } from '../model/types';
 import { toSeoulDay, toSeoulMinute } from '../lib/seoulDay';
 
@@ -327,6 +328,12 @@ async function readCollaborations(filter: CollaborationFilter): Promise<Collabor
               conversation.org_id === row.org_id && conversation.creator_id === row.creator_id,
           )?.id ?? null,
         reviewed: reviewed.has(row.id),
+        // submit_review 와 같은 규칙: 활동 중이거나 종료 후 14일 안
+        reviewWindowOpen:
+          row.stage === 'active' ||
+          (row.stage === 'ended' &&
+            !!row.ended_at &&
+            Date.parse(row.ended_at) > now - REVIEW_WINDOW_DAYS * 86_400_000),
       },
     ];
   });

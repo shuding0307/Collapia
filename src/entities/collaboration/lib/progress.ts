@@ -34,6 +34,7 @@ export function canWriteReview(collaboration: Collaboration) {
   if (collaboration.reviewed) return false;
   if (collaboration.stage === 'active') return true;
   if (collaboration.stage !== 'ended' || !collaboration.endedOn) return false;
+  if (collaboration.reviewWindowOpen !== undefined) return collaboration.reviewWindowOpen;
   const elapsed =
     (Date.parse(`${COLLABORATION_MOCK_DAY}T00:00:00Z`) -
       Date.parse(`${collaboration.endedOn}T00:00:00Z`)) /

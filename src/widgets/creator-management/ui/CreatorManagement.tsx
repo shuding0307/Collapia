@@ -346,6 +346,7 @@ export function CreatorManagement({ initial, initialOpenId }: Props) {
                 ...item,
                 stage: 'ended',
                 endedOn: collaborationToday(item.id),
+                reviewWindowOpen: true,
               }))
             }
             onReviewed={() => update(open.id, (item) => ({ ...item, reviewed: true }))}
