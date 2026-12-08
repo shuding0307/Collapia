@@ -1684,7 +1684,8 @@
       "attachments": "첨부 증빙",
       "noAttachments": "첨부한 증빙이 없어요",
       "previewLabel": "{name} 미리보기",
-      "image": "이미지"
+      "image": "이미지",
+      "openFile": "{name} 열기"
     },
     "review": {
       "checklist": {
@@ -3383,7 +3384,10 @@
       "reviewRequested": "협업은 어떠셨나요? 14일 안에 후기를 남겨 주세요.",
       "reviewPublished": "새 후기가 공개됐어요.",
       "warmupSubmitted": "{name}님이 웜업을 제출했어요.",
-      "generic": "새 알림이 있어요."
+      "generic": "새 알림이 있어요.",
+      "verificationRejected": "{brand} 인증 신청이 반려됐어요. 사유를 확인하고 다시 신청할 수 있어요.",
+      "verificationNeedsInfo": "{brand} 인증 신청에 추가 자료가 필요해요.",
+      "verificationRevoked": "{brand} 인증 배지가 취소됐어요. 사유를 확인해 주세요."
     }
   },
   "closeJob": {

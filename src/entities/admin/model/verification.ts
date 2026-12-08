@@ -43,6 +43,8 @@ export interface VerificationAttachment {
   id: string;
   name: string;
   kind: 'pdf' | 'image';
+  /** 서명 URL (실제 신청만, 5분). 목업이거나 만들지 못하면 없음 */
+  url?: string | null;
 }
 
 export interface VerificationRequest {

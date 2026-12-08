@@ -69,13 +69,34 @@ export function VerificationDetail({ request, onReviewed }: Props) {
         ) : (
           request.attachments.map((file) => (
             <figure key={file.id} className="flex flex-col gap-2">
-              <div
-                role="img"
-                aria-label={t('previewLabel', { name: file.name })}
-                className="flex h-36 items-center justify-center rounded-control border border-neutral-200 bg-neutral-100 px-4 text-center text-sm text-neutral-500"
-              >
-                {file.name}
-              </div>
+              {file.url && file.kind === 'image' ? (
+                <a href={file.url} target="_blank" rel="noopener noreferrer">
+                  {/* 비공개 버킷의 5분짜리 서명 URL 이라 이미지 최적화를 거치지 않는다 */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={file.url}
+                    alt={t('previewLabel', { name: file.name })}
+                    className="h-36 w-full rounded-control border border-neutral-200 object-contain"
+                  />
+                </a>
+              ) : file.url ? (
+                <a
+                  href={file.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex h-36 items-center justify-center rounded-control border border-neutral-200 bg-neutral-100 px-4 text-center text-sm text-neutral-900 underline underline-offset-4"
+                >
+                  {t('openFile', { name: file.name })}
+                </a>
+              ) : (
+                <div
+                  role="img"
+                  aria-label={t('previewLabel', { name: file.name })}
+                  className="flex h-36 items-center justify-center rounded-control border border-neutral-200 bg-neutral-100 px-4 text-center text-sm text-neutral-500"
+                >
+                  {file.name}
+                </div>
+              )}
               <figcaption className="flex items-center gap-2 text-xs text-neutral-500">
                 <Badge>{file.kind === 'pdf' ? 'PDF' : t('image')}</Badge>
                 {file.name}

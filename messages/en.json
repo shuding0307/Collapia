@@ -1684,7 +1684,8 @@
       "attachments": "Attachments",
       "noAttachments": "No attachments",
       "previewLabel": "Preview of {name}",
-      "image": "Image"
+      "image": "Image",
+      "openFile": "Open {name}"
     },
     "review": {
       "checklist": {
@@ -3383,7 +3384,10 @@
       "reviewRequested": "How did the collaboration go? Leave a review within 14 days.",
       "reviewPublished": "A new review was published.",
       "warmupSubmitted": "{name} submitted their warm-up.",
-      "generic": "You have a new notification."
+      "generic": "You have a new notification.",
+      "verificationRejected": "Your verification request for {brand} was declined. Check the reason and apply again.",
+      "verificationNeedsInfo": "Your verification request for {brand} needs more information.",
+      "verificationRevoked": "The verification badge for {brand} was removed. Please check the reason."
     }
   },
   "closeJob": {

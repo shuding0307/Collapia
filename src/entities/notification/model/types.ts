@@ -28,6 +28,9 @@ export const NOTIFICATION_TYPES = [
   'reviewRequested',
   'reviewPublished',
   'warmupSubmitted',
+  'verificationRejected',
+  'verificationNeedsInfo',
+  'verificationRevoked',
   'generic',
 ] as const;
 export type NotificationType = (typeof NOTIFICATION_TYPES)[number];
