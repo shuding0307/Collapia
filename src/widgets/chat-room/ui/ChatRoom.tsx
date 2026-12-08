@@ -17,6 +17,7 @@ import {
 } from '@/entities/chat';
 import { RoomSafetyActions } from '@/features/block-conversation';
 import { markConversationRead } from '@/features/mark-conversation-read';
+import { useRoomMessages } from '@/features/receive-messages';
 import { useBrandIdentityGate } from '@/features/register-brand-identity';
 import { ReportButton } from '@/features/report-content';
 import { ChatRequestBar } from '@/features/respond-chat-request';
@@ -61,6 +62,14 @@ export function ChatRoom({ conversation, viewerSide, brandHasIdentity, now }: Pr
   });
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const scroller = useRef<HTMLDivElement>(null);
+
+  // 새 메시지 추가. 내가 보낸 메시지는 보내기 결과와 실시간 수신 양쪽으로 올 수 있어 id 로 한 번만 넣는다.
+  function addMessage(message: ChatMessage) {
+    setMessages((current) =>
+      current.some((item) => item.id === message.id) ? current : [...current, message],
+    );
+  }
+  useRoomMessages(conversation.id, addMessage);
 
   // 연 방과 새로 보낸·받은 메시지를 읽음으로
   useEffect(() => {
@@ -249,7 +258,7 @@ export function ChatRoom({ conversation, viewerSide, brandHasIdentity, now }: Pr
           <MessageComposer
             conversationId={conversation.id}
             lockedReason={lockedReason}
-            onSent={(message) => setMessages((current) => [...current, message])}
+            onSent={addMessage}
           />
         )}
       </section>

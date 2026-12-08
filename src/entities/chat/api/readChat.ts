@@ -248,10 +248,8 @@ export async function readConversations(viewer: ChatViewerContext): Promise<Conv
   });
 }
 
-export async function readConversation(
-  id: string,
-  viewer: ChatViewerContext,
-): Promise<ConversationDetail | null> {
+// 보이는 방 하나 (열린 방·대기 중인 요청). 크리에이터는 자기 방만.
+async function readRoom(id: string, viewer: ChatViewerContext) {
   const supabase = await createSupabaseServerClient();
   const { data } = await supabase
     .from('conversations')
@@ -262,13 +260,24 @@ export async function readConversation(
   const row = data as unknown as ConversationRow | null;
   if (!row) return null;
   if (viewer.side === 'creator' && row.creator_id !== viewer.viewerId) return null;
+  return row;
+}
+
+const MESSAGE_SELECT =
+  'id, conversation_id, sender_id, kind, job_id, application_id, body, lang, attachments, meta, created_at, profiles(display_name), jobs(title)';
+
+export async function readConversation(
+  id: string,
+  viewer: ChatViewerContext,
+): Promise<ConversationDetail | null> {
+  const row = await readRoom(id, viewer);
+  if (!row) return null;
+  const supabase = await createSupabaseServerClient();
 
   const [messages, reads, jobs] = await Promise.all([
     supabase
       .from('messages')
-      .select(
-        'id, conversation_id, sender_id, kind, job_id, application_id, body, lang, attachments, meta, created_at, profiles(display_name), jobs(title)',
-      )
+      .select(MESSAGE_SELECT)
       .eq('conversation_id', id)
       .order('created_at', { ascending: false })
       .limit(ROOM_MESSAGE_LIMIT),
@@ -289,4 +298,23 @@ export async function readConversation(
         : null,
     blockedBy: row.blocked_by,
   };
+}
+
+// 새로 온 메시지 하나 (실시간 수신). 상태 변경 메시지의 "이전 상태"는 한 개만 읽어서 알 수 없어 비워 둔다.
+export async function readMessage(
+  conversationId: string,
+  messageId: string,
+  viewer: ChatViewerContext,
+): Promise<ChatMessage | null> {
+  const room = await readRoom(conversationId, viewer);
+  if (!room) return null;
+  const supabase = await createSupabaseServerClient();
+  const { data } = await supabase
+    .from('messages')
+    .select(MESSAGE_SELECT)
+    .eq('id', messageId)
+    .eq('conversation_id', conversationId)
+    .maybeSingle();
+  if (!data) return null;
+  return toMessages([data as unknown as MessageRow], room)[0] ?? null;
 }

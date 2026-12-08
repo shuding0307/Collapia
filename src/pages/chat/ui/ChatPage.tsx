@@ -11,6 +11,7 @@ import {
 import { getConversation, listConversations } from '@/entities/chat/server';
 import { getBrandIdentity } from '@/entities/collaboration/server';
 import { getViewer } from '@/entities/viewer';
+import { ConversationListRefresher } from '@/features/receive-messages';
 import { redirect, type Locale } from '@/shared/i18n';
 import { isUuid } from '@/shared/lib';
 import { PageContainer } from '@/shared/ui';
@@ -65,6 +66,7 @@ export async function ChatPage({ params, searchParams }: Props) {
 
   return (
     <PageContainer className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-[20rem_minmax(0,1fr)]">
+      <ConversationListRefresher enabled={isUuid(context.viewerId)} />
       <div className={id ? 'hidden md:block' : undefined}>
         <ConversationList
           conversations={conversations}
