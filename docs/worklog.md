@@ -208,6 +208,14 @@
 - 변경 (수현): 헤더 종은 페이지마다 안 읽은 수만 세고(`count`, head 요청), 최근 알림 6개는 종을 열 때 서버 액션 `listRecentNotifications` 로 읽음. 새 알림이 실시간으로 오면 수를 올리고 열어 둔 목록이면 맨 위에 붙임. 확인: 회사 계정으로 공고 목록 화면을 열면 배지 "안 읽은 알림 4개"만 있고 알림 행은 HTML 에 없음, 종 액션은 최근 4개를 돌려줌. typecheck·lint·check:messages·build 통과.
 - 정한 것 (수현): 알림 설정 화면 DB 연결은 후순위.
 
+### 프로필 채팅 요청 · 제안 DB 연결
+
+- 크리에이터 프로필의 "채팅 걸기"(`send_chat_request`)와 "공고 제안"(`send_offer`)이 실제 크리에이터에게 저장됨 (인증 브랜드만, 크리에이터 알림). 지금까지는 성공으로 보이지만 저장되지 않았음. 목업 크리에이터는 그대로.
+- 프로필의 브랜드별 채팅 관계(열린 방 / 요청 대기 / 없음)를 DB `conversations` 에서 읽음. 열린 방이면 "채팅 열기"가 그 방(`/messages/<id>`)으로 감. 대기 중인 요청이 있는데 다시 보내면 요청 상태로 보여 주고, 이미 방이 있으면 그 방으로 안내.
+- **마이그레이션 `20261208000500_offer_without_room`**: ADR-0020 대로 `send_offer` 가 채팅방을 열지 않게 함 (dev-plan 6단계에 적어 둔 "수정 필요"). 이미 열린 방이 있을 때만 제안 카드를 넣고, 차단된 사이면 FORBIDDEN, 받은 제안 알림 링크는 `/me/applications`(이미 보낸 `/me/offers` 링크도 고침). pgTAP `047_offers` 8개. ARCHITECTURE 8장의 방이 열리는 길 목록도 지금 규칙으로 고침. **원격 DB 적용 필요 (`supabase db push`)**.
+- dev-plan 7·8단계 진행 상황을 표에 적음.
+- 검증: 로컬 Supabase 로 빌드한 `next start` 에서 서버 액션을 HTTP 로 호출. 미인증 브랜드 요청 → ORG_NOT_VERIFIED, 요청 → pending 방·첫 메시지(공고 이름 붙음), 다시 요청 → 요청 상태, 크리에이터 수락 뒤 프로필에 그 방 링크, 다시 요청 → 그 방 안내, 방 없는 크리에이터에게 제안 → 새 방 없음·알림 링크 `/me/applications`, 같은 공고 다시 제안·이미 지원한 공고 제안 → 안내 문구, 방 있는 크리에이터에게 제안 → 방에 제안 카드. typecheck·lint·prettier·check:messages·check:rls·test:db·build 통과. 로컬 DB 를 한 번 `db reset` 함 (시드로 돌아감).
+
 ## 2026-12-07
 
 ### 정한 것

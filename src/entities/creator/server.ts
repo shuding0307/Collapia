@@ -6,3 +6,8 @@ export {
   getMyCreatorSummary,
   getMyPortfolioItems,
 } from './api/creatorProfile.server';
+export {
+  getCreatorContact,
+  getCreatorIdByHandle,
+  type CreatorContact,
+} from './api/creatorContact.server';
