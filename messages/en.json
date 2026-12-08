@@ -1357,7 +1357,8 @@
       "submitting": "Submitting…",
       "errors": {
         "agreementFirst": "Agree to the terms first.",
-        "photoUploadSoon": "Uploading proof photos is coming soon. Please check back shortly.",
+        "photoUploadFailed": "Couldn't upload the photo. Please try again in a moment.",
+        "photoInvalid": "We couldn't read that image. Try a different photo.",
         "linkRequired": "Enter the account link.",
         "linkInvalid": "Enter an https link from TikTok, Instagram or YouTube.",
         "photoRequired": "Add a verification photo.",
