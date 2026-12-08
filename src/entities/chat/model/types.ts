@@ -78,6 +78,17 @@ export interface ConversationSummary {
   openJobCount: number;
 }
 
+// 채팅에서 보는 사람 (chatViewerFrom)
+export interface ChatViewerContext {
+  /** 로그인한 사람의 id. uuid 면 DB 를 읽고, 미리보기 역할이면 목업을 쓴다 */
+  viewerId: string;
+  side: ChatSide;
+  /** 크리에이터면 내 프로필 주소 */
+  creatorHandle: string | null;
+  /** 브랜드 쪽이면 내가 속한 브랜드 slug */
+  orgSlugs: string[];
+}
+
 export interface ConversationDetail extends ConversationSummary {
   messages: ChatMessage[];
   jobs: JobThread[];
