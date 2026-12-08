@@ -20,6 +20,14 @@
 
 - 관리자 신고 처리 화면(A5)은 아직 목업 (10단계 관리자 작업 때 `reports` 읽기·처리).
 
+### 관심 공고 저장 · 공고 상세 마감 버튼
+
+- 공고 상세의 "관심 공고 저장"이 실제 크리에이터·공고면 `saved_jobs` 에 저장·해제됨 (본인 행만, RLS). 처음 상태를 서버가 읽어 넘기고, 누르면 바로 바뀌고 실패하면 되돌림. 지금까지는 화면 안에서만 바뀌었음. 회사·매니저는 저장할 수 없음.
+- 공고 상세의 회사·매니저용 "마감" 버튼이 아무 동작이 없었음 → 내 공고 목록에서 쓰던 `CloseJobButton`(확인 창 + `close_job` RPC, 진행 중 지원자에게 알림)을 그대로 씀. 게시 중일 때만 보임. 버튼 너비를 맞추려고 `ConfirmActionButton` 에 `className` 을 더함.
+- 마이그레이션 없음.
+- 검증: 로컬 Supabase 로 빌드한 `next start` 에서 서버 액션을 HTTP 로 호출. 저장 → 행 1개·상세의 `aria-pressed=true`, 다시 저장 → 그대로 1개, 회사가 저장 → FORBIDDEN, 해제 → 0개, 다른 브랜드가 마감 → NOT_FOUND, 마감 → closed, 다시 마감 → INVALID_TRANSITION. typecheck·lint·build 통과.
+- 관심 공고 목록 화면은 명세에 없어서 만들지 않음 (저장은 마감 하루 전 알림 `job.deadline_soon` 대상, 10단계 예약 작업).
+
 ## 2026-12-08
 
 ### 사전 신청 모드 (출시 전, `feat/pre-registration`)
