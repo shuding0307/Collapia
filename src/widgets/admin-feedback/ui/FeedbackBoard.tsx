@@ -68,7 +68,11 @@ export function FeedbackBoard({ initialFeedback }: Props) {
         if (item.id !== id) return item;
         if (result.kind === 'status') return { ...item, status: result.status };
         if (result.kind === 'note') return { ...item, internalNote: result.note };
-        return { ...item, replies: [...item.replies, result.reply] };
+        // 실제 의견은 답변이 하나라 같은 id 의 답변을 바꾼다 (목업은 쌓인다)
+        return {
+          ...item,
+          replies: [...item.replies.filter((reply) => reply.id !== result.reply.id), result.reply],
+        };
       }),
     );
   }

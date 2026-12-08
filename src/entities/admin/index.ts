@@ -2,7 +2,6 @@ export { getAdminDashboard } from './api/getAdminDashboard.query';
 export { getAdminUserContact, listAdminUsers } from './api/listAdminUsers.query';
 export { getReportedSampleUrl, listAdminReports } from './api/listAdminReports.query';
 export { getAdminStats } from './api/getAdminStats.query';
-export { listAdminFeedback } from './api/listAdminFeedback.query';
 export { listAdminJobs } from './api/listAdminJobs.query';
 export { listVerificationRequests } from './api/listVerificationRequests.query';
 export {

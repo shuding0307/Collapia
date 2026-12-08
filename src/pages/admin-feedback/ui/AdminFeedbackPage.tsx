@@ -1,6 +1,6 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
-import { listAdminFeedback } from '@/entities/admin';
+import { listAdminFeedback } from '@/entities/admin/server';
 import { getViewer } from '@/entities/viewer';
 import { redirect, type Locale } from '@/shared/i18n';
 import { PageContainer, PageHeader } from '@/shared/ui';
@@ -19,7 +19,10 @@ export async function AdminFeedbackPage({ params }: Props) {
   if (!viewer) redirect({ href: '/login', locale: locale as Locale });
   if (viewer?.role !== 'admin') redirect({ href: '/', locale: locale as Locale });
 
-  const [t, items] = await Promise.all([getTranslations('adminFeedback'), listAdminFeedback()]);
+  const [t, items] = await Promise.all([
+    getTranslations('adminFeedback'),
+    listAdminFeedback(viewer?.id ?? ''),
+  ]);
 
   return (
     <PageContainer className="flex flex-col gap-6">

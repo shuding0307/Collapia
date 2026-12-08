@@ -32,7 +32,7 @@ function toError(reason: string): ImageUploadError {
 export async function uploadImage(
   file: File,
   target: {
-    kind: 'avatar' | 'warmup' | 'chat';
+    kind: 'avatar' | 'warmup' | 'chat' | 'feedback';
     bucket: string;
     collaborationId?: string;
     conversationId?: string;
