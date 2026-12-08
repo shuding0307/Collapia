@@ -9,5 +9,6 @@ export {
 export {
   getCreatorContact,
   getCreatorIdByHandle,
+  listCreatorReviews,
   type CreatorContact,
 } from './api/creatorContact.server';

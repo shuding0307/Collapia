@@ -28,6 +28,18 @@
 - 검증: 로컬 Supabase 로 빌드한 `next start` 에서 서버 액션을 HTTP 로 호출. 저장 → 행 1개·상세의 `aria-pressed=true`, 다시 저장 → 그대로 1개, 회사가 저장 → FORBIDDEN, 해제 → 0개, 다른 브랜드가 마감 → NOT_FOUND, 마감 → closed, 다시 마감 → INVALID_TRANSITION. typecheck·lint·build 통과.
 - 관심 공고 목록 화면은 명세에 없어서 만들지 않음 (저장은 마감 하루 전 알림 `job.deadline_soon` 대상, 10단계 예약 작업).
 
+### 후기 표시 DB 연결
+
+- 브랜드 페이지(03)의 크리에이터 → 브랜드 후기, 크리에이터 프로필(06-1)의 브랜드 → 크리에이터 후기, 브랜드 둘러보기(17) 카드의 후기 수·평균이 실제 공개 후기를 보여줌. 목업 브랜드·크리에이터는 그대로.
+- **마이그레이션 `20261209000100_review_lists`**: 읽기 전용 `security definer` 함수 3개 (`list_org_reviews`, `list_creator_reviews`, `org_review_stats`). 후기에 붙는 공고 이름·상대 이름은 지원·협업 행에 있어 방문자가 직접 읽을 수 없어서, 공개된·숨기지 않은 후기의 보여줄 칸만 돌려줌 (보수 응답 없음). 크리에이터 후기는 함수 안에서 `can_view_full_creator` 로 프로필 전체를 볼 수 있는 사람만. pgTAP `049_review_lists` 10개. **원격 DB 적용 필요 (`supabase db push --remote`)**.
+- 정한 것: 보안 기준(001_security_baseline, SECURITY 3장 "anon 에게 execute 회수")은 그대로 두고 함수는 `authenticated` 에게만 열었음. 비로그인 방문자도 봐야 하는 브랜드 후기·카드 통계는 서버가 service role 로 이 함수를 부름 (함수가 공개 칸만 돌려줘서 노출 범위는 같음). 크리에이터 후기는 보는 사람이 누구인지가 중요해서 로그인 세션으로 부름.
+- 검증: 로컬에서 hana 의 캔버스 협업을 만들어 양쪽 후기를 공개한 뒤 빌드한 `next start` 로 확인. 브랜드 페이지는 비로그인도 후기·공고 이름을 봄, 둘러보기 카드 "후기 1개", 크리에이터 프로필의 브랜드 후기는 인증 브랜드·본인만 보고 비로그인·다른 크리에이터·미인증 브랜드는 못 봄. typecheck·lint·test:db·build 통과.
+
+### 남은 일
+
+- 한쪽만 쓴 후기를 종료 14일 뒤 공개하는 예약 작업 `process_reviews()` (10단계 pg_cron).
+- 07 웜업 단계 템플릿.
+
 ## 2026-12-08
 
 ### 사전 신청 모드 (출시 전, `feat/pre-registration`)

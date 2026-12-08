@@ -4,8 +4,8 @@ import { Suspense } from 'react';
 
 import { ReportButton } from '@/features/report-content';
 import { OrgManagersAdmin, OrgMemberActions } from '@/widgets/org-members';
-import { listOrgReviews, OrgManagersCard, OrgProfileHeader, OrgReviews } from '@/entities/org';
-import { getOrganizationBySlug } from '@/entities/org/server';
+import { OrgManagersCard, OrgProfileHeader, OrgReviews } from '@/entities/org';
+import { getOrganizationBySlug, listOrgReviews } from '@/entities/org/server';
 import { JobListRow } from '@/entities/job';
 import { listOrgJobs } from '@/entities/job/server';
 import type { Locale } from '@/shared/i18n';

@@ -11,9 +11,12 @@ import {
   CreatorPortfolio,
   CreatorPublicHeader,
   CreatorReviews,
-  listCreatorReviews,
 } from '@/entities/creator';
-import { getCreatorByHandle, getCreatorContact } from '@/entities/creator/server';
+import {
+  getCreatorByHandle,
+  getCreatorContact,
+  listCreatorReviews,
+} from '@/entities/creator/server';
 import { listOrgJobs } from '@/entities/job/server';
 import { getOrganizationBySlug } from '@/entities/org/server';
 import { getViewer } from '@/entities/viewer';

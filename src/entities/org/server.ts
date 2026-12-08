@@ -5,6 +5,7 @@ export {
   getOrganizationBySlug,
   getOrganizationMeta,
   listOrgConnections,
+  listOrgReviews,
   searchBrandDirectory,
   searchBrandsByName,
 } from './api/org.server';

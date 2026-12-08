@@ -2810,7 +2810,37 @@ export type Database = {
           isSetofReturn: true;
         };
       };
+      list_creator_reviews: {
+        Args: { p_creator_id: string };
+        Returns: {
+          body: string;
+          brand_name: string;
+          id: string;
+          job_title: string;
+          published_at: string;
+          rating: number;
+        }[];
+      };
+      list_org_reviews: {
+        Args: { p_org_id: string };
+        Returns: {
+          body: string;
+          creator_name: string;
+          id: string;
+          job_title: string;
+          published_at: string;
+          rating: number;
+        }[];
+      };
       mark_conversation_read: { Args: { p_conversation_id: string }; Returns: undefined };
+      org_review_stats: {
+        Args: { p_org_ids: string[] };
+        Returns: {
+          average: number;
+          org_id: string;
+          review_count: number;
+        }[];
+      };
       propose_agreement_change: {
         Args: {
           p_additional: string;

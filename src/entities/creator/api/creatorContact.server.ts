@@ -3,8 +3,17 @@ import 'server-only';
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
 import { isUuid } from '@/shared/lib';
 
-import type { CreatorContactState } from '../model/review';
-import { getCreatorContactState, getMockCreatorByHandle } from './getCreatorByHandle.query';
+import {
+  MIN_REVIEWS_FOR_CREATOR_AVERAGE,
+  type CreatorContactState,
+  type CreatorReview,
+  type CreatorReviewSummary,
+} from '../model/review';
+import {
+  getCreatorContactState,
+  getMockCreatorByHandle,
+  listCreatorReviews as listMockCreatorReviews,
+} from './getCreatorByHandle.query';
 
 export interface CreatorContact {
   state: CreatorContactState;
@@ -43,4 +52,36 @@ export async function getCreatorContact(handle: string, orgId: string): Promise<
   if (data.status === 'active') return { state: 'room', conversationId: data.id };
   if (data.status === 'pending') return { state: 'requested', conversationId: null };
   return { state: 'none', conversationId: null };
+}
+
+function toSeoulDay(iso: string | null) {
+  return new Intl.DateTimeFormat('sv-SE', {
+    timeZone: 'Asia/Seoul',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(iso ? new Date(iso) : new Date(0));
+}
+
+// 크리에이터 프로필의 브랜드 → 크리에이터 후기. 프로필 전체를 볼 수 있는 사람(본인·인증된 회사·매니저·관리자·지원받은 브랜드)에게만
+// list_creator_reviews 가 공개된·숨기지 않은 후기를 돌려준다 (로그인 세션으로 부른다). 목업 크리에이터는 목업 후기.
+export async function listCreatorReviews(handle: string): Promise<CreatorReviewSummary> {
+  if (await getMockCreatorByHandle(handle)) return listMockCreatorReviews(handle);
+  const creatorId = await getCreatorIdByHandle(handle);
+  if (!creatorId) return { count: 0, average: null, items: [] };
+  const supabase = await createSupabaseServerClient();
+  const { data } = await supabase.rpc('list_creator_reviews', { p_creator_id: creatorId });
+  const items = (data ?? []).map((row): CreatorReview => ({
+    id: row.id,
+    brandName: row.brand_name,
+    jobTitle: row.job_title ?? '',
+    rating: row.rating as CreatorReview['rating'],
+    body: row.body ?? '',
+    createdOn: toSeoulDay(row.published_at),
+  }));
+  const average =
+    items.length >= MIN_REVIEWS_FOR_CREATOR_AVERAGE
+      ? Math.round((items.reduce((sum, item) => sum + item.rating, 0) / items.length) * 10) / 10
+      : null;
+  return { count: items.length, average, items };
 }
