@@ -889,7 +889,8 @@
       "tooManyFiles": "Up to {max} files.",
       "fileType": "Only images (PNG, JPG, WebP) and PDFs.",
       "fileTooLarge": "Files can be up to {mb}MB.",
-      "attachmentsSoon": "Sending files is coming soon. For now, share a Google Drive link."
+      "fileUploadFailed": "Couldn't upload the file. Please try again in a moment.",
+      "fileInvalid": "We couldn't read that file. Try a different one."
     }
   },
   "applicants": {
