@@ -1,4 +1,4 @@
-import type { QuestionDraft, WarmupStepDraft } from './draft';
+import type { QuestionDraft } from './draft';
 
 export type QuestionPresetKey = 'canvas' | 'device';
 export const QUESTION_PRESET_KEYS: QuestionPresetKey[] = ['canvas', 'device'];
@@ -9,15 +9,6 @@ export interface QuestionPresetTexts {
   deviceLabel: string;
   deviceIphone: string;
   deviceGalaxy: string;
-}
-
-export interface WarmupTemplateTexts {
-  profileTitle: string;
-  profileDescription: string;
-  watchTitle: string;
-  watchDescription: string;
-  firstTitle: string;
-  firstDescription: string;
 }
 
 function question(
@@ -52,35 +43,5 @@ export function buildPresetQuestions(
       options: [texts.deviceIphone, texts.deviceGalaxy],
       allowMultiple: true,
     }),
-  ];
-}
-
-// 브랜드 기본 웜업 템플릿 (목업). 실제로는 브랜드 설정(05-1 근처)에서 저장한 단계를 불러온다.
-export function buildDefaultWarmupSteps(texts: WarmupTemplateTexts): WarmupStepDraft[] {
-  const step = (
-    partial: Partial<WarmupStepDraft> & Pick<WarmupStepDraft, 'title'>,
-  ): WarmupStepDraft => ({
-    id: `new-${crypto.randomUUID()}`,
-    description: '',
-    platform: '',
-    requireAccountLink: false,
-    requirePhoto: false,
-    requireNote: false,
-    ...partial,
-  });
-  return [
-    step({
-      title: texts.profileTitle,
-      description: texts.profileDescription,
-      requireAccountLink: true,
-      requirePhoto: true,
-    }),
-    step({
-      title: texts.watchTitle,
-      description: texts.watchDescription,
-      platform: 'tiktok',
-      requirePhoto: true,
-    }),
-    step({ title: texts.firstTitle, description: texts.firstDescription, requireNote: true }),
   ];
 }
