@@ -481,7 +481,13 @@
       "invalidCode": "6자리 숫자 코드를 입력해 주세요.",
       "fileType": "PDF 또는 이미지(PNG · JPG · WebP)만 올릴 수 있어요.",
       "fileTooLarge": "파일은 {mb}MB 까지 올릴 수 있어요.",
-      "tooManyFiles": "파일은 {max}개까지 올릴 수 있어요."
+      "tooManyFiles": "파일은 {max}개까지 올릴 수 있어요.",
+      "domainSoon": "메일 인증은 준비 중이에요. 사업자등록증이나 기타 증빙으로 신청해 주세요.",
+      "notMyBrand": "내가 연결된 브랜드의 이름을 적어 주세요.",
+      "inviteUseLink": "이미 인증된 브랜드의 초대는 내 브랜드에서 받아 주세요. 신청하려면 사업자등록증이나 기타 증빙을 골라 주세요.",
+      "uploadAgain": "증빙 파일을 다시 올려 주세요.",
+      "alreadyPending": "이미 확인 중인 신청이 있어요. 결과가 나오면 알려 드릴게요.",
+      "alreadyVerified": "이미 인증된 브랜드예요."
     }
   },
   "orgManagers": {

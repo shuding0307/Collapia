@@ -3,6 +3,8 @@
 import { useTranslations } from 'next-intl';
 import { useState, useTransition } from 'react';
 
+import { uploadEvidence } from '@/shared/api/uploads/evidence.client';
+import type { ImageUploadError } from '@/shared/api/uploads/image.client';
 import { Link } from '@/shared/i18n';
 import {
   Badge,
@@ -28,6 +30,7 @@ import {
   VERIFY_METHODS,
   VERIFY_ROLES,
   type FileMeta,
+  type VerifyBrandOption,
   type VerifyMethod,
   type VerifyOutcome,
 } from '../model/types';
@@ -37,6 +40,8 @@ import { MethodCard } from './MethodCard';
 import { VerifyStatusCard } from './VerifyStatusCard';
 
 interface Props {
+  /** 내가 연결된 브랜드 (신청할 브랜드를 이름으로 찾는다) */
+  brands: VerifyBrandOption[];
   defaultBrandName: string;
   defaultWebsite: string;
   defaultRole: (typeof VERIFY_ROLES)[number];
@@ -48,6 +53,7 @@ interface Props {
 
 // 05 인증 배지 신청. 방법을 하나 이상 고르고 제출한다. 도메인 이메일은 코드를 확인하고 조건을 모두 통과하면 바로 승인된다.
 export function VerifyForm({
+  brands,
   defaultBrandName,
   defaultWebsite,
   defaultRole,
@@ -115,19 +121,70 @@ export function VerifyForm({
     });
   }
 
+  function uploadErrorMessage(error: ImageUploadError) {
+    if (error === 'INVALID_TYPE') return t('errors.fileType');
+    if (error === 'TOO_LARGE') {
+      return t('errors.fileTooLarge', { mb: VERIFY_LIMITS.fileBytes / 1024 / 1024 });
+    }
+    return t('errors.uploadAgain');
+  }
+
+  // 증빙 파일을 그 브랜드 폴더(관리자만 읽음)에 올린다. 이미 올린 파일은 다시 올리지 않는다. 미리보기 역할은 올리지 않는다.
+  async function uploadAll(files: FileMeta[], orgId: string, field: string) {
+    const uploaded: FileMeta[] = [];
+    for (const item of files) {
+      if (item.path || !item.file) {
+        uploaded.push(item);
+        continue;
+      }
+      const result = await uploadEvidence(item.file, orgId);
+      if ('error' in result) {
+        setErrors((current) => ({ ...current, [field]: uploadErrorMessage(result.error) }));
+        return null;
+      }
+      uploaded.push('path' in result ? { ...item, path: result.path } : item);
+    }
+    return uploaded;
+  }
+
   function submit(event: React.FormEvent) {
     event.preventDefault();
     startTransition(async () => {
+      // 적은 브랜드 이름으로 내 브랜드를 찾는다 (서버가 멤버인지 다시 확인한다)
+      const name = brandName.trim().toLowerCase();
+      const org = brands.find((item) => item.name.trim().toLowerCase() === name) ?? null;
+      let license = licenseFile;
+      let others = otherFiles;
+      if (org) {
+        const nextLicense = methods.includes('license')
+          ? await uploadAll(licenseFile, org.id, 'licenseFile')
+          : licenseFile;
+        const nextOthers = methods.includes('other')
+          ? await uploadAll(otherFiles, org.id, 'otherFiles')
+          : otherFiles;
+        if (!nextLicense || !nextOthers) return;
+        license = nextLicense;
+        others = nextOthers;
+        setLicenseFile(license);
+        setOtherFiles(others);
+      }
+      const strip = ({ name: fileName, size, type, path }: FileMeta): FileMeta => ({
+        name: fileName,
+        size,
+        type,
+        path,
+      });
       const result = await submitVerification({
+        orgId: org?.id ?? null,
         brandName,
         website,
         role,
         methods,
         domainEmail,
         domainCodeConfirmed: codeConfirmed,
-        licenseFile: licenseFile[0] ?? null,
+        licenseFile: license[0] ? strip(license[0]) : null,
         otherNote,
-        otherFiles,
+        otherFiles: others.map(strip),
       });
       if (result.ok) setOutcome(result.data);
       else failed(result);

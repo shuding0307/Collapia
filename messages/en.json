@@ -481,7 +481,13 @@
       "invalidCode": "Enter the 6-digit code.",
       "fileType": "Only PDF or images (PNG, JPG, WebP) are allowed.",
       "fileTooLarge": "Files can be up to {mb}MB.",
-      "tooManyFiles": "Up to {max} files."
+      "tooManyFiles": "Up to {max} files.",
+      "domainSoon": "Email verification is coming soon. Please apply with a business registration or other proof.",
+      "notMyBrand": "Enter the name of a brand you're connected to.",
+      "inviteUseLink": "Accept invites from verified brands in My brands. To apply, choose a business registration or other proof.",
+      "uploadAgain": "Please upload the proof files again.",
+      "alreadyPending": "You already have a request under review. We'll let you know the result.",
+      "alreadyVerified": "This brand is already verified."
     }
   },
   "orgManagers": {
