@@ -4,7 +4,7 @@ import { createSupabaseServerClient } from '@/shared/api/supabase/server';
 
 import type { AppNotification, NotificationType } from '../model/types';
 
-// 헤더 종·알림 센터에 보여줄 최근 알림 수
+// 알림 센터에 보여줄 최근 알림 수 (헤더 종 드롭다운은 부르는 쪽이 더 적게 정한다)
 const NOTIFICATION_LIMIT = 50;
 
 // DB 이벤트 type → 화면 문구 키 (NOTIFICATIONS.md 2장). 모르는 type 은 generic 으로 보여준다.
@@ -197,14 +197,17 @@ function toNotification(row: NotificationRow, names: Names, viewerId: string): A
 }
 
 // 내 최근 알림 (최신순). RLS 로 본인 알림만 읽힌다.
-export async function readNotifications(viewerId: string): Promise<AppNotification[]> {
+export async function readNotifications(
+  viewerId: string,
+  limit = NOTIFICATION_LIMIT,
+): Promise<AppNotification[]> {
   const supabase = await createSupabaseServerClient();
   const { data } = await supabase
     .from('notifications')
     .select('id, type, link, payload, read_at, created_at')
     .eq('user_id', viewerId)
     .order('created_at', { ascending: false })
-    .limit(NOTIFICATION_LIMIT);
+    .limit(limit);
   const rows = (data ?? []) as NotificationRow[];
   if (rows.length === 0) return [];
   const names = await readNames(rows.map((row) => (row.payload ?? {}) as Payload));
@@ -227,4 +230,15 @@ export async function readNotification(
   const row = data as NotificationRow;
   const names = await readNames([(row.payload ?? {}) as Payload]);
   return toNotification(row, names, viewerId);
+}
+
+// 안 읽은 알림 수만 (헤더 종 배지). 목록은 종을 열 때 읽는다.
+export async function countUnreadNotifications(viewerId: string): Promise<number> {
+  const supabase = await createSupabaseServerClient();
+  const { count } = await supabase
+    .from('notifications')
+    .select('id', { count: 'exact', head: true })
+    .eq('user_id', viewerId)
+    .is('read_at', null);
+  return count ?? 0;
 }
