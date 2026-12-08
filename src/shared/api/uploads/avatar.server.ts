@@ -6,13 +6,16 @@ import { createSupabaseAdminClient } from '@/shared/api/supabase/admin';
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
 
 import { AVATAR_EXTENSIONS, AVATAR_MAX_BYTES, isAvatarMimeType, isOwnAvatarPath } from './avatar';
+import {
+  hasImageSignature,
+  MAX_INPUT_PIXELS,
+  type UploadFailure,
+  type UploadResult,
+} from './image.server';
 
-export type UploadFailure =
-  'INVALID_TYPE' | 'TOO_LARGE' | 'INVALID_IMAGE' | 'FORBIDDEN' | 'INTERNAL';
-export type UploadResult<T> = { ok: true; data: T } | { ok: false; reason: UploadFailure };
+export type { UploadFailure, UploadResult } from './image.server';
 
 const AVATAR_SIZE = 512;
-const MAX_INPUT_PIXELS = 40_000_000;
 
 // 1단계: 서버가 경로를 정해 한 번만 쓸 수 있는 업로드 토큰을 준다. 로그인한 본인 폴더에만 발급된다 (API 5장).
 // TODO(10단계): 레이트리밋 (사용자당 분당 횟수).
@@ -29,20 +32,6 @@ export async function signAvatarUpload(
   const { data, error } = await supabase.storage.from('avatars').createSignedUploadUrl(path);
   if (error || !data) return { ok: false, reason: 'FORBIDDEN' };
   return { ok: true, data: { path: data.path, token: data.token } };
-}
-
-// 파일 맨 앞 몇 바이트(매직 바이트)로 실제 이미지 종류를 확인한다. 확장자·MIME 은 속일 수 있다.
-function hasImageSignature(bytes: Uint8Array) {
-  const startsWith = (...sig: number[]) => sig.every((byte, index) => bytes[index] === byte);
-  const isJpeg = startsWith(0xff, 0xd8, 0xff);
-  const isPng = startsWith(0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a);
-  const isWebp =
-    startsWith(0x52, 0x49, 0x46, 0x46) &&
-    bytes[8] === 0x57 &&
-    bytes[9] === 0x45 &&
-    bytes[10] === 0x42 &&
-    bytes[11] === 0x50;
-  return isJpeg || isPng || isWebp;
 }
 
 // 3단계: 올라간 파일을 검증하고 정리한다. 매직 바이트 확인 → 정사각형 512px webp 로 다시 만들기(EXIF 위치 정보 등 메타데이터 제거) → 새 경로에 저장 → 원본 삭제.
