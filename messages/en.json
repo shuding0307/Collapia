@@ -3311,6 +3311,7 @@
     "subtitle": "Updates on collaborations, applications and chats in one place.",
     "markAllRead": "Mark all as read",
     "viewAll": "View all notifications",
+    "loading": "Loading…",
     "empty": "No new notifications",
     "emptyDescription": "News such as application results and chat requests will show up here.",
     "tabs": {
