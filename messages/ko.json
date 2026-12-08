@@ -3181,7 +3181,14 @@
       "kindRequired": "종류를 골라 주세요.",
       "bodyRequired": "내용을 적어 주세요.",
       "bodyTooLong": "{max}자까지 적을 수 있어요.",
-      "tooManyScreenshots": "스크린샷은 {max}장까지 보낼 수 있어요."
+      "tooManyScreenshots": "스크린샷은 {max}장까지 보낼 수 있어요.",
+      "screenshotInvalid": "스크린샷을 다시 올려 주세요."
+    },
+    "uploadErrors": {
+      "INVALID_TYPE": "PNG·JPG·WebP 이미지만 올릴 수 있어요.",
+      "TOO_LARGE": "스크린샷은 한 장에 5MB 까지예요.",
+      "INVALID_IMAGE": "이미지를 읽을 수 없어요. 다른 파일로 올려 주세요.",
+      "FAILED": "스크린샷을 올리지 못했어요. 잠시 뒤 다시 시도해 주세요."
     }
   },
   "myFeedback": {

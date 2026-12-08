@@ -3181,7 +3181,14 @@
       "kindRequired": "Please choose a type.",
       "bodyRequired": "Please write your message.",
       "bodyTooLong": "Up to {max} characters.",
-      "tooManyScreenshots": "You can attach up to {max} screenshots."
+      "tooManyScreenshots": "You can attach up to {max} screenshots.",
+      "screenshotInvalid": "Please upload the screenshots again."
+    },
+    "uploadErrors": {
+      "INVALID_TYPE": "Only PNG, JPG or WebP images.",
+      "TOO_LARGE": "Each screenshot can be up to 5MB.",
+      "INVALID_IMAGE": "We couldn't read that image. Try a different file.",
+      "FAILED": "Couldn't upload the screenshot. Please try again in a moment."
     }
   },
   "myFeedback": {

@@ -9,12 +9,14 @@ import {
   type FeedbackKind,
 } from '@/entities/feedback';
 import { getViewer } from '@/entities/viewer';
-import { fail, ok, type ActionResult } from '@/shared/lib';
+import { createSupabaseServerClient } from '@/shared/api/supabase/server';
+import { isFeedbackShotPath } from '@/shared/api/uploads/feedbackShot';
+import { fail, isUuid, ok, type ActionResult } from '@/shared/lib';
 
 export interface SendFeedbackInput {
   kind: FeedbackKind | '';
   body: string;
-  /** 고른 스크린샷 파일 이름 (최대 3장) */
+  /** 올린 스크린샷 경로 (feedback-attachments, 최대 3장). 미리보기 역할은 비어 있다 */
   screenshots: string[];
   /** 지금 보던 화면 주소와 브라우저 정보 (자동으로 붙는다) */
   pageUrl: string;
@@ -22,8 +24,8 @@ export interface SendFeedbackInput {
 }
 
 // 서비스 의견 보내기 (API 3-9 sendFeedback). 로그인한 사용자만(관리자 제외), 하루 10건까지. 스크린샷은 운영팀만 볼 수 있다.
-// 목업이라 저장·업로드·한도 계산은 하지 않는다.
-// TODO(9단계): send_feedback RPC (feedback 행 + 화면 주소·브라우저 저장 + 하루 10건 RATE_LIMITED), 스크린샷은 4단계 업로드 파이프라인(비공개 버킷).
+// 실제 계정은 service_feedback 에 저장한다 (본인 행만 RLS, 하루 10건은 DB 트리거가 RATE_LIMITED). 스크린샷은 화면이 먼저
+// 비공개 버킷(feedback-attachments)에 올리고 경로를 넘긴다. 미리보기 역할은 저장하지 않는다.
 export async function sendFeedback(input: SendFeedbackInput): Promise<ActionResult<null>> {
   const [tErrors, t, viewer] = await Promise.all([
     getTranslations('errors'),
@@ -46,6 +48,28 @@ export async function sendFeedback(input: SendFeedbackInput): Promise<ActionResu
   }
   if (Object.keys(fieldErrors).length > 0) {
     return fail('VALIDATION_FAILED', tErrors('VALIDATION_FAILED'), fieldErrors);
+  }
+  if (!isUuid(viewer.id)) return ok(null);
+  // 스크린샷 경로는 내 폴더에 올린 것만 받는다
+  if (input.screenshots.some((path) => !isFeedbackShotPath(path, viewer.id))) {
+    return fail('VALIDATION_FAILED', tErrors('VALIDATION_FAILED'), {
+      screenshots: t('screenshotInvalid'),
+    });
+  }
+
+  const supabase = await createSupabaseServerClient();
+  const { error } = await supabase.from('service_feedback').insert({
+    user_id: viewer.id,
+    category: input.kind as FeedbackKind,
+    body,
+    page_url: input.pageUrl.slice(0, 2000) || null,
+    user_agent: input.browser.slice(0, 500) || null,
+    screenshot_paths: input.screenshots,
+  });
+  if (error) {
+    return error.message === 'RATE_LIMITED'
+      ? fail('RATE_LIMITED', tErrors('RATE_LIMITED'))
+      : fail('INTERNAL', tErrors('INTERNAL'));
   }
   return ok(null);
 }

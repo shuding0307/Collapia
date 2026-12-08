@@ -1,6 +1,7 @@
 import { getLocale, getTranslations, setRequestLocale } from 'next-intl/server';
 
-import { listMyFeedback, type FeedbackStatus } from '@/entities/feedback';
+import type { FeedbackStatus } from '@/entities/feedback';
+import { listMyFeedback } from '@/entities/feedback/server';
 import { getViewer } from '@/entities/viewer';
 import { SendFeedbackButton } from '@/features/send-feedback';
 import { redirect, type Locale } from '@/shared/i18n';
