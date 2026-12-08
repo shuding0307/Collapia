@@ -133,6 +133,21 @@
 - 후기(`submit_review`)·선정 크리에이터 채팅 걸기 연결, 후기 기간 계산의 목업 기준일.
 - 연결되지 않은 업로드 파일 정리(`cleanup-files`)와 종료 90일 뒤 인증 사진 삭제(`purge-warmup-photos`)는 10단계 예약 작업.
 
+### 7단계: 후기 · 선정 크리에이터 채팅 걸기 DB 연결
+
+- **DB (마이그레이션 `20261208000200_start_chat_with_selected`)**: ADR-0020 길 2 의 "선정한 크리에이터에게 방을 여는 함수"가 없어서 새로 만듦. `start_chat_with_selected(협업 id, 첫 메시지)`: 그 브랜드 회사·매니저만, 미인증 브랜드도, 수락 없이 `active` 방(origin `application`) + 첫 메시지 + 크리에이터 알림 `chat.started`. 이미 열린 방이면 CONFLICT, 차단된 방이면 FORBIDDEN, 대기 중인 프로필 요청 방은 그대로 연다. pgTAP `045_selected_chat` 11개. API·알림 문서에 반영. **원격 DB 적용 필요 (`supabase db push`)**.
+- 14 의 "채팅" 버튼이 실제 협업에서 이 함수를 부르고, 열린 방으로 가는 링크를 받은 방 id 로 바꿈.
+- 후기(`submit_review`)가 실제 협업에서 저장됨. 양쪽 다 쓰면 바로 공개, 보수 응답은 크리에이터 것만 저장. 화면의 보수 응답 `pending` 을 DB 값 `not_yet` 으로 바꿔 넘김 (값 이름이 달랐음).
+- 후기 기간: 실제 협업은 읽을 때 DB 규칙(활동 중이거나 종료 후 14일 안)으로 `reviewWindowOpen` 을 정함. 목업은 지금처럼 목업 기준일로 계산.
+- 검증: 로컬 Supabase 로 빌드한 `next start` 에서 서버 액션을 HTTP 로 직접 호출. 채팅: 빈 메시지·크리에이터·다른 브랜드 거절, 회사가 열면 방·메시지·알림 생성, 다시 열면 CONFLICT. 후기: 보수 응답 없는 크리에이터 거절, 한쪽만 쓰면 비공개(`not_yet` 저장), 양쪽 다 쓰면 공개, 종료 15일 뒤 거절. typecheck·lint·prettier·check:messages·check:rls·test:db·build 통과. 화면 버튼은 직접 누르지 않음.
+- 로컬 DB 를 `db reset` 해서 지난 테스트 협업은 없어지고, 시드 지원(hana → 캔버스 공고)으로 새 협업을 만들어 씀.
+
+### 남은 일
+
+- 채팅 화면(11)은 아직 목업이라, 새로 열린 방이 `/messages/<id>` 에 보이지 않음. 채팅 DB 연결 때 함께.
+- 기존 채팅 요청 알림 링크가 없는 경로를 가리킴: `send_chat_request` 는 `/me/messages/<id>`, `respond_to_chat_request` 는 `/studio/messages/<id>` (실제 경로는 `/messages/<id>`). 채팅 DB 연결 때 마이그레이션으로 고침.
+- 7단계 협업 쪽 목업 액션은 이것으로 모두 DB 에 연결됨. 알림 화면에 `chat.started` 문구는 알림 화면 연결 때 추가.
+
 ## 2026-12-07
 
 ### 정한 것

@@ -128,6 +128,8 @@ export interface Collaboration {
   conversationId: string | null;
   /** 후기를 이미 썼는지 */
   reviewed: boolean;
+  /** 후기 기간(활동 중이거나 종료 후 14일 안)이 열려 있는지. 실제 협업은 읽을 때 정하고, 목업은 비워 두고 목업 기준일로 계산한다 */
+  reviewWindowOpen?: boolean;
 }
 
 export const COLLABORATION_TABS = [
