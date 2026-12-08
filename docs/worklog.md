@@ -45,6 +45,16 @@
 - 한쪽만 쓴 후기를 종료 14일 뒤 공개하는 예약 작업 `process_reviews()` (10단계 pg_cron).
 - 07 웜업 단계 템플릿.
 
+### 브랜드 기본 웜업 템플릿 (07 · 브랜드 설정)
+
+- 브랜드 설정(`/studio/brands/[orgId]/settings`)에 "기본 웜업 템플릿" 섹션 추가 (spec/creator-management "브랜드 설정에 추가"). owner · admin 이 07 과 같은 편집기로 고쳐 `warmup_templates` 에 저장. 매니저는 읽기만.
+- 공고 등록(07)의 "브랜드 기본 템플릿 불러오기"가 저장한 템플릿을 불러옴. 저장한 적이 없거나 목업 브랜드면 기본 항목 4개.
+- **고친 것**: 코드의 기본 웜업 항목이 정책(하루 이용 시간·좋아요·팔로우·리포스트 4개)과 달리 "프로필 세팅·첫 3일 시청·첫 영상 업로드" 3개였음 → 정책대로 4개로 바꿈.
+- 정한 것: 목표 수치는 단계 설명 글에 적음 (숫자 칸 없음, policy 에 "화면·DB 작업 때 정함"으로 남아 있던 것). 예시 수치를 넣어 두고 회사가 고침. 인증은 사진.
+- 웜업 단계 편집기·모양·한도·기본 항목을 `entities/job` 으로 옮겨 07 과 브랜드 설정이 같이 씀 (entities 끼리는 import 할 수 없어서 플랫폼 목록이 있는 job 에 둠).
+- **마이그레이션 `20261209000200_warmup_template_admin_only`**: 템플릿 저장 RLS 를 멤버 → owner · admin 으로 (API 3-10 👑 와 맞춤, 읽기는 멤버 모두). pgTAP `049b_warmup_templates` 5개. **원격 DB 적용 필요 (`supabase db push --remote`)**.
+- 검증: 로컬 Supabase 로 빌드한 `next start` 에서 확인. 설정 화면에 기본 4개, 저장 전 불러오기 → null(기본 4개 사용), 매니저 저장 → FORBIDDEN, 빈 제목 → 칸 오류, owner 저장 → DB 저장, 매니저가 07 에서 불러오기 → 저장한 단계, 매니저의 설정 화면은 읽기 전용. typecheck·lint·check:messages·check:rls·test:db·build 통과. 로컬 DB 를 한 번 `db reset` 함 (지난 후기 확인용 데이터가 예전 테스트를 깨서).
+
 ## 2026-12-08
 
 ### 사전 신청 모드 (출시 전, `feat/pre-registration`)
