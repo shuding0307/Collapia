@@ -37,6 +37,9 @@ const TYPE_KEYS: Record<string, NotificationType> = {
   'warmup.submitted': 'warmupSubmitted',
   'warmup.revision_requested': 'warmupRevisionRequested',
   'verification.approved': 'verificationApproved',
+  'verification.rejected': 'verificationRejected',
+  'verification.needs_info': 'verificationNeedsInfo',
+  'verification.revoked': 'verificationRevoked',
   'org.invite_received': 'orgInviteReceived',
   'feedback.replied': 'feedbackReplied',
 };

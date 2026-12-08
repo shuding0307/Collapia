@@ -2865,6 +2865,10 @@ export type Database = {
         Args: { p_accept: boolean; p_conversation_id: string };
         Returns: undefined;
       };
+      review_verification: {
+        Args: { p_decision: string; p_note?: string; p_request_id: string };
+        Returns: Database['public']['Enums']['verification_request_status'];
+      };
       review_warmup_step: {
         Args: { p_approve: boolean; p_review_note?: string; p_step_id: string };
         Returns: undefined;
@@ -3029,7 +3033,7 @@ export type Database = {
       verification_approved_via: 'admin' | 'domain_auto';
       verification_method:
         'domain_email' | 'business_registration' | 'brand_invite' | 'other_proof';
-      verification_request_status: 'pending' | 'approved' | 'rejected' | 'needs_info';
+      verification_request_status: 'pending' | 'approved' | 'rejected' | 'needs_info' | 'revoked';
       verification_status: 'unverified' | 'pending' | 'verified' | 'rejected';
     };
     CompositeTypes: {
@@ -3231,7 +3235,7 @@ export const Constants = {
       usage_rights: ['organic', 'ads_30d', 'ads_90d', 'unlimited'],
       verification_approved_via: ['admin', 'domain_auto'],
       verification_method: ['domain_email', 'business_registration', 'brand_invite', 'other_proof'],
-      verification_request_status: ['pending', 'approved', 'rejected', 'needs_info'],
+      verification_request_status: ['pending', 'approved', 'rejected', 'needs_info', 'revoked'],
       verification_status: ['unverified', 'pending', 'verified', 'rejected'],
     },
   },

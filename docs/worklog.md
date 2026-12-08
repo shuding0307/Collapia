@@ -79,6 +79,18 @@
 
 - 관리자 인증 승인(A2) DB 연결 (승인·반려·추가 자료 요청, 신청자 알림, 감사 로그, 배지·게시 제한 반영) — 다음 PR.
 
+### 관리자 인증 승인(A2) DB 연결 (9단계)
+
+- A2 인증 승인 화면이 실제 신청을 읽음 (증빙 버킷이 관리자 전용이라 관리자 확인 뒤 service role, 증빙은 5분 서명 URL). 신청자·브랜드·도메인·게시 중 공고 수·브랜드 신고 수를 붙임.
+- 승인·반려·추가 자료 요청·자동 승인 사후 확인·배지 취소가 저장됨. 승인 체크리스트는 서버에서 다시 확인. 실제 신청은 화면이 넘긴 상태가 아니라 DB 상태로 검사.
+- **마이그레이션 `20261209000500_review_verification`**: `review_verification` RPC (관리자만, 전이 검사, 사유 필수 검사, 브랜드 배지·상태 반영, 신청자 알림, `audit_logs`). 승인 → 브랜드 verified(미인증 게시 제한·크리에이터 찾기 제한이 풀림), 반려 → rejected(다시 신청 가능), 배지 취소 → unverified. 신청 상태에 `revoked` 를 더함. **추가 자료 요청을 받은 브랜드가 다시 제출하면 새 신청이 아니라 그 신청에 방법·증빙을 더하고 확인 중으로 돌림** (`submit_verification` 수정). pgTAP `053_verification_review` 16개. **원격 DB 적용 필요 (`supabase db push --remote`)**.
+- 알림 문구: 인증 반려·추가 자료 요청·배지 취소 (`verification.rejected` · `needs_info` · `revoked`).
+- 검증: 로컬 Supabase 로 빌드한 `next start` 에서 신청(실제 파일 업로드) → 관리자 목록·증빙 열기 → 회사 계정의 처리 시도 FORBIDDEN → 체크리스트 없이 승인 → 칸 오류 → 추가 자료 요청(알림 `/me/verify`) → 다시 제출(같은 신청, 증빙 2개) → 승인(화면 상태가 오래돼도 DB 상태로 처리) → 브랜드 verified·브랜드 페이지 배지·알림 문구 확인. typecheck·lint·check:messages·check:rls·test:db·build 통과.
+
+### 남은 일
+
+- 9단계: 도메인 이메일 코드 인증(메일 발송 10단계 뒤), 관리자 MFA.
+
 ## 2026-12-08
 
 ### 사전 신청 모드 (출시 전, `feat/pre-registration`)

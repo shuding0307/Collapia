@@ -1,6 +1,6 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
-import { listVerificationRequests } from '@/entities/admin';
+import { listVerificationRequests } from '@/entities/admin/server';
 import { getViewer } from '@/entities/viewer';
 import { redirect, type Locale } from '@/shared/i18n';
 import { PageContainer, PageHeader } from '@/shared/ui';
@@ -21,7 +21,7 @@ export async function AdminVerificationsPage({ params }: Props) {
 
   const [t, requests] = await Promise.all([
     getTranslations('adminVerify'),
-    listVerificationRequests(),
+    listVerificationRequests(viewer?.id ?? ''),
   ]);
 
   return (
