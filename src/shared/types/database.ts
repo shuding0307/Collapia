@@ -2856,6 +2856,7 @@ export type Database = {
         Returns: string;
       };
       publish_job: { Args: { p_job_id: string }; Returns: undefined };
+      reply_to_feedback: { Args: { p_feedback_id: string; p_reply: string }; Returns: string };
       respond_agreement_change: {
         Args: { p_accept: boolean; p_agreement_id: string };
         Returns: number;
@@ -2934,6 +2935,14 @@ export type Database = {
         Returns: Database['public']['Enums']['collaboration_stage'];
       };
       unblock_conversation: { Args: { p_conversation_id: string }; Returns: undefined };
+      update_feedback: {
+        Args: {
+          p_feedback_id: string;
+          p_internal_note?: string;
+          p_status?: Database['public']['Enums']['feedback_status'];
+        };
+        Returns: undefined;
+      };
       withdraw_agreement_change: { Args: { p_agreement_id: string }; Returns: undefined };
       withdraw_application: { Args: { p_application_id: string }; Returns: undefined };
     };
