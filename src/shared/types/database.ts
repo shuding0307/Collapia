@@ -2871,6 +2871,10 @@ export type Database = {
         Args: { p_creator_id: string; p_job_id: string; p_message?: string };
         Returns: string;
       };
+      start_chat_with_selected: {
+        Args: { p_collaboration_id: string; p_message: string };
+        Returns: string;
+      };
       submit_review: {
         Args: {
           p_application_id: string;

@@ -292,9 +292,10 @@ DB 함수(④)는 오류를 낼 때 `message` 에 위 코드를 담는다 (예: 
 | ③ | `markConversationRead` | 참여자 | conversationId | `conversation_reads.last_read_at` 갱신 (사람마다) |
 | ③ | `blockConversation` / `unblockConversation` | 참여자 | conversationId | 방 단위 차단. 크리에이터 또는 브랜드 멤버 누구나, 푼 사람·시각 기록. 해제는 차단한 쪽만 |
 | ③ | `sendChatRequest` | 🏢✅ | creatorId, orgId, message(≤1000자), jobId? | **크리에이터 프로필 페이지에서만** "채팅 걸기" (목록 카드에는 버튼 없음). 크리에이터 수락 필요 (2026-12-05 확정). 그 브랜드와 방이 없거나 거절·만료된 방이면 `pending` 으로 만들고 첫 메시지 1개만 전달. 이미 `active` 방이 있으면 요청 없이 그 방으로 (`CONFLICT` + conversationId 반환), 대기 중 요청이 있으면 `CONFLICT`. 브랜드당 하루 20건 |
+| ③ | `startChatWithSelected` | 🏢 | collaborationId, message(≤2000자) | ④ `start_chat_with_selected`: 14 크리에이터 관리의 "채팅". **선정한 크리에이터**에게 그 브랜드의 회사·매니저가 첫 메시지를 보내면 수락 없이 `active` 방이 열린다 (미인증 브랜드도, ADR-0020 길 2). 대기 중인 프로필 요청 방도 그대로 연다. 이미 열린 방이면 `CONFLICT`, 차단된 방이면 `FORBIDDEN`. 크리에이터에게 `chat.started` |
 | ③ | `respondToChatRequest` | 🎨 | conversationId, accept | 수락 → `active`, 거절 → `declined` (회사에는 "응답하지 않았어요"처럼 부드럽게) |
 | 예약 작업 | 채팅 요청 만료 | | | **14일** 동안 응답 없으면 `expired` 로 닫힘 (pg_cron `expire_chat_requests()`, 매시간, 4-1장) |
-| 대화방 생성 | (직접 생성 API 없음) | | | `apply_to_job`, `sendOffer`, `sendChatRequest` 에서만 열고, 그 브랜드와 크리에이터의 방이 이미 있으면 이어서 씀 |
+| 대화방 생성 | (직접 생성 API 없음) | | | `sendChatRequest`(프로필 요청, 수락 필요)와 `startChatWithSelected`(선정 뒤)에서만 열고 (지원·제안은 방을 열지 않음, ADR-0020), 그 브랜드와 크리에이터의 방이 이미 있으면 이어서 씀 |
 
 ### 3-8. 알림 · 신고
 
