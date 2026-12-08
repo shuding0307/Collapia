@@ -784,7 +784,8 @@
       "request": "대화 요청",
       "requestDays": "요청 · {days}일 뒤 닫힘",
       "openJobs": "진행 중 공고 {count}개",
-      "unread": "안 읽은 메시지 {count}개"
+      "unread": "안 읽은 메시지 {count}개",
+      "files": "파일 {count}개"
     },
     "message": {
       "statusChanged": "상태 변경",

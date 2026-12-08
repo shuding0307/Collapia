@@ -784,7 +784,8 @@
       "request": "Chat request",
       "requestDays": "Request · closes in {days} days",
       "openJobs": "{count} open jobs",
-      "unread": "{count} unread messages"
+      "unread": "{count} unread messages",
+      "files": "{count, plural, one {# file} other {# files}}"
     },
     "message": {
       "statusChanged": "Status changed",
