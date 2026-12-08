@@ -288,7 +288,7 @@ DB 함수(④)는 오류를 낼 때 `message` 에 위 코드를 담는다 (예: 
 | ② | `listConversations` | 👤 | cursor, orgId?(여러 브랜드를 맡은 매니저용 필터) | 브랜드 ↔ 크리에이터 방 목록 (ADR-0015): 상대, 마지막 메시지(보낸 사람), 진행 중 공고 수, 안 읽은 수 |
 | ② | `getConversation` | 참여자 | id | 오른쪽 패널: 상대 정보, **이 상대와 진행 중인 공고 목록**(지원·제안 상태, `/jobs/[id]` 링크). 공유 파일 모아보기는 없음 (메시지 안 첨부만) |
 | ② | `listMessages` | 참여자 | conversationId, before?, limit | 위로 스크롤 시 이전 메시지. 메시지마다 `job_id` 가 있으면 공고 이름 포함 |
-| ③ | `sendMessage` | 참여자 | conversationId, body(≤2000자), attachmentPaths[]? | ④ `send_message`. 원문 그대로 저장·표시 (연락처 자동 가림 없음, 2026-12-04 결정). `pending` 방에서 회사 추가 메시지, 차단된 방이면 `FORBIDDEN` |
+| ③ | `sendMessage` | 참여자 | conversationId, body(≤2000자), attachments[]?(≤5개, `{path, name, type, size}`: 경로는 서버가 만든 UUID, 원래 파일명은 메타데이터로) | ④ `send_message`. 원문 그대로 저장·표시 (연락처 자동 가림 없음, 2026-12-04 결정). `pending` 방에서 회사 추가 메시지, 차단된 방이면 `FORBIDDEN` |
 | ③ | `markConversationRead` | 참여자 | conversationId | `conversation_reads.last_read_at` 갱신 (사람마다) |
 | ③ | `blockConversation` / `unblockConversation` | 참여자 | conversationId | 방 단위 차단. 크리에이터 또는 브랜드 멤버 누구나, 푼 사람·시각 기록. 해제는 차단한 쪽만 |
 | ③ | `sendChatRequest` | 🏢✅ | creatorId, orgId, message(≤1000자), jobId? | **크리에이터 프로필 페이지에서만** "채팅 걸기" (목록 카드에는 버튼 없음). 크리에이터 수락 필요 (2026-12-05 확정). 그 브랜드와 방이 없거나 거절·만료된 방이면 `pending` 으로 만들고 첫 메시지 1개만 전달. 이미 `active` 방이 있으면 요청 없이 그 방으로 (`CONFLICT` + conversationId 반환), 대기 중 요청이 있으면 `CONFLICT`. 브랜드당 하루 20건 |
