@@ -30,13 +30,14 @@ export function StartChatButton({
   const [isOpen, setIsOpen] = useState(false);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
-  const [opened, setOpened] = useState(false);
+  const [opened, setOpened] = useState<{ id: string | null } | null>(null);
   const [isPending, startTransition] = useTransition();
 
-  if (conversationId || opened) {
+  const openId = conversationId ?? opened?.id ?? null;
+  if (openId || opened) {
     return (
       <Link
-        href={conversationId ? `/messages/${conversationId}` : '/messages'}
+        href={openId ? `/messages/${openId}` : '/messages'}
         className={buttonStyles({ size, className })}
       >
         {t('open')}
@@ -49,7 +50,7 @@ export function StartChatButton({
     startTransition(async () => {
       const result = await startChatWithCreator(collaborationId, message);
       if (result.ok) {
-        setOpened(true);
+        setOpened({ id: result.data.conversationId });
         setIsOpen(false);
       } else setError(result.fieldErrors?.message ?? result.message);
     });
