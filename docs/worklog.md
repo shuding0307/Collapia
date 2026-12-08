@@ -55,6 +55,16 @@
 - **마이그레이션 `20261209000200_warmup_template_admin_only`**: 템플릿 저장 RLS 를 멤버 → owner · admin 으로 (API 3-10 👑 와 맞춤, 읽기는 멤버 모두). pgTAP `049b_warmup_templates` 5개. **원격 DB 적용 필요 (`supabase db push --remote`)**.
 - 검증: 로컬 Supabase 로 빌드한 `next start` 에서 확인. 설정 화면에 기본 4개, 저장 전 불러오기 → null(기본 4개 사용), 매니저 저장 → FORBIDDEN, 빈 제목 → 칸 오류, owner 저장 → DB 저장, 매니저가 07 에서 불러오기 → 저장한 단계, 매니저의 설정 화면은 읽기 전용. typecheck·lint·check:messages·check:rls·test:db·build 통과. 로컬 DB 를 한 번 `db reset` 함 (지난 후기 확인용 데이터가 예전 테스트를 깨서).
 
+### 의견 보내기 · 관리자 의견함(A7) DB 연결 (9단계 일부)
+
+- 의견 보내기(PC 플로팅 버튼·모바일 메뉴)가 `service_feedback` 에 저장됨 (본인 행만, 하루 10건은 DB 트리거). 스크린샷은 비공개 버킷 `feedback-attachments` 에 올리고(웜업·채팅과 같은 업로드 흐름, 재인코딩·EXIF 제거) 경로를 저장. 보낸 사람은 다시 읽을 수 없고 운영팀만 봄. 내 폴더 경로만 받음.
+- 내 의견(`/me/feedback`)이 DB 에서 읽힘. 내부 메모는 컬럼 권한으로 안 읽힘.
+- 관리자 의견함이 DB 에서 읽힘 (내부 메모 때문에 관리자 확인 뒤 service role, 스크린샷은 5분 서명 URL). 상태·내부 메모·답변이 저장됨.
+- **마이그레이션 `20261209000300_feedback_admin_rpc`**: `update_feedback`(상태·메모), `reply_to_feedback`(답변 + 보낸 사람 알림 `feedback.replied` + `audit_logs`). 관리자만. pgTAP `051_service_feedback` 11개. **원격 DB 적용 필요 (`supabase db push --remote`)**.
+- 정한 것: 답변은 의견 하나에 하나 (DB `reply` 칸 하나). 다시 쓰면 바뀜. 화면의 답변 목록은 0~1개로 보임.
+- 인증 배지(도메인 메일 코드)는 메일 발송(Resend, 10단계)이 필요해서 이번에 하지 않음. 서류 인증·관리자 승인은 다음.
+- 검증: 로컬 Supabase 로 빌드한 `next start` 에서 업로드 → 의견 보내기 → 관리자 처리 → 보낸 사람 확인까지 HTTP 로 호출. 남의 업로드 경로·남의 complete → 거절, 관리자 화면 스크린샷 200 image/webp, 크리에이터가 처리 시도 → FORBIDDEN, 답변 알림 `/me/feedback`·감사 로그 3건, 보낸 사람은 답변은 보고 내부 메모는 못 봄, 11번째 → RATE_LIMITED. typecheck·lint·check:messages·check:rls·test:db·build 통과.
+
 ## 2026-12-08
 
 ### 사전 신청 모드 (출시 전, `feat/pre-registration`)
