@@ -1,6 +1,6 @@
 import type { AdminFeedback } from '../model/feedback';
 
-// TODO(6단계): feedback 테이블 조회로 바꾼다. 스크린샷은 비공개 버킷의 서명 URL. 지금은 화면 퍼블리싱용 목업이다.
+// 미리보기 역할용 목업. 실제 관리자 계정은 readAdminFeedback 이 DB 를 읽는다.
 const FEEDBACK: AdminFeedback[] = [
   {
     id: 'fb-1',
