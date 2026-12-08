@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { useState, useTransition } from 'react';
 
 import { translateApplicantAnswers } from '../api/translateApplicantAnswers.action';
+import { TRANSLATION_ENABLED } from '@/shared/config/features';
 
 interface Props {
   applicationId: string;
@@ -14,7 +15,7 @@ interface Props {
 }
 
 // 지원서 답변 위의 "번역 보기 / 원문 보기" (spec/language.md). 한 번 받은 번역문은 다시 요청하지 않는다.
-export function TranslateAnswersButton({ applicationId, isTranslated, onTranslated }: Props) {
+function TranslateAnswersButtonInner({ applicationId, isTranslated, onTranslated }: Props) {
   const t = useTranslations('applicants.translate');
   const locale = useLocale();
   const [cached, setCached] = useState<Record<number, string> | null>(null);
@@ -54,4 +55,9 @@ export function TranslateAnswersButton({ applicationId, isTranslated, onTranslat
       )}
     </div>
   );
+}
+
+// 번역은 MVP 이후 (TRANSLATION_ENABLED). 꺼져 있으면 버튼을 그리지 않는다.
+export function TranslateAnswersButton(props: Props) {
+  return TRANSLATION_ENABLED ? <TranslateAnswersButtonInner {...props} /> : null;
 }
