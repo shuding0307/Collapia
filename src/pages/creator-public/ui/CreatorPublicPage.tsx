@@ -11,10 +11,9 @@ import {
   CreatorPortfolio,
   CreatorPublicHeader,
   CreatorReviews,
-  getCreatorContactState,
   listCreatorReviews,
 } from '@/entities/creator';
-import { getCreatorByHandle } from '@/entities/creator/server';
+import { getCreatorByHandle, getCreatorContact } from '@/entities/creator/server';
 import { listOrgJobs } from '@/entities/job/server';
 import { getOrganizationBySlug } from '@/entities/org/server';
 import { getViewer } from '@/entities/viewer';
@@ -55,8 +54,7 @@ export async function CreatorPublicPage({ params }: Props) {
     isVerifiedBrand
       ? Promise.all(
           verifiedBrands.map(
-            async (brand) =>
-              [brand.id, await getCreatorContactState(profile.handle, brand.id)] as const,
+            async (brand) => [brand.id, await getCreatorContact(profile.handle, brand.id)] as const,
           ),
         )
       : [],
@@ -111,7 +109,14 @@ export async function CreatorPublicPage({ params }: Props) {
                 handle={profile.handle}
                 brands={brands}
                 jobs={jobs}
-                initialStates={Object.fromEntries(contactStates)}
+                initialStates={Object.fromEntries(
+                  contactStates.map(([orgId, contact]) => [orgId, contact.state]),
+                )}
+                initialRooms={Object.fromEntries(
+                  contactStates.flatMap(([orgId, contact]) =>
+                    contact.conversationId ? [[orgId, contact.conversationId]] : [],
+                  ),
+                )}
               />
               <OfferForm handle={profile.handle} brands={verifiedBrands} jobs={jobs} />
               <ReportButton

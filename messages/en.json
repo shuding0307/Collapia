@@ -760,6 +760,7 @@
       "sent": "Offered \"{title}\".",
       "errors": {
         "jobRequired": "Choose a job to offer.",
+        "duplicate": "You already offered this job, or the creator already applied to it.",
         "tooLong": "Up to {max} characters."
       }
     }
