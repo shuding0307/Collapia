@@ -2924,6 +2924,16 @@ export type Database = {
         };
         Returns: Database['public']['Enums']['review_status'];
       };
+      submit_verification: {
+        Args: {
+          p_evidence_paths?: string[];
+          p_methods: Database['public']['Enums']['verification_method'][];
+          p_note?: string;
+          p_org_id: string;
+          p_role_title: Database['public']['Enums']['member_role_title'];
+        };
+        Returns: string;
+      };
       submit_warmup_step: {
         Args: {
           p_account_url?: string;
