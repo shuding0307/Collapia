@@ -119,6 +119,20 @@
 - 웜업 인증 사진 업로드(`warmup-proofs`, 아바타처럼 서명 URL → 검증·재인코딩) — 다음 PR.
 - 후기(`submit_review`)와 선정 크리에이터 채팅 걸기는 아직 목업. 후기 기간 계산(`canWriteReview`)도 아직 목업 기준일.
 
+### 7단계: 웜업 인증 사진 업로드
+
+- 크리에이터가 웜업을 제출할 때 아직 안 올린 사진을 `warmup-proofs`(비공개)에 올리고 그 경로를 `submit_warmup_step` 에 넘김. 프로필 사진과 같은 흐름: `/api/uploads/sign`(kind `warmup`, 협업 id) → Storage 직접 업로드 → `/api/uploads/complete` 가 매직 바이트 확인 후 긴 변 2048px webp 로 다시 만들어(EXIF 등 메타데이터 제거) 새 경로에 저장하고 원본 삭제. 토큰은 Storage 정책상 그 협업의 크리에이터만 받음. complete 는 service role 을 쓰기 전에 로그인한 사람이 그 협업의 크리에이터인지 확인.
+- 회사·매니저의 14 상세에서 인증 사진이 실제 썸네일로 보임 (읽을 때 서명 URL 10분, 누르면 새 탭). 목업은 지금처럼 자리 표시.
+- 정한 것: 인증 사진 한 장 최대 5MB (버킷 설정과 같게. 화면은 10MB 로 안내하고 있었음 → 변경). 업로드·검사 코드는 `shared/api/uploads/image.*` 로 공용화하고 아바타도 같은 함수를 씀.
+- 지난 PR 의 "인증 사진 단계는 준비 중" 안내는 없앰.
+- 검증: 로컬 Supabase 환경으로 빌드해 `next start`(3100)를 띄우고 시드 세션으로 확인. 다른 크리에이터·회사의 업로드 토큰 요청 → 거절, 이미지 아닌 파일 → INVALID_IMAGE 로 거절·삭제, 6MB → TOO_LARGE, 실제 사진(3000×1500 jpeg + EXIF) → 2048×1024 webp·EXIF 없음, 다른 크리에이터의 complete → 거절, 그 경로로 제출 → 단계 저장·review, 회사 화면에 서명 URL 이 있고 열면 200 image/webp. 화면에서 파일을 직접 골라 보지는 않음. typecheck·lint·prettier·check:messages·build 통과.
+
+### 남은 일
+
+- 확인 필요: `/studio/creators/[id]` 를 처음 열 때 서버 로그에 "Date.now() while prerendering" 오류가 한 번 찍힘 (Supabase 세션 읽기 안). 화면은 정상(200)이고 이 PR 전 `dev` 에서도 똑같이 나옴. 따로 고침.
+- 후기(`submit_review`)·선정 크리에이터 채팅 걸기 연결, 후기 기간 계산의 목업 기준일.
+- 연결되지 않은 업로드 파일 정리(`cleanup-files`)와 종료 90일 뒤 인증 사진 삭제(`purge-warmup-photos`)는 10단계 예약 작업.
+
 ## 2026-12-07
 
 ### 정한 것

@@ -14,6 +14,8 @@ export interface PhotoMeta {
   name: string;
   size: number;
   type: string;
+  /** 올린 뒤의 warmup-proofs 경로 (실제 협업만. 목업 협업은 올리지 않는다) */
+  path?: string;
 }
 
 export interface WarmupSubmission {
@@ -26,7 +28,7 @@ export interface WarmupSubmission {
 // 활동 계정 등록·웜업 단계 제출 (API 3-11 submitWarmupStep). 크리에이터 본인만, 조건에 동의한 협업의 제출 전·보완 요청 단계만.
 // 회사가 켠 제출물만 받는다 (계정 링크 / 인증 사진 3장 / 설명 500자).
 // 실제 협업은 submit_warmup_step RPC ("내 프로필 계정 링크에도 추가", 모든 단계를 내면 확인 단계로 넘기고 회사에 알림). 목업 협업은 저장하지 않는다.
-// TODO(7단계): 인증 사진 업로드(warmup-proofs 비공개 버킷). 그 전까지 실제 협업의 사진 단계는 낼 수 없다고 안내한다.
+// 인증 사진은 화면이 먼저 warmup-proofs 비공개 버킷에 올리고(/api/uploads, 검증·재인코딩) 그 경로를 넘긴다.
 export async function submitWarmupStep(
   collaborationId: string,
   stepId: string,
@@ -78,11 +80,19 @@ export async function submitWarmupStep(
   }
 
   if (isReal) {
-    if (step.requires.includes('photo')) return fail('INVALID_TRANSITION', t('photoUploadSoon'));
+    const photoPaths = step.requires.includes('photo')
+      ? input.photos.map((photo) => photo.path ?? '')
+      : [];
+    if (photoPaths.some((path) => path === '')) {
+      return fail('VALIDATION_FAILED', tErrors('VALIDATION_FAILED'), {
+        photos: t('photoUploadFailed'),
+      });
+    }
     const supabase = await createSupabaseServerClient();
     const { error } = await supabase.rpc('submit_warmup_step', {
       p_step_id: stepId,
       p_account_url: step.requires.includes('link') ? input.link.trim() : undefined,
+      p_photo_paths: photoPaths,
       p_note: step.requires.includes('note') ? input.note.trim() : undefined,
       p_add_to_profile: step.requires.includes('link') && input.addToProfile,
     });

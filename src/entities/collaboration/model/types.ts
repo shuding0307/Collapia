@@ -17,6 +17,8 @@ export interface CollaborationStep {
   submission: {
     link: string | null;
     photoCount: number;
+    /** 인증 사진 서명 URL (실제 협업만, 10분). 목업이거나 만들지 못한 사진은 없음 */
+    photoUrls?: (string | null)[];
     note: string | null;
     /** "YYYY-MM-DD" */
     submittedOn: string;

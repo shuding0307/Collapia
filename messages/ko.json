@@ -1119,6 +1119,7 @@
       "submittedOn": "{date} 제출",
       "photos": "인증 사진 {count}장",
       "photo": "사진",
+      "photoAlt": "인증 사진 {index}",
       "revisionReason": "보완 요청: {reason}",
       "reviewed": "후기를 남겼어요",
       "agreement": {
@@ -1357,7 +1358,8 @@
       "submitting": "제출하는 중…",
       "errors": {
         "agreementFirst": "조건에 먼저 동의해 주세요.",
-        "photoUploadSoon": "인증 사진 올리기는 준비 중이에요. 조금만 기다려 주세요.",
+        "photoUploadFailed": "사진을 올리지 못했어요. 잠시 뒤 다시 시도해 주세요.",
+        "photoInvalid": "이미지를 읽을 수 없어요. 다른 사진으로 올려 주세요.",
         "linkRequired": "계정 링크를 입력해 주세요.",
         "linkInvalid": "TikTok · Instagram · YouTube 의 https 주소를 입력해 주세요.",
         "photoRequired": "인증 사진을 올려 주세요.",

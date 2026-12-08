@@ -3,6 +3,7 @@ import 'server-only';
 import { getTranslations } from 'next-intl/server';
 
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
+import { signWarmupProofUrls } from '@/shared/api/uploads/warmupProof.server';
 
 import type {
   Agreement,
@@ -209,6 +210,11 @@ async function readCollaborations(filter: CollaborationFilter): Promise<Collabor
   const agreementRows = (agreements.data ?? []) as unknown as AgreementRow[];
   const now = Date.now();
   const reviewed = new Set((reviews.data ?? []).map((review) => review.collaboration_id));
+  // 인증 사진은 비공개라 볼 때 서명 URL(10분)을 한 번에 만든다
+  const photoPaths = (steps.data ?? []).flatMap((step) => step.photo_paths);
+  const photoUrls = new Map(
+    (await signWarmupProofUrls(photoPaths)).map((url, index) => [photoPaths[index], url]),
+  );
 
   return rows.flatMap((row): Collaboration[] => {
     const job = row.jobs as unknown as {
@@ -262,6 +268,7 @@ async function readCollaborations(filter: CollaborationFilter): Promise<Collabor
           ? {
               link: step.account_url,
               photoCount: step.photo_paths.length,
+              photoUrls: step.photo_paths.map((path) => photoUrls.get(path) ?? null),
               note: step.note,
               submittedOn: toSeoulDay(step.submitted_at),
             }
