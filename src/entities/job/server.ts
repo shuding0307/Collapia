@@ -2,8 +2,10 @@
 export {
   getJobById,
   getJobMeta,
+  getWarmupTemplate,
   isJobSaved,
   listOrgJobs,
   listStudioJobs,
   searchJobs,
 } from './api/job.server';
+export { toTemplateJson, type WarmupTemplateStepJson } from './api/warmupTemplate';

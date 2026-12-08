@@ -1,4 +1,11 @@
-import type { FaceRequirement, JobPlatform, JobType, PayType } from '@/entities/job';
+import {
+  WARMUP_LIMITS,
+  type FaceRequirement,
+  type JobPlatform,
+  type JobType,
+  type PayType,
+  type WarmupStepDraft,
+} from '@/entities/job';
 import type { CurrencyCode } from '@/shared/lib';
 import type { Database } from '@/shared/types/database';
 
@@ -19,15 +26,8 @@ export interface QuestionDraft {
   allowMultiple: boolean;
 }
 
-export interface WarmupStepDraft {
-  id: string;
-  title: string;
-  description: string;
-  platform: '' | JobPlatform;
-  requireAccountLink: boolean;
-  requirePhoto: boolean;
-  requireNote: boolean;
-}
+// 웜업 단계 모양은 브랜드 기본 웜업 템플릿과 같아서 entities/job 에 둔다
+export type { WarmupStepDraft } from '@/entities/job';
 
 // 07 공고 등록 폼의 값. 숫자·날짜는 입력 그대로 글자로 들고 있다가 저장할 때 검사한다.
 export interface JobDraft {
@@ -109,9 +109,9 @@ export const JOB_LIMITS = {
   questionLabel: 200,
   questionOptionsMax: 10,
   optionLabel: 100,
-  warmupStepsMax: 10,
-  warmupTitle: 100,
-  warmupDescription: 500,
+  warmupStepsMax: WARMUP_LIMITS.stepsMax,
+  warmupTitle: WARMUP_LIMITS.title,
+  warmupDescription: WARMUP_LIMITS.description,
 } as const;
 
 // 미인증 브랜드가 동시에 게시할 수 있는 공고 수 (policy/brand-verification 미인증 브랜드 안전장치)

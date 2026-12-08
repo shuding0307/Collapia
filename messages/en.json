@@ -2987,17 +2987,21 @@
       "remove": "Remove",
       "add": "+ Add step",
       "templateText": {
-        "profile": {
-          "title": "Set up the profile",
-          "description": "Match the profile photo and bio to the app."
+        "dailyUse": {
+          "title": "Daily usage",
+          "description": "Use the app for at least 30 minutes a day. Verify with a screen-time screenshot."
         },
-        "watch": {
-          "title": "Watch for the first 3 days",
-          "description": "Browse related videos for 3 days and like or save them."
+        "like": {
+          "title": "Likes",
+          "description": "Like at least 20 videos related to the niche."
         },
-        "first": {
-          "title": "Upload the first video",
-          "description": "Post your first video following the guide, then share the link and your thoughts."
+        "follow": {
+          "title": "Follows",
+          "description": "Follow at least 10 accounts related to the niche."
+        },
+        "repost": {
+          "title": "Reposts",
+          "description": "Repost at least 5 videos related to the niche."
         }
       }
     },
@@ -3232,6 +3236,20 @@
     "identity": {
       "title": "Brand details",
       "description": "Required to select a creator. Creators see these details before agreeing to the terms. Enter them here once and you won't be asked when selecting. Any brand member can fill them in."
+    },
+    "warmup": {
+      "title": "Default warm-up template",
+      "description": "Warm-up steps you can pull in with \"Load brand template\" when posting a canvas UGC job. You can edit them per job; jobs already posted and ongoing collaborations don't change.",
+      "usingDefault": "You haven't saved a template yet, so these are the 4 default steps. Adjust the targets and save.",
+      "readOnly": "Only owners and admins can edit the default warm-up template.",
+      "save": "Save template",
+      "saving": "Saving...",
+      "saved": "Saved",
+      "errors": {
+        "required": "Enter a step title.",
+        "tooLong": "Up to {max} characters.",
+        "tooMany": "Up to {max} steps."
+      }
     }
   },
   "notificationSettings": {
