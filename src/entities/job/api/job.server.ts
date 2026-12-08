@@ -11,6 +11,7 @@ import { listMockOrgJobs } from './listOrgJobs.query';
 import { listMockStudioJobs, type StudioJobRow } from './listStudioJobs.query';
 import { getMockJobs } from './mockJobs';
 import { readJobById, readJobMeta, readOpenJobs, readStudioJobs } from './readJobs';
+import { readIsJobSaved } from './savedJobs';
 
 // 목업 공고면 가짜 데이터, 아니면 DB(jobs)에서 읽는다 (open 은 공개, draft·closed 는 멤버만 — RLS).
 // 쿠키를 읽으므로 <Suspense> 안에서 부른다.
@@ -45,4 +46,9 @@ export async function getJobMeta(id: string) {
   const mock = await getMockJobById(id);
   if (mock) return { title: mock.title, orgName: mock.org.name };
   return isUuid(id) ? readJobMeta(id) : null;
+}
+
+// 관심 공고로 저장했는지. 실제 크리에이터·실제 공고만 DB 를 읽고, 미리보기 역할이나 목업 공고는 저장하지 않았다고 본다.
+export async function isJobSaved(viewerId: string, jobId: string): Promise<boolean> {
+  return isUuid(viewerId) && isUuid(jobId) ? readIsJobSaved(viewerId, jobId) : false;
 }
