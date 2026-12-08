@@ -4,14 +4,26 @@ export type VerifyRole = (typeof VERIFY_ROLES)[number];
 export const VERIFY_METHODS = ['domain', 'license', 'invite', 'other'] as const;
 export type VerifyMethod = (typeof VERIFY_METHODS)[number];
 
-// 업로드는 4단계 업로드 파이프라인에서 붙인다. 지금은 파일 이름·크기·형식만 서버 액션에 넘긴다.
+// 고른 증빙 파일. 화면에서는 파일을 들고 있다가 제출할 때 verification 버킷에 올리고, 서버 액션에는 이름·크기·형식·경로만 넘긴다.
 export interface FileMeta {
   name: string;
   size: number;
   type: string;
+  /** 올리기 전의 파일 (화면 안에서만) */
+  file?: File;
+  /** 올린 뒤의 verification 버킷 경로 (실제 브랜드만) */
+  path?: string;
+}
+
+// 신청할 수 있는 내 브랜드 (회사·매니저가 연결된 브랜드). 브랜드 이름으로 찾는다.
+export interface VerifyBrandOption {
+  id: string;
+  name: string;
 }
 
 export interface VerifyInput {
+  /** 화면이 브랜드 이름으로 찾은 내 브랜드 id (실제 브랜드만. 서버가 멤버인지 다시 확인한다) */
+  orgId: string | null;
   brandName: string;
   website: string;
   role: string;
