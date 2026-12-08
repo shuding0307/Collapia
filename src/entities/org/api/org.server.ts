@@ -10,7 +10,9 @@ import { getMockBrandLinks, searchMockBrandsByName } from './brandLinks.query';
 import { listMockOrgConnections } from './listOrgConnections.query';
 import { MOCK_BRAND_DIRECTORY } from './mockBrandDirectory';
 import { MOCK_ORGS } from './mockOrgs';
+import { listOrgReviews as listMockOrgReviews } from './listOrgReviews.query';
 import { readBrandCards } from './readBrandCards';
+import { readOrgReviews } from './readOrgReviews';
 import { readBrandsByName, readMyBrandLinks, readOrgConnections } from './readConnections';
 import { filterBrands, type BrandSearchPage } from './searchBrands.query';
 import type { BrandFilters } from '../model/brandDirectory';
@@ -64,4 +66,9 @@ export async function searchBrandsByName(
     readBrandsByName(query, connectedSlugs),
   ]);
   return [...real, ...mock].slice(0, 8);
+}
+
+// 브랜드 페이지 후기: 실제 브랜드는 공개 후기, 목업 브랜드는 목업 후기
+export function listOrgReviews(orgId: string) {
+  return isUuid(orgId) ? readOrgReviews(orgId) : listMockOrgReviews(orgId);
 }
