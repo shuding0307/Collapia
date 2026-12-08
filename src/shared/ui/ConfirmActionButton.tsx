@@ -16,6 +16,8 @@ interface Props {
   cancelLabel: string;
   variant?: ButtonVariant;
   size?: ButtonSize;
+  /** 여는 버튼에 붙이는 클래스 (자리를 채우는 너비 등) */
+  className?: string;
   onConfirm: () => Promise<ActionResult<unknown>>;
   /** 서버 액션이 성공했을 때 목록을 바꾼다 */
   onDone: () => void;
@@ -30,6 +32,7 @@ export function ConfirmActionButton({
   cancelLabel,
   variant,
   size,
+  className,
   onConfirm,
   onDone,
 }: Props) {
@@ -52,6 +55,7 @@ export function ConfirmActionButton({
       <Button
         size={size}
         variant={variant}
+        className={className}
         onClick={() => {
           setError('');
           setIsOpen(true);
