@@ -32,7 +32,9 @@ export async function HeaderViewerArea({ viewer }: Props) {
       <div className="ml-auto flex items-center gap-2">
         {viewer ? (
           <>
-            {notifications && <NotificationBell notifications={notifications} />}
+            {notifications && (
+              <NotificationBell notifications={notifications} viewerId={viewer.id} />
+            )}
             <ProfileMenu
               name={viewer.name}
               avatarUrl={viewer.avatarUrl}

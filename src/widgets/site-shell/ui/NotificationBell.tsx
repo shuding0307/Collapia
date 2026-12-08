@@ -6,16 +6,20 @@ import { useEffect, useId, useRef, useState, useTransition } from 'react';
 
 import { NotificationItem, type AppNotification } from '@/entities/notification';
 import { markAllNotificationsRead, markNotificationRead } from '@/features/mark-notification-read';
+import { useNewNotifications } from '@/features/receive-notifications';
 import { Link } from '@/shared/i18n';
 
 interface Props {
   notifications: AppNotification[];
+  /** 로그인한 사람 id (실시간 새 알림 구독) */
+  viewerId: string;
 }
 
 const PREVIEW_COUNT = 6;
 
 // 헤더 알림 종: 안 읽은 수 배지 + 최근 알림 드롭다운. 알림을 누르면 읽음 처리하고 해당 화면으로 이동한다 (spec/notifications.md).
-export function NotificationBell({ notifications }: Props) {
+// 새 알림은 실시간으로 맨 위에 붙는다.
+export function NotificationBell({ notifications, viewerId }: Props) {
   const t = useTranslations('notifications');
   const [items, setItems] = useState(notifications);
   const [isOpen, setIsOpen] = useState(false);
@@ -23,6 +27,12 @@ export function NotificationBell({ notifications }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const panelId = useId();
   const unread = items.filter((item) => !item.isRead).length;
+
+  useNewNotifications(viewerId, (notification) => {
+    setItems((prev) =>
+      prev.some((item) => item.id === notification.id) ? prev : [notification, ...prev],
+    );
+  });
 
   useEffect(() => {
     if (!isOpen) return;
