@@ -13,7 +13,7 @@ import {
   type ChatAttachment,
   type UserMessage,
 } from '@/entities/chat';
-import { getConversation } from '@/entities/chat/server';
+import { getConversation, getMessage } from '@/entities/chat/server';
 import { getViewer } from '@/entities/viewer';
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
 import { ERROR_CODES, fail, isUuid, ok, type ActionResult, type ErrorCode } from '@/shared/lib';
@@ -24,7 +24,8 @@ function errorCodeOf(message: string): ErrorCode {
 
 // 메시지 보내기 (API 3-7 sendMessage). 실제 방은 send_message RPC (참여자·active 방만, 차단된 방 불가, 분당 30건).
 // 목업 방(미리보기 역할)은 저장하지 않는다.
-// TODO(7단계): 첨부 파일 업로드(chat-attachments), 번역용 원문 언어 감지, 웹 푸시 알림.
+// 첨부는 화면이 먼저 chat-attachments 에 올리고(/api/uploads, 검증·이미지 재인코딩) 경로와 원래 이름을 넘긴다.
+// TODO: 번역용 원문 언어 감지, 웹 푸시 알림.
 export async function sendMessage(
   conversationId: string,
   body: string,
@@ -78,15 +79,21 @@ export async function sendMessage(
 
   let id = `m-${crypto.randomUUID()}`;
   if (isReal) {
-    if (attachments.length > 0) {
+    if (attachments.some((file) => !file.path)) {
       return fail('VALIDATION_FAILED', tErrors('VALIDATION_FAILED'), {
-        attachments: t('attachmentsSoon'),
+        attachments: t('fileUploadFailed'),
       });
     }
     const supabase = await createSupabaseServerClient();
     const { data, error } = await supabase.rpc('send_message', {
       p_conversation_id: conversationId,
       p_body: text,
+      p_attachments: attachments.map((file) => ({
+        path: file.path,
+        name: file.name.slice(0, 200),
+        type: file.type,
+        size: file.size,
+      })),
     });
     if (error) {
       const code = errorCodeOf(error.message);
@@ -100,6 +107,9 @@ export async function sendMessage(
       return fail(code, room?.blocked_by ? t('blocked') : t('notAccepted'));
     }
     id = data;
+    // 저장된 메시지를 다시 읽어 첨부 서명 URL 까지 붙여 돌려준다
+    const saved = await getMessage(conversationId, id, context);
+    if (saved?.kind === 'user') return ok(saved);
   }
 
   return ok({

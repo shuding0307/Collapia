@@ -784,7 +784,8 @@
       "request": "대화 요청",
       "requestDays": "요청 · {days}일 뒤 닫힘",
       "openJobs": "진행 중 공고 {count}개",
-      "unread": "안 읽은 메시지 {count}개"
+      "unread": "안 읽은 메시지 {count}개",
+      "files": "파일 {count}개"
     },
     "message": {
       "statusChanged": "상태 변경",
@@ -888,7 +889,8 @@
       "tooManyFiles": "파일은 {max}개까지 첨부할 수 있어요.",
       "fileType": "이미지(PNG·JPG·WebP)와 PDF만 보낼 수 있어요.",
       "fileTooLarge": "파일은 {mb}MB 까지 보낼 수 있어요.",
-      "attachmentsSoon": "파일 보내기는 준비 중이에요. 영상·큰 파일은 구글 드라이브 링크로 보내 주세요."
+      "fileUploadFailed": "파일을 올리지 못했어요. 잠시 뒤 다시 시도해 주세요.",
+      "fileInvalid": "파일을 읽을 수 없어요. 다른 파일로 보내 주세요."
     }
   },
   "applicants": {

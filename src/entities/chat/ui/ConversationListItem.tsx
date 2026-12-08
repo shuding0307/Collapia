@@ -59,7 +59,9 @@ export function ConversationListItem({
           )}
         </div>
         <p className="truncate text-sm text-neutral-600">
-          {last ? `${last.senderName}: ${last.text}` : t('noMessages')}
+          {last
+            ? `${last.senderName}: ${last.text || t('files', { count: last.fileCount ?? 0 })}`
+            : t('noMessages')}
         </p>
         <div className="flex flex-wrap items-center gap-1.5">
           {conversation.status === 'requested' && (

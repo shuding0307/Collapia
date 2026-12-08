@@ -177,6 +177,19 @@
 - 방 상태 변화(요청 수락·차단)는 `conversations` 가 Realtime 대상이 아니라 새로고침해야 보임. 필요하면 publication 에 추가.
 - 입력 중 표시(`typing` broadcast), 알림 배지 실시간은 알림 화면 연결 때.
 
+### 7단계: 채팅 첨부 파일
+
+- 정한 것 (수현): 채팅 "입력 중" 표시는 나중에.
+- 실제 방에서 이미지·PDF 를 보낼 수 있음. 보낼 때 아직 안 올린 파일을 `chat-attachments`(비공개)에 올리고 경로와 원래 파일 이름·형식·크기를 `send_message` 에 넘김. 업로드 흐름은 웜업 사진과 같음 (`/api/uploads/sign` kind `chat` → 직접 업로드 → `complete`). 이미지는 매직 바이트 확인 후 긴 변 2048px webp 로 다시 만들고(EXIF 제거) 원본 삭제, PDF 는 `%PDF-` 확인만 하고 그대로 둠. 토큰은 Storage 정책상 그 방 참여자만.
+- **마이그레이션 `20261208000400_chat_attachment_meta`**: `send_message` 가 첨부를 `{path, name, type, size}` 객체로도 받게 함 (SECURITY 4장 "사용자가 올린 파일명은 DB 메타데이터로만"). 경로·형식·이름 200자·10MB·5개를 검사하고 필요한 키만 저장. 예전 형식(경로 문자열)도 받음. pgTAP `046_chat_attachments` 8개. **원격 DB 적용 필요 (`supabase db push`)**.
+- 보기: 대화방을 읽을 때 첨부의 서명 URL(10분)을 한 번에 만듦. 이미지는 썸네일(누르면 새 탭), PDF 는 이름·크기 링크. 보낸 직후에도 서버가 저장된 메시지를 다시 읽어 URL 까지 돌려줌. 글 없이 파일만 보내면 목록에 "파일 n개".
+- 지난 PR 의 "파일 보내기는 준비 중" 안내는 없앰.
+- 검증: 로컬 Supabase 로 빌드한 `next start` 에서 시드 세션으로 확인. 다른 크리에이터의 업로드 토큰 → 거절, 가짜 PDF → 거절·삭제, 11MB → TOO_LARGE, PNG(2500×1200, EXIF) → 2048×983 webp·EXIF 없음, 회사가 PDF 업로드 → 그대로, 두 파일을 메시지로 보내기 → DB 에 이름·형식·크기 저장, 경로 없는 첨부 → 거절, 회사 화면에 서명 URL 2개(열면 200 image/webp · application/pdf), 목록 미리보기. 화면에서 파일을 직접 골라 보지는 않음. typecheck·lint·prettier·check:messages·check:rls·test:db·build 통과.
+
+### 남은 일
+
+- 보내고 버려진 업로드 파일 정리(`cleanup-files`)는 10단계 예약 작업.
+
 ## 2026-12-07
 
 ### 정한 것

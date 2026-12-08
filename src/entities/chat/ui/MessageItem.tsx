@@ -69,20 +69,51 @@ export function MessageItem({ message, isMine, footer }: Props) {
             : 'border border-neutral-200 bg-neutral-0 text-neutral-900',
         )}
       >
-        <span lang={user.lang}>{user.body}</span>
-        {user.attachments.map((file) => (
-          <span
-            key={file.name}
-            className={cn(
-              'inline-flex items-center gap-2 rounded-control border px-3 py-2 text-xs',
-              isMine ? 'border-neutral-600' : 'border-neutral-200 bg-neutral-50',
-            )}
-          >
-            <FileText aria-hidden size={16} strokeWidth={1.5} />
-            <span className="break-all">{file.name}</span>
-            <span className="shrink-0 opacity-70">{formatSize(file.size)}</span>
-          </span>
-        ))}
+        {user.body && <span lang={user.lang}>{user.body}</span>}
+        {user.attachments.map((file, index) => {
+          const key = file.path ?? `${file.name}-${index}`;
+          // 실제 방의 이미지는 썸네일, 누르면 새 탭에서 원본 (10분짜리 서명 URL 이라 이미지 최적화를 거치지 않는다)
+          if (file.url && file.type.startsWith('image/')) {
+            return (
+              <a key={key} href={file.url} target="_blank" rel="noopener noreferrer">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={file.url}
+                  alt={file.name}
+                  className="max-h-60 max-w-full rounded-control object-contain"
+                />
+              </a>
+            );
+          }
+          const content = (
+            <>
+              <FileText aria-hidden size={16} strokeWidth={1.5} />
+              <span className="break-all">{file.name}</span>
+              {file.size > 0 && (
+                <span className="shrink-0 opacity-70">{formatSize(file.size)}</span>
+              )}
+            </>
+          );
+          const className = cn(
+            'inline-flex items-center gap-2 rounded-control border px-3 py-2 text-xs',
+            isMine ? 'border-neutral-600' : 'border-neutral-200 bg-neutral-50',
+          );
+          return file.url ? (
+            <a
+              key={key}
+              href={file.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(className, 'underline-offset-2 hover:underline')}
+            >
+              {content}
+            </a>
+          ) : (
+            <span key={key} className={className}>
+              {content}
+            </span>
+          );
+        })}
       </div>
       <div className="flex items-center gap-2 px-1 text-xs text-neutral-500">
         <span className="tabular-nums">{formatClock(user.at)}</span>

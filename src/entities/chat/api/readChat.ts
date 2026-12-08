@@ -1,10 +1,13 @@
 import 'server-only';
 
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
+import { chatFileTypeOf } from '@/shared/api/uploads/chatAttachment';
+import { signChatAttachmentUrls } from '@/shared/api/uploads/chatAttachment.server';
 
 import { toSeoulMinute } from '../lib/dates';
 import type {
   ApplicationStatus,
+  ChatAttachment,
   ChatMessage,
   ChatSide,
   ChatViewerContext,
@@ -82,7 +85,11 @@ function toSummary(
   const org = conversation.organizations;
   const creator = conversation.creator_profiles;
   if (!org || !creator) return null;
-  const personal = messages.filter((row) => PERSON_KINDS.includes(row.kind) && row.body);
+  const fileCount = (row: MessageRow) =>
+    Array.isArray(row.attachments) ? row.attachments.length : 0;
+  const personal = messages.filter(
+    (row) => PERSON_KINDS.includes(row.kind) && (row.body || fileCount(row) > 0),
+  );
   const last = personal.at(-1);
   // 안 읽은 수: 내가 마지막으로 읽은 뒤 상대 쪽이 보낸 메시지
   const unread = personal.filter(
@@ -103,6 +110,7 @@ function toSummary(
     last: last
       ? {
           text: last.body ?? '',
+          fileCount: fileCount(last),
           senderName: senderName(last, conversation),
           at: toSeoulMinute(last.created_at),
         }
@@ -112,8 +120,60 @@ function toSummary(
   };
 }
 
+// 저장된 첨부(경로 문자열 또는 { path, name, type, size })를 화면의 첨부로. 서명 URL 은 urls 에서 찾는다.
+function toAttachments(value: unknown, urls: Map<string, string | null>): ChatAttachment[] {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((item): ChatAttachment[] => {
+    if (typeof item === 'string') {
+      return [
+        {
+          name: item.split('/').pop() ?? item,
+          size: 0,
+          type: chatFileTypeOf(item),
+          path: item,
+          url: urls.get(item) ?? null,
+        },
+      ];
+    }
+    const file = item as { path?: string; name?: string; type?: string; size?: number };
+    if (!file.path) return [];
+    return [
+      {
+        name: file.name ?? file.path.split('/').pop() ?? '',
+        size: file.size ?? 0,
+        type: chatFileTypeOf(file.path),
+        path: file.path,
+        url: urls.get(file.path) ?? null,
+      },
+    ];
+  });
+}
+
+function attachmentPaths(rows: MessageRow[]) {
+  return rows.flatMap((row) =>
+    (Array.isArray(row.attachments) ? row.attachments : []).flatMap((item: unknown) =>
+      typeof item === 'string'
+        ? [item]
+        : (item as { path?: string }).path
+          ? [(item as { path: string }).path]
+          : [],
+    ),
+  );
+}
+
+// 첨부 경로들의 서명 URL 을 한 번에 만든다
+async function signAttachments(rows: MessageRow[]) {
+  const paths = attachmentPaths(rows);
+  const urls = await signChatAttachmentUrls(paths);
+  return new Map(paths.map((path, index) => [path, urls[index] ?? null]));
+}
+
 // 시스템·제안·브랜드 의견 메시지를 화면의 메시지로. 지원마다 마지막 상태를 따라가서 "이전 → 다음" 상태를 채운다.
-function toMessages(rows: MessageRow[], conversation: ConversationRow): ChatMessage[] {
+function toMessages(
+  rows: MessageRow[],
+  conversation: ConversationRow,
+  urls: Map<string, string | null>,
+): ChatMessage[] {
   const statusByApplication = new Map<string, ApplicationStatus>();
   const creatorName = names(conversation).creator;
   return rows.flatMap((row): ChatMessage[] => {
@@ -155,10 +215,7 @@ function toMessages(rows: MessageRow[], conversation: ConversationRow): ChatMess
         senderName: senderName(row, conversation),
         body: row.body ?? '',
         lang: row.lang ?? '',
-        // 첨부 파일 보기는 채팅 첨부 업로드와 함께 연결한다 (지금은 이름만)
-        attachments: (Array.isArray(row.attachments) ? (row.attachments as string[]) : []).map(
-          (path) => ({ name: path.split('/').pop() ?? path, size: 0, type: '' }),
-        ),
+        attachments: toAttachments(row.attachments, urls),
       },
     ];
   });
@@ -228,7 +285,9 @@ export async function readConversations(viewer: ChatViewerContext): Promise<Conv
   const [messages, reads] = await Promise.all([
     supabase
       .from('messages')
-      .select('id, conversation_id, sender_id, kind, body, created_at, profiles(display_name)')
+      .select(
+        'id, conversation_id, sender_id, kind, body, attachments, created_at, profiles(display_name)',
+      )
       .in('conversation_id', ids)
       .in('kind', PERSON_KINDS as ('user' | 'offer' | 'brand_feedback')[])
       .order('created_at'),
@@ -289,7 +348,7 @@ export async function readConversation(
   if (!summary) return null;
   return {
     ...summary,
-    messages: toMessages(messageRows, row),
+    messages: toMessages(messageRows, row, await signAttachments(messageRows)),
     jobs,
     // 프로필 채팅 요청은 브랜드만 보낸다 (크리에이터가 먼저 거는 기능은 없음, ADR-0020)
     request:
@@ -316,5 +375,6 @@ export async function readMessage(
     .eq('conversation_id', conversationId)
     .maybeSingle();
   if (!data) return null;
-  return toMessages([data as unknown as MessageRow], room)[0] ?? null;
+  const rows = [data as unknown as MessageRow];
+  return toMessages(rows, room, await signAttachments(rows))[0] ?? null;
 }
