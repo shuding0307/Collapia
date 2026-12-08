@@ -2875,6 +2875,15 @@ export type Database = {
         Args: { p_collaboration_id: string; p_message: string };
         Returns: string;
       };
+      submit_report: {
+        Args: {
+          p_detail?: string;
+          p_reason: Database['public']['Enums']['report_reason'];
+          p_target_id: string;
+          p_target_type: Database['public']['Enums']['report_target'];
+        };
+        Returns: string;
+      };
       submit_review: {
         Args: {
           p_application_id: string;
@@ -2957,9 +2966,13 @@ export type Database = {
         | 'external_payment'
         | 'inappropriate'
         | 'impersonation'
-        | 'other';
+        | 'other'
+        | 'unpaid'
+        | 'terms_mismatch'
+        | 'content_misuse';
       report_status: 'open' | 'resolved' | 'dismissed';
-      report_target: 'user' | 'job' | 'message' | 'organization' | 'review';
+      report_target:
+        'user' | 'job' | 'message' | 'organization' | 'review' | 'conversation' | 'collaboration';
       review_direction: 'creator_to_brand' | 'brand_to_creator';
       review_status: 'submitted' | 'published' | 'hidden';
       translation_source: 'message' | 'job';
@@ -3149,9 +3162,20 @@ export const Constants = {
         'inappropriate',
         'impersonation',
         'other',
+        'unpaid',
+        'terms_mismatch',
+        'content_misuse',
       ],
       report_status: ['open', 'resolved', 'dismissed'],
-      report_target: ['user', 'job', 'message', 'organization', 'review'],
+      report_target: [
+        'user',
+        'job',
+        'message',
+        'organization',
+        'review',
+        'conversation',
+        'collaboration',
+      ],
       review_direction: ['creator_to_brand', 'brand_to_creator'],
       review_status: ['submitted', 'published', 'hidden'],
       translation_source: ['message', 'job'],

@@ -6,6 +6,20 @@
 
 ---
 
+## 2026-12-09
+
+### 신고 · 분쟁 접수 DB 연결
+
+- 신고하기(공고·크리에이터 프로필·채팅방·후기)와 협업 "문제 신고"(분쟁)가 실제 대상이면 `reports` 에 저장됨. 지금까지는 성공으로 보이지만 저장되지 않았음. 목업 대상은 그대로.
+- **마이그레이션 `20261208000600_submit_report`**: 신고를 RPC `submit_report` 로만 받음 (ADR-0013, 직접 insert 권한·정책 제거). 대상이 있고 볼 수 있는지(채팅방은 참여자만, 자기 자신은 안 됨), 분쟁은 그 협업의 당사자(크리에이터 또는 그 브랜드 멤버)인지, 사유가 맞는지(분쟁 사유는 분쟁에만), 기타·분쟁은 설명이 있는지 검사. 하루 10건 한도는 기존 트리거. 화면에 있던 대상(대화방 `conversation`, 분쟁 `collaboration`)과 분쟁 사유(`unpaid`·`terms_mismatch`·`content_misuse`)를 enum 에 더함. pgTAP `048_reports` 14개. **원격 DB 적용 필요 (`supabase db push --remote`)**.
+- 화면 값 → DB 값: 채팅 신고는 대화방 단위(`message` → `conversation`), 브랜드는 `organization`, 사유 이름(`fraud` → `scam` 등). 크리에이터 신고는 프로필 주소로 크리에이터 id 를 찾음.
+- 정한 것: 접수 확인 알림은 운영팀이 확인한 뒤 보냄 (자동 알림 없음, policy 의 "3영업일 안 접수 확인"). 신고당한 사람에게는 알리지 않음.
+- 검증: 로컬 Supabase 로 빌드한 `next start` 에서 서버 액션을 HTTP 로 호출. 공고·크리에이터(주소)·채팅방 신고 저장, 남의 채팅방·없는 협업 → NOT_FOUND, 11번째 → RATE_LIMITED. typecheck·lint·prettier·test:db·build 통과.
+
+### 남은 일
+
+- 관리자 신고 처리 화면(A5)은 아직 목업 (10단계 관리자 작업 때 `reports` 읽기·처리).
+
 ## 2026-12-08
 
 ### 사전 신청 모드 (출시 전, `feat/pre-registration`)
