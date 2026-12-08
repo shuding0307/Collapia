@@ -7,7 +7,7 @@ import { useState } from 'react';
 import {
   approvedCount,
   canWriteReview,
-  COLLABORATION_MOCK_DAY,
+  collaborationToday,
   deriveStage,
   type Collaboration,
   type CollaborationStage,
@@ -64,7 +64,11 @@ export function CollaborationWorkspace({ initial }: Props) {
     setCollaboration((current) => ({
       ...current,
       stage,
-      agreement: { ...current.agreement, status: 'accepted', respondedOn: COLLABORATION_MOCK_DAY },
+      agreement: {
+        ...current.agreement,
+        status: 'accepted',
+        respondedOn: collaborationToday(current.id),
+      },
     }));
   }
 
@@ -72,9 +76,13 @@ export function CollaborationWorkspace({ initial }: Props) {
     setCollaboration((current) => ({
       ...current,
       stage: 'ended',
-      endedOn: COLLABORATION_MOCK_DAY,
+      endedOn: collaborationToday(current.id),
       endedReason: 'agreement_declined',
-      agreement: { ...current.agreement, status: 'declined', respondedOn: COLLABORATION_MOCK_DAY },
+      agreement: {
+        ...current.agreement,
+        status: 'declined',
+        respondedOn: collaborationToday(current.id),
+      },
     }));
   }
 

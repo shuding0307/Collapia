@@ -8,16 +8,14 @@ import {
   AgreementTermsDiff,
   applyAcceptedChange,
   canProposeChange,
-  COLLABORATION_MOCK_DAY,
+  collaborationToday,
   effectiveChangeStatus,
   pendingChange,
-  toSeoulDay,
   updateChangeStatus,
   type Agreement,
   type AgreementChange,
   type CollaborationStage,
 } from '@/entities/collaboration';
-import { isUuid } from '@/shared/lib';
 import { Badge, Button, ConfirmActionButton, Notice } from '@/shared/ui';
 
 import {
@@ -62,7 +60,7 @@ export function AgreementChangeSection({
   if (agreement.status !== 'accepted') return null;
 
   // 거두기·거절한 날 (실제 협업은 오늘, 목업은 목업의 "오늘"). 이벤트 처리 중에만 부른다.
-  const respondedToday = () => (isUuid(collaborationId) ? toSeoulDay() : COLLABORATION_MOCK_DAY);
+  const respondedToday = () => collaborationToday(collaborationId);
 
   function respond(change: AgreementChange, decision: 'accept' | 'decline') {
     startTransition(async () => {
