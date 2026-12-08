@@ -32,16 +32,18 @@ function toError(reason: string): ImageUploadError {
 export async function uploadImage(
   file: File,
   target: {
-    kind: 'avatar' | 'warmup' | 'chat' | 'feedback';
+    kind: 'avatar' | 'warmup' | 'chat' | 'feedback' | 'evidence';
     bucket: string;
     collaborationId?: string;
     conversationId?: string;
+    orgId?: string;
   },
 ): Promise<{ path: string } | { preview: true } | { error: ImageUploadError }> {
   const signed = await post('/api/uploads/sign', {
     kind: target.kind,
     collaborationId: target.collaborationId,
     conversationId: target.conversationId,
+    orgId: target.orgId,
     contentType: file.type,
     size: file.size,
   });

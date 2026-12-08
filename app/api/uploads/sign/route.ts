@@ -3,11 +3,12 @@ import { NextResponse } from 'next/server';
 import { getAuthUser, IS_PREVIEW_ROLE_ENABLED } from '@/entities/viewer';
 import { signAvatarUpload } from '@/shared/api/uploads/avatar.server';
 import { signChatAttachmentUpload } from '@/shared/api/uploads/chatAttachment.server';
+import { signEvidenceUpload } from '@/shared/api/uploads/evidence.server';
 import { signFeedbackShotUpload } from '@/shared/api/uploads/feedbackShot.server';
 import { signWarmupProofUpload } from '@/shared/api/uploads/warmupProof.server';
 import { isUuid } from '@/shared/lib';
 
-// POST /api/uploads/sign — 업로드 토큰 발급 (API 5장). 프로필 사진(avatar)·웜업 인증 사진(warmup)·채팅 첨부(chat)·의견 스크린샷(feedback). 로그인 필요.
+// POST /api/uploads/sign — 업로드 토큰 발급 (API 5장). 프로필 사진(avatar)·웜업 인증 사진(warmup)·채팅 첨부(chat)·의견 스크린샷(feedback)·인증 증빙(evidence). 로그인 필요.
 export async function POST(request: Request) {
   const user = await getAuthUser();
   const body = (await request.json().catch(() => null)) as {
@@ -16,9 +17,10 @@ export async function POST(request: Request) {
     size?: number;
     collaborationId?: string;
     conversationId?: string;
+    orgId?: string;
   } | null;
 
-  const kinds = ['avatar', 'warmup', 'chat', 'feedback'];
+  const kinds = ['avatar', 'warmup', 'chat', 'feedback', 'evidence'];
   if (!body || !kinds.includes(String(body.kind))) {
     return NextResponse.json({ ok: false, reason: 'INVALID_TYPE' }, { status: 400 });
   }
@@ -43,6 +45,14 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: false, reason: 'FORBIDDEN' }, { status: 400 });
     }
     const result = await signChatAttachmentUpload({ conversationId, ...file });
+    return NextResponse.json(result, { status: result.ok ? 200 : 400 });
+  }
+  if (body.kind === 'evidence') {
+    const orgId = String(body.orgId ?? '');
+    if (!isUuid(orgId)) {
+      return NextResponse.json({ ok: false, reason: 'FORBIDDEN' }, { status: 400 });
+    }
+    const result = await signEvidenceUpload({ orgId, ...file });
     return NextResponse.json(result, { status: result.ok ? 200 : 400 });
   }
   if (body.kind === 'feedback') {
