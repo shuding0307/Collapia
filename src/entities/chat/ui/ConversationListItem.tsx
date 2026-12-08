@@ -4,7 +4,7 @@ import { Link } from '@/shared/i18n';
 import { Avatar, Badge, Tag } from '@/shared/ui';
 import { cn } from '@/shared/lib';
 
-import { daysUntilMock } from '../lib/dates';
+import { daysUntil } from '../lib/dates';
 import { formatListTime } from '../lib/formatChatTime';
 import type { ChatSide, ConversationSummary } from '../model/types';
 
@@ -16,6 +16,8 @@ interface Props {
   showBrandName: boolean;
   /** 채팅 요청이면 닫히는 날 ("YYYY-MM-DD") */
   requestExpiresOn: string | null;
+  /** 지금 ("YYYY-MM-DDTHH:mm"). 렌더 중에 시계를 읽지 않도록 서버가 정해 넘긴다 */
+  now: string;
 }
 
 // 대화 목록 한 줄: 상대 이름·마지막 메시지(보낸 사람)·시간·진행 중 공고 수·안 읽음. 크리에이터는 브랜드, 브랜드 쪽은 크리에이터가 상대다.
@@ -25,6 +27,7 @@ export function ConversationListItem({
   isActive,
   showBrandName,
   requestExpiresOn,
+  now,
 }: Props) {
   const t = useTranslations('chat.list');
   const locale = useLocale();
@@ -51,7 +54,7 @@ export function ConversationListItem({
           <span className="truncate text-sm font-semibold text-neutral-900">{title}</span>
           {last && (
             <span className="shrink-0 text-xs text-neutral-500 tabular-nums">
-              {formatListTime(last.at, locale, t('yesterday'))}
+              {formatListTime(last.at, locale, t('yesterday'), now)}
             </span>
           )}
         </div>
@@ -62,7 +65,7 @@ export function ConversationListItem({
           {conversation.status === 'requested' && (
             <Badge>
               {requestExpiresOn
-                ? t('requestDays', { days: daysUntilMock(requestExpiresOn) })
+                ? t('requestDays', { days: daysUntil(requestExpiresOn, now) })
                 : t('request')}
             </Badge>
           )}

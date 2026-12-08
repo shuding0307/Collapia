@@ -1,13 +1,14 @@
 import type {
   ChatMessage,
   ChatSide,
+  ChatViewerContext,
   ConversationDetail,
   ConversationSummary,
   JobThread,
 } from '../model/types';
 
 // 화면 목업용 대화방. 방은 브랜드 ↔ 크리에이터 단위로 하나다 (ADR-0015).
-// 5단계 이후 Supabase conversations · messages 조회로 바꾸고 지운다.
+// 로그인한 실제 계정은 readChat 이 DB 를 읽고, 미리보기 역할만 이 목업을 쓴다.
 
 const BRANDS = {
   fitplan: { id: 'org-fitplan', slug: 'fitplan', name: '핏플랜', isVerified: true },
@@ -322,14 +323,6 @@ const ROOMS: MockRoom[] = [
     ],
   },
 ];
-
-export interface ChatViewerContext {
-  side: ChatSide;
-  /** 크리에이터면 내 프로필 주소 */
-  creatorHandle: string | null;
-  /** 브랜드 쪽이면 내가 속한 브랜드 slug */
-  orgSlugs: string[];
-}
 
 function canSee(room: MockRoom, viewer: ChatViewerContext) {
   return viewer.side === 'creator'

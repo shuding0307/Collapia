@@ -1,6 +1,7 @@
-import type { ChatViewerContext } from '../api/mockChat';
+import type { ChatViewerContext } from '../model/types';
 
 interface ViewerLike {
+  id: string;
   role: 'creator' | 'company' | 'manager' | 'admin';
   profileHref: string | null;
   orgs: { slug: string }[];
@@ -10,13 +11,19 @@ interface ViewerLike {
 export function chatViewerFrom(viewer: ViewerLike): ChatViewerContext | null {
   if (viewer.role === 'creator') {
     return {
+      viewerId: viewer.id,
       side: 'creator',
       creatorHandle: viewer.profileHref?.split('/').pop() ?? null,
       orgSlugs: [],
     };
   }
   if (viewer.role === 'company' || viewer.role === 'manager') {
-    return { side: 'brand', creatorHandle: null, orgSlugs: viewer.orgs.map((org) => org.slug) };
+    return {
+      viewerId: viewer.id,
+      side: 'brand',
+      creatorHandle: null,
+      orgSlugs: viewer.orgs.map((org) => org.slug),
+    };
   }
   return null;
 }

@@ -2,12 +2,14 @@
 
 import { getTranslations } from 'next-intl/server';
 
-import { chatViewerFrom, getConversation } from '@/entities/chat';
+import { chatViewerFrom } from '@/entities/chat';
+import { getConversation } from '@/entities/chat/server';
 import { getViewer } from '@/entities/viewer';
-import { fail, ok, type ActionResult } from '@/shared/lib';
+import { createSupabaseServerClient } from '@/shared/api/supabase/server';
+import { fail, isUuid, ok, type ActionResult } from '@/shared/lib';
 
-// 채팅 요청 수락·거절 (API 3-7 respondToChatRequest). 크리에이터만, 받은 요청에만 할 수 있다. 목업이라 저장은 하지 않는다.
-// TODO(6단계): respond_to_chat_request RPC (14일 만료·차단 검사, 수락하면 방 열림 + 브랜드에 알림 메일).
+// 채팅 요청 수락·거절 (API 3-7 respondToChatRequest). 크리에이터만, 받은 요청에만 할 수 있다.
+// 실제 방은 respond_to_chat_request RPC (수락하면 방이 열리고 요청한 회사에 알림). 목업 방은 저장하지 않는다.
 export async function respondToChatRequest(
   conversationId: string,
   accept: boolean,
@@ -21,6 +23,15 @@ export async function respondToChatRequest(
   if (!conversation) return fail('NOT_FOUND', t('NOT_FOUND'));
   if (conversation.status !== 'requested' || conversation.request?.from !== 'brand') {
     return fail('INVALID_TRANSITION', t('INVALID_TRANSITION'));
+  }
+  if (isUuid(conversationId)) {
+    const supabase = await createSupabaseServerClient();
+    const { error } = await supabase.rpc('respond_to_chat_request', {
+      p_conversation_id: conversationId,
+      p_accept: accept,
+    });
+    // 그 사이 만료됐거나 이미 응답한 요청
+    if (error) return fail('INVALID_TRANSITION', t('INVALID_TRANSITION'));
   }
   return ok({ status: accept ? 'open' : 'declined' });
 }

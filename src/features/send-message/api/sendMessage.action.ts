@@ -8,16 +8,23 @@ import {
   CHAT_ATTACHMENT_TYPES,
   CHAT_MOCK_NOW,
   chatViewerFrom,
-  getConversation,
   MESSAGE_MAX,
+  toSeoulMinute,
   type ChatAttachment,
   type UserMessage,
 } from '@/entities/chat';
+import { getConversation } from '@/entities/chat/server';
 import { getViewer } from '@/entities/viewer';
-import { fail, ok, type ActionResult } from '@/shared/lib';
+import { createSupabaseServerClient } from '@/shared/api/supabase/server';
+import { ERROR_CODES, fail, isUuid, ok, type ActionResult, type ErrorCode } from '@/shared/lib';
 
-// 메시지 보내기 (API 3-7 sendMessage). 목업이라 저장·푸시는 하지 않는다.
-// TODO(6단계): send_message RPC (분당 30건, 차단·요청 상태 검사, 번역용 원문 언어 감지, 웹 푸시 알림).
+function errorCodeOf(message: string): ErrorCode {
+  return (ERROR_CODES as readonly string[]).includes(message) ? (message as ErrorCode) : 'INTERNAL';
+}
+
+// 메시지 보내기 (API 3-7 sendMessage). 실제 방은 send_message RPC (참여자·active 방만, 차단된 방 불가, 분당 30건).
+// 목업 방(미리보기 역할)은 저장하지 않는다.
+// TODO(7단계): 첨부 파일 업로드(chat-attachments), 번역용 원문 언어 감지, 웹 푸시 알림.
 export async function sendMessage(
   conversationId: string,
   body: string,
@@ -32,11 +39,15 @@ export async function sendMessage(
   const context = chatViewerFrom(viewer);
   if (!context) return fail('FORBIDDEN', tErrors('FORBIDDEN'));
 
-  const conversation = await getConversation(conversationId, context);
-  if (!conversation) return fail('NOT_FOUND', tErrors('NOT_FOUND'));
-  if (conversation.blockedBy) return fail('FORBIDDEN', t('blocked'));
-  // 채팅 요청은 수락되기 전까지 첫 메시지 1개만 오간다.
-  if (conversation.status === 'requested') return fail('FORBIDDEN', t('notAccepted'));
+  // 실제 방은 RPC 가 참여자·차단·요청 상태를 DB 값으로 검사한다
+  const isReal = isUuid(context.viewerId);
+  if (!isReal) {
+    const conversation = await getConversation(conversationId, context);
+    if (!conversation) return fail('NOT_FOUND', tErrors('NOT_FOUND'));
+    if (conversation.blockedBy) return fail('FORBIDDEN', t('blocked'));
+    // 채팅 요청은 수락되기 전까지 첫 메시지 1개만 오간다.
+    if (conversation.status === 'requested') return fail('FORBIDDEN', t('notAccepted'));
+  }
 
   const text = body.trim();
   if (text === '' && attachments.length === 0) {
@@ -65,14 +76,40 @@ export async function sendMessage(
     }
   }
 
+  let id = `m-${crypto.randomUUID()}`;
+  if (isReal) {
+    if (attachments.length > 0) {
+      return fail('VALIDATION_FAILED', tErrors('VALIDATION_FAILED'), {
+        attachments: t('attachmentsSoon'),
+      });
+    }
+    const supabase = await createSupabaseServerClient();
+    const { data, error } = await supabase.rpc('send_message', {
+      p_conversation_id: conversationId,
+      p_body: text,
+    });
+    if (error) {
+      const code = errorCodeOf(error.message);
+      if (code !== 'FORBIDDEN') return fail(code, tErrors(code));
+      // 차단됐거나 아직 수락 전인 방: 어느 쪽인지 알려 준다
+      const { data: room } = await supabase
+        .from('conversations')
+        .select('blocked_by')
+        .eq('id', conversationId)
+        .maybeSingle();
+      return fail(code, room?.blocked_by ? t('blocked') : t('notAccepted'));
+    }
+    id = data;
+  }
+
   return ok({
     kind: 'user',
-    id: `m-${crypto.randomUUID()}`,
-    at: CHAT_MOCK_NOW,
+    id,
+    at: isReal ? toSeoulMinute() : CHAT_MOCK_NOW,
     side: context.side,
     senderName: viewer.name,
     body: text,
-    lang: 'ko',
+    lang: isReal ? '' : 'ko',
     attachments,
   });
 }

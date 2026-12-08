@@ -8,6 +8,7 @@ import {
   CHAT_MOCK_NOW,
   formatDayLabel,
   MessageItem,
+  toSeoulMinute,
   type ApplicationStatus,
   type ChatMessage,
   type ChatSide,
@@ -15,12 +16,14 @@ import {
   type JobThread,
 } from '@/entities/chat';
 import { RoomSafetyActions } from '@/features/block-conversation';
+import { markConversationRead } from '@/features/mark-conversation-read';
 import { useBrandIdentityGate } from '@/features/register-brand-identity';
 import { ReportButton } from '@/features/report-content';
 import { ChatRequestBar } from '@/features/respond-chat-request';
 import { MessageComposer } from '@/features/send-message';
 import { TranslateMessage } from '@/features/translate-message';
 import { Link } from '@/shared/i18n';
+import { isUuid } from '@/shared/lib';
 import { BottomSheet, Button, buttonStyles, Card, EmptyState, Notice } from '@/shared/ui';
 
 import { JobThreadList } from './JobThreadList';
@@ -31,10 +34,12 @@ interface Props {
   viewerSide: ChatSide;
   /** 이 브랜드가 신원정보를 등록했는지 (선정에 필요) */
   brandHasIdentity: boolean;
+  /** 지금 ("YYYY-MM-DDTHH:mm"). 서버가 정해 넘긴다 */
+  now: string;
 }
 
 // 11 대화 화면: 헤더, 안내, 메시지, 입력, (PC) 오른쪽 패널. 보낸 메시지·상태 변경·차단은 이 화면의 상태에서 바로 바뀐다 (목업: 새로고침하면 처음으로).
-export function ChatRoom({ conversation, viewerSide, brandHasIdentity }: Props) {
+export function ChatRoom({ conversation, viewerSide, brandHasIdentity, now }: Props) {
   const t = useTranslations('chat');
   const locale = useLocale();
   const isCreatorView = viewerSide === 'creator';
@@ -57,6 +62,11 @@ export function ChatRoom({ conversation, viewerSide, brandHasIdentity }: Props) 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const scroller = useRef<HTMLDivElement>(null);
 
+  // 연 방과 새로 보낸·받은 메시지를 읽음으로
+  useEffect(() => {
+    void markConversationRead(conversation.id);
+  }, [conversation.id, messages.length]);
+
   useEffect(() => {
     const element = scroller.current;
     if (element) element.scrollTop = element.scrollHeight;
@@ -72,7 +82,7 @@ export function ChatRoom({ conversation, viewerSide, brandHasIdentity }: Props) 
       {
         kind: 'system',
         id: `s-${thread.id}-${next}`,
-        at: CHAT_MOCK_NOW,
+        at: isUuid(conversation.id) ? toSeoulMinute() : CHAT_MOCK_NOW,
         event: 'status_changed',
         jobId: thread.jobId,
         jobTitle: thread.jobTitle,
@@ -171,7 +181,10 @@ export function ChatRoom({ conversation, viewerSide, brandHasIdentity }: Props) 
               const showDay = dayStarts.has(message.id);
               const isMine = message.kind === 'user' && message.side === viewerSide;
               const canTranslate =
-                message.kind === 'user' && !isMine && message.lang !== locale.slice(0, 2);
+                message.kind === 'user' &&
+                !isMine &&
+                message.lang !== '' &&
+                message.lang !== locale.slice(0, 2);
               return (
                 <li key={message.id} className="contents">
                   {showDay && (
@@ -228,6 +241,7 @@ export function ChatRoom({ conversation, viewerSide, brandHasIdentity }: Props) 
               viewerSide={viewerSide}
               brandName={conversation.brand.name}
               expiresOn={conversation.request.expiresOn}
+              now={now}
               onResponded={(next) => setStatus(next)}
             />
           </>
