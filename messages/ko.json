@@ -3404,8 +3404,8 @@
       "verificationNeedsInfo": "{brand} 인증 신청에 추가 자료가 필요해요.",
       "verificationRevoked": "{brand} 인증 배지가 취소됐어요. 사유를 확인해 주세요.",
       "reportResolved": "신고하신 내용을 처리했어요. {note}",
-      "accountWarned": "운영 정책 위반으로 경고를 받았어요. 경고가 쌓이면 이용이 정지될 수 있어요.",
-      "accountSuspended": "운영 정책 위반으로 이용이 정지됐어요."
+      "accountWarned": "운영 정책 위반으로 경고를 받았어요. 경고가 쌓이면 이용이 정지될 수 있어요. {note}",
+      "accountSuspended": "운영 정책 위반으로 이용이 정지됐어요. {note}"
     }
   },
   "closeJob": {
