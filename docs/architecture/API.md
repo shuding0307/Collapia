@@ -178,7 +178,7 @@ DB 함수(④)는 오류를 낼 때 `message` 에 위 코드를 담는다 (예: 
 | ③ | `updatePortfolioItem` / `deletePortfolioItem` / `reorderPortfolio` | 🎨 | id, … / id / ids[] | 삭제 시 Storage 파일도 삭제 |
 | ② | `getManagerProfile` | 🌐 | managerId | |
 | ③ | `updateManagerProfile` | 👤(manager) | avatar, name, agencyName, managerType(individual\|agency), countries[], languages[], specialties[] | |
-| ② | `searchCreators` | 🏢✅ | q, countries[], languages[], categories[], faceVisibility, platforms[](tiktok\|instagram\|youtube), rateMin, rateMax, currency, sort(recent\|rate_asc\|rate_desc), page, pageSize(기본 20) → `{ items, page, totalCount, totalPages }` | 크리에이터 찾기 화면 + 13 "먼저 제안하기". **목록 카드 반환 필드는 최소로**: handle, 사진, 활동명, 한 줄 소개, 국가, 언어, 카테고리, 얼굴 노출, 플랫폼만 (조회수·선정 횟수·단가·영상·저장 기능 없음, 카드를 누르면 프로필 페이지로). 인증된 회사·매니저만, 페이지당 20명·하루 조회 상한 (스크래핑 방지). `is_public=false` 크리에이터는 제외 |
+| ② | `searchCreators` | 🏢✅ | q, countries[], languages[], categories[], faceVisibility, platforms[](tiktok\|instagram\|youtube), rateMin, rateMax, currency, sort(recent\|rate_asc\|rate_desc), page, pageSize(기본 20) → `{ items, page, totalCount, totalPages }` | 크리에이터 찾기 화면 + 13 "먼저 제안하기". **목록 카드 반환 필드는 최소로**: handle, 사진, 활동명, 한 줄 소개, 국가, 언어, 카테고리, 얼굴 노출, 플랫폼만 (조회수·선정 횟수·단가·영상·저장 기능 없음, 카드를 누르면 프로필 페이지로). 인증된 회사·매니저만, 페이지당 20명·하루 50페이지 상한 (스크래핑 방지). `is_public=false` 크리에이터는 제외. `search_creators` RPC (2026-12-09), 모바일 필터의 "n명 보기"는 한도에 안 세는 `count_creators`. 보수 필터·정렬은 MVP 에 없음 |
 | ② | `getCreatorForBrand` | 🏢✅ | handle | 브랜드 전용 정보: 비공개 포트폴리오 제외한 전체, 이 브랜드 공고 지원 이력, 기존 대화방 여부. 연락처는 여전히 제외 |
 
 ### 3-3. 브랜드 · 멤버 (03)
