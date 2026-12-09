@@ -13,6 +13,7 @@ import { getViewer } from '@/entities/viewer';
 import { WriteReviewButton } from '@/features/write-review';
 import { REVIEWS_ENABLED } from '@/shared/config/features';
 import { Link, redirect, type Locale } from '@/shared/i18n';
+import { loginHref } from '@/shared/lib';
 import {
   Avatar,
   Badge,
@@ -56,7 +57,7 @@ export async function MyCollaborationsPage({ params, searchParams }: Props) {
   const typedLocale = locale as Locale;
 
   const viewer = await getViewer();
-  if (!viewer) redirect({ href: '/login', locale: typedLocale });
+  if (!viewer) redirect({ href: loginHref('/me/collaborations'), locale: typedLocale });
   if (viewer?.role !== 'creator') redirect({ href: '/', locale: typedLocale });
   if (!viewer) return null;
 

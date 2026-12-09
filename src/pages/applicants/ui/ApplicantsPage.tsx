@@ -9,6 +9,7 @@ import { getOrganizationBySlug } from '@/entities/org/server';
 import { getViewer } from '@/entities/viewer';
 import { ApplicantJobSelect } from '@/features/filter-applicants';
 import { Link, redirect, type Locale } from '@/shared/i18n';
+import { loginHref } from '@/shared/lib';
 import { buttonStyles, PageContainer } from '@/shared/ui';
 import { ApplicantBoard } from '@/widgets/applicant-board';
 
@@ -23,7 +24,7 @@ export async function ApplicantsPage({ params }: Props) {
   const typedLocale = locale as Locale;
 
   const viewer = await getViewer();
-  if (!viewer) redirect({ href: '/login', locale: typedLocale });
+  if (!viewer) redirect({ href: loginHref(`/studio/jobs/${id}/applicants`), locale: typedLocale });
   // 회사·매니저(그 공고 브랜드 멤버)는 관리하고, 관리자는 보기만 한다. 크리에이터는 들어올 수 없다.
   const isAdmin = viewer?.role === 'admin';
   if (viewer?.role !== 'company' && viewer?.role !== 'manager' && !isAdmin) {

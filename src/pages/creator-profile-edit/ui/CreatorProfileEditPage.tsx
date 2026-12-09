@@ -5,6 +5,7 @@ import { CreatorProfileCard } from '@/entities/creator';
 import { getMyCreatorProfile } from '@/entities/creator/server';
 import { getViewer } from '@/entities/viewer';
 import { Link, redirect, type Locale } from '@/shared/i18n';
+import { loginHref } from '@/shared/lib';
 import { buttonStyles, PageContainer } from '@/shared/ui';
 
 interface Props {
@@ -17,7 +18,7 @@ export async function CreatorProfileEditPage({ params }: Props) {
   setRequestLocale(locale as Locale);
 
   const viewer = await getViewer();
-  if (!viewer) redirect({ href: '/login', locale: locale as Locale });
+  if (!viewer) redirect({ href: loginHref('/me/profile'), locale: locale as Locale });
   if (viewer?.role !== 'creator') redirect({ href: '/', locale: locale as Locale });
 
   if (!viewer) return null;

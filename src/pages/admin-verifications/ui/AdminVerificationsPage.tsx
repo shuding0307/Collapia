@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { listVerificationRequests } from '@/entities/admin/server';
 import { getViewer } from '@/entities/viewer';
 import { redirect, type Locale } from '@/shared/i18n';
+import { loginHref } from '@/shared/lib';
 import { PageContainer, PageHeader } from '@/shared/ui';
 import { VerificationBoard } from '@/widgets/admin-verification';
 
@@ -16,7 +17,7 @@ export async function AdminVerificationsPage({ params }: Props) {
   setRequestLocale(locale as Locale);
 
   const viewer = await getViewer();
-  if (!viewer) redirect({ href: '/login', locale: locale as Locale });
+  if (!viewer) redirect({ href: loginHref('/admin/verifications'), locale: locale as Locale });
   if (viewer?.role !== 'admin') redirect({ href: '/', locale: locale as Locale });
 
   const [t, requests] = await Promise.all([

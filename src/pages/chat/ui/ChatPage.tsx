@@ -13,7 +13,7 @@ import { getBrandIdentity } from '@/entities/collaboration/server';
 import { getViewer } from '@/entities/viewer';
 import { ConversationListRefresher } from '@/features/receive-messages';
 import { redirect, type Locale } from '@/shared/i18n';
-import { isUuid } from '@/shared/lib';
+import { isUuid, loginHref } from '@/shared/lib';
 import { PageContainer } from '@/shared/ui';
 import { ChatRoom } from '@/widgets/chat-room';
 
@@ -37,7 +37,7 @@ export async function ChatPage({ params, searchParams }: Props) {
   const typedLocale = locale as Locale;
 
   const viewer = await getViewer();
-  if (!viewer) redirect({ href: '/login', locale: typedLocale });
+  if (!viewer) redirect({ href: loginHref('/messages'), locale: typedLocale });
   const context = viewer ? chatViewerFrom(viewer) : null;
   if (!context) redirect({ href: '/', locale: typedLocale });
   if (!context) return null;

@@ -7,6 +7,7 @@ import { isJobSaved } from '@/entities/job/server';
 import { getViewer } from '@/entities/viewer';
 import { SAVED_JOBS_ENABLED } from '@/shared/config/features';
 import { Link } from '@/shared/i18n';
+import { loginHref } from '@/shared/lib';
 import { buttonStyles } from '@/shared/ui';
 
 import type { JobStatus } from '@/entities/job';
@@ -99,7 +100,7 @@ export async function JobActions({ jobId, jobTitle, orgSlug, jobStatus, variant 
   } else {
     main = (
       <Link
-        href={viewer ? `/jobs/${jobId}/apply` : '/login'}
+        href={viewer ? `/jobs/${jobId}/apply` : loginHref(`/jobs/${jobId}/apply`)}
         className={buttonStyles({ variant: 'primary', className: mainClass })}
       >
         {status ? t('reapply') : viewer ? t('apply') : t('loginToApply')}
@@ -116,7 +117,10 @@ export async function JobActions({ jobId, jobTitle, orgSlug, jobStatus, variant 
       className={isBar ? undefined : 'w-full'}
     />
   ) : (
-    <Link href="/login" className={buttonStyles({ className: isBar ? undefined : 'w-full' })}>
+    <Link
+      href={loginHref(`/jobs/${jobId}`)}
+      className={buttonStyles({ className: isBar ? undefined : 'w-full' })}
+    >
       {isBar ? t('saveShort') : t('save')}
     </Link>
   );

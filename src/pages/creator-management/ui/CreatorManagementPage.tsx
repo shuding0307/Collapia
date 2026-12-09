@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { listBrandCollaborations } from '@/entities/collaboration/server';
 import { getViewer } from '@/entities/viewer';
 import { redirect, type Locale } from '@/shared/i18n';
+import { loginHref } from '@/shared/lib';
 import { PageContainer } from '@/shared/ui';
 import { CreatorManagement } from '@/widgets/creator-management';
 
@@ -19,7 +20,7 @@ export async function CreatorManagementPage({ params }: Props) {
   const typedLocale = locale as Locale;
 
   const viewer = await getViewer();
-  if (!viewer) redirect({ href: '/login', locale: typedLocale });
+  if (!viewer) redirect({ href: loginHref('/studio/creators'), locale: typedLocale });
   if (viewer?.role !== 'company' && viewer?.role !== 'manager') {
     redirect({ href: '/', locale: typedLocale });
   }
