@@ -1,6 +1,6 @@
 -- 채팅 요청 · 메시지 · 차단 · 제안 · 프로필 열람 범위
 begin;
-select plan(24);
+select plan(25);
 select tests.create_fixtures();
 
 -- 프로필 채팅 요청은 인증 브랜드만
@@ -59,6 +59,7 @@ select is_empty($$ select 1 from public.social_accounts where creator_id = tests
 select tests.authenticate_as('owner_x');
 select is_empty($$ select 1 from public.portfolio_items where creator_id = tests.uid('creator_a') $$, '미인증 브랜드는 포트폴리오를 볼 수 없다');
 select tests.authenticate_as('owner_v');
+select lives_ok($$ select public.open_creator_profile('creator_a') $$, '프로필을 열면 (열람 한도에 센다)');
 select is((select count(*)::int from public.portfolio_items where creator_id = tests.uid('creator_a')), 1,
   '인증 브랜드는 공개 포트폴리오만 본다 (비공개 제외)');
 

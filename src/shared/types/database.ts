@@ -2986,6 +2986,7 @@ export type Database = {
         Args: { p_action: string; p_note?: string; p_suspend_days?: number; p_user_id: string };
         Returns: undefined;
       };
+      open_creator_profile: { Args: { p_handle: string }; Returns: string };
       org_review_stats: {
         Args: { p_org_ids: string[] };
         Returns: {
