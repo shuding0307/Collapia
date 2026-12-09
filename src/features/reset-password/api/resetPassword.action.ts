@@ -2,6 +2,7 @@
 
 import { getLocale, getTranslations } from 'next-intl/server';
 
+import { allowAuthAttempt } from '@/shared/api/auth-attempt-limit';
 import { isEmailRegistered } from '@/shared/api/supabase/email-registered';
 import { getRequestOrigin } from '@/shared/api/supabase/request-origin';
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
@@ -35,6 +36,7 @@ export async function requestPasswordReset(
     getTranslations('errors'),
     getTranslations('resetPassword.errors'),
   ]);
+  if (!(await allowAuthAttempt('reset'))) return fail('RATE_LIMITED', tErrors('RATE_LIMITED'));
   if (!(await isEmailRegistered(email))) {
     return fail('NOT_FOUND', tErrors('NOT_FOUND'), { email: t('unknownEmail') });
   }

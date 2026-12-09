@@ -21,6 +21,7 @@ async function post(url: string, body: unknown): Promise<Step> {
   }
 }
 
+// 업로드 한도(시간당 20건)를 넘으면 서버가 RATE_LIMITED 로 답한다. 보통 사용으로는 닿지 않아서 따로 문구를 두지 않고 "잠시 뒤 다시" 실패 안내로 보여준다.
 function toError(reason: string): ImageUploadError {
   return reason === 'INVALID_TYPE' || reason === 'TOO_LARGE' || reason === 'INVALID_IMAGE'
     ? reason

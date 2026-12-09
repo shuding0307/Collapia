@@ -3,6 +3,7 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
+import { allowAuthAttempt } from '@/shared/api/auth-attempt-limit';
 import { isEmailRegistered } from '@/shared/api/supabase/email-registered';
 import { redirect, type Locale } from '@/shared/i18n';
 import { fail, safeNextPath, type ActionResult } from '@/shared/lib';
@@ -30,6 +31,8 @@ export async function logInWithEmail(
     );
     return fail('VALIDATION_FAILED', tErrors('VALIDATION_FAILED'), fieldErrors);
   }
+
+  if (!(await allowAuthAttempt('login'))) return fail('RATE_LIMITED', tErrors('RATE_LIMITED'));
 
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase.auth.signInWithPassword({
