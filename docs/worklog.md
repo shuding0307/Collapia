@@ -103,6 +103,13 @@
 - 확인 필요: dev-plan 6-1 에 "관심 공고 저장(버튼과 목록)은 MVP 이후" 로 적혀 있었는데, #106 에서 공고 상세의 저장 버튼을 DB 에 연결했음 (이 결정을 놓침). 저장 목록 화면은 없음. 버튼을 남길지 숨길지 정해야 함.
 - 검증: typecheck·lint·build 통과. 번역 버튼은 플래그만 보고 그리지 않음 (훅 규칙 때문에 바깥 컴포넌트에서 거름).
 
+### 크리에이터 프로필 저장을 섹션마다 한 번에 (dev-plan 1-3)
+
+- 프로필 편집(02)의 기본 정보·SNS 계정·협업 경험·포트폴리오 저장이 앱에서 행을 하나씩 지우고·고치고·넣다가 중간에 실패하면 반쯤 저장된 채로 멈췄음 (5단계 TODO). 섹션마다 RPC 하나로 바꿔 한 트랜잭션으로 씀.
+- **고친 버그**: 포트폴리오 링크 칸(`external_url`)은 고치는 권한이 없는데(컬럼 권한) 예전 코드는 저장할 때마다 이 칸까지 고쳐서, 저장된 포트폴리오가 하나라도 있으면 포트폴리오를 다시 저장할 때 "permission denied" 로 실패했음 (로컬에서 재현). 이제 제목만 바뀐 항목은 고치고, 주소가 바뀐 항목은 지우고 새로 만듦.
+- **마이그레이션 `20261209000700_save_creator_profile`**: `save_creator_basic_info` · `save_social_accounts`(찾기용 플랫폼 목록도 함께) · `save_creator_experiences`(연결 계정도 함께) · `save_portfolio_items`. 모두 `security invoker` (지금의 RLS·컬럼 권한 그대로). 반환값은 { 임시 id: 새 id }. pgTAP `055_save_creator_profile` 13개 (하나라도 잘못되면 앞의 고침도 되돌림, 다른 크리에이터가 내 행을 못 건드림). **원격 DB 적용 필요 (`supabase db push --remote`)**.
+- 검증: 로컬 Supabase 로 빌드한 `next start` 에서 서버 액션으로 네 섹션 저장 → DB 확인, 포트폴리오 제목만 바꾸기(예전에 실패하던 경우) → 성공, 주소 바꾸기 → 새 항목. typecheck·lint·check:rls·test:db·build 통과.
+
 ## 2026-12-08
 
 ### 사전 신청 모드 (출시 전, `feat/pre-registration`)
