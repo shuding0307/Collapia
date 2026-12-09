@@ -603,3 +603,10 @@
 - 공고 목록·상세·내 공고의 지원 수·선정 수를 앱이 service role 로 지원서 행을 읽어 세던 것을 `jobs` 컬럼으로 바꿈. 공고 읽기에서 service role 이 빠짐.
 - **마이그레이션 `20261209000900_job_application_counts`**: `jobs.applicant_count`(취소·만료 제외)·`selected_count` 를 두고 `applications` 트리거(지원·상태 변경·삭제)가 고침. 사용자는 이 컬럼을 고칠 수 없음(컬럼 권한). 숫자만 바뀔 때는 공고 `updated_at` 을 올리지 않음. 기존 지원은 마이그레이션에서 한 번 셈. pgTAP `057_job_application_counts` 7개. **원격 DB 적용 필요 (`supabase db push --remote`)**.
 - 검증: typecheck·lint·check:rls·test:db 통과.
+
+### 게시 중 공고 수정 (5단계)
+
+- 공고 상세의 "수정" 버튼이 가던 `/studio/jobs/[id]/edit` 가 없어서 404 였음 → 07 폼을 그대로 쓰는 수정 화면을 만듦. 저장 버튼은 "변경 저장" 하나, 협업 조건 책임 체크는 다시 받지 않음(게시할 때 받음). 임시저장 공고는 "이어서 작성"으로 보내고(내 공고의 임시저장 링크도 여기로 와서 고쳐짐), 마감 공고는 404, 다른 브랜드 공고·목업 공고는 공고 상세로 보냄.
+- **마이그레이션 `20261209001000_update_open_job`**: `update_open_job` RPC (security invoker, 지금 RLS·컬럼 권한 그대로). 공고 행 + 질문 + 웜업 단계를 한 트랜잭션으로 고침. 브랜드·유형·통화는 바꾸지 않음. 지원자가 있으면 기존 질문은 그대로 두고 id 없는 새 질문만 더함(필수 질문은 기존 잠금 트리거가 막음). pgTAP `058_update_open_job` 10개. **원격 DB 적용 필요 (`supabase db push --remote`)**.
+- **임시 결정 (확인 필요)**: 위 잠금 규칙과 "고쳐도 지원자에게 알리지 않음"을 [policy/jobs-and-applications](./policy/jobs-and-applications.md#게시한-뒤-수정-임시-2026-12-09) 와 열린 결정에 적음. API 3-5 에는 "보수·조건 변경 시 기존 지원자에게 알림"이 있었지만 알림 목록(spec/notifications)에 없어서 넣지 않음.
+- 검증: 로컬 Supabase 로 빌드한 `next start` 에서 회사 계정으로 수정 화면(브랜드·유형·통화 잠김, 지원자가 생기면 기존 질문 잠김 안내), 서버 액션으로 저장(유형·통화를 바꿔 보내도 그대로, 기존 질문 글을 바꿔 보내도 그대로, 새 필수 질문은 선택으로 저장), 제목 비움 → 칸 오류, 크리에이터 → FORBIDDEN, 마감 공고 → NOT_FOUND·화면 404, 임시저장 → 이어서 작성으로 이동. typecheck·lint·check:messages·check:rls·test:db·build 통과.

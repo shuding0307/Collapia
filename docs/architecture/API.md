@@ -225,7 +225,7 @@ DB 함수(④)는 오류를 낼 때 `message` 에 위 코드를 담는다 (예: 
 | ② | `listQuestionPresets` | 🏢 | jobType? | 질문 템플릿 목록 (예: canvas_ugc → "전용 계정 운영 가능?", "하루 업로드 가능 개수") |
 | ③ | `saveJobQuestions` | 🏢 | jobId, questions[]: { id?, kind, label, helpText?, options?[], required, knockout?, sortOrder } (최대 10개) | 공고 등록 화면의 "지원서 질문" 편집. 지원자가 1명이라도 생기면 기존 질문 수정·삭제 불가, 선택 질문 추가만 가능 |
 | ② | `getJobQuestionsForApplicant` | 👤 | jobId | 지원 화면용. **자동 불합격 조건(knockout)은 빼고** 질문만 반환 |
-| ③ | `updateJob` | 🏢 | jobId, 변경 필드 | open 상태에서 보수·조건 변경 시 기존 지원자에게 알림 |
+| ③ | `updateJob` | 🏢 | jobId, 07 폼 값 | ④ `update_open_job`: open 공고만. 브랜드·유형·통화는 바꾸지 않고, 지원자가 있으면 기존 질문은 그대로 두고 선택 질문만 더함. 지원자 알림은 열린 결정 ([정책](../policy/jobs-and-applications.md#게시한-뒤-수정-임시-2026-12-09)) |
 | ③ | `closeJob` | 🏢 | jobId | `closed`, 남은 지원자에게 안내 |
 | ③ | `deleteJobDraft` | 🏢 | jobId | draft 만 삭제 가능 |
 | ③ | `saveJob` / `unsaveJob` | 🎨 | jobId | 관심 공고 |
