@@ -2885,6 +2885,16 @@ export type Database = {
         };
         Returns: undefined;
       };
+      save_job_draft: {
+        Args: {
+          p_job: Json;
+          p_job_id?: string;
+          p_org_id: string;
+          p_questions?: Json;
+          p_warmup_steps?: Json;
+        };
+        Returns: string;
+      };
       send_application_feedback: {
         Args: { p_application_id: string; p_body: string };
         Returns: string;

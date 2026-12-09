@@ -8,8 +8,8 @@ import type { Json } from '@/shared/types/database';
 
 import { JOB_LIMITS, type JobDraft, type QuestionDraft } from '../model/draft';
 
-// 실제 로그인 계정의 공고 저장 (RLS 가 그 브랜드 멤버만 허용한다). 임시저장은 jobs 행 + 질문 + 웜업 단계를 통째로 다시 쓰고, 게시는 publish_job RPC 가 한다.
-// TODO(5단계 후반): 여러 테이블에 걸친 임시저장을 RPC 로 묶는다 (dev-plan 1-3). 지금은 순서대로 쓰고 실패하면 거기서 멈춘다.
+// 실제 로그인 계정의 공고 저장. 임시저장은 save_job_draft RPC 가 jobs 행 + 질문 + 웜업 단계를 한 트랜잭션으로 통째로 다시 쓰고
+// (security invoker 라 RLS 가 그 브랜드 멤버만 허용한다), 게시는 publish_job RPC 가 한다.
 
 type DbError = { code?: string; message: string };
 
@@ -77,7 +77,6 @@ async function canvasPresetQuestions(
 }
 
 export async function saveJobDraftDb(
-  userId: string,
   draft: JobDraft,
   existingJobId: string | null,
 ): Promise<JobSaveOutcome> {
@@ -114,29 +113,7 @@ export async function saveJobDraftDb(
     ),
   };
 
-  let jobId = existingJobId;
-  if (jobId) {
-    const { data, error } = await supabase
-      .from('jobs')
-      .update(row)
-      .eq('id', jobId)
-      .eq('status', 'draft')
-      .select('id');
-    if (error) return { error: toErrorCode(error) };
-    if (!data || data.length === 0) return { error: 'NOT_FOUND' };
-  } else {
-    const { data, error } = await supabase
-      .from('jobs')
-      .insert({ org_id: draft.orgId, posted_by: userId, ...row })
-      .select('id')
-      .single();
-    if (error || !data) return { error: error ? toErrorCode(error) : 'INTERNAL' };
-    jobId = data.id;
-  }
-
-  // 질문·웜업 단계는 통째로 다시 쓴다 (임시저장은 지원자가 없어 잠기지 않는다)
-  const clearQuestions = await supabase.from('job_questions').delete().eq('job_id', jobId);
-  if (clearQuestions.error) return { error: toErrorCode(clearQuestions.error), jobId };
+  // 질문·웜업 단계는 save_job_draft 가 공고 행과 한 트랜잭션으로 통째로 다시 쓴다 (실패하면 아무것도 남지 않는다)
   const presets = isCanvas ? await canvasPresetQuestions(supabase) : [];
   const questions = [
     ...presets,
@@ -145,19 +122,8 @@ export async function saveJobDraftDb(
       preset_key: null as string | null,
     })),
   ];
-  if (questions.length > 0) {
-    const inserted = await supabase
-      .from('job_questions')
-      .insert(questions.map((question) => ({ job_id: jobId, ...question })));
-    if (inserted.error) return { error: toErrorCode(inserted.error), jobId };
-  }
-
-  const clearSteps = await supabase.from('job_warmup_steps').delete().eq('job_id', jobId);
-  if (clearSteps.error) return { error: toErrorCode(clearSteps.error), jobId };
-  if (isCanvas && draft.warmupSteps.length > 0) {
-    const inserted = await supabase.from('job_warmup_steps').insert(
-      draft.warmupSteps.map((step, index) => ({
-        job_id: jobId,
+  const steps = isCanvas
+    ? draft.warmupSteps.map((step, index) => ({
         sort_order: index,
         title: step.title.trim(),
         description: step.description.trim() || null,
@@ -165,11 +131,18 @@ export async function saveJobDraftDb(
         require_account_link: step.requireAccountLink,
         require_photo: step.requirePhoto,
         require_note: step.requireNote,
-      })),
-    );
-    if (inserted.error) return { error: toErrorCode(inserted.error), jobId };
-  }
-  return { jobId };
+      }))
+    : [];
+
+  const { data, error } = await supabase.rpc('save_job_draft', {
+    p_job_id: existingJobId ?? undefined,
+    p_org_id: draft.orgId,
+    p_job: row as unknown as Json,
+    p_questions: questions as unknown as Json,
+    p_warmup_steps: steps as unknown as Json,
+  });
+  if (error || !data) return { error: error ? toErrorCode(error) : 'INTERNAL' };
+  return { jobId: data };
 }
 
 export async function publishJobDb(jobId: string): Promise<{ error?: ErrorCode }> {

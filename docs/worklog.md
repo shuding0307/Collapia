@@ -91,6 +91,12 @@
 
 - 9단계: 도메인 이메일 코드 인증(메일 발송 10단계 뒤), 관리자 MFA.
 
+### 공고 임시저장을 한 번에 (dev-plan 1-3)
+
+- 공고 임시저장이 공고 행 → 질문 지우고 넣기 → 웜업 단계 지우고 넣기를 앱에서 순서대로 쓰다가 중간에 실패하면 반쯤 저장된 채로 멈췄음 (5단계 TODO). RPC `save_job_draft` 하나로 바꿔 한 트랜잭션으로 씀.
+- **마이그레이션 `20261209000600_save_job_draft`**: `security invoker` 라 새 권한을 주지 않고 지금의 RLS(그 브랜드 멤버만)·컬럼 권한을 그대로 씀. 게시 중인 공고는 임시저장으로 고칠 수 없음(NOT_FOUND, 지금과 같음). 빠진 칸은 기본값. pgTAP `054_save_job_draft` 8개 (잘못된 질문 하나면 공고 행도 남지 않음). **원격 DB 적용 필요 (`supabase db push --remote`)**.
+- 검증: 로컬 Supabase 로 빌드한 `next start` 에서 서버 액션으로 임시저장(캔버스 자동 질문 2개 + 직접 질문 1개 + 웜업 1개) → 다시 저장(질문·웜업 통째로 바뀜) → 게시(open) → 게시된 공고를 임시저장 → NOT_FOUND. typecheck·lint·check:rls·test:db·build 통과.
+- 남은 일: 크리에이터 프로필 저장도 같은 방식으로 묶기 (5단계 TODO, `creatorProfileDb`).
 ### 번역 보기를 MVP 이후로 (수현)
 
 - 정한 것 (수현): 사용자 글 "번역 보기"(채팅 메시지·공고 본문·지원서 답변)는 MVP 이후로 미룸. `shared/config/features.ts` 의 `TRANSLATION_ENABLED = false` 로 세 버튼을 그리지 않게 함 (코드는 남김, 켜면 다시 보임). UI 언어(한국어·영어)는 그대로. policy/language-and-translation·결정 기록·dev-plan 6-1 에 적음.
