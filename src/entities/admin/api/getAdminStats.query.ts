@@ -90,12 +90,9 @@ export async function getAdminStats(query: StatsQuery): Promise<AdminStats> {
     signupPaths: { kakao: 0.64, email: 0.36, google: 0 },
     firstResponseDays: 1.8,
     categories: rows([
-      ['app', 11],
-      ['beauty', 6],
-      ['food', 4],
-      ['fashion', 3],
-      ['game', 2],
-      ['other', 1],
+      ['canvas_ugc', 14],
+      ['single_ugc', 9],
+      ['review_unboxing', 4],
     ]),
     platforms: rows([
       ['tiktok', 19],

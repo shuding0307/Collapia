@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
-import { getAdminStats, parseStatsQuery, STATS_RANGES } from '@/entities/admin';
+import { parseStatsQuery, STATS_RANGES, statsEarliest } from '@/entities/admin';
+import { adminStatsToday, getAdminStats } from '@/entities/admin/server';
 import { getViewer } from '@/entities/viewer';
 import { redirect, type Locale } from '@/shared/i18n';
 import { loginHref } from '@/shared/lib';
@@ -32,8 +33,13 @@ export async function AdminStatsPage({ params, searchParams }: Props) {
   if (!viewer) redirect({ href: loginHref('/admin/stats'), locale: locale as Locale });
   if (viewer?.role !== 'admin') redirect({ href: '/', locale: locale as Locale });
 
-  const query = parseStatsQuery(await searchParams);
-  const [t, stats] = await Promise.all([getTranslations('adminStats'), getAdminStats(query)]);
+  const viewerId = viewer?.id ?? '';
+  const today = adminStatsToday(viewerId);
+  const query = parseStatsQuery(await searchParams, today);
+  const [t, stats] = await Promise.all([
+    getTranslations('adminStats'),
+    getAdminStats(viewerId, query),
+  ]);
 
   const hrefFor = (range: (typeof STATS_RANGES)[number]) =>
     range === 'custom'
@@ -81,7 +87,9 @@ export async function AdminStatsPage({ params, searchParams }: Props) {
         activeHref={hrefFor(query.range)}
         items={STATS_RANGES.map((range) => ({ href: hrefFor(range), label: t(`range.${range}`) }))}
       />
-      {query.range === 'custom' && <CustomRangeForm query={query} />}
+      {query.range === 'custom' && (
+        <CustomRangeForm query={query} earliest={statsEarliest(today)} latest={today} />
+      )}
 
       <KpiCards stats={stats} />
       <FunnelCard stats={stats} />

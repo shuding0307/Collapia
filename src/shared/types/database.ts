@@ -2823,6 +2823,7 @@ export type Database = {
       accept_member: { Args: { p_org_id: string; p_profile_id: string }; Returns: undefined };
       accept_org_invite: { Args: { p_accept: boolean; p_invite_id: string }; Returns: undefined };
       activate_collaboration: { Args: { p_collaboration_id: string }; Returns: undefined };
+      admin_stats: { Args: { p_from: string; p_to: string }; Returns: Json };
       admin_user_facts: {
         Args: { p_user_ids: string[] };
         Returns: {
