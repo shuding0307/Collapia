@@ -603,3 +603,10 @@
 - 공고 목록·상세·내 공고의 지원 수·선정 수를 앱이 service role 로 지원서 행을 읽어 세던 것을 `jobs` 컬럼으로 바꿈. 공고 읽기에서 service role 이 빠짐.
 - **마이그레이션 `20261209000900_job_application_counts`**: `jobs.applicant_count`(취소·만료 제외)·`selected_count` 를 두고 `applications` 트리거(지원·상태 변경·삭제)가 고침. 사용자는 이 컬럼을 고칠 수 없음(컬럼 권한). 숫자만 바뀔 때는 공고 `updated_at` 을 올리지 않음. 기존 지원은 마이그레이션에서 한 번 셈. pgTAP `057_job_application_counts` 7개. **원격 DB 적용 필요 (`supabase db push --remote`)**.
 - 검증: typecheck·lint·check:rls·test:db 통과.
+
+### 정한 것: 게시한 공고는 고칠 수 없음 (수현)
+
+- 게시 중 공고 수정 기능을 넣지 않기로 함. 만들어 둔 수정 화면·`update_open_job` RPC(PR #119)는 머지하지 않고 닫음. 바꿔야 하면 마감하고 새 공고를 올림. policy/jobs-and-applications·결정 기록·dev-plan 6-1 에 반영.
+- 공고 상세(09)의 회사·매니저 버튼에서 "수정"을 뺌 (지금까지 없는 화면 `/studio/jobs/[id]/edit` 로 가서 404). 게시 중이면 지원자 관리 + 마감만 보임.
+- 매니저 작업 공간의 임시저장 공고 링크도 같은 404 주소였음 → "이어서 작성"(`/studio/jobs/new?draft={id}`)으로 고침.
+- 검증: typecheck·lint·check:messages·build 통과.
