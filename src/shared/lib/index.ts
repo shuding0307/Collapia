@@ -5,6 +5,7 @@ export { formatMoney, toMajorUnits, toMinorUnits, type CurrencyCode } from './mo
 export { ERROR_CODES, fail, ok, type ActionResult, type ErrorCode } from './action-result';
 export { isUuid } from './uuid';
 export { loginHref } from './login-href';
+export { safeNextPath } from './safe-next-path';
 export { useMediaQuery } from './use-media-query';
 export { useElementWidth } from './use-element-width';
 export { consumeRateLimit } from './rate-limit';

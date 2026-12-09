@@ -1,7 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { listAdminUsers } from '@/entities/admin/server';
-import { getViewer } from '@/entities/viewer';
+import { getViewer, requireMfa } from '@/entities/viewer';
 import { redirect, type Locale } from '@/shared/i18n';
 import { loginHref } from '@/shared/lib';
 import { PageContainer, PageHeader } from '@/shared/ui';
@@ -19,6 +19,7 @@ export async function AdminUsersPage({ params }: Props) {
   const viewer = await getViewer();
   if (!viewer) redirect({ href: loginHref('/admin/users'), locale: locale as Locale });
   if (viewer?.role !== 'admin') redirect({ href: '/', locale: locale as Locale });
+  await requireMfa(viewer, '/admin/users', locale as Locale);
 
   const [t, users] = await Promise.all([
     getTranslations('adminUsers'),

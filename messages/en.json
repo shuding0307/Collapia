@@ -3575,5 +3575,38 @@
       },
       "privacyItems": "Company name, contact name, work email, website, recruiting plans (creator types, headcount, campaigns, methods)"
     }
+  },
+  "mfa": {
+    "setup": {
+      "title": "Set up two-step verification",
+      "subtitle": "Admins and brand owners confirm sign-in with a 6-digit code from an authenticator app, not just a password. This keeps admin tools and brand settings safe even if a password leaks.",
+      "start": "Start setup",
+      "starting": "Preparing…",
+      "step1": "Install an authenticator app on your phone (Google Authenticator, Microsoft Authenticator, etc.).",
+      "step2": "Scan the QR code in the app. If you cannot scan it, enter the key below by hand.",
+      "step3": "Enter the 6-digit code shown in the app and press Confirm.",
+      "qrAlt": "QR code to add to your authenticator app",
+      "manualKey": "Key to enter if you cannot scan the QR code",
+      "confirm": "Confirm and finish",
+      "confirming": "Confirming…",
+      "enrolled": "Two-step verification is already set up. You enter a 6-digit code from your authenticator app when you sign in.",
+      "continue": "Continue"
+    },
+    "challenge": {
+      "title": "Two-step verification",
+      "subtitle": "Enter the 6-digit code from your authenticator app.",
+      "submit": "Confirm",
+      "submitting": "Confirming…"
+    },
+    "code": {
+      "label": "6-digit code",
+      "hint": "The code changes every 30 seconds."
+    },
+    "errors": {
+      "enrollFailed": "Could not start setup. Please try again in a moment.",
+      "codeFormat": "Enter the 6-digit code.",
+      "codeWrong": "That code is not right. Enter the code currently shown in the app.",
+      "noFactor": "No authenticator app is set up. Set up two-step verification first."
+    }
   }
 }

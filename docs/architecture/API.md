@@ -159,7 +159,7 @@ DB 함수(④)는 오류를 낼 때 `message` 에 위 코드를 담는다 (예: 
 | ③ | `resendVerificationEmail` | 로그인 + 이메일 미인증 | — | 가입 인증 메일 다시 보내기. 1분에 1번, 하루 5번 (메일 발송량 절약, ADR-0012) |
 | ③ | `requestPasswordReset` / `updatePassword` | 🌐 / 👤 | email / newPassword | 변경 시 다른 세션 로그아웃 |
 | ③ | `deleteAccount` | 👤 | confirmText | 탈퇴: 프로필·영상 삭제 예약 (SECURITY 8장) |
-| ③ | `enrollMfa` / `verifyMfa` | 👤 | factorId, code | 관리자·owner 필수 |
+| ③ | `enrollMfa` / `verifyMfa` | 👤 | factorId, code | 관리자·owner 필수. 구현(2026-12-10): `startMfaEnroll` · `confirmMfaEnroll` · `verifyMfaCode` 서버 액션 (Supabase Auth MFA TOTP), 관리자 RPC 는 `is_admin` 이 aal2 를 요구 |
 | ② | `getViewer` | 👤 | — | 로그인 사용자 + 역할 + 소속 org 목록 + `locale` (모든 로그인 화면 공통) |
 | ③ | `updateLocale` | 🌐 / 👤 | locale(ko\|en) | 비로그인은 쿠키만, 로그인은 `profiles.locale` 에도 저장. 같은 화면의 다른 언어 주소로 이동 |
 
@@ -314,7 +314,7 @@ DB 함수(④)는 오류를 낼 때 `message` 에 위 코드를 담는다 (예: 
 | ② | `adminListReports` | 🛡 | status | 신고된 메시지는 원문 열람 (감사 로그) |
 | ③ | `adminResolveReport` | 🛡 | reportId, action(dismiss\|warn\|suspend\|hide_job\|hide_review), note, suspendDays?(7\|30, 없으면 기간 없음) | `resolve_report` RPC (2026-12-09). 대상에 맞는 처리만, 처리한 신고는 다시 못 바꿈. 경고 기록·정지·숨김 반영, 신고자 `report.resolved`·대상 `account.warned`/`account.suspended` 알림, 감사 로그. 목록은 service role 로 신고된 부분만 읽음 (`report_subjects`) |
 | ③ | `adminModerateUser` | 🛡 | userId, action(warn\|suspend\|unsuspend\|revoke_verification), note, suspendDays?(7\|30) | `moderate_user` RPC (2026-12-09). 관리자 계정은 처리 안 함. 상태에 맞는 처리만(정지된 회원은 경고·정지 불가, 인증된 브랜드가 없으면 인증 취소 불가). 사유는 회원에게 알림(`account.warned`/`account.suspended`/`verification.revoked`)으로 그대로 감, 감사 로그 `user.*`. 목록은 service role 로 읽음 (`admin_user_facts`) |
-| ③ | `adminRevealUserContact` | 🛡 | userId, reason(1~200자) | `reveal_user_contact` RPC (2026-12-09). 사유 필수, 관리자당 시간당 20회(`RATE_LIMITED`), `contact_reveal_logs` + 감사 로그. 관리자 MFA(aal2) 확인은 MFA 등록 화면과 함께 추가 예정 |
+| ③ | `adminRevealUserContact` | 🛡 | userId, reason(1~200자) | `reveal_user_contact` RPC (2026-12-09). 사유 필수, 관리자당 시간당 20회(`RATE_LIMITED`), `contact_reveal_logs` + 감사 로그. MFA(aal2) 세션 필수 (`is_admin` 이 확인, 2026-12-10) |
 | ③ | `adminStats` | 🛡 | from, to (서울 기준 날짜, 최대 1년) | `admin_stats` RPC (2026-12-09). 관리자만, 개수·비율만. 조회수는 아직 안 모아서 공고 성과의 조회·전환은 비어 있음 |
 | ③ | `adminViewReportedSample` | 🛡 | reportId, reason(1~200자) | `view_reported_sample` RPC (2026-12-10). 협업 분쟁 신고의 지원 샘플 링크만, 사유 필수, 관리자당 시간당 20회, 감사 로그 `report.view_sample`. 팀 메모는 안 열림 |
 | ③ | `openCreatorProfile` | 🔑 | handle | `open_creator_profile` RPC (2026-12-10). 인증된 회사·매니저가 관계 없는 크리에이터 프로필 전체를 읽기 전에 부름. 'ok' 면 오늘 열람 기록이 생겨 전체 정보가 읽히고, 'limited' 면 하루 100명·1분 20명 한도 도달. `can_view_full_creator` 가 열람 기록을 확인 |

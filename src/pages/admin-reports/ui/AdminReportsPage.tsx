@@ -2,7 +2,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { ADMIN_MOCK_TODAY } from '@/entities/admin';
 import { listAdminReports } from '@/entities/admin/server';
-import { getViewer } from '@/entities/viewer';
+import { getViewer, requireMfa } from '@/entities/viewer';
 import { redirect, type Locale } from '@/shared/i18n';
 import { isUuid, loginHref } from '@/shared/lib';
 import { PageContainer, PageHeader } from '@/shared/ui';
@@ -29,6 +29,7 @@ export async function AdminReportsPage({ params }: Props) {
   const viewer = await getViewer();
   if (!viewer) redirect({ href: loginHref('/admin/reports'), locale: locale as Locale });
   if (viewer?.role !== 'admin') redirect({ href: '/', locale: locale as Locale });
+  await requireMfa(viewer, '/admin/reports', locale as Locale);
 
   const viewerId = viewer?.id ?? '';
   const [t, reports] = await Promise.all([

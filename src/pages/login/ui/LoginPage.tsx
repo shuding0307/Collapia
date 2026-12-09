@@ -1,8 +1,9 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { getAuthUser, getViewer } from '@/entities/viewer';
-import { LoginForm, safeNextPath } from '@/features/log-in';
+import { LoginForm } from '@/features/log-in';
 import { Link, redirect, type Locale } from '@/shared/i18n';
+import { safeNextPath } from '@/shared/lib';
 import { Notice, PageContainer } from '@/shared/ui';
 
 interface Props {
