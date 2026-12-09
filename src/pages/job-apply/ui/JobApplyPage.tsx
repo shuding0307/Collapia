@@ -17,6 +17,7 @@ import { getMyCreatorSummary, getMyPortfolioItems } from '@/entities/creator/ser
 import { getJobById } from '@/entities/job/server';
 import { getViewer } from '@/entities/viewer';
 import { Link, redirect, type Locale } from '@/shared/i18n';
+import { loginHref } from '@/shared/lib';
 import { Badge, PageContainer } from '@/shared/ui';
 
 interface Props {
@@ -31,7 +32,7 @@ export async function JobApplyPage({ params }: Props) {
   const jobHref = `/jobs/${id}`;
 
   const viewer = await getViewer();
-  if (!viewer) redirect({ href: '/login', locale: typedLocale });
+  if (!viewer) redirect({ href: loginHref(`/jobs/${id}/apply`), locale: typedLocale });
   if (viewer?.role !== 'creator') redirect({ href: jobHref, locale: typedLocale });
 
   const job = await getJobById(id);

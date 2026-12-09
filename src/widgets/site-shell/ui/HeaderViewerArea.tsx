@@ -6,6 +6,7 @@ import { Link } from '@/shared/i18n';
 import { buttonStyles } from '@/shared/ui';
 
 import { NAV_BY_ROLE } from '../config/nav';
+import { HeaderLoginLink } from './HeaderLoginLink';
 import { MainNav } from './MainNav';
 import { NotificationBell } from './NotificationBell';
 import { ProfileMenu } from './ProfileMenu';
@@ -44,9 +45,7 @@ export async function HeaderViewerArea({ viewer }: Props) {
           </>
         ) : (
           <>
-            <Link href="/login" className={buttonStyles({ variant: 'ghost', size: 'sm' })}>
-              {t('login')}
-            </Link>
+            <HeaderLoginLink>{t('login')}</HeaderLoginLink>
             <Link href="/signup" className={buttonStyles({ variant: 'primary', size: 'sm' })}>
               {t('signup')}
             </Link>

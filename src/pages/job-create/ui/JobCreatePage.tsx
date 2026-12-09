@@ -5,7 +5,7 @@ import { listOrgJobs } from '@/entities/job/server';
 import { getOrganizationBySlug } from '@/entities/org/server';
 import { getViewer } from '@/entities/viewer';
 import { redirect, type Locale } from '@/shared/i18n';
-import { isUuid } from '@/shared/lib';
+import { isUuid, loginHref } from '@/shared/lib';
 import { PageContainer } from '@/shared/ui';
 
 interface Props {
@@ -19,7 +19,7 @@ export async function JobCreatePage({ params, searchParams }: Props) {
   setRequestLocale(locale as Locale);
 
   const viewer = await getViewer();
-  if (!viewer) redirect({ href: '/login', locale: locale as Locale });
+  if (!viewer) redirect({ href: loginHref('/studio/jobs/new'), locale: locale as Locale });
   if (viewer?.role !== 'company' && viewer?.role !== 'manager')
     redirect({ href: '/', locale: locale as Locale });
 
