@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation';
 import { getBrandIdentity } from '@/entities/collaboration/server';
 import { getWarmupTemplate } from '@/entities/job/server';
 import { getOrganizationById } from '@/entities/org/server';
-import { getViewer } from '@/entities/viewer';
+import { getViewer, requireMfa } from '@/entities/viewer';
 import { BrandProfileForm } from '@/features/edit-brand-profile';
 import { WarmupTemplateForm } from '@/features/edit-warmup-template';
 import { BrandIdentitySettings } from '@/features/register-brand-identity';
@@ -43,6 +43,9 @@ export async function BrandSettingsPage({ params }: Props) {
 
   const membership = viewer?.orgs.find((item) => item.slug === org.slug);
   if (!membership) redirect({ href: `/brands/${org.slug}`, locale: typedLocale });
+  if (membership?.role === 'owner') {
+    await requireMfa(viewer, `/studio/brands/${orgId}/settings`, typedLocale);
+  }
   const canEdit = membership?.role === 'owner' || membership?.role === 'admin';
 
   const [t, identity, warmupTemplate] = await Promise.all([

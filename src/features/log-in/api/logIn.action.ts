@@ -5,9 +5,9 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
 import { isEmailRegistered } from '@/shared/api/supabase/email-registered';
 import { redirect, type Locale } from '@/shared/i18n';
-import { fail, type ActionResult } from '@/shared/lib';
+import { fail, safeNextPath, type ActionResult } from '@/shared/lib';
 
-import { safeNextPath, validateLogin, type LoginInput } from '../model/validate';
+import { validateLogin, type LoginInput } from '../model/validate';
 
 // 이메일 로그인 (API 3-1 signInWithEmail). Supabase Auth 로 확인한다.
 // 실패하면 가입되지 않은 이메일인지, 비밀번호가 틀렸는지를 따로 알려 준다 (수현 결정, 2026-12-06). Supabase 는 둘을 구분해 주지 않아서

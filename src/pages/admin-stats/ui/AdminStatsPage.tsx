@@ -2,7 +2,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { parseStatsQuery, STATS_RANGES, statsEarliest } from '@/entities/admin';
 import { adminStatsToday, getAdminStats } from '@/entities/admin/server';
-import { getViewer } from '@/entities/viewer';
+import { getViewer, requireMfa } from '@/entities/viewer';
 import { redirect, type Locale } from '@/shared/i18n';
 import { loginHref } from '@/shared/lib';
 import { LinkTabs, PageContainer, PageHeader } from '@/shared/ui';
@@ -32,6 +32,7 @@ export async function AdminStatsPage({ params, searchParams }: Props) {
   const viewer = await getViewer();
   if (!viewer) redirect({ href: loginHref('/admin/stats'), locale: locale as Locale });
   if (viewer?.role !== 'admin') redirect({ href: '/', locale: locale as Locale });
+  await requireMfa(viewer, '/admin/stats', locale as Locale);
 
   const viewerId = viewer?.id ?? '';
   const today = adminStatsToday(viewerId);
