@@ -8,6 +8,13 @@
 
 ## 2026-12-09
 
+### 크리에이터 찾기(06) DB 연결
+
+- 실제 인증 회사·매니저 계정은 `/creators` 에서 DB 의 크리에이터를 검색함. 미리보기 역할은 목업 그대로.
+- **마이그레이션 `20261209001100_search_creators`**: `search_creators` RPC (인증 브랜드 멤버만, "찾기 노출"(is_public)을 켠 활성 크리에이터의 기본 정보만, 키워드·카테고리·플랫폼(등록한 SNS 계정 기준)·국가·언어·얼굴 노출 필터, 20명씩, 범위를 넘은 페이지는 마지막 페이지), `count_creators` (모바일 필터의 "n명 보기", 숫자만), 공통 필터 `private.found_creators`, 열람 기록 `creator_search_log`. 정책의 "하루 50페이지"를 서울 날짜 기준으로 적용해 넘으면 `RATE_LIMITED`, 화면은 안내 문구를 보여줌 (n명 보기는 한도에 세지 않음). pgTAP `059_search_creators` 15개. **원격 DB 적용 필요 (`supabase db push --remote`)**.
+- 검증: 로컬 Supabase 로 빌드한 `next start` 에서 검색(전체·카테고리·키워드), 크리에이터 계정 접근, 50페이지 한도 안내를 확인. typecheck·lint·check:messages·test:db·build 통과.
+- 남은 일: 프로필 전체 열람 하루 100명·분당 20명 한도와 열람 기록(`creator_profile_views`), 크리에이터 찾기 속도 제한(분당), `creator_search_log` 오래된 행 정리 (10단계 예약 작업).
+
 ### 정한 것 (수현)
 
 - 브랜드 페이지의 후기는 로그인한 사람에게만 보이게 함 (공고·브랜드 정보는 그대로 공개). 10단계에서 적용, policy/feedback-and-reviews 와 결정 기록에 반영.

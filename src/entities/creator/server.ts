@@ -12,3 +12,4 @@ export {
   listCreatorReviews,
   type CreatorContact,
 } from './api/creatorContact.server';
+export { countCreatorsFor, searchCreatorsFor } from './api/creatorSearch.server';

@@ -644,6 +644,10 @@
     }
   },
   "creatorSearch": {
+    "limit": {
+      "title": "You've reached today's search limit",
+      "description": "You can view up to 50 pages of creator search results per day. Please come back tomorrow, or contact us if you need more."
+    },
     "title": "Find creators",
     "intro": "Only verified companies and managers can see this. You can request a chat or propose a job from a profile.",
     "results": "Creators",
