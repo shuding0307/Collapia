@@ -1161,6 +1161,33 @@ export type Database = {
           },
         ];
       };
+      creator_search_log: {
+        Row: {
+          created_at: string;
+          id: number;
+          viewer_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: never;
+          viewer_id: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: never;
+          viewer_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'creator_search_log_viewer_id_fkey';
+            columns: ['viewer_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       currency_rates: {
         Row: {
           currency: Database['public']['Enums']['currency_code'];
@@ -2796,6 +2823,17 @@ export type Database = {
         };
         Returns: undefined;
       };
+      count_creators: {
+        Args: {
+          p_categories?: string[];
+          p_country?: string;
+          p_face?: Database['public']['Enums']['face_visibility'];
+          p_language?: string;
+          p_platforms?: Database['public']['Enums']['platform'][];
+          p_q?: string;
+        };
+        Returns: number;
+      };
       create_organization: {
         Args: { p_country?: string; p_industry?: string; p_name: string; p_website?: string };
         Returns: string;
@@ -2926,6 +2964,29 @@ export type Database = {
       };
       save_portfolio_items: { Args: { p_items: Json }; Returns: Json };
       save_social_accounts: { Args: { p_accounts: Json }; Returns: Json };
+      search_creators: {
+        Args: {
+          p_categories?: string[];
+          p_country?: string;
+          p_face?: Database['public']['Enums']['face_visibility'];
+          p_language?: string;
+          p_page?: number;
+          p_platforms?: Database['public']['Enums']['platform'][];
+          p_q?: string;
+        };
+        Returns: {
+          categories: string[];
+          country: string;
+          display_name: string;
+          face_visibility: Database['public']['Enums']['face_visibility'];
+          handle: string;
+          headline: string;
+          languages: string[];
+          page: number;
+          platforms: Database['public']['Enums']['platform'][];
+          total_count: number;
+        }[];
+      };
       send_application_feedback: {
         Args: { p_application_id: string; p_body: string };
         Returns: string;
