@@ -11,9 +11,15 @@ import { fail, isUuid, ok, type ActionResult } from '@/shared/lib';
 import type { JobDraft, PostingOrg } from '../model/draft';
 import { validateJobDraft, type Issues } from '../model/validate';
 
-import { MAX_CUSTOM_QUESTIONS_CANVAS, publishJobDb, saveJobDraftDb } from './jobDb';
+import {
+  MAX_CUSTOM_QUESTIONS_CANVAS,
+  publishJobDb,
+  saveJobDraftDb,
+  updateOpenJobDb,
+} from './jobDb';
+import { loadOpenJob } from './loadJobForm';
 
-// 공고 임시저장·게시 (API 3-5 saveJobDraft, publishJob). 게시는 publish_job RPC 가 필수 항목과 미인증 동시 게시 3개 제한을 DB 에서 다시 확인한다.
+// 공고 임시저장·게시·게시 중 수정 (API 3-5 saveJobDraft, publishJob, updateJob). 게시는 publish_job RPC 가 필수 항목과 미인증 동시 게시 3개 제한을 DB 에서 다시 확인한다.
 // TODO(5단계 후반): revalidateTag — 공개 공고 페이지를 캐시하게 되면 건다.
 
 async function guard(orgId: string) {
@@ -100,4 +106,48 @@ export async function publishJob(
   jobId: string | null,
 ): Promise<ActionResult<JobSaved>> {
   return run(draft, jobId, 'publish');
+}
+
+// 게시 중 공고 수정. 게시와 같은 필수 항목을 보되, 협업 조건 책임 체크와 미인증 동시 게시 한도는 게시할 때 이미 확인했다.
+// 브랜드·유형·통화는 저장된 값을 쓰고, 지원자가 있으면 기존 질문은 저장된 그대로 두고 새 질문은 선택으로만 더한다 (DB 도 같은 규칙).
+// 지원자에게 따로 알리지 않는다 (알림 목록에 없음, spec/notifications).
+export async function updateOpenJob(raw: JobDraft, jobId: string): Promise<ActionResult<null>> {
+  const tErrors = await getTranslations('errors');
+  const viewer = await getViewer();
+  if (!viewer) return fail('UNAUTHENTICATED', tErrors('UNAUTHENTICATED'));
+  if (viewer.role !== 'company' && viewer.role !== 'manager') {
+    return fail('FORBIDDEN', tErrors('FORBIDDEN'));
+  }
+  const stored = isUuid(jobId) && isUuid(viewer.id) ? await loadOpenJob(jobId) : null;
+  if (!stored) return fail('NOT_FOUND', tErrors('NOT_FOUND'));
+
+  const locked = new Set(stored.lockedQuestionIds);
+  const draft: JobDraft = {
+    ...raw,
+    orgId: stored.draft.orgId,
+    jobType: stored.draft.jobType,
+    currency: stored.draft.currency,
+    termsAck: true,
+    languages: normalizeLanguages(raw.languages),
+    questions:
+      locked.size === 0
+        ? raw.questions
+        : [
+            ...stored.draft.questions,
+            ...raw.questions
+              .filter((question) => !locked.has(question.id))
+              .map((question) => ({ ...question, required: false })),
+          ],
+  };
+  const today = new Date().toISOString().slice(0, 10);
+  const issues = validateJobDraft(draft, { mode: 'publish', today, org: null });
+  if (draft.jobType === 'canvas_ugc' && draft.questions.length > MAX_CUSTOM_QUESTIONS_CANVAS) {
+    issues.questions = { code: 'tooMany', params: { max: MAX_CUSTOM_QUESTIONS_CANVAS } };
+  }
+  const invalid = await toResult(issues, tErrors);
+  if (!invalid.ok) return invalid;
+
+  const updated = await updateOpenJobDb(jobId, draft);
+  if (updated.error) return fail(updated.error, tErrors(updated.error));
+  return ok(null);
 }

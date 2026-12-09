@@ -1,12 +1,12 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
-import { JobCreateForm, loadJobDraft, type PostingOrg } from '@/features/create-job';
-import { listOrgJobs } from '@/entities/job/server';
-import { getOrganizationBySlug } from '@/entities/org/server';
+import { JobCreateForm, loadJobDraft } from '@/features/create-job';
 import { getViewer } from '@/entities/viewer';
 import { redirect, type Locale } from '@/shared/i18n';
 import { isUuid } from '@/shared/lib';
 import { PageContainer } from '@/shared/ui';
+
+import { listPostingOrgs } from './postingOrgs';
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -25,18 +25,7 @@ export async function JobCreatePage({ params, searchParams }: Props) {
 
   const [t, orgs] = await Promise.all([
     getTranslations('jobCreate'),
-    Promise.all(
-      (viewer?.orgs ?? []).map(async (membership): Promise<PostingOrg | null> => {
-        const org = await getOrganizationBySlug(membership.slug);
-        if (!org) return null;
-        return {
-          id: org.id,
-          name: org.name,
-          isVerified: org.verification.isVerified,
-          openJobCount: (await listOrgJobs(org.id)).length,
-        };
-      }),
-    ),
+    listPostingOrgs(viewer?.orgs ?? []),
   ]);
 
   // 임시저장 "이어서 작성": 주소의 draft 가 내 브랜드의 임시저장이면 그 내용으로 폼을 채운다.
@@ -48,7 +37,7 @@ export async function JobCreatePage({ params, searchParams }: Props) {
     <PageContainer className="flex flex-col gap-6">
       <h1 className="text-2xl font-semibold text-neutral-900">{t('title')}</h1>
       <JobCreateForm
-        orgs={orgs.filter((org): org is PostingOrg => org !== null)}
+        orgs={orgs}
         managerName={viewer?.role === 'manager' ? viewer.name : null}
         initial={draft && draftId ? { jobId: draftId, draft } : undefined}
       />

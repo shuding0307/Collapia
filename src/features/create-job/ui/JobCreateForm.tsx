@@ -7,7 +7,7 @@ import { CollaborationTermsNotice } from '@/entities/org';
 import { Link } from '@/shared/i18n';
 import { buttonStyles, Checkbox, Notice } from '@/shared/ui';
 
-import { publishJob, saveJobDraft } from '../api/jobDraft.action';
+import { publishJob, saveJobDraft, updateOpenJob } from '../api/jobDraft.action';
 import {
   EMPTY_JOB_DRAFT,
   UNVERIFIED_POST_LIMIT,
@@ -21,23 +21,28 @@ import { JobPreview } from './JobPreview';
 import { ProductionSection } from './ProductionSection';
 import { QuestionsSection } from './QuestionsSection';
 import { RecruitSection } from './RecruitSection';
+import type { FormLocks } from './section-types';
 import { WarmupSection } from './WarmupSection';
 
 interface Props {
   orgs: PostingOrg[];
   managerName: string | null;
-  /** 임시저장을 이어서 작성할 때 불러온 공고 */
+  /** 임시저장을 이어서 작성하거나 게시 중 공고를 고칠 때 불러온 공고 */
   initial?: { jobId: string; draft: JobDraft };
+  /** 게시 중 공고 수정이면 있다. 저장 버튼 하나("변경 저장")만 있고 협업 조건 책임 체크는 다시 받지 않는다 */
+  locks?: FormLocks;
 }
 
 type Status =
   | { kind: 'idle' }
   | { kind: 'draftSaved' }
   | { kind: 'published' }
+  | { kind: 'updated' }
   | { kind: 'error'; message: string };
 
-// 07 공고 등록. 임시저장은 형식만, 게시는 모든 필수 항목과 미인증 동시 게시 한도를 서버가 다시 확인한다.
-export function JobCreateForm({ orgs, managerName, initial }: Props) {
+// 07 공고 등록·수정. 임시저장은 형식만, 게시는 모든 필수 항목과 미인증 동시 게시 한도를 서버가 다시 확인한다.
+// 게시 중 공고 수정(locks)은 게시와 같은 필수 항목을 확인하고, 브랜드·유형·통화와 지원자가 생긴 뒤의 기존 질문은 잠근다.
+export function JobCreateForm({ orgs, managerName, initial, locks }: Props) {
   const t = useTranslations('jobCreate');
   const tTerms = useTranslations('brandTerms.ack');
   const [draft, setDraft] = useState<JobDraft>(
@@ -67,6 +72,20 @@ export function JobCreateForm({ orgs, managerName, initial }: Props) {
     if (status.kind !== 'idle') setStatus({ kind: 'idle' });
   }
 
+  function saveChanges() {
+    if (!jobId) return;
+    startTransition(async () => {
+      const result = await updateOpenJob(draft, jobId);
+      if (result.ok) {
+        setErrors({});
+        setStatus({ kind: 'updated' });
+      } else {
+        setErrors(result.fieldErrors ?? {});
+        setStatus({ kind: 'error', message: result.message });
+      }
+    });
+  }
+
   function submit(mode: 'draft' | 'publish') {
     startTransition(async () => {
       const result = await (mode === 'publish'
@@ -86,7 +105,7 @@ export function JobCreateForm({ orgs, managerName, initial }: Props) {
     });
   }
 
-  const sectionProps = { draft, errors, onChange: change };
+  const sectionProps = { draft, errors, onChange: change, locks };
   const isCanvas = draft.jobType === 'canvas_ugc';
 
   return (
@@ -106,6 +125,13 @@ export function JobCreateForm({ orgs, managerName, initial }: Props) {
             </Link>
           </Notice>
         )}
+        {status.kind === 'updated' && jobId && (
+          <Notice title={t('status.updatedTitle')}>
+            <Link href={`/jobs/${jobId}`} className="text-neutral-900 underline underline-offset-2">
+              {t('status.viewJob')}
+            </Link>
+          </Notice>
+        )}
 
         <BasicSection {...sectionProps} orgs={orgs} managerName={managerName} />
         <RecruitSection {...sectionProps} />
@@ -114,24 +140,28 @@ export function JobCreateForm({ orgs, managerName, initial }: Props) {
         <QuestionsSection {...sectionProps} />
         {isCanvas && <WarmupSection {...sectionProps} />}
 
-        <section aria-label={t('termsNotice.label')} className="flex flex-col gap-3">
-          <CollaborationTermsNotice variant="short" />
-          <Checkbox
-            label={tTerms('publish')}
-            checked={draft.termsAck}
-            aria-invalid={errors.termsAck ? true : undefined}
-            onChange={(event) => change({ termsAck: event.target.checked })}
-          />
-          {errors.termsAck && (
-            <p role="alert" className="text-xs text-danger">
-              {errors.termsAck}
-            </p>
-          )}
-        </section>
+        {!locks && (
+          <section aria-label={t('termsNotice.label')} className="flex flex-col gap-3">
+            <CollaborationTermsNotice variant="short" />
+            <Checkbox
+              label={tTerms('publish')}
+              checked={draft.termsAck}
+              aria-invalid={errors.termsAck ? true : undefined}
+              onChange={(event) => change({ termsAck: event.target.checked })}
+            />
+            {errors.termsAck && (
+              <p role="alert" className="text-xs text-danger">
+                {errors.termsAck}
+              </p>
+            )}
+          </section>
+        )}
 
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <p className="text-sm text-neutral-600">
-            {org && !org.isVerified ? (
+            {locks ? (
+              t('footer.editNote')
+            ) : org && !org.isVerified ? (
               <>
                 {t('footer.unverified', { name: org.name })} ·{' '}
                 {t('footer.postCount', { count: org.openJobCount, limit: UNVERIFIED_POST_LIMIT })} ·{' '}
@@ -144,42 +174,68 @@ export function JobCreateForm({ orgs, managerName, initial }: Props) {
             )}
           </p>
           <div className="hidden gap-2 md:flex">
-            <button
-              type="button"
-              disabled={isPending}
-              onClick={() => submit('draft')}
-              className={buttonStyles()}
-            >
-              {t('actions.saveDraft')}
-            </button>
-            <button
-              type="button"
-              disabled={isPending || status.kind === 'published'}
-              onClick={() => submit('publish')}
-              className={buttonStyles({ variant: 'primary' })}
-            >
-              {isPending ? t('actions.saving') : t('actions.publish')}
-            </button>
+            {locks ? (
+              <button
+                type="button"
+                disabled={isPending}
+                onClick={saveChanges}
+                className={buttonStyles({ variant: 'primary' })}
+              >
+                {isPending ? t('actions.saving') : t('actions.saveChanges')}
+              </button>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  disabled={isPending}
+                  onClick={() => submit('draft')}
+                  className={buttonStyles()}
+                >
+                  {t('actions.saveDraft')}
+                </button>
+                <button
+                  type="button"
+                  disabled={isPending || status.kind === 'published'}
+                  onClick={() => submit('publish')}
+                  className={buttonStyles({ variant: 'primary' })}
+                >
+                  {isPending ? t('actions.saving') : t('actions.publish')}
+                </button>
+              </>
+            )}
           </div>
         </div>
 
         <div className="fixed inset-x-0 bottom-0 z-30 flex gap-2 border-t border-neutral-200 bg-neutral-0 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
-          <button
-            type="button"
-            disabled={isPending}
-            onClick={() => submit('draft')}
-            className={buttonStyles({ className: 'flex-1' })}
-          >
-            {t('actions.saveDraft')}
-          </button>
-          <button
-            type="button"
-            disabled={isPending || status.kind === 'published'}
-            onClick={() => submit('publish')}
-            className={buttonStyles({ variant: 'primary', className: 'flex-[2]' })}
-          >
-            {isPending ? t('actions.saving') : t('actions.publish')}
-          </button>
+          {locks ? (
+            <button
+              type="button"
+              disabled={isPending}
+              onClick={saveChanges}
+              className={buttonStyles({ variant: 'primary', className: 'flex-1' })}
+            >
+              {isPending ? t('actions.saving') : t('actions.saveChanges')}
+            </button>
+          ) : (
+            <>
+              <button
+                type="button"
+                disabled={isPending}
+                onClick={() => submit('draft')}
+                className={buttonStyles({ className: 'flex-1' })}
+              >
+                {t('actions.saveDraft')}
+              </button>
+              <button
+                type="button"
+                disabled={isPending || status.kind === 'published'}
+                onClick={() => submit('publish')}
+                className={buttonStyles({ variant: 'primary', className: 'flex-[2]' })}
+              >
+                {isPending ? t('actions.saving') : t('actions.publish')}
+              </button>
+            </>
+          )}
         </div>
       </form>
 

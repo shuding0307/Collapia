@@ -41,9 +41,9 @@ function toQuestionDraft(row: {
   };
 }
 
-// 임시저장한 공고를 07 폼 값으로 되돌린다 (이어서 작성). 그 브랜드 멤버의 임시저장만 열린다 (RLS + 상태 확인).
+// 저장한 공고를 07 폼 값으로 되돌린다. 그 브랜드 멤버만 임시저장·마감 공고를 읽는다 (RLS).
 // 캔버스 UGC 의 자동 질문(preset)은 저장할 때 다시 넣으므로 폼에는 직접 만든 질문만 담는다.
-export async function loadJobDraft(jobId: string): Promise<JobDraft | null> {
+async function readJobForm(jobId: string) {
   const supabase = await createSupabaseServerClient();
   const { data: job } = await supabase
     .from('jobs')
@@ -52,7 +52,7 @@ export async function loadJobDraft(jobId: string): Promise<JobDraft | null> {
     )
     .eq('id', jobId)
     .maybeSingle();
-  if (!job || job.status !== 'draft') return null;
+  if (!job) return null;
 
   const [questions, steps] = await Promise.all([
     supabase.rpc('get_job_questions_for_brand', { p_job_id: jobId }),
@@ -60,7 +60,7 @@ export async function loadJobDraft(jobId: string): Promise<JobDraft | null> {
   ]);
 
   const currency = job.currency ?? EMPTY_JOB_DRAFT.currency;
-  return {
+  const draft: JobDraft = {
     ...EMPTY_JOB_DRAFT,
     orgId: job.org_id,
     title: job.title ?? '',
@@ -96,5 +96,33 @@ export async function loadJobDraft(jobId: string): Promise<JobDraft | null> {
       requirePhoto: step.require_photo,
       requireNote: step.require_note,
     })),
+  };
+  return { status: job.status, draft };
+}
+
+// 임시저장 "이어서 작성"
+export async function loadJobDraft(jobId: string): Promise<JobDraft | null> {
+  const form = await readJobForm(jobId);
+  return form?.status === 'draft' ? form.draft : null;
+}
+
+export interface OpenJobForm {
+  draft: JobDraft;
+  /** 지원자가 생겨 바꿀 수 없는 질문 id (지원자가 없으면 빈 목록). 취소한 지원도 답변이 남아 있어 센다 */
+  lockedQuestionIds: string[];
+}
+
+// 게시 중 공고 수정. 마감·임시저장 공고는 null (임시저장은 이어서 작성으로).
+export async function loadOpenJob(jobId: string): Promise<OpenJobForm | null> {
+  const form = await readJobForm(jobId);
+  if (form?.status !== 'open') return null;
+  const supabase = await createSupabaseServerClient();
+  const { count } = await supabase
+    .from('applications')
+    .select('id', { count: 'exact', head: true })
+    .eq('job_id', jobId);
+  return {
+    draft: form.draft,
+    lockedQuestionIds: (count ?? 0) > 0 ? form.draft.questions.map((question) => question.id) : [],
   };
 }

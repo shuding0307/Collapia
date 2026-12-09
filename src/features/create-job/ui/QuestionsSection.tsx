@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 
-import { Badge, Button, Checkbox, Field, Input, Select } from '@/shared/ui';
+import { Badge, Button, Checkbox, Field, Input, Notice, Select } from '@/shared/ui';
 
 import { JOB_LIMITS, type QuestionDraft, type QuestionDraftKind } from '../model/draft';
 import {
@@ -24,10 +24,13 @@ function move<T>(list: T[], from: number, to: number) {
 }
 
 // 5. 지원서 질문: 회사가 직접 만드는 질문 (최대 10개). 필수·자동 불합격 조건은 크리에이터에게 보이지 않는다.
-export function QuestionsSection({ draft, errors, onChange }: SectionProps) {
+// 게시 중 공고에 지원자가 생기면 기존 질문은 잠기고 새 질문은 선택 질문으로만 더한다 (API 3-5).
+export function QuestionsSection({ draft, errors, onChange, locks }: SectionProps) {
   const t = useTranslations('jobCreate.questions');
   const tPreset = useTranslations('jobCreate.questions.presetText');
   const questions = draft.questions;
+  const lockedIds = new Set(locks?.lockedQuestionIds ?? []);
+  const onlyOptional = lockedIds.size > 0;
 
   function patch(id: string, change: Partial<QuestionDraft>) {
     onChange({
@@ -44,7 +47,13 @@ export function QuestionsSection({ draft, errors, onChange }: SectionProps) {
       deviceIphone: tPreset('device.iphone'),
       deviceGalaxy: tPreset('device.galaxy'),
     };
-    onChange({ questions: [...questions, ...buildPresetQuestions(key, texts).slice(0, room)] });
+    const added = buildPresetQuestions(key, texts).slice(0, room);
+    onChange({
+      questions: [
+        ...questions,
+        ...(onlyOptional ? added.map((question) => ({ ...question, required: false })) : added),
+      ],
+    });
   }
 
   return (
@@ -72,6 +81,7 @@ export function QuestionsSection({ draft, errors, onChange }: SectionProps) {
       }
     >
       <p className="text-sm text-neutral-600">{t('intro')}</p>
+      {onlyOptional && <Notice>{t('lockedNotice')}</Notice>}
 
       {draft.jobType === 'canvas_ugc' && (
         <div className="flex items-center justify-between gap-3 rounded-card border border-neutral-200 bg-neutral-50 p-4 text-sm">
@@ -88,10 +98,13 @@ export function QuestionsSection({ draft, errors, onChange }: SectionProps) {
 
       {questions.map((question, index) => {
         const key = `questions.${index}`;
+        const isLocked = lockedIds.has(question.id);
+        const previous = questions[index - 1];
         return (
-          <div
+          <fieldset
             key={question.id}
-            className="flex flex-col gap-3 rounded-card border border-neutral-200 p-4"
+            disabled={isLocked}
+            className="flex min-w-0 flex-col gap-3 rounded-card border border-neutral-200 p-4 disabled:bg-neutral-50"
           >
             <div className="grid items-start gap-3 md:grid-cols-[1fr_10rem]">
               <Field
@@ -186,6 +199,7 @@ export function QuestionsSection({ draft, errors, onChange }: SectionProps) {
               <Checkbox
                 label={t('required')}
                 checked={question.required}
+                disabled={onlyOptional}
                 onChange={() => patch(question.id, { required: !question.required })}
               />
               {question.kind === 'yes_no' && (
@@ -213,7 +227,7 @@ export function QuestionsSection({ draft, errors, onChange }: SectionProps) {
                 <Button
                   variant="ghost"
                   size="sm"
-                  disabled={index === 0}
+                  disabled={index === 0 || (previous !== undefined && lockedIds.has(previous.id))}
                   onClick={() => onChange({ questions: move(questions, index, index - 1) })}
                 >
                   {t('moveUp')}
@@ -254,7 +268,7 @@ export function QuestionsSection({ draft, errors, onChange }: SectionProps) {
                 </Button>
               </div>
             </div>
-          </div>
+          </fieldset>
         );
       })}
 

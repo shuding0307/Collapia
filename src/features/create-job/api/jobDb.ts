@@ -3,13 +3,13 @@ import 'server-only';
 import { getLocale } from 'next-intl/server';
 
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
-import { ERROR_CODES, toMinorUnits, type ErrorCode } from '@/shared/lib';
+import { ERROR_CODES, isUuid, toMinorUnits, type ErrorCode } from '@/shared/lib';
 import type { Json } from '@/shared/types/database';
 
 import { JOB_LIMITS, type JobDraft, type QuestionDraft } from '../model/draft';
 
 // 실제 로그인 계정의 공고 저장. 임시저장은 save_job_draft RPC 가 jobs 행 + 질문 + 웜업 단계를 한 트랜잭션으로 통째로 다시 쓰고
-// (security invoker 라 RLS 가 그 브랜드 멤버만 허용한다), 게시는 publish_job RPC 가 한다.
+// (security invoker 라 RLS 가 그 브랜드 멤버만 허용한다), 게시는 publish_job RPC 가, 게시 중 공고 수정은 update_open_job RPC 가 한다.
 
 type DbError = { code?: string; message: string };
 
@@ -43,6 +43,8 @@ function toQuestionRow(question: QuestionDraft, order: number) {
     knockout = { min: Number(question.minValue.trim()) };
   }
   return {
+    // 저장된 질문만 id 가 있다. update_open_job 은 지원자가 있으면 id 없는 질문만 더한다
+    id: isUuid(question.id) ? question.id : null,
     sort_order: order,
     kind,
     label: question.label.trim(),
@@ -56,9 +58,7 @@ function toQuestionRow(question: QuestionDraft, order: number) {
 }
 
 // 캔버스 UGC 는 "전용 계정 운영 가능 여부"와 "하루 업로드 수"가 자동으로 들어간다 (spec/jobs.md 07). 질문 글은 question_presets 에서 가져온다.
-async function canvasPresetQuestions(
-  supabase: Awaited<ReturnType<typeof createSupabaseServerClient>>,
-) {
+async function canvasPresetQuestions(supabase: SupabaseClient) {
   const locale = await getLocale();
   const { data } = await supabase
     .from('question_presets')
@@ -76,12 +76,10 @@ async function canvasPresetQuestions(
   }));
 }
 
-export async function saveJobDraftDb(
-  draft: JobDraft,
-  existingJobId: string | null,
-): Promise<JobSaveOutcome> {
-  const supabase = await createSupabaseServerClient();
+type SupabaseClient = Awaited<ReturnType<typeof createSupabaseServerClient>>;
 
+// 폼 값 → RPC 인자 (jobs 행, 질문 행, 웜업 단계 행)
+async function toRpcArgs(supabase: SupabaseClient, draft: JobDraft) {
   const amount = draft.payAmount.trim();
   const isCanvas = draft.jobType === 'canvas_ugc';
   const row = {
@@ -113,7 +111,7 @@ export async function saveJobDraftDb(
     ),
   };
 
-  // 질문·웜업 단계는 save_job_draft 가 공고 행과 한 트랜잭션으로 통째로 다시 쓴다 (실패하면 아무것도 남지 않는다)
+  // 질문·웜업 단계는 RPC 가 공고 행과 한 트랜잭션으로 쓴다 (실패하면 아무것도 남지 않는다)
   const presets = isCanvas ? await canvasPresetQuestions(supabase) : [];
   const questions = [
     ...presets,
@@ -133,16 +131,38 @@ export async function saveJobDraftDb(
         require_note: step.requireNote,
       }))
     : [];
-
-  const { data, error } = await supabase.rpc('save_job_draft', {
-    p_job_id: existingJobId ?? undefined,
-    p_org_id: draft.orgId,
+  return {
     p_job: row as unknown as Json,
     p_questions: questions as unknown as Json,
     p_warmup_steps: steps as unknown as Json,
+  };
+}
+
+export async function saveJobDraftDb(
+  draft: JobDraft,
+  existingJobId: string | null,
+): Promise<JobSaveOutcome> {
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase.rpc('save_job_draft', {
+    p_job_id: existingJobId ?? undefined,
+    p_org_id: draft.orgId,
+    ...(await toRpcArgs(supabase, draft)),
   });
   if (error || !data) return { error: error ? toErrorCode(error) : 'INTERNAL' };
   return { jobId: data };
+}
+
+// 게시 중 공고 수정. 브랜드·유형·통화는 RPC 가 바꾸지 않는다.
+export async function updateOpenJobDb(
+  jobId: string,
+  draft: JobDraft,
+): Promise<{ error?: ErrorCode }> {
+  const supabase = await createSupabaseServerClient();
+  const { error } = await supabase.rpc('update_open_job', {
+    p_job_id: jobId,
+    ...(await toRpcArgs(supabase, draft)),
+  });
+  return error ? { error: toErrorCode(error) } : {};
 }
 
 export async function publishJobDb(jobId: string): Promise<{ error?: ErrorCode }> {

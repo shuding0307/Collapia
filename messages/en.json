@@ -2847,6 +2847,7 @@
   },
   "jobCreate": {
     "title": "Post a job",
+    "editTitle": "Edit job",
     "basic": {
       "title": "Brand and basics",
       "brand": "Brand",
@@ -2860,7 +2861,8 @@
         "canvas_ugc": "Canvas UGC (dedicated account)",
         "single_ugc": "Single UGC",
         "review_unboxing": "Review · unboxing"
-      }
+      },
+      "lockedAfterPublish": "You can’t change the brand or job type after publishing."
     },
     "recruit": {
       "title": "Recruiting and pay",
@@ -2878,7 +2880,8 @@
       "rollingHint": "The date box is disabled and the job stays open until you close it.",
       "rollingRulesLabel": "Open-ended rules",
       "rollingRulesTitle": "Expiry of open-ended applications",
-      "rollingRules": "If an application has no status change for 90 days, it becomes “expired” and the creator is notified. The sample video of an expired application is deleted 30 days later."
+      "rollingRules": "If an application has no status change for 90 days, it becomes “expired” and the creator is notified. The sample video of an expired application is deleted 30 days later.",
+      "currencyLocked": "You can’t change the currency after publishing."
     },
     "conditions": {
       "title": "Creator requirements",
@@ -2972,7 +2975,8 @@
       "moveDown": "Down",
       "duplicate": "Duplicate",
       "remove": "Remove",
-      "add": "+ Add question"
+      "add": "+ Add question",
+      "lockedNotice": "This job has applicants, so existing questions can’t be changed or removed. You can only add optional questions."
     },
     "warmup": {
       "title": "Dedicated account and warm-up after selection",
@@ -3021,18 +3025,22 @@
       "note": "You can publish right away, verified or not. Unverified brands are marked “Unverified brand”.",
       "unverified": "If you choose an unverified brand ({name}), it is marked “Unverified brand”",
       "postCount": "{count}/{limit} open",
-      "applyVerification": "Apply for verification"
+      "applyVerification": "Apply for verification",
+      "editNote": "Changes go live as soon as you save. Applications already sent stay as they are."
     },
     "actions": {
       "saveDraft": "Save draft",
       "publish": "Publish job",
-      "saving": "Working"
+      "saving": "Working",
+      "saveChanges": "Save changes"
     },
     "status": {
       "draftSaved": "Draft saved.",
       "publishedTitle": "Your job is live",
       "publishedBody": "We’ll let you know when creators apply.",
-      "viewMyJobs": "View my jobs"
+      "viewMyJobs": "View my jobs",
+      "updatedTitle": "Changes saved",
+      "viewJob": "View job"
     },
     "errors": {
       "required": "This field is required.",

@@ -2847,6 +2847,7 @@
   },
   "jobCreate": {
     "title": "새 공고 등록",
+    "editTitle": "공고 수정",
     "basic": {
       "title": "브랜드 · 기본 정보",
       "brand": "브랜드",
@@ -2860,7 +2861,8 @@
         "canvas_ugc": "캔버스 UGC (전용 계정)",
         "single_ugc": "단건 UGC",
         "review_unboxing": "리뷰 · 언박싱"
-      }
+      },
+      "lockedAfterPublish": "게시한 공고는 브랜드와 공고 유형을 바꿀 수 없어요."
     },
     "recruit": {
       "title": "모집 · 보수",
@@ -2878,7 +2880,8 @@
       "rollingHint": "체크하면 날짜 칸이 비활성화되고, 직접 마감할 때까지 열려 있어요.",
       "rollingRulesLabel": "상시 모집 규칙",
       "rollingRulesTitle": "상시 모집 지원 만료",
-      "rollingRules": "지원 후 90일 동안 상태가 바뀌지 않으면 그 지원은 \"만료\"로 바뀌고 크리에이터에게 알림이 가요. 만료된 지원의 샘플 영상은 30일 뒤 삭제돼요."
+      "rollingRules": "지원 후 90일 동안 상태가 바뀌지 않으면 그 지원은 \"만료\"로 바뀌고 크리에이터에게 알림이 가요. 만료된 지원의 샘플 영상은 30일 뒤 삭제돼요.",
+      "currencyLocked": "게시한 공고는 통화를 바꿀 수 없어요."
     },
     "conditions": {
       "title": "크리에이터 조건",
@@ -2972,7 +2975,8 @@
       "moveDown": "아래로",
       "duplicate": "복제",
       "remove": "삭제",
-      "add": "+ 질문 추가"
+      "add": "+ 질문 추가",
+      "lockedNotice": "지원자가 있어서 기존 질문은 바꾸거나 지울 수 없어요. 새 질문은 선택 질문으로만 더할 수 있어요."
     },
     "warmup": {
       "title": "선정 후 활동 계정 · 웜업",
@@ -3021,18 +3025,22 @@
       "note": "인증 여부와 상관없이 바로 게시할 수 있어요. 미인증 브랜드는 \"미인증 브랜드\"로 표시돼요.",
       "unverified": "미인증 브랜드({name})를 고르면 \"미인증 브랜드\"로 표시돼요",
       "postCount": "게시 중 {count}/{limit}",
-      "applyVerification": "인증 배지 신청"
+      "applyVerification": "인증 배지 신청",
+      "editNote": "저장하면 공고에 바로 반영돼요. 이미 지원한 사람의 지원서는 바뀌지 않아요."
     },
     "actions": {
       "saveDraft": "임시저장",
       "publish": "공고 게시",
-      "saving": "처리하는 중"
+      "saving": "처리하는 중",
+      "saveChanges": "변경 저장"
     },
     "status": {
       "draftSaved": "임시저장했어요.",
       "publishedTitle": "공고를 게시했어요",
       "publishedBody": "크리에이터가 지원하면 알려 드려요.",
-      "viewMyJobs": "내 공고 보기"
+      "viewMyJobs": "내 공고 보기",
+      "updatedTitle": "변경을 저장했어요",
+      "viewJob": "공고 보기"
     },
     "errors": {
       "required": "필수 항목이에요.",

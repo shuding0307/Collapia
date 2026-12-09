@@ -20,7 +20,7 @@ function daysUntil(date: string) {
 }
 
 // 2. 모집 · 보수: 인원, 보수 방식·금액·통화, 1인당 영상 수, 영상 길이(초, 1~90), 마감일 또는 상시 모집.
-export function RecruitSection({ draft, errors, onChange }: SectionProps) {
+export function RecruitSection({ draft, errors, onChange, locks }: SectionProps) {
   const t = useTranslations('jobCreate.recruit');
   const tJob = useTranslations('job');
 
@@ -57,7 +57,7 @@ export function RecruitSection({ draft, errors, onChange }: SectionProps) {
           label={t('amount')}
           htmlFor="job-pay-amount"
           error={errors.payAmount}
-          hint={t('amountHint')}
+          hint={locks ? t('currencyLocked') : t('amountHint')}
           isRequired
         >
           <div className="grid grid-cols-[1fr_6rem] gap-2">
@@ -73,6 +73,7 @@ export function RecruitSection({ draft, errors, onChange }: SectionProps) {
             <Select
               aria-label={t('currency')}
               value={draft.currency}
+              disabled={Boolean(locks)}
               onChange={(event) => onChange({ currency: event.target.value as CurrencyCode })}
             >
               {CURRENCIES.map((code) => (

@@ -18,7 +18,7 @@ interface Props extends SectionProps {
 }
 
 // 1. 브랜드 · 기본 정보: 브랜드(연결된 브랜드 중 선택, 인증 여부 표시), 공고 제목, 공고 유형.
-export function BasicSection({ draft, errors, onChange, orgs, managerName }: Props) {
+export function BasicSection({ draft, errors, onChange, orgs, managerName, locks }: Props) {
   const t = useTranslations('jobCreate.basic');
   const tJob = useTranslations('job');
   const selected = orgs.find((org) => org.id === draft.orgId);
@@ -26,10 +26,17 @@ export function BasicSection({ draft, errors, onChange, orgs, managerName }: Pro
   return (
     <FormSection id="job-basic" number={1} title={t('title')}>
       <div className="grid gap-4 md:grid-cols-2">
-        <Field label={t('brand')} htmlFor="job-org" error={errors.orgId} isRequired>
+        <Field
+          label={t('brand')}
+          htmlFor="job-org"
+          error={errors.orgId}
+          hint={locks ? t('lockedAfterPublish') : undefined}
+          isRequired
+        >
           <Select
             id="job-org"
             value={draft.orgId}
+            disabled={Boolean(locks)}
             onChange={(event) => onChange({ orgId: event.target.value })}
           >
             <option value="">{t('brandPlaceholder')}</option>
@@ -69,6 +76,7 @@ export function BasicSection({ draft, errors, onChange, orgs, managerName }: Pro
               name="job-type"
               label={t(`jobTypes.${type}`)}
               checked={draft.jobType === type}
+              disabled={Boolean(locks)}
               onChange={() => onChange({ jobType: type })}
             />
           ))}
