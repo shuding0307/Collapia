@@ -2,12 +2,9 @@ import 'server-only';
 
 import { connection } from 'next/server';
 
-import { createSupabaseAdminClient } from '@/shared/api/supabase/admin';
 import { createSupabasePublicClient } from '@/shared/api/supabase/public';
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
 import { getAvatarUrl } from '@/shared/api/uploads/avatar';
-
-import { isUuid } from '@/shared/lib';
 
 import type { StudioJobRow } from './listStudioJobs.query';
 import type { JobFilters } from '../model/filters';
@@ -25,7 +22,7 @@ const DAY = 24 * 60 * 60 * 1000;
 
 const SUMMARY_SELECT = `id, title, job_type, platforms, other_platforms, face_requirement, languages, countries,
   pay_type, pay_amount, currency, pay_usd_equiv, headcount, video_length_sec, is_rolling, deadline,
-  product_shipping, sample_required, published_at, created_at,
+  product_shipping, sample_required, published_at, created_at, applicant_count, selected_count,
   organizations!inner(id, slug, name, logo_path, verification_status),
   profiles!jobs_posted_by_fkey(id, display_name, account_type)`;
 
@@ -52,6 +49,8 @@ type SummaryRow = {
   sample_required: boolean;
   published_at: string | null;
   created_at: string;
+  applicant_count: number;
+  selected_count: number;
   organizations: {
     id: string;
     slug: string;
@@ -62,30 +61,13 @@ type SummaryRow = {
   profiles: { id: string; display_name: string | null; account_type: string | null } | null;
 };
 
-// 지원 수·선정 수는 지원서를 볼 수 없는 사람에게도 숫자만 보여준다. 지원서 행은 RLS 로 막혀 있어서 개수만 service role 로 센다.
-// 숫자만 돌려주고 지원자 정보는 읽지 않는다 (SECURITY 3장). TODO(5단계 후반): jobs 에 집계 컬럼(트리거)을 두고 이 읽기를 없앤다.
-async function countApplications(jobIds: string[]) {
-  const applicants = new Map<string, number>();
-  const selected = new Map<string, number>();
-  if (jobIds.length === 0) return { applicants, selected };
-  const { data } = await createSupabaseAdminClient()
-    .from('applications')
-    .select('job_id, status')
-    .in('job_id', jobIds)
-    .not('status', 'in', '(withdrawn,expired)');
-  for (const row of data ?? []) {
-    applicants.set(row.job_id, (applicants.get(row.job_id) ?? 0) + 1);
-    if (row.status === 'selected') selected.set(row.job_id, (selected.get(row.job_id) ?? 0) + 1);
-  }
-  return { applicants, selected };
-}
-
 function daysLeft(deadline: string | null) {
   if (!deadline) return null;
   return Math.max(0, Math.floor((new Date(deadline).getTime() - Date.now()) / DAY));
 }
 
-function toSummary(row: SummaryRow, applicantCount: number): JobSummary {
+// 지원 수(취소·만료 제외)·선정 수는 applications 트리거가 고치는 jobs 컬럼이다. 지원서를 볼 수 없는 사람에게도 숫자만 보인다.
+function toSummary(row: SummaryRow): JobSummary {
   const org = row.organizations;
   const poster = row.profiles;
   return {
@@ -110,7 +92,7 @@ function toSummary(row: SummaryRow, applicantCount: number): JobSummary {
     currency: row.currency ?? 'USD',
     payUsdEquiv: row.pay_usd_equiv ?? 0,
     headcount: row.headcount ?? 0,
-    applicantCount,
+    applicantCount: row.applicant_count,
     videoLengthSec: row.video_length_sec ?? 0,
     isRolling: row.is_rolling,
     daysLeft: daysLeft(row.deadline),
@@ -130,9 +112,7 @@ export async function readOpenJobs(options: { orgId: string }): Promise<JobSumma
     .eq('org_id', options.orgId)
     .order('published_at', { ascending: false })
     .limit(500);
-  const rows = (data ?? []) as unknown as SummaryRow[];
-  const { applicants } = await countApplications(rows.map((row) => row.id));
-  return rows.map((row) => toSummary(row, applicants.get(row.id) ?? 0));
+  return ((data ?? []) as unknown as SummaryRow[]).map(toSummary);
 }
 
 // LIKE 의 와일드카드(% _)와 이스케이프 문자를 글자 그대로 찾게 한다.
@@ -166,7 +146,7 @@ async function keywordCondition(keyword: string) {
 }
 
 // 공고 찾기: 게시 중 공고를 검색·필터·정렬해 앞에서부터 limit 개와 전체 개수를 돌려준다 (limit 0 이면 개수만).
-// 정렬은 getJobs.query 의 compareJobs 와 같다. 지원 수는 채우지 않는다 (화면에 보일 공고만 withApplicantCounts 로).
+// 정렬은 getJobs.query 의 compareJobs 와 같다.
 export async function searchOpenJobs(
   filters: JobFilters,
   limit: number,
@@ -202,15 +182,7 @@ export async function searchOpenJobs(
 
   const { data, count } = await (limit > 0 ? query.range(0, limit - 1) : query);
   const rows = (data ?? []) as unknown as SummaryRow[];
-  return { jobs: rows.map((row) => toSummary(row, 0)), total: count ?? 0 };
-}
-
-// DB 공고의 지원 수를 채운다 (목업 공고는 그대로).
-export async function withApplicantCounts(jobs: JobSummary[]): Promise<JobSummary[]> {
-  const { applicants } = await countApplications(jobs.map((job) => job.id).filter(isUuid));
-  return jobs.map((job) =>
-    isUuid(job.id) ? { ...job, applicantCount: applicants.get(job.id) ?? 0 } : job,
-  );
+  return { jobs: rows.map(toSummary), total: count ?? 0 };
 }
 
 const REFERENCE_HOSTS: [JobPlatform, string[]][] = [
@@ -265,18 +237,15 @@ export async function readJobById(id: string): Promise<JobDetail | null> {
     video_count: number | null;
   };
 
-  const [{ data: questions }, counts] = await Promise.all([
-    supabase
-      .from('job_questions')
-      .select('id, kind, label, required, options')
-      .eq('job_id', id)
-      .order('sort_order')
-      .order('created_at'),
-    countApplications([id]),
-  ]);
+  const { data: questions } = await supabase
+    .from('job_questions')
+    .select('id, kind, label, required, options')
+    .eq('job_id', id)
+    .order('sort_order')
+    .order('created_at');
 
   return {
-    ...toSummary(row, counts.applicants.get(id) ?? 0),
+    ...toSummary(row),
     status: row.status,
     contentLang: row.content_lang ?? 'ko',
     brief: row.brief ?? '',
@@ -285,7 +254,7 @@ export async function readJobById(id: string): Promise<JobDetail | null> {
     usageRights: row.usage_rights ?? 'organic',
     videosPerCreator: row.video_count ?? 1,
     deadline: row.deadline,
-    selectedCount: counts.selected.get(id) ?? 0,
+    selectedCount: row.selected_count,
     managerId: row.profiles?.account_type === 'manager' ? row.profiles.id : null,
     questions: ((questions ?? []) as unknown as QuestionRow[]).map(toQuestion),
   };
@@ -317,7 +286,6 @@ export async function readStudioJobs(orgIds: string[]): Promise<StudioJobRow[]> 
   const rows = (data ?? []) as unknown as (SummaryRow & {
     status: 'open' | 'draft' | 'closed' | 'filled';
   })[];
-  const counts = await countApplications(rows.map((row) => row.id));
   return rows.map((row) => ({
     id: row.id,
     title: row.title ?? '',
@@ -327,8 +295,8 @@ export async function readStudioJobs(orgIds: string[]): Promise<StudioJobRow[]> 
       row.profiles?.account_type === 'manager' ? (row.profiles.display_name ?? null) : null,
     status: row.status === 'filled' ? 'closed' : row.status,
     headcount: row.headcount ?? 0,
-    selectedCount: counts.selected.get(row.id) ?? 0,
-    applicantCount: counts.applicants.get(row.id) ?? 0,
+    selectedCount: row.selected_count,
+    applicantCount: row.applicant_count,
     deadline: row.status === 'open' ? row.deadline : null,
   }));
 }
