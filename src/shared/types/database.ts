@@ -2209,6 +2209,7 @@ export type Database = {
           created_at: string;
           detail: string | null;
           id: string;
+          outcome: string | null;
           reason: Database['public']['Enums']['report_reason'];
           reporter_id: string;
           resolution: string | null;
@@ -2223,6 +2224,7 @@ export type Database = {
           created_at?: string;
           detail?: string | null;
           id?: string;
+          outcome?: string | null;
           reason: Database['public']['Enums']['report_reason'];
           reporter_id: string;
           resolution?: string | null;
@@ -2236,6 +2238,7 @@ export type Database = {
           created_at?: string;
           detail?: string | null;
           id?: string;
+          outcome?: string | null;
           reason?: Database['public']['Enums']['report_reason'];
           reporter_id?: string;
           resolution?: string | null;
@@ -2869,6 +2872,18 @@ export type Database = {
       };
       publish_job: { Args: { p_job_id: string }; Returns: undefined };
       reply_to_feedback: { Args: { p_feedback_id: string; p_reply: string }; Returns: string };
+      report_subjects: {
+        Args: { p_report_ids: string[] };
+        Returns: {
+          job_id: string;
+          person_id: string;
+          report_id: string;
+        }[];
+      };
+      resolve_report: {
+        Args: { p_action: string; p_note: string; p_report_id: string; p_suspend_days?: number };
+        Returns: Database['public']['Enums']['report_status'];
+      };
       respond_agreement_change: {
         Args: { p_accept: boolean; p_agreement_id: string };
         Returns: number;
