@@ -2823,6 +2823,20 @@ export type Database = {
       accept_member: { Args: { p_org_id: string; p_profile_id: string }; Returns: undefined };
       accept_org_invite: { Args: { p_accept: boolean; p_invite_id: string }; Returns: undefined };
       activate_collaboration: { Args: { p_collaboration_id: string }; Returns: undefined };
+      admin_user_facts: {
+        Args: { p_user_ids: string[] };
+        Returns: {
+          applications: number;
+          chat_rooms: number;
+          drafts: number;
+          email: string;
+          jobs: number;
+          provider: string;
+          reports_received: number;
+          selections: number;
+          user_id: string;
+        }[];
+      };
       apply_to_job: {
         Args: {
           p_answers?: Json;
@@ -2933,6 +2947,10 @@ export type Database = {
         Args: { p_action: string; p_job_id: string; p_message?: string };
         Returns: undefined;
       };
+      moderate_user: {
+        Args: { p_action: string; p_note?: string; p_suspend_days?: number; p_user_id: string };
+        Returns: undefined;
+      };
       org_review_stats: {
         Args: { p_org_ids: string[] };
         Returns: {
@@ -2976,6 +2994,13 @@ export type Database = {
       respond_to_chat_request: {
         Args: { p_accept: boolean; p_conversation_id: string };
         Returns: undefined;
+      };
+      reveal_user_contact: {
+        Args: { p_reason: string; p_user_id: string };
+        Returns: {
+          email: string;
+          phone: string;
+        }[];
       };
       review_verification: {
         Args: { p_decision: string; p_note?: string; p_request_id: string };
