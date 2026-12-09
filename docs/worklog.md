@@ -597,3 +597,9 @@
 - **마이그레이션 `20261209000800_org_job_stats`**: 정렬 기준(진행 중 공고 수·마지막 게시 시각)을 익명이 쿼리로 정렬할 수 있게 `organizations.open_job_count`·`latest_job_at` 컬럼을 두고, `jobs` 트리거(게시·마감·숨김·삭제·브랜드 변경)가 고침. 숨긴 공고는 세지 않음(공개 목록과 같게). 사용자는 이 컬럼을 고칠 수 없음(컬럼 권한). 집계만 바뀔 때는 브랜드 `updated_at` 을 올리지 않음. pgTAP `056_org_job_stats` 7개. **원격 DB 적용 필요 (`supabase db push --remote`)**.
 - 검색은 공백·대소문자 없이(`name_normalized`), 업종이 목록 밖이거나 비면 "기타", 국가가 비면 KR 로 거름(카드 표시와 같게). 정렬 동점은 이름순으로 맞춤(진행 중 공고 많은 순에도). 후기 수·평균 별점은 보이는 8개만 셈.
 - 검증: 로컬 Supabase 로 빌드한 `next start` 에서 검색(공백·대소문자·특수문자)·업종(기타 포함)·국가(KR·US)·인증 브랜드만·공고 없는 브랜드 포함·정렬 2가지·2·3·99쪽. typecheck·lint·check:rls·test:db·build 통과.
+
+### 공고 지원 수·선정 수를 집계 컬럼으로 (`readJobs` TODO)
+
+- 공고 목록·상세·내 공고의 지원 수·선정 수를 앱이 service role 로 지원서 행을 읽어 세던 것을 `jobs` 컬럼으로 바꿈. 공고 읽기에서 service role 이 빠짐.
+- **마이그레이션 `20261209000900_job_application_counts`**: `jobs.applicant_count`(취소·만료 제외)·`selected_count` 를 두고 `applications` 트리거(지원·상태 변경·삭제)가 고침. 사용자는 이 컬럼을 고칠 수 없음(컬럼 권한). 숫자만 바뀔 때는 공고 `updated_at` 을 올리지 않음. 기존 지원은 마이그레이션에서 한 번 셈. pgTAP `057_job_application_counts` 7개. **원격 DB 적용 필요 (`supabase db push --remote`)**.
+- 검증: typecheck·lint·check:rls·test:db 통과.

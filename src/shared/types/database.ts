@@ -1312,6 +1312,7 @@ export type Database = {
       };
       jobs: {
         Row: {
+          applicant_count: number;
           attachment_paths: string[];
           auto_reject_on_knockout: boolean;
           brief: string | null;
@@ -1339,6 +1340,7 @@ export type Database = {
           published_at: string | null;
           reference_video_urls: string[];
           sample_required: boolean;
+          selected_count: number;
           status: Database['public']['Enums']['job_status'];
           title: string | null;
           updated_at: string;
@@ -1349,6 +1351,7 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          applicant_count?: number;
           attachment_paths?: string[];
           auto_reject_on_knockout?: boolean;
           brief?: string | null;
@@ -1376,6 +1379,7 @@ export type Database = {
           published_at?: string | null;
           reference_video_urls?: string[];
           sample_required?: boolean;
+          selected_count?: number;
           status?: Database['public']['Enums']['job_status'];
           title?: string | null;
           updated_at?: string;
@@ -1385,6 +1389,7 @@ export type Database = {
           video_length_sec?: number | null;
         };
         Update: {
+          applicant_count?: number;
           attachment_paths?: string[];
           auto_reject_on_knockout?: boolean;
           brief?: string | null;
@@ -1412,6 +1417,7 @@ export type Database = {
           published_at?: string | null;
           reference_video_urls?: string[];
           sample_required?: boolean;
+          selected_count?: number;
           status?: Database['public']['Enums']['job_status'];
           title?: string | null;
           updated_at?: string;

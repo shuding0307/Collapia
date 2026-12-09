@@ -10,14 +10,7 @@ import { compareJobs, matchesFilters, type JobListResult } from './getJobs.query
 import { listMockOrgJobs } from './listOrgJobs.query';
 import { listMockStudioJobs, type StudioJobRow } from './listStudioJobs.query';
 import { getMockJobs } from './mockJobs';
-import {
-  readJobById,
-  readJobMeta,
-  readOpenJobs,
-  readStudioJobs,
-  searchOpenJobs,
-  withApplicantCounts,
-} from './readJobs';
+import { readJobById, readJobMeta, readOpenJobs, readStudioJobs, searchOpenJobs } from './readJobs';
 import { readIsJobSaved } from './savedJobs';
 import { readWarmupTemplate } from './warmupTemplate';
 
@@ -41,7 +34,7 @@ export async function searchJobs(filters: JobFilters): Promise<JobListResult> {
   const start = (page - 1) * JOBS_PER_PAGE;
   const merged = [...mocks, ...real.jobs].sort(compareJobs(filters.sort));
   return {
-    items: await withApplicantCounts(merged.slice(start, start + JOBS_PER_PAGE)),
+    items: merged.slice(start, start + JOBS_PER_PAGE),
     total,
     page,
     totalPages: Math.max(1, Math.ceil(total / JOBS_PER_PAGE)),
