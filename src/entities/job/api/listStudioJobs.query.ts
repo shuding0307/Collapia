@@ -1,5 +1,6 @@
 import type { Database } from '@/shared/types/database';
 
+import type { JobModerationNotice } from '../model/types';
 import { getMockJobs } from './mockJobs';
 import { toMockJobDetail } from './mockJobDetails';
 
@@ -18,6 +19,8 @@ export interface StudioJobRow {
   applicantCount: number;
   /** 마감일 (ISO). 상시모집·임시저장은 null */
   deadline: string | null;
+  /** 운영팀이 숨기거나 수정을 요청했으면 그 사유 */
+  moderation?: JobModerationNotice | null;
 }
 
 // 목업: 임시저장 공고 (아직 이어서 쓰기를 붙이지 않았다). 5단계에서 listMyJobs (Supabase) 로 바꾼다.

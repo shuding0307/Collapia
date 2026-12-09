@@ -15,6 +15,7 @@ import type {
   JobPlatform,
   JobQuestion,
   JobQuestionKind,
+  JobModerationNotice,
   JobSummary,
   ReferenceVideo,
 } from '../model/types';
@@ -224,6 +225,19 @@ function toQuestion(row: QuestionRow): JobQuestion {
   };
 }
 
+type ModerationRow = { job_id: string; edit_requested: boolean; message: string | null };
+
+// 운영팀 처리 안내: 숨겼으면 숨김 사유, 아니면 수정 요청이 켜져 있으면 그 사유 (공고를 마감했으면 요청을 따른 것이라 안내하지 않는다). job_moderation 은 그 브랜드 멤버와 관리자만 읽힌다 (RLS)
+function toModerationNotice(
+  isHidden: boolean,
+  isOpen: boolean,
+  row: ModerationRow | undefined,
+): JobModerationNotice | null {
+  if (isHidden) return { kind: 'hidden', message: row?.message ?? '' };
+  if (isOpen && row?.edit_requested) return { kind: 'editRequested', message: row.message ?? '' };
+  return null;
+}
+
 // 공고 한 건 (로그인 세션으로 읽는다: 게시 중이면 누구나, 임시저장·마감은 그 브랜드 멤버 등 RLS 가 정한다).
 export async function readJobById(id: string): Promise<JobDetail | null> {
   const supabase = await createSupabaseServerClient();
@@ -239,17 +253,29 @@ export async function readJobById(id: string): Promise<JobDetail | null> {
     hidden_at: string | null;
   };
 
-  const { data: questions } = await supabase
-    .from('job_questions')
-    .select('id, kind, label, required, options')
-    .eq('job_id', id)
-    .order('sort_order')
-    .order('created_at');
+  const [{ data: questions }, { data: moderation }] = await Promise.all([
+    supabase
+      .from('job_questions')
+      .select('id, kind, label, required, options')
+      .eq('job_id', id)
+      .order('sort_order')
+      .order('created_at'),
+    supabase
+      .from('job_moderation')
+      .select('job_id, edit_requested, message')
+      .eq('job_id', id)
+      .maybeSingle(),
+  ]);
 
   return {
     ...toSummary(row),
     status: row.status,
     isHidden: row.hidden_at !== null,
+    moderation: toModerationNotice(
+      row.hidden_at !== null,
+      row.status === 'open',
+      moderation ?? undefined,
+    ),
     contentLang: row.content_lang ?? 'ko',
     brief: row.brief ?? '',
     translation: null,
@@ -293,13 +319,22 @@ export async function readStudioJobs(orgIds: string[]): Promise<StudioJobRow[]> 
   const supabase = await createSupabaseServerClient();
   const { data } = await supabase
     .from('jobs')
-    .select(SUMMARY_SELECT + ', status')
+    .select(SUMMARY_SELECT + ', status, hidden_at')
     .in('org_id', orgIds)
     .in('status', ['open', 'draft', 'closed', 'filled'])
     .order('created_at', { ascending: false });
   const rows = (data ?? []) as unknown as (SummaryRow & {
     status: 'open' | 'draft' | 'closed' | 'filled';
+    hidden_at: string | null;
   })[];
+  const { data: moderation } = await supabase
+    .from('job_moderation')
+    .select('job_id, edit_requested, message')
+    .in(
+      'job_id',
+      rows.map((row) => row.id),
+    );
+  const moderationOf = new Map((moderation ?? []).map((item) => [item.job_id, item]));
   return rows.map((row) => ({
     id: row.id,
     title: row.title ?? '',
@@ -312,5 +347,10 @@ export async function readStudioJobs(orgIds: string[]): Promise<StudioJobRow[]> 
     selectedCount: row.selected_count,
     applicantCount: row.applicant_count,
     deadline: row.status === 'open' ? row.deadline : null,
+    moderation: toModerationNotice(
+      row.hidden_at !== null,
+      row.status === 'open',
+      moderationOf.get(row.id),
+    ),
   }));
 }

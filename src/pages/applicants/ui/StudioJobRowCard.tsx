@@ -4,7 +4,7 @@ import type { StudioJobRow } from '@/entities/job';
 import { CloseJobButton } from '@/features/close-job';
 import { isUuid } from '@/shared/lib';
 import { Link } from '@/shared/i18n';
-import { Badge, buttonStyles, Card } from '@/shared/ui';
+import { Badge, buttonStyles, Card, Notice } from '@/shared/ui';
 
 interface Props {
   job: StudioJobRow;
@@ -27,44 +27,55 @@ export function StudioJobRowCard({ job }: Props) {
     : t('rolling');
 
   return (
-    <Card className="flex flex-col gap-4 p-5 md:flex-row md:items-center md:justify-between">
-      <div className="flex min-w-0 flex-col gap-1.5">
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge tone={isOpen ? 'accent' : 'neutral'}>{t(`status.${job.status}`)}</Badge>
-          <span className="text-sm text-neutral-600">
-            {job.managerName
-              ? t('orgWithManager', { org: job.orgName, name: job.managerName })
-              : job.orgName}
-          </span>
+    <Card className="flex flex-col gap-4 p-5">
+      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div className="flex min-w-0 flex-col gap-1.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge tone={isOpen ? 'accent' : 'neutral'}>{t(`status.${job.status}`)}</Badge>
+            <span className="text-sm text-neutral-600">
+              {job.managerName
+                ? t('orgWithManager', { org: job.orgName, name: job.managerName })
+                : job.orgName}
+            </span>
+          </div>
+          <h2 className="text-base font-semibold text-neutral-900">{job.title}</h2>
+          {showsCounts && (
+            <p className="text-sm text-neutral-600 tabular-nums">
+              {t('applicants', { count: job.applicantCount })} ·{' '}
+              {t('selected', { selected: job.selectedCount, headcount: job.headcount })} ·{' '}
+              {deadline}
+            </p>
+          )}
         </div>
-        <h2 className="text-base font-semibold text-neutral-900">{job.title}</h2>
-        {showsCounts && (
-          <p className="text-sm text-neutral-600 tabular-nums">
-            {t('applicants', { count: job.applicantCount })} ·{' '}
-            {t('selected', { selected: job.selectedCount, headcount: job.headcount })} · {deadline}
-          </p>
-        )}
-      </div>
-      <div className="flex flex-wrap gap-2">
-        {job.status === 'draft' ? (
-          <Link
-            href={isUuid(job.id) ? `/studio/jobs/new?draft=${job.id}` : '/studio/jobs/new'}
-            className={buttonStyles()}
-          >
-            {t('continue')}
-          </Link>
-        ) : (
-          <>
-            {isOpen && <CloseJobButton jobId={job.id} title={job.title} />}
+        <div className="flex flex-wrap gap-2">
+          {job.status === 'draft' ? (
             <Link
-              href={`/jobs/${job.id}`}
-              className={buttonStyles({ variant: isOpen ? 'primary' : 'secondary' })}
+              href={isUuid(job.id) ? `/studio/jobs/new?draft=${job.id}` : '/studio/jobs/new'}
+              className={buttonStyles()}
             >
-              {t('view')}
+              {t('continue')}
             </Link>
-          </>
-        )}
+          ) : (
+            <>
+              {isOpen && <CloseJobButton jobId={job.id} title={job.title} />}
+              <Link
+                href={`/jobs/${job.id}`}
+                className={buttonStyles({ variant: isOpen ? 'primary' : 'secondary' })}
+              >
+                {t('view')}
+              </Link>
+            </>
+          )}
+        </div>
       </div>
+      {job.moderation && (
+        <Notice tone="warning" title={t(`moderation.${job.moderation.kind}`)}>
+          {job.moderation.message
+            ? t('moderation.reason', { message: job.moderation.message })
+            : t('moderation.noReason')}
+          {job.moderation.kind === 'editRequested' && <> {t('moderation.guide')}</>}
+        </Notice>
+      )}
     </Card>
   );
 }
