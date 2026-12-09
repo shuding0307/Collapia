@@ -98,6 +98,10 @@ export async function readAdminReports(filter?: { id: string }): Promise<AdminRe
   );
   const idsOf = (type: string) =>
     rows.filter((row) => row.target_type === type).map((row) => row.target_id);
+  const { data: sampleRows } = await supabase.rpc('report_has_sample', {
+    p_report_ids: rows.map((row) => row.id),
+  });
+  const withSample = new Set((sampleRows ?? []).map((item) => item.report_id));
   const personIds = [
     ...new Set([...subjects.values()].flatMap((item) => (item.personId ? [item.personId] : []))),
   ];
@@ -232,7 +236,7 @@ export async function readAdminReports(filter?: { id: string }): Promise<AdminRe
       reportedOn: toSeoulDay(row.created_at),
       details: row.detail ?? '',
       evidence,
-      hasSample: false,
+      hasSample: withSample.has(row.id),
       status: row.status,
       outcome: isOpen || !row.outcome ? null : (OUTCOMES[row.outcome] ?? null),
       resolution: row.resolution,
