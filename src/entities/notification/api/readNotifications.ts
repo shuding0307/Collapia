@@ -32,6 +32,10 @@ const TYPE_KEYS: Record<string, NotificationType> = {
   'collaboration.activated': 'collaborationActivated',
   'job.closed': 'jobClosed',
   'application.expired': 'applicationExpired',
+  'job.edit_requested': 'jobEditRequested',
+  'job.hidden': 'jobHidden',
+  'job.deleted': 'jobDeleted',
+  'job.taken_down': 'jobTakenDown',
   'job.headcount_filled': 'jobHeadcountFilled',
   'job.deadline_soon': 'jobDeadlineSoon',
   'member.accepted': 'memberAccepted',
@@ -59,6 +63,8 @@ type Payload = {
   conversation_id?: string;
   /** 신고 처리 결과로 신고자에게 보이는 관리자 메모 */
   note?: string;
+  /** 지워진 공고처럼 이름을 다시 찾을 수 없을 때 알림에 담아 둔 제목 */
+  title?: string;
 };
 
 type NotificationRow = {
@@ -203,7 +209,10 @@ function toNotification(row: NotificationRow, names: Names, viewerId: string): A
         conversation?.brand ??
         '',
       job:
-        (payload.job_id ? names.jobs.get(payload.job_id) : undefined) ?? collaboration?.job ?? '',
+        (payload.job_id ? names.jobs.get(payload.job_id) : undefined) ??
+        collaboration?.job ??
+        payload.title ??
+        '',
       name: collaboration?.creator ?? conversation?.creator ?? '',
       note: payload.note ?? '',
     },

@@ -8,6 +8,15 @@
 
 ## 2026-12-09
 
+### 관리자 공고 관리(A3) DB 연결
+
+- 실제 관리자 계정은 `/admin/jobs` 에서 DB 의 모든 공고(임시저장 포함)를 보고 처리함. 미리보기 역할은 목업 그대로.
+- **마이그레이션 `20261209001300_moderate_job`**: `moderate_job` RPC (관리자만) — 문제 없음 / 수정 요청 / 숨김 / 숨김 해제 / 삭제, 모두 감사 로그. 처리 사유·수정 요청 표시·"문제 없음" 시각은 `job_moderation` 에 둠 (jobs 는 누구나 읽어서 거기 두지 않음, 그 브랜드 멤버와 관리자만 읽음). 숨기면 등록자에게 사유와 함께, 지원자에게는 "공고가 내려갔어요" 알림. 삭제는 협업이 시작된 공고는 막고(숨김을 쓰도록 안내) 등록자·지원자에게 알림. 숨김 해제 때 마감일이 지났으면 마감으로. pgTAP `062_moderate_job` 17개. **원격 DB 적용 필요 (`supabase db push --remote`)**.
+- 검토 필요는 읽을 때 계산함: 제목·브리프의 전화번호·이메일·메신저 아이디, 보수 0원 (정규식, 초안), "문제 없음"을 누른 뒤에 접수된 신고만 다시 검토 사유가 됨. 정규식은 `entities/admin/model/jobModeration.ts` 에 있어 다듬을 수 있음.
+- 확인한 것: 게시한 공고는 고칠 수 없으므로(2026-12-09) "수정 요청"은 등록자에게 "마감하고 고쳐서 새로 올려 달라"는 알림이 감. 알림 4종(`job.edit_requested`·`job.hidden`·`job.deleted`·`job.taken_down`) 한국어·영어 문구 추가.
+- 검증: 로컬 Supabase 로 빌드한 `next start` 에서 목록(검토 필요 사유: 이메일·메신저, 신고)과 서버 액션 확인 — 회사 계정 호출 FORBIDDEN, 임시저장·이미 숨긴 공고 INVALID_TRANSITION, 사유 없는 숨김 거절, 수정 요청·숨김·해제·삭제 반영과 알림·감사 로그. typecheck·lint·check:messages·test:db·build 통과.
+- 남은 일: 회원 관리(A4), 대시보드(A1), 통계(A6). 숨긴 공고 사유를 등록자가 스튜디오에서 다시 보는 화면(지금은 알림으로만).
+
 ### 예약 작업(pg_cron) 등록 (10단계 일부)
 
 - **마이그레이션 `20261209001200_scheduled_jobs`**: pg_cron 을 켜고 6개를 등록함 (시각은 UTC). 매시간: `close_expired_jobs`(마감일 지난 공고 닫기 + 지원자 알림), `expire_chat_requests`(14일 지난 채팅 요청), `expire_agreements`(조건서·변경안, 7단계에서 만든 함수), `lift_expired_suspensions`(기간 정지 해제, 신고 처리 PR). 매일: `expire_rolling_applications`(상시모집 90일 무응답 지원 만료 + 이력 + 샘플 삭제 예정 + 새 알림 `application.expired`), `purge_old_logs`(7일 지난 크리에이터 찾기 열람 기록). pgTAP `061_scheduled_jobs` 11개. **원격 DB 적용 필요 (`supabase db push --remote`), Supabase 의 Database → Extensions 에서 pg_cron 이 켜져 있어야 함**. 돌았는지는 `cron.job_run_details` 에서 확인.

@@ -2,7 +2,6 @@ export { getAdminDashboard } from './api/getAdminDashboard.query';
 export { getAdminUserContact, listAdminUsers } from './api/listAdminUsers.query';
 export { getReportedSampleUrl } from './api/listAdminReports.query';
 export { getAdminStats } from './api/getAdminStats.query';
-export { listAdminJobs } from './api/listAdminJobs.query';
 export {
   DASHBOARD_RANGES,
   parseDashboardRange,
@@ -35,6 +34,8 @@ export {
   ADMIN_JOB_TABS,
   ADMIN_JOB_TYPES,
   JOB_ACTION_MESSAGE_MAX,
+  briefExcerpt,
+  detectJobFlags,
   JOB_REVIEW_FLAGS,
   matchesAdminJobTab,
   needsReview,

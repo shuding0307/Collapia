@@ -59,9 +59,41 @@ export function matchesAdminJobTab(job: AdminJob, tab: AdminJobTab) {
   return tab === 'review' ? needsReview(job) : job.status === tab;
 }
 
-// 숨김을 풀면 마감 전이면 게시 중, 지났으면 마감으로 돌아간다.
-export function statusAfterUnhide(job: Pick<AdminJob, 'deadline'>): AdminJobStatus {
-  return job.deadline && job.deadline < ADMIN_MOCK_TODAY ? 'closed' : 'open';
+// 숨김을 풀면 마감 전이면 게시 중, 지났으면 마감으로 돌아간다. today 는 실제 공고면 오늘(서울), 목업이면 ADMIN_MOCK_TODAY
+export function statusAfterUnhide(
+  job: Pick<AdminJob, 'deadline'>,
+  today: string = ADMIN_MOCK_TODAY,
+): AdminJobStatus {
+  return job.deadline && job.deadline < today ? 'closed' : 'open';
+}
+
+// 자동 감지 (초안, spec/admin A3): 제목·브리프에 전화번호·이메일·메신저 아이디가 있거나 보수가 0원
+const PHONE = /(?:\+?\d{1,3}[\s-]?)?0\d{1,2}[\s-]?\d{3,4}[\s-]?\d{4}/;
+const EMAIL = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/;
+const MESSENGER =
+  /(?:카톡|카카오톡?|kakao(?:talk)?|라인|line|텔레그램|telegram|위챗|wechat|디엠|dm)\s*(?:id|아이디)?\s*[:：]?\s*@?[\w.-]{3,}/i;
+
+export function detectJobFlags(
+  text: string,
+  payAmount: number,
+): Array<Exclude<JobReviewFlag, 'reported'>> {
+  const flags: Array<Exclude<JobReviewFlag, 'reported'>> = [];
+  if (PHONE.test(text)) flags.push('phone');
+  if (EMAIL.test(text)) flags.push('email');
+  if (MESSENGER.test(text)) flags.push('messenger');
+  if (payAmount === 0) flags.push('zeroPay');
+  return flags;
+}
+
+// 검토 사유가 된 문장 근처를 잘라 보여준다. 걸린 곳이 없으면 앞부분
+export function briefExcerpt(brief: string, radius = 70): string {
+  const hit = [PHONE, EMAIL, MESSENGER]
+    .map((pattern) => pattern.exec(brief))
+    .find((match) => match !== null);
+  if (!hit) return brief.length > radius * 2 ? `${brief.slice(0, radius * 2)}…` : brief;
+  const start = Math.max(0, hit.index - radius);
+  const end = Math.min(brief.length, hit.index + hit[0].length + radius);
+  return `${start > 0 ? '…' : ''}${brief.slice(start, end)}${end < brief.length ? '…' : ''}`;
 }
 
 export const JOB_ACTION_MESSAGE_MAX = 500;
