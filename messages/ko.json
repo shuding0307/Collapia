@@ -1415,7 +1415,14 @@
       "deadline": "마감 {date}",
       "rolling": "상시 모집",
       "view": "공고 보기",
-      "continue": "이어서 작성"
+      "continue": "이어서 작성",
+      "moderation": {
+        "hidden": "운영팀이 숨긴 공고예요",
+        "editRequested": "운영팀이 수정을 요청했어요",
+        "reason": "사유: {message}",
+        "noReason": "자세한 사유는 알림을 확인해 주세요.",
+        "guide": "게시한 공고는 고칠 수 없어서, 이 공고를 마감하고 고쳐서 새로 올려 주세요."
+      }
     }
   },
   "errors": {
@@ -2418,6 +2425,11 @@
     }
   },
   "jobDetail": {
+    "moderation": {
+      "hidden": "사유: {message}",
+      "editRequested": "운영팀이 수정을 요청했어요. 사유: {message}",
+      "guide": "게시한 공고는 고칠 수 없어서, 이 공고를 마감하고 고쳐서 새로 올려 주세요."
+    },
     "hidden": {
       "title": "운영팀이 숨긴 공고예요",
       "description": "운영 정책에 맞지 않아 공고를 숨겼어요. 다른 공고를 찾아보세요.",

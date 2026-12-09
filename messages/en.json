@@ -1415,7 +1415,14 @@
       "deadline": "Closes {date}",
       "rolling": "Rolling",
       "view": "View job",
-      "continue": "Continue editing"
+      "continue": "Continue editing",
+      "moderation": {
+        "hidden": "The team hid this job",
+        "editRequested": "The team asked for changes",
+        "reason": "Reason: {message}",
+        "noReason": "Check your notifications for details.",
+        "guide": "Published jobs cannot be edited. Close this job and post a corrected one."
+      }
     }
   },
   "errors": {
@@ -2418,6 +2425,11 @@
     }
   },
   "jobDetail": {
+    "moderation": {
+      "hidden": "Reason: {message}",
+      "editRequested": "The team asked for changes. Reason: {message}",
+      "guide": "Published jobs cannot be edited. Close this job and post a corrected one."
+    },
     "hidden": {
       "title": "This job was hidden by the team",
       "description": "The job was hidden because it did not follow our policies. Browse other jobs instead.",

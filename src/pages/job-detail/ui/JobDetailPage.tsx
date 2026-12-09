@@ -50,6 +50,14 @@ export async function JobDetailPage({ params }: Props) {
     <PageContainer className="flex flex-col gap-4">
       {back}
       {job.isHidden && <Notice tone="warning">{t('hidden.notice')}</Notice>}
+      {job.moderation && (
+        <Notice tone="warning">
+          {job.moderation.message
+            ? t(`moderation.${job.moderation.kind}`, { message: job.moderation.message })
+            : null}
+          {job.moderation.kind === 'editRequested' && <> {t('moderation.guide')}</>}
+        </Notice>
+      )}
 
       <JobTranslationProvider>
         <div className="grid items-start gap-4 md:gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
