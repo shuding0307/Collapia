@@ -8,6 +8,13 @@
 
 ## 2026-12-09
 
+### 예약 작업(pg_cron) 등록 (10단계 일부)
+
+- **마이그레이션 `20261209001200_scheduled_jobs`**: pg_cron 을 켜고 6개를 등록함 (시각은 UTC). 매시간: `close_expired_jobs`(마감일 지난 공고 닫기 + 지원자 알림), `expire_chat_requests`(14일 지난 채팅 요청), `expire_agreements`(조건서·변경안, 7단계에서 만든 함수), `lift_expired_suspensions`(기간 정지 해제, 신고 처리 PR). 매일: `expire_rolling_applications`(상시모집 90일 무응답 지원 만료 + 이력 + 샘플 삭제 예정 + 새 알림 `application.expired`), `purge_old_logs`(7일 지난 크리에이터 찾기 열람 기록). pgTAP `061_scheduled_jobs` 11개. **원격 DB 적용 필요 (`supabase db push --remote`), Supabase 의 Database → Extensions 에서 pg_cron 이 켜져 있어야 함**. 돌았는지는 `cron.job_run_details` 에서 확인.
+- 정한 것: 후기 공개(`process_reviews`)는 후기가 MVP 이후라 만들지 않고 등록하지 않음 (켤 때 함께). 채팅 요청 "하루 전 알림"(`chat_request.expiring`)은 아직 없음.
+- 남은 예약 작업: Edge Function 으로 하는 파일 정리(`purge-warmup-photos`, `cleanup-files`), 샘플 링크 기록 삭제 `purge_sample_links`, 관리자 통계 뷰 `refresh_admin_daily_stats`, 알림 outbox 재처리(메일).
+- 검증: 로컬 DB 에서 `cron.job` 6개 등록, 각 함수를 테스트에서 직접 실행해 확인. typecheck·lint·check:messages·test:db 통과.
+
 ### 로그인한 뒤 보던 화면으로 돌아오기
 
 - 변경: 위 "정한 것"의 "로그인한 뒤 보던 공고로 돌아오게 함"을 했음. 로그인은 원래 `next` 를 받았는데 대부분의 화면이 `/login` 만 붙여 보냈음.

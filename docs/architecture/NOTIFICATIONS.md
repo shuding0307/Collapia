@@ -119,6 +119,7 @@ iPhone(iOS 16.4 이상)의 Safari 는 일반 탭에서는 웹 푸시를 받을 �
 | `application.received` | 공고·지원 정보 | 브랜드 멤버 | 새 지원자가 있어요. | ✅ | 동의 시 하루 1번 요약 | — |
 | `application.status_changed` | 공고·지원 정보 | 크리에이터 | 지원 상태가 '검토 중'으로 바뀌었어요. | ✅ | 동의 시 | — |
 | `application.rejected` | 필수 서비스 | 크리에이터 | 이번 캠페인과는 함께하지 못하게 되었어요. | ✅ | ✅ (부드러운 문구) | — |
+| `application.expired` | 필수 서비스 | 지원한 크리에이터 | 지원이 응답 없이 만료됐어요. (상시모집 90일) | ✅ | — | — |
 | `offer.accepted` / `offer.declined` | 필수 서비스 | 제안한 브랜드 멤버 | 크리에이터가 제안을 수락했어요. | ✅ | ✅ | — |
 | `deliverable.submitted` | 필수 서비스 | 브랜드 멤버 | 크리에이터가 영상을 제출했어요. | ✅ | ✅ | ✅ |
 | `application.feedback_received` | 필수 서비스 | 지원한 크리에이터 | 브랜드가 지원서에 의견을 보냈어요. | ✅ | ✅ 즉시 (초안: 같은 지원에는 하루 1통, 나머지는 앱 알림만) | — |

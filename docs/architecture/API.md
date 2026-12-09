@@ -397,11 +397,13 @@ DB 함수(④)는 오류를 낼 때 `message` 에 위 코드를 담는다 (예: 
 
 | 작업 | 주기 | 실행 | 내용 |
 |---|---|---|---|
-| `close_expired_jobs()` | 매시간 | SQL | 마감일 지난 공고 `closed`. 상시모집(`is_rolling`)은 대상 아님 (브랜드가 직접 마감하거나 선정 인원이 차면 마감 안내). 지원·목록은 이와 별개로 항상 `deadline > now()` 확인 |
-| `expire_chat_requests()` | 매시간 | SQL | 14일 지난 채팅 요청 `expired`, 하루 남은 요청에 `chat_request.expiring` |
-| `expire_agreements()` | 매시간 | SQL | 7일 지난 처음 조건서 → 협업 종료(`agreement_expired`), 3일 지난 변경안 `expired` (3-11장) |
-| `expire_rolling_applications()` | 매일 | SQL | 상시모집 90일 무응답 지원 `expired` + 알림 |
-| `process_reviews()` | 매일 | SQL | 종료 후 14일 지난 협업의 한쪽만 쓴 후기 공개(`review.published`) |
+| `close_expired_jobs()` | 매시간 (등록됨 2026-12-09) | SQL | 마감일 지난 공고 `closed` + 결과 못 받은 지원자에게 `job.closed`. 상시모집(`is_rolling`)은 대상 아님 (브랜드가 직접 마감하거나 선정 인원이 차면 마감 안내). 지원·목록은 이와 별개로 항상 `deadline > now()` 확인 |
+| `expire_chat_requests()` | 매시간 (등록됨) | SQL | 14일 지난 채팅 요청 `expired`. 하루 남은 요청에 `chat_request.expiring` 알림은 아직 없음 |
+| `expire_agreements()` | 매시간 (등록됨) | SQL | 7일 지난 처음 조건서 → 협업 종료(`agreement_expired`), 3일 지난 변경안 `expired` (3-11장) |
+| `expire_rolling_applications()` | 매일 (등록됨) | SQL | 상시모집 90일 무응답 지원 `expired` + 이력 + 샘플 삭제 예정 + `application.expired` 알림 |
+| `lift_expired_suspensions()` | 매시간 (등록됨) | SQL | 기간이 끝난 이용 정지 해제 |
+| `purge_old_logs()` | 매일 (등록됨) | SQL | 7일 지난 크리에이터 찾기 열람 기록(`creator_search_log`) 삭제 |
+| `process_reviews()` | 매일 (후기를 MVP 이후로 미뤄 아직 만들지·등록하지 않음) | SQL | 종료 후 14일 지난 협업의 한쪽만 쓴 후기 공개(`review.published`) |
 | `purge_sample_links()` | 매일 | SQL | `application_samples.delete_after` 지난 링크 기록 삭제 + 크리에이터 알림 |
 | `purge-warmup-photos` | 매일 | Edge Function | 협업 종료 90일 지난 웜업 인증 사진 삭제 (3-11장) |
 | `cleanup-files` | 매일 | Edge Function | 90일 지난 증빙, 24시간 넘게 연결 안 된 업로드, 탈퇴 회원 파일 삭제 (Storage API 사용) |

@@ -22,6 +22,7 @@ export const NOTIFICATION_TYPES = [
   'chatRequestAccepted',
   'collaborationActivated',
   'jobClosed',
+  'applicationExpired',
   'jobHeadcountFilled',
   'memberAccepted',
   'offerDeclined',
