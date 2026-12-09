@@ -1,8 +1,10 @@
-import { ADMIN_MOCK_TODAY, daysBetween } from '../model/verification';
-import { needsReview } from '../model/jobModeration';
+import { ADMIN_MOCK_TODAY, daysBetween, type VerificationRequest } from '../model/verification';
+import { needsReview, type AdminJob } from '../model/jobModeration';
+import type { AdminFeedback } from '../model/feedback';
+import type { AdminReport } from '../model/reports';
+import { needsSuspensionReview, type AdminUser } from '../model/users';
 import { listAdminFeedback } from './listAdminFeedback.query';
 import { listAdminReports } from './listAdminReports.query';
-import { needsSuspensionReview } from '../model/users';
 import { listAdminUsers } from './listAdminUsers.query';
 import { listAdminJobs } from './listAdminJobs.query';
 import { listVerificationRequests } from './listVerificationRequests.query';
@@ -14,7 +16,7 @@ import type {
   DashboardRange,
 } from '../model/dashboard';
 
-// TODO(6단계): 인증·신고·공고 테이블 집계와 admin_audit_logs 로 바꾼다. 지금은 화면 퍼블리싱용 목업이다.
+// 미리보기 역할의 목업 대시보드. 처리할 일 만드는 방식(buildAdminDashboard)은 실제 DB 대시보드(adminDashboard.server.ts)와 같이 쓴다.
 
 const FLOWS: Record<DashboardRange, DashboardFlow> = {
   today: {
@@ -65,8 +67,7 @@ const ACTIONS: AdminActionLog[] = [
 ];
 
 // 인증 항목은 A2 목록에서 가져와 두 화면의 숫자가 맞게 한다.
-async function verificationTodos(): Promise<AdminTodo[]> {
-  const requests = await listVerificationRequests();
+function verificationTodos(requests: VerificationRequest[], today: string): AdminTodo[] {
   const waiting = requests
     .filter((item) => item.status === 'pending' || item.status === 'info_requested')
     .map<AdminTodo>((item) => ({
@@ -75,7 +76,7 @@ async function verificationTodos(): Promise<AdminTodo[]> {
       name: item.applicantName,
       brand: item.brandName,
       href: '/admin/verifications',
-      waitingDays: daysBetween(item.requestedOn, ADMIN_MOCK_TODAY),
+      waitingDays: daysBetween(item.requestedOn, today),
     }));
   const auto = requests
     .filter((item) => item.status === 'auto_approved')
@@ -89,8 +90,7 @@ async function verificationTodos(): Promise<AdminTodo[]> {
 }
 
 // 검토가 필요한 공고는 A3 목록에서 가져온다.
-async function jobTodos(): Promise<AdminTodo[]> {
-  const jobs = await listAdminJobs();
+function jobTodos(jobs: AdminJob[]): AdminTodo[] {
   return jobs.filter(needsReview).map<AdminTodo>((job) => ({
     id: `j-${job.id}`,
     kind: 'job',
@@ -100,8 +100,8 @@ async function jobTodos(): Promise<AdminTodo[]> {
 }
 
 // 처리할 신고·숨김 요청·분쟁은 A5 목록에서 가져온다.
-async function reportTodos(): Promise<AdminTodo[]> {
-  const reports = (await listAdminReports()).filter((report) => report.status === 'open');
+function reportTodos(allReports: AdminReport[], today: string): AdminTodo[] {
+  const reports = allReports.filter((report) => report.status === 'open');
   return reports.map<AdminTodo>((report) => {
     const href = '/admin/reports';
     if (report.targetType === 'review') {
@@ -122,20 +122,19 @@ async function reportTodos(): Promise<AdminTodo[]> {
       reason: report.reason,
       target: report.target.name,
       href,
-      isNewToday: report.reportedOn === ADMIN_MOCK_TODAY,
+      isNewToday: report.reportedOn === today,
     };
   });
 }
 
 // 새 의견은 A7 목록에서 센다.
-async function feedbackTodos(): Promise<AdminTodo[]> {
-  const count = (await listAdminFeedback()).filter((item) => item.status === 'new').length;
+function feedbackTodos(items: AdminFeedback[]): AdminTodo[] {
+  const count = items.filter((item) => item.status === 'new').length;
   return count > 0 ? [{ id: 'f-new', kind: 'feedback', count, href: '/admin/feedback' }] : [];
 }
 
 // 경고가 쌓여 정지 검토가 필요한 회원은 A4 목록에서 가져온다.
-async function memberTodos(): Promise<AdminTodo[]> {
-  const users = await listAdminUsers();
+function memberTodos(users: AdminUser[]): AdminTodo[] {
   const count = users.filter(needsSuspensionReview).length;
   return count > 0 ? [{ id: 'm-review', kind: 'member', count, href: '/admin/users' }] : [];
 }
@@ -151,22 +150,30 @@ const TODO_ORDER: AdminTodo['kind'][] = [
   'member',
 ];
 
-export async function getAdminDashboard(range: DashboardRange): Promise<AdminDashboard> {
-  const [fromVerifications, fromJobs, fromMembers, fromReports, fromFeedback, jobs] =
-    await Promise.all([
-      verificationTodos(),
-      jobTodos(),
-      memberTodos(),
-      reportTodos(),
-      feedbackTodos(),
-      listAdminJobs(),
-    ]);
+export interface DashboardSource {
+  verifications: VerificationRequest[];
+  jobs: AdminJob[];
+  reports: AdminReport[];
+  feedback: AdminFeedback[];
+  users: AdminUser[];
+  /** 서울 기준 오늘 ("YYYY-MM-DD") */
+  today: string;
+  flow: DashboardFlow;
+  actions: AdminActionLog[];
+}
+
+// 처리할 일 · 현황 카드는 각 관리 화면(A2~A5, A7)의 목록에서 만들어 두 화면의 숫자가 맞는다.
+export function buildAdminDashboard(
+  range: DashboardRange,
+  source: DashboardSource,
+): AdminDashboard {
+  const fromJobs = jobTodos(source.jobs);
   const todos = [
-    ...fromVerifications,
+    ...verificationTodos(source.verifications, source.today),
     ...fromJobs,
-    ...fromMembers,
-    ...fromReports,
-    ...fromFeedback,
+    ...memberTodos(source.users),
+    ...reportTodos(source.reports, source.today),
+    ...feedbackTodos(source.feedback),
   ].sort((a, b) => TODO_ORDER.indexOf(a.kind) - TODO_ORDER.indexOf(b.kind));
   const verifications = todos.filter((todo) => todo.kind === 'verification');
   const reports = todos.filter((todo) => todo.kind === 'report');
@@ -180,11 +187,31 @@ export async function getAdminDashboard(range: DashboardRange): Promise<AdminDas
       unhandledReports: reports.length,
       newReportsToday: reports.filter((todo) => todo.isNewToday).length,
       jobsToReview: fromJobs.length,
-      openJobs: jobs.filter((job) => job.status === 'open').length,
-      draftJobs: jobs.filter((job) => job.status === 'draft').length,
+      openJobs: source.jobs.filter((job) => job.status === 'open').length,
+      draftJobs: source.jobs.filter((job) => job.status === 'draft').length,
     },
     todos,
+    flow: source.flow,
+    actions: source.actions,
+  };
+}
+
+export async function getAdminDashboard(range: DashboardRange): Promise<AdminDashboard> {
+  const [verifications, jobs, reports, feedback, users] = await Promise.all([
+    listVerificationRequests(),
+    listAdminJobs(),
+    listAdminReports(),
+    listAdminFeedback(),
+    listAdminUsers(),
+  ]);
+  return buildAdminDashboard(range, {
+    verifications,
+    jobs,
+    reports,
+    feedback,
+    users,
+    today: ADMIN_MOCK_TODAY,
     flow: FLOWS[range],
     actions: ACTIONS,
-  };
+  });
 }

@@ -1604,7 +1604,9 @@
       "feedback": "Feedback"
     },
     "methods": {
-      "businessLicense": "Business license"
+      "domainEmail": "Domain email",
+      "businessLicense": "Business license",
+      "other": "Other proof"
     },
     "flow": {
       "title": {

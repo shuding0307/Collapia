@@ -66,10 +66,15 @@ export interface DashboardFlow {
   openChatRooms: number;
 }
 
+// 사유는 신고 사유(목업)나 관리자가 적은 메모(실제 처리 기록) 중 하나다.
 export type AdminActionLog = { id: string; at: string } & (
-  | { kind: 'warn'; target: string; reason: ReportReason }
-  | { kind: 'suspend'; target: string; reason: 'spam' }
-  | { kind: 'approveVerification'; target: string; method: 'businessLicense' }
+  | { kind: 'warn'; target: string; reason?: ReportReason; note?: string }
+  | { kind: 'suspend'; target: string; reason?: 'spam'; note?: string }
+  | {
+      kind: 'approveVerification';
+      target: string;
+      method: 'domainEmail' | 'businessLicense' | 'other';
+    }
 );
 
 export interface AdminDashboard {

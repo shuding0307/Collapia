@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
-import { DASHBOARD_RANGES, getAdminDashboard, parseDashboardRange } from '@/entities/admin';
+import { DASHBOARD_RANGES, parseDashboardRange } from '@/entities/admin';
+import { getAdminDashboard } from '@/entities/admin/server';
 import { getViewer } from '@/entities/viewer';
 import { redirect, type Locale } from '@/shared/i18n';
 import { loginHref } from '@/shared/lib';
@@ -29,7 +30,7 @@ export async function AdminDashboardPage({ params, searchParams }: Props) {
   const range = parseDashboardRange(typeof raw === 'string' ? raw : undefined);
   const [t, dashboard] = await Promise.all([
     getTranslations('adminDashboard'),
-    getAdminDashboard(range),
+    getAdminDashboard(viewer?.id ?? '', range),
   ]);
 
   return (
