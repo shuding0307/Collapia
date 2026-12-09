@@ -2983,6 +2983,10 @@ export type Database = {
         };
         Returns: undefined;
       };
+      update_open_job: {
+        Args: { p_job: Json; p_job_id: string; p_questions?: Json; p_warmup_steps?: Json };
+        Returns: undefined;
+      };
       withdraw_agreement_change: { Args: { p_agreement_id: string }; Returns: undefined };
       withdraw_application: { Args: { p_application_id: string }; Returns: undefined };
     };
