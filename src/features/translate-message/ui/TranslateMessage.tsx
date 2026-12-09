@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { useState, useTransition } from 'react';
 
 import { translateMessage } from '../api/translateMessage.action';
+import { TRANSLATION_ENABLED } from '@/shared/config/features';
 
 interface Props {
   conversationId: string;
@@ -14,7 +15,7 @@ interface Props {
 }
 
 // 상대 메시지 아래 작은 "번역 보기" 링크. 누르면 번역문이 펼쳐지고 "번역됨 · 원문 보기"로 바뀐다 (spec/language.md).
-export function TranslateMessage({ conversationId, messageId, onTranslated, isTranslated }: Props) {
+function TranslateMessageInner({ conversationId, messageId, onTranslated, isTranslated }: Props) {
   const t = useTranslations('chat.translate');
   const locale = useLocale();
   const [error, setError] = useState('');
@@ -57,4 +58,9 @@ export function TranslateMessage({ conversationId, messageId, onTranslated, isTr
       )}
     </>
   );
+}
+
+// 번역은 MVP 이후 (TRANSLATION_ENABLED). 꺼져 있으면 버튼을 그리지 않는다.
+export function TranslateMessage(props: Props) {
+  return TRANSLATION_ENABLED ? <TranslateMessageInner {...props} /> : null;
 }
