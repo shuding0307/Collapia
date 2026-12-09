@@ -42,6 +42,9 @@ const TYPE_KEYS: Record<string, NotificationType> = {
   'verification.revoked': 'verificationRevoked',
   'org.invite_received': 'orgInviteReceived',
   'feedback.replied': 'feedbackReplied',
+  'report.resolved': 'reportResolved',
+  'account.warned': 'accountWarned',
+  'account.suspended': 'accountSuspended',
 };
 
 type Payload = {
@@ -49,6 +52,8 @@ type Payload = {
   collaboration_id?: string;
   org_id?: string;
   conversation_id?: string;
+  /** 신고 처리 결과로 신고자에게 보이는 관리자 메모 */
+  note?: string;
 };
 
 type NotificationRow = {
@@ -195,6 +200,7 @@ function toNotification(row: NotificationRow, names: Names, viewerId: string): A
       job:
         (payload.job_id ? names.jobs.get(payload.job_id) : undefined) ?? collaboration?.job ?? '',
       name: collaboration?.creator ?? conversation?.creator ?? '',
+      note: payload.note ?? '',
     },
   };
 }

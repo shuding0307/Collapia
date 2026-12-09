@@ -3387,7 +3387,10 @@
       "generic": "You have a new notification.",
       "verificationRejected": "Your verification request for {brand} was declined. Check the reason and apply again.",
       "verificationNeedsInfo": "Your verification request for {brand} needs more information.",
-      "verificationRevoked": "The verification badge for {brand} was removed. Please check the reason."
+      "verificationRevoked": "The verification badge for {brand} was removed. Please check the reason.",
+      "reportResolved": "We handled your report. {note}",
+      "accountWarned": "You received a warning for breaking our policies. More warnings can lead to a suspension.",
+      "accountSuspended": "Your account was suspended for breaking our policies."
     }
   },
   "closeJob": {

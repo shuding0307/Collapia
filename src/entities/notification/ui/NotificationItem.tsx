@@ -21,7 +21,7 @@ export function NotificationItem({ notification, className }: Props) {
     minute: '2-digit',
     timeZone: 'Asia/Seoul',
   }).format(new Date(`${notification.createdAt}:00+09:00`));
-  const { brand = '', job = '', name = '' } = notification.params;
+  const { brand = '', job = '', name = '', note = '' } = notification.params;
 
   return (
     <span className={cn('flex items-start gap-3', className)}>
@@ -39,7 +39,7 @@ export function NotificationItem({ notification, className }: Props) {
             notification.isRead ? 'text-neutral-600' : 'font-medium text-neutral-900',
           )}
         >
-          {t(notification.type, { brand, job, name })}
+          {t(notification.type, { brand, job, name, note })}
         </span>
         <span className="text-xs text-neutral-500 tabular-nums">
           {notification.isRead ? '' : <span className="sr-only">{t('unread')} </span>}
