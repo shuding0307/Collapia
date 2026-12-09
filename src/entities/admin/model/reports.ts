@@ -20,6 +20,7 @@ export const REPORT_TARGET_TYPES = [
   'user',
   'job',
   'message',
+  'conversation',
   'brand',
   'review',
   'application',
@@ -54,6 +55,8 @@ export interface AdminReport {
     role: 'creator' | 'company' | 'manager' | 'brand' | null;
     warningCount: number | null;
     href: string | null;
+    /** 경고·정지를 받을 계정이 있는지 (브랜드 대상은 그 일을 한 계정) */
+    hasAccount: boolean;
   };
   relatedJob: string | null;
   reportedOn: string;
@@ -69,12 +72,12 @@ export interface AdminReport {
   resolvedOn: string | null;
 }
 
-// 신고 대상에 따라 쓸 수 있는 처리 (기각은 항상)
+// 신고 대상에 따라 쓸 수 있는 처리 (기각은 항상). DB 의 resolve_report 도 같은 기준으로 막는다
 export function allowedReportActions(report: AdminReport): ReportAction[] {
   const actions: ReportAction[] = ['dismiss'];
   if (report.targetType === 'review') actions.push('hideReview');
-  if (report.relatedJob || report.targetType === 'job') actions.push('hideJob');
-  actions.push('warn', 'suspend');
+  if (report.relatedJob) actions.push('hideJob');
+  if (report.target.hasAccount) actions.push('warn', 'suspend');
   return actions;
 }
 
@@ -87,8 +90,9 @@ export function disputeDueOn(reportedOn: string) {
     .slice(0, 10);
 }
 
-export function disputeDaysLeft(reportedOn: string) {
-  return daysBetween(ADMIN_MOCK_TODAY, disputeDueOn(reportedOn));
+/** today: 실제 신고는 오늘(서울), 목업은 ADMIN_MOCK_TODAY */
+export function disputeDaysLeft(reportedOn: string, today: string = ADMIN_MOCK_TODAY) {
+  return daysBetween(today, disputeDueOn(reportedOn));
 }
 
 export const REPORT_MESSAGE_MAX = 500;

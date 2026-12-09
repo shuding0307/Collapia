@@ -312,7 +312,7 @@ DB 함수(④)는 오류를 낼 때 `message` 에 위 코드를 담는다 (예: 
 | ④ | `notify(type, recipient_ids, payload)` | 내부 | | 모든 알림의 단일 입구. notifications + outbox 를 같은 트랜잭션에 기록 (NOTIFICATIONS 3장) |
 | ③ | `reportContent` | 👤 | targetType(user\|job\|message\|organization\|review), targetId, reason(scam\|external_contact\|external_payment\|inappropriate\|impersonation\|other), detail | 하루 10건 제한 |
 | ② | `adminListReports` | 🛡 | status | 신고된 메시지는 원문 열람 (감사 로그) |
-| ③ | `adminResolveReport` | 🛡 | reportId, action(dismiss\|warn\|suspend\|hide_job\|hide_review), note | |
+| ③ | `adminResolveReport` | 🛡 | reportId, action(dismiss\|warn\|suspend\|hide_job\|hide_review), note, suspendDays?(7\|30, 없으면 기간 없음) | `resolve_report` RPC (2026-12-09). 대상에 맞는 처리만, 처리한 신고는 다시 못 바꿈. 경고 기록·정지·숨김 반영, 신고자 `report.resolved`·대상 `account.warned`/`account.suspended` 알림, 감사 로그. 목록은 service role 로 신고된 부분만 읽음 (`report_subjects`) |
 | ③ | `adminHideJob` | 🛡 | id, reason | |
 | ② | `adminListJobs` | 🛡 | status?, reported?(신고된 것만), q?, page | A3 공고 관리: 브랜드, 인증 여부, 게시일, 지원자 수, 신고 수 |
 | ② | `adminListUsers` | 🛡 | q?, accountType?, status?(active\|suspended), page | A4 회원 관리: 가입일, 역할, 경고 수, 신고 수. 연락처는 `adminRevealContact` 로만 |

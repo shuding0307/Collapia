@@ -1981,6 +1981,7 @@
       "user": "회원",
       "job": "공고",
       "message": "채팅",
+      "conversation": "대화방",
       "brand": "브랜드",
       "review": "후기",
       "application": "지원",
@@ -2411,6 +2412,11 @@
     }
   },
   "jobDetail": {
+    "hidden": {
+      "title": "운영팀이 숨긴 공고예요",
+      "description": "운영 정책에 맞지 않아 공고를 숨겼어요. 다른 공고를 찾아보세요.",
+      "notice": "운영팀이 숨긴 공고예요. 브랜드 멤버와 지원한 크리에이터에게만 보여요."
+    },
     "back": "공고 목록",
     "managerLabel": "담당 매니저",
     "brief": "브리프",
@@ -3386,7 +3392,10 @@
       "generic": "새 알림이 있어요.",
       "verificationRejected": "{brand} 인증 신청이 반려됐어요. 사유를 확인하고 다시 신청할 수 있어요.",
       "verificationNeedsInfo": "{brand} 인증 신청에 추가 자료가 필요해요.",
-      "verificationRevoked": "{brand} 인증 배지가 취소됐어요. 사유를 확인해 주세요."
+      "verificationRevoked": "{brand} 인증 배지가 취소됐어요. 사유를 확인해 주세요.",
+      "reportResolved": "신고하신 내용을 처리했어요. {note}",
+      "accountWarned": "운영 정책 위반으로 경고를 받았어요. 경고가 쌓이면 이용이 정지될 수 있어요.",
+      "accountSuspended": "운영 정책 위반으로 이용이 정지됐어요."
     }
   },
   "closeJob": {

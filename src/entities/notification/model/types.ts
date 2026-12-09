@@ -31,6 +31,9 @@ export const NOTIFICATION_TYPES = [
   'verificationRejected',
   'verificationNeedsInfo',
   'verificationRevoked',
+  'reportResolved',
+  'accountWarned',
+  'accountSuspended',
   'generic',
 ] as const;
 export type NotificationType = (typeof NOTIFICATION_TYPES)[number];
@@ -44,5 +47,5 @@ export interface AppNotification {
   /** 눌렀을 때 이동할 화면 */
   link: string;
   /** 문구에 끼워 넣는 값 (브랜드 · 공고 이름 등) */
-  params: { brand?: string; job?: string; name?: string };
+  params: { brand?: string; job?: string; name?: string; note?: string };
 }

@@ -8,6 +8,7 @@ import { Badge, Notice } from '@/shared/ui';
 
 interface Props {
   report: AdminReport;
+  today: string;
   onHandled: (result: ReportDecisionResult) => void;
 }
 
@@ -57,7 +58,7 @@ function Evidence({ report }: { report: AdminReport }) {
 }
 
 // 상세: 신고자 · 대상 · 관련 공고 · 신고 사유 · 신고된 내용(해당 부분만) · 샘플 보기 · 처리.
-export function ReportDetail({ report, onHandled }: Props) {
+export function ReportDetail({ report, today, onHandled }: Props) {
   const t = useTranslations('adminReports.detail');
   const tReason = useTranslations('adminReports.reasons');
   const tRole = useTranslations('adminReports.roles');
@@ -119,7 +120,7 @@ export function ReportDetail({ report, onHandled }: Props) {
         <Notice>
           {t('disputeDue', {
             date: dateFormat.format(new Date(disputeDueOn(report.reportedOn))),
-            days: Math.max(disputeDaysLeft(report.reportedOn), 0),
+            days: Math.max(disputeDaysLeft(report.reportedOn, today), 0),
           })}
         </Notice>
       )}
