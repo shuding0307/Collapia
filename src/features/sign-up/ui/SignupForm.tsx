@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useState, useTransition } from 'react';
 
 import { PASSWORD_MIN_LENGTH } from '@/shared/lib';
-import { Button, Field, Input, Notice } from '@/shared/ui';
+import { Button, Field, Input, Notice, useTurnstile } from '@/shared/ui';
 
 import { signUpWithEmail } from '../api/signUp.action';
 import { type SignupConsents } from '../model/validate';
@@ -31,6 +31,8 @@ export function SignupForm() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [message, setMessage] = useState('');
   const [isPending, startTransition] = useTransition();
+  const turnstile = useTurnstile();
+  const tCaptcha = useTranslations('captcha');
 
   function clearError(...fields: string[]) {
     setErrors((current) => {
@@ -51,10 +53,18 @@ export function SignupForm() {
 
   function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
+    if (turnstile.isEnabled && !turnstile.token) {
+      setMessage(tCaptcha('required'));
+      return;
+    }
     startTransition(async () => {
-      const result = await signUpWithEmail({ email, password, passwordConfirm, consents });
+      const result = await signUpWithEmail(
+        { email, password, passwordConfirm, consents },
+        turnstile.token,
+      );
       // 성공하면 서버가 온보딩으로 이동시킨다. 여기까지 오면 실패다.
       if (result && !result.ok) {
+        turnstile.reset();
         setErrors(result.fieldErrors ?? {});
         setMessage(result.message);
       }
@@ -114,6 +124,7 @@ export function SignupForm() {
       </Field>
       <Notice>{tConsents('partyNotice')}</Notice>
       <ConsentChecklist value={consents} onChange={changeConsents} errors={errors} />
+      {turnstile.widget}
       <Button type="submit" variant="primary" disabled={isPending}>
         {isPending ? t('submitting') : t('submit')}
       </Button>

@@ -23,8 +23,11 @@ async function toFieldErrors(issues: Issues) {
 
 // 비밀번호 재설정 메일 보내기 (API 3-1 requestPasswordReset). 로그인과 같이 가입된 이메일인지 알려 준다 (수현 결정, 2026-12-06).
 // 메일은 Supabase Auth 가 보내고(운영은 Resend SMTP), 링크는 /api/auth/callback 으로 돌아와 세션을 만든 뒤 /reset-password 로 간다.
-// 한도는 IP 당 분당 5회 + 봇 차단(Turnstile) — 10단계. 링크 유효 시간은 Supabase Auth 설정(기본 1시간)을 따른다.
-export async function requestPasswordReset(email: string): Promise<ActionResult<null>> {
+// 한도는 IP 당 분당 5회(10단계), 봇 차단(Turnstile)은 captchaToken 을 Supabase Auth 가 확인한다. 링크 유효 시간은 Supabase Auth 설정(기본 1시간)을 따른다.
+export async function requestPasswordReset(
+  email: string,
+  captchaToken?: string,
+): Promise<ActionResult<null>> {
   const issues = validateEmail(email);
   if (Object.keys(issues).length > 0) return toFieldErrors(issues);
 
@@ -38,9 +41,12 @@ export async function requestPasswordReset(email: string): Promise<ActionResult<
   const supabase = await createSupabaseServerClient();
   const origin = await getRequestOrigin();
   const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+    captchaToken,
     redirectTo: `${origin}/api/auth/callback?next=${encodeURIComponent('/reset-password')}`,
   });
   if (error) {
+    if (error.code === 'captcha_failed')
+      return fail('VALIDATION_FAILED', tErrors('CAPTCHA_FAILED'));
     if (error.code === 'over_email_send_rate_limit' || error.status === 429) {
       return fail('RATE_LIMITED', tErrors('RATE_LIMITED'));
     }

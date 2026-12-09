@@ -1439,6 +1439,7 @@
     "JOB_CLOSED": "This job is closed.",
     "CONSENT_REQUIRED": "Your consent is required.",
     "RATE_LIMITED": "Too many requests. Please try again shortly.",
+    "CAPTCHA_FAILED": "We could not confirm you are human. Please verify again and retry.",
     "TRANSLATION_UNAVAILABLE": "Translation isn't available right now. Please use your browser's translate feature.",
     "INTERNAL": "Something went wrong. Please try again shortly."
   },
@@ -3608,5 +3609,8 @@
       "codeWrong": "That code is not right. Enter the code currently shown in the app.",
       "noFactor": "No authenticator app is set up. Set up two-step verification first."
     }
+  },
+  "captcha": {
+    "required": "Please confirm you are human first."
   }
 }

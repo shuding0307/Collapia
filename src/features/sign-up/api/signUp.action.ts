@@ -30,8 +30,11 @@ async function callbackUrl(origin: string) {
 
 // 이메일 가입 (API 3-1 signUpWithEmail). 로그인 계정만 만들고 인증 메일을 보낸다 (트리거가 빈 profiles 를 만든다).
 // 가입 화면에서 받은 동의는 계정 메타데이터에 실어 두었다가 온보딩 완료 때 consent_records 로 저장한다.
-// 이미 가입된 이메일이면 알려 준다 (로그인과 같은 방식, 수현 결정). 한도·봇 차단(Turnstile)은 10단계.
-export async function signUpWithEmail(input: SignupInput): Promise<ActionResult<null>> {
+// 이미 가입된 이메일이면 알려 준다 (로그인과 같은 방식, 수현 결정). 봇 차단(Turnstile)은 captchaToken 을 Supabase Auth 가 확인한다 (사이트 키·대시보드 설정이 있을 때).
+export async function signUpWithEmail(
+  input: SignupInput,
+  captchaToken?: string,
+): Promise<ActionResult<null>> {
   const [tErrors, t, locale] = await Promise.all([
     getTranslations('errors'),
     getTranslations('signup.errors'),
@@ -57,6 +60,7 @@ export async function signUpWithEmail(input: SignupInput): Promise<ActionResult<
     email,
     password: input.password,
     options: {
+      captchaToken,
       emailRedirectTo: await callbackUrl(origin),
       data: {
         locale,
@@ -67,6 +71,8 @@ export async function signUpWithEmail(input: SignupInput): Promise<ActionResult<
   });
 
   if (error) {
+    if (error.code === 'captcha_failed')
+      return fail('VALIDATION_FAILED', tErrors('CAPTCHA_FAILED'));
     if (error.code === 'weak_password') {
       return fail('VALIDATION_FAILED', tErrors('VALIDATION_FAILED'), {
         password: t('weakPassword'),
@@ -90,15 +96,20 @@ export async function signUpWithEmail(input: SignupInput): Promise<ActionResult<
 }
 
 // 인증 메일 다시 보내기 (API 3-1 resendSignupEmail).
-export async function resendSignupEmail(email: string): Promise<ActionResult<null>> {
+export async function resendSignupEmail(
+  email: string,
+  captchaToken?: string,
+): Promise<ActionResult<null>> {
   const [tErrors, origin] = await Promise.all([getTranslations('errors'), getRequestOrigin()]);
   const supabase = await createSupabaseServerClient();
   const { error } = await supabase.auth.resend({
     type: 'signup',
     email: email.trim(),
-    options: { emailRedirectTo: await callbackUrl(origin) },
+    options: { captchaToken, emailRedirectTo: await callbackUrl(origin) },
   });
   if (error) {
+    if (error.code === 'captcha_failed')
+      return fail('VALIDATION_FAILED', tErrors('CAPTCHA_FAILED'));
     if (error.code === 'over_email_send_rate_limit' || error.status === 429) {
       return fail('RATE_LIMITED', tErrors('RATE_LIMITED'));
     }

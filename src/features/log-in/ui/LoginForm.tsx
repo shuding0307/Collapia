@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { useState, useTransition } from 'react';
 
-import { Button, Field, Input, Notice } from '@/shared/ui';
+import { Button, Field, Input, Notice, useTurnstile } from '@/shared/ui';
 
 import { logInWithEmail } from '../api/logIn.action';
 
@@ -19,6 +19,8 @@ export function LoginForm({ next }: Props) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [message, setMessage] = useState('');
   const [isPending, startTransition] = useTransition();
+  const turnstile = useTurnstile();
+  const tCaptcha = useTranslations('captcha');
 
   function clearError(field: string) {
     setErrors((current) => {
@@ -30,10 +32,15 @@ export function LoginForm({ next }: Props) {
 
   function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
+    if (turnstile.isEnabled && !turnstile.token) {
+      setMessage(tCaptcha('required'));
+      return;
+    }
     startTransition(async () => {
-      const result = await logInWithEmail({ email, password }, next);
+      const result = await logInWithEmail({ email, password }, next, turnstile.token);
       // 성공하면 서버가 이동시킨다. 여기까지 오면 실패다.
       if (result && !result.ok) {
+        turnstile.reset();
         setErrors(result.fieldErrors ?? {});
         setMessage(result.fieldErrors ? '' : result.message);
       }
@@ -73,6 +80,7 @@ export function LoginForm({ next }: Props) {
           }}
         />
       </Field>
+      {turnstile.widget}
       <Button type="submit" variant="primary" disabled={isPending}>
         {isPending ? t('submitting') : t('submit')}
       </Button>
