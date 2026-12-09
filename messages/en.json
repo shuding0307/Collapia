@@ -717,6 +717,7 @@
     },
     "privacyNote": "Email, phone number and external messenger IDs are not shown to companies. Private samples attached to applications don't appear here either.",
     "report": "Report",
+    "limited": "You have reached today's limit for creator profiles. You can view up to 100 profiles a day and 20 a minute. Please try again in a moment or tomorrow. Contact us if you need more for work.",
     "locked": {
       "guest": "The full profile is only visible to verified companies and managers. Without logging in you can see the basic info only.",
       "other": "The full profile is only visible to verified companies and managers. You can see the basic info for now.",

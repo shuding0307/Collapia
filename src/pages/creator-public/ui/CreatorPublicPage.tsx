@@ -44,7 +44,8 @@ export async function CreatorPublicPage({ params }: Props) {
   const isBrandMember = viewer?.role === 'company' || viewer?.role === 'manager';
   const isVerifiedBrand = isBrandMember && orgs.some((org) => org?.verification.isVerified);
   const isAdmin = viewer?.role === 'admin';
-  const canSeeAll = isSelf || isVerifiedBrand || isAdmin;
+  const isLimited = isVerifiedBrand && profile.viewLimited === true;
+  const canSeeAll = (isSelf || isVerifiedBrand || isAdmin) && !isLimited;
 
   // 채팅 요청·제안은 브랜드 이름으로 보낸다. 매니저는 대행하는 브랜드 중에서 고르고, 인증된 브랜드만 쓸 수 있다.
   const brands = orgs.flatMap((org) =>
@@ -97,11 +98,13 @@ export async function CreatorPublicPage({ params }: Props) {
             </>
           ) : (
             <Notice>
-              {viewer
-                ? isBrandMember
-                  ? t('locked.unverified')
-                  : t('locked.other')
-                : t('locked.guest')}
+              {isLimited
+                ? t('limited')
+                : viewer
+                  ? isBrandMember
+                    ? t('locked.unverified')
+                    : t('locked.other')
+                  : t('locked.guest')}
             </Notice>
           )}
         </div>
