@@ -120,11 +120,12 @@ export async function handleReport(
 
 // 신고된 지원의 비공개 샘플 보기 (API 3-9 viewReportedSample). 평소에는 관리자도 볼 수 없고, 신고·분쟁이 접수된 지원에 한해
 // 사유를 적어야 열린다. 열 때마다 누가·언제·어떤 지원을·왜 열었는지 감사 로그에 남는다. 팀 메모는 열지 않는다.
-// TODO(6단계): view_reported_sample RPC (사유 기록 + audit_logs, MFA 확인).
+// 실제 신고는 view_reported_sample RPC (분쟁이 접수된 지원의 샘플만, 사유 기록 + 시간당 20회 + audit_logs)로 열고, 목업 신고는 목업 링크를 돌려준다.
+// MFA 확인은 MFA 등록 화면과 함께 건다.
 export async function viewReportedSample(
   reportId: string,
   reason: string,
-): Promise<ActionResult<{ url: string }>> {
+): Promise<ActionResult<{ urls: string[] }>> {
   const [tErrors, t, viewer] = await Promise.all([
     getTranslations('errors'),
     getTranslations('adminReports.sample.errors'),
@@ -142,7 +143,19 @@ export async function viewReportedSample(
       reason: t('reasonTooLong', { max: SAMPLE_REASON_MAX }),
     });
   }
+  if (isUuid(reportId)) {
+    const supabase = await createSupabaseServerClient();
+    const { data, error } = await supabase.rpc('view_reported_sample', {
+      p_report_id: reportId,
+      p_reason: text,
+    });
+    if (error) {
+      const code = errorCodeOf(error.message);
+      return fail(code, tErrors(code));
+    }
+    return ok({ urls: (data ?? []).map((row) => row.url) });
+  }
   const url = await getReportedSampleUrl(reportId);
   if (!url) return fail('NOT_FOUND', tErrors('NOT_FOUND'));
-  return ok({ url });
+  return ok({ urls: [url] });
 }
