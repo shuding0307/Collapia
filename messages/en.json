@@ -2412,6 +2412,11 @@
     }
   },
   "jobDetail": {
+    "hidden": {
+      "title": "This job was hidden by the team",
+      "description": "The job was hidden because it did not follow our policies. Browse other jobs instead.",
+      "notice": "The team hid this job. Only brand members and creators who applied can see it."
+    },
     "back": "Back to jobs",
     "managerLabel": "Manager",
     "brief": "Brief",

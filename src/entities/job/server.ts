@@ -4,6 +4,7 @@ export {
   getJobById,
   getJobMeta,
   getWarmupTemplate,
+  isJobHidden,
   isJobSaved,
   listOrgJobs,
   listStudioJobs,

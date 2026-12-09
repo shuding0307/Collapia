@@ -10,7 +10,14 @@ import { compareJobs, matchesFilters, type JobListResult } from './getJobs.query
 import { listMockOrgJobs } from './listOrgJobs.query';
 import { listMockStudioJobs, type StudioJobRow } from './listStudioJobs.query';
 import { getMockJobs } from './mockJobs';
-import { readJobById, readJobMeta, readOpenJobs, readStudioJobs, searchOpenJobs } from './readJobs';
+import {
+  readJobById,
+  readJobIsHidden,
+  readJobMeta,
+  readOpenJobs,
+  readStudioJobs,
+  searchOpenJobs,
+} from './readJobs';
 import { readIsJobSaved } from './savedJobs';
 import { readWarmupTemplate } from './warmupTemplate';
 
@@ -18,6 +25,11 @@ import { readWarmupTemplate } from './warmupTemplate';
 // 쿠키를 읽으므로 <Suspense> 안에서 부른다.
 export async function getJobById(id: string): Promise<JobDetail | null> {
   return (await getMockJobById(id)) ?? (isUuid(id) ? readJobById(id) : null);
+}
+
+// 운영팀이 숨긴 공고인지 (공고 상세가 404 대신 "숨긴 공고예요"를 보여줄 때)
+export async function isJobHidden(id: string): Promise<boolean> {
+  return isUuid(id) ? readJobIsHidden(id) : false;
 }
 
 // 공고 찾기 목록: DB 의 게시 중 공고는 쿼리로 거르고, 목업 공고는 같은 필터로 걸러 함께 정렬한다.

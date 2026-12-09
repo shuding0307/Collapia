@@ -64,6 +64,8 @@ export interface ReferenceVideo {
 // 09 공고 상세에 필요한 값. 카드(JobSummary)에 상세 정보를 더한다.
 export interface JobDetail extends JobSummary {
   status: JobStatus;
+  /** 운영팀이 숨긴 공고 (브랜드 멤버·지원자에게만 보인다) */
+  isHidden?: boolean;
   /** 제목·브리프가 쓰인 언어 (화면 언어와 다르면 "번역 보기") */
   contentLang: 'ko' | 'en';
   brief: string;

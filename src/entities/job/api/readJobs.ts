@@ -2,6 +2,7 @@ import 'server-only';
 
 import { connection } from 'next/server';
 
+import { createSupabaseAdminClient } from '@/shared/api/supabase/admin';
 import { createSupabasePublicClient } from '@/shared/api/supabase/public';
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
 import { getAvatarUrl } from '@/shared/api/uploads/avatar';
@@ -26,7 +27,7 @@ const SUMMARY_SELECT = `id, title, job_type, platforms, other_platforms, face_re
   organizations!inner(id, slug, name, logo_path, verification_status),
   profiles!jobs_posted_by_fkey(id, display_name, account_type)`;
 
-const DETAIL_SELECT = `${SUMMARY_SELECT}, status, brief, content_lang, reference_video_urls, usage_rights, video_count`;
+const DETAIL_SELECT = `${SUMMARY_SELECT}, status, brief, content_lang, reference_video_urls, usage_rights, video_count, hidden_at`;
 
 type SummaryRow = {
   id: string;
@@ -235,6 +236,7 @@ export async function readJobById(id: string): Promise<JobDetail | null> {
     reference_video_urls: string[];
     usage_rights: JobDetail['usageRights'] | null;
     video_count: number | null;
+    hidden_at: string | null;
   };
 
   const { data: questions } = await supabase
@@ -247,6 +249,7 @@ export async function readJobById(id: string): Promise<JobDetail | null> {
   return {
     ...toSummary(row),
     status: row.status,
+    isHidden: row.hidden_at !== null,
     contentLang: row.content_lang ?? 'ko',
     brief: row.brief ?? '',
     translation: null,
@@ -258,6 +261,17 @@ export async function readJobById(id: string): Promise<JobDetail | null> {
     managerId: row.profiles?.account_type === 'manager' ? row.profiles.id : null,
     questions: ((questions ?? []) as unknown as QuestionRow[]).map(toQuestion),
   };
+}
+
+// 운영팀이 숨긴 공고인지. 숨긴 공고는 RLS 로 보는 사람 대부분에게 행이 안 보여서(404 가 되므로) 숨김 여부만 따로 읽는다.
+// 공고 내용은 읽지 않고, 다른 공고 id 를 알아내는 데 쓰이지 않는다.
+export async function readJobIsHidden(id: string): Promise<boolean> {
+  const { data } = await createSupabaseAdminClient()
+    .from('jobs')
+    .select('hidden_at')
+    .eq('id', id)
+    .maybeSingle();
+  return data?.hidden_at != null;
 }
 
 // 검색엔진용 기본 정보. 쿠키를 읽지 않아서 generateMetadata 에서 쓸 수 있다 (게시 중인 공고만).
