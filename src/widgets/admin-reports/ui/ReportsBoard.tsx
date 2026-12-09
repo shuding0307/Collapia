@@ -19,6 +19,8 @@ import { ReportDetail } from './ReportDetail';
 
 interface Props {
   initialReports: AdminReport[];
+  /** 분쟁 결과 기한을 세는 오늘 (YYYY-MM-DD) */
+  today: string;
 }
 
 const STATUS_TONE: Record<ReportStatus, BadgeTone> = {
@@ -28,7 +30,7 @@ const STATUS_TONE: Record<ReportStatus, BadgeTone> = {
 };
 
 // A5 신고 처리: 상태 탭(미처리 · 처리 완료 · 기각), 신고 목록, 상세와 처리. 협업 계약 분쟁도 같은 목록에서 처리한다.
-export function ReportsBoard({ initialReports }: Props) {
+export function ReportsBoard({ initialReports, today }: Props) {
   const t = useTranslations('adminReports');
   const tReason = useTranslations('adminReports.reasons');
   const locale = useLocale();
@@ -80,6 +82,7 @@ export function ReportsBoard({ initialReports }: Props) {
     <ReportDetail
       key={`${selected.id}-${selected.status}`}
       report={selected}
+      today={today}
       onHandled={(result) => applyResult(selected.id, result)}
     />
   );

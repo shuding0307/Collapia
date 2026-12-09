@@ -1981,6 +1981,7 @@
       "user": "Member",
       "job": "Job",
       "message": "Chat",
+      "conversation": "Chat room",
       "brand": "Brand",
       "review": "Review",
       "application": "Application",
