@@ -1821,7 +1821,8 @@
       "errors": {
         "messageRequired": "등록자에게 보일 사유를 적어 주세요.",
         "messageTooLong": "{max}자까지 적을 수 있어요.",
-        "closed": "지금 상태에서는 할 수 없는 처리예요. 화면을 새로고침해 주세요."
+        "closed": "지금 상태에서는 할 수 없는 처리예요. 화면을 새로고침해 주세요.",
+        "hasCollaboration": "협업이 시작된 공고는 삭제할 수 없어요. 숨김을 사용해 주세요."
       }
     }
   },
@@ -3388,6 +3389,10 @@
       "collaborationActivated": "{brand}와의 정식 활동이 시작됐어요.",
       "jobClosed": "지원한 \"{job}\" 공고가 마감됐어요.",
       "applicationExpired": "\"{job}\" 공고에 낸 지원이 응답 없이 만료됐어요.",
+      "jobEditRequested": "운영팀이 \"{job}\" 공고의 수정을 요청했어요. 게시한 공고는 고칠 수 없어서 마감하고 고쳐서 새로 올려 주세요. 사유: {note}",
+      "jobHidden": "운영팀이 \"{job}\" 공고를 숨겼어요. 사유: {note}",
+      "jobDeleted": "운영팀이 \"{job}\" 공고를 삭제했어요. 사유: {note}",
+      "jobTakenDown": "지원한 \"{job}\" 공고가 내려갔어요.",
       "jobHeadcountFilled": "\"{job}\" 선정 인원이 다 찼어요. 공고를 마감할까요?",
       "memberAccepted": "{brand} 팀원으로 등록됐어요.",
       "offerDeclined": "\"{job}\" 제안이 거절됐어요.",

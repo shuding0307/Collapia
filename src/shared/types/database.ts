@@ -1238,6 +1238,49 @@ export type Database = {
           },
         ];
       };
+      job_moderation: {
+        Row: {
+          decided_at: string | null;
+          decided_by: string | null;
+          edit_requested: boolean;
+          job_id: string;
+          message: string | null;
+          review_cleared_at: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          decided_at?: string | null;
+          decided_by?: string | null;
+          edit_requested?: boolean;
+          job_id: string;
+          message?: string | null;
+          review_cleared_at?: string | null;
+        };
+        Update: {
+          decided_at?: string | null;
+          decided_by?: string | null;
+          edit_requested?: boolean;
+          job_id?: string;
+          message?: string | null;
+          review_cleared_at?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'job_moderation_decided_by_fkey';
+            columns: ['decided_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'job_moderation_job_id_fkey';
+            columns: ['job_id'];
+            isOneToOne: true;
+            referencedRelation: 'jobs';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       job_questions: {
         Row: {
           created_at: string;
@@ -2886,6 +2929,10 @@ export type Database = {
         }[];
       };
       mark_conversation_read: { Args: { p_conversation_id: string }; Returns: undefined };
+      moderate_job: {
+        Args: { p_action: string; p_job_id: string; p_message?: string };
+        Returns: undefined;
+      };
       org_review_stats: {
         Args: { p_org_ids: string[] };
         Returns: {

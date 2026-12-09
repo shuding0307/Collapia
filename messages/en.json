@@ -1821,7 +1821,8 @@
       "errors": {
         "messageRequired": "Please write the reason the poster will see.",
         "messageTooLong": "Up to {max} characters.",
-        "closed": "That action isn't available in the current state. Please refresh."
+        "closed": "That action isn't available in the current state. Please refresh.",
+        "hasCollaboration": "A job with started collaborations cannot be deleted. Hide it instead."
       }
     }
   },
@@ -3388,6 +3389,10 @@
       "collaborationActivated": "Your collaboration with {brand} is now active.",
       "jobClosed": "\"{job}\", which you applied to, has closed.",
       "applicationExpired": "Your application to \"{job}\" expired without a response.",
+      "jobEditRequested": "The team asked for changes to \"{job}\". Published jobs cannot be edited, so please close it and post a corrected one. Reason: {note}",
+      "jobHidden": "The team hid \"{job}\". Reason: {note}",
+      "jobDeleted": "The team deleted \"{job}\". Reason: {note}",
+      "jobTakenDown": "\"{job}\", which you applied to, was taken down.",
       "jobHeadcountFilled": "\"{job}\" has filled all its spots. Close the job?",
       "memberAccepted": "You joined the {brand} team.",
       "offerDeclined": "Your offer for \"{job}\" was declined.",
