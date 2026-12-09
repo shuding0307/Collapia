@@ -42,7 +42,7 @@
 - [ ] **공개 페이지 IP 한도 숫자**: 초안 IP 당 1분 60페이지, 넘으면 확인 화면. 처음 몇 주는 기록만 하고 조정 ([crawling.md](./crawling.md#공개-페이지-ip-한도))
 - [ ] **웜업 숫자**: 초안 공고당 웜업 단계 최대 10개, 인증 사진 단계당 3장, 설명 500자, 인증 사진은 협업 종료 후 90일 삭제 ([collaboration.md](./collaboration.md))
 - [ ] **웜업 단계 제출 이력 (2026-12-05)**: 지금은 단계의 제출·확인 시각이 마지막 값만 남는다. 처음 제출한 시각과 보완 요청 횟수를 남기는 이력 표를 둘지 ([collaboration.md](./collaboration.md#제출과-확인))
-- [ ] **후기 숫자**: 초안 협업 종료 후 14일까지 작성·그때 공개, 평균 별점은 후기 3개 이상부터 ([feedback-and-reviews.md](./feedback-and-reviews.md#후기))
+- [ ] **후기 숫자** (후기를 MVP 이후로 미뤄 다시 켤 때 정함, 2026-12-09): 초안 협업 종료 후 14일까지 작성·그때 공개, 평균 별점은 후기 3개 이상부터 ([feedback-and-reviews.md](./feedback-and-reviews.md#후기))
 - [ ] **서비스 의견 보관 기간**: 초안 처리 후 1년 ([feedback-and-reviews.md](./feedback-and-reviews.md#서비스-의견))
 - [ ] **번역 사용자당 하루 한도**: 초안 100회 ([language-and-translation.md](./language-and-translation.md#번역-보기))
 - [ ] **표준 협업 조건 숫자 (초안, 2026-12-06)**: 크리에이터 동의 기한 7일, 수정 요청 영상당 2회, 보수 지급 기한 승인 뒤 14일, 크리에이터 쪽 종료 예고 14일, 협업 종료 뒤 계정의 브랜드 표시 정리 30일, 회사 추가 조건 2,000자 ([collaboration-agreement](./collaboration-agreement.md))
@@ -131,5 +131,6 @@
 | 2026-12-07 | **사용 언어 입력 변경** (수현): 영어·한국어 칩 + 다른 언어는 후보 검색 또는 직접 입력. 최대 10개, 직접 입력은 30자. 목록 언어는 코드, 직접 입력은 원문으로 저장 | [accounts](./accounts.md#사용-언어) |
 | 2026-12-09 | 브랜드 페이지의 크리에이터 → 브랜드 후기는 **로그인한 사람에게만** 보여요 (공고·브랜드 정보는 그대로 누구나). 지원은 지금처럼 로그인해야 해요. 적용은 10단계 (수현) | [feedback-and-reviews](./feedback-and-reviews.md#누가-보나), [dev-plan 10단계](../dev-plan.md#5-개발-순서) |
 | 2026-12-09 | 웜업 목표 수치는 단계 설명 글에 적음 (숫자 칸 없음). 기본 템플릿 저장은 owner · admin 만 | [collaboration](./collaboration.md#웜업-요구사항-장기-협업만) |
+| 2026-12-09 | **후기는 MVP 이후로 미룸** (수현). 출시 때 후기 쓰기·표시·후기 알림을 숨김 (테이블·RPC 는 남김). 같은 날 정한 "브랜드 페이지 후기는 로그인한 사람에게만"은 다시 켤 때 적용 | [feedback-and-reviews](./feedback-and-reviews.md#후기), [dev-plan 6-1](../dev-plan.md#6-1-mvp-이후로-넘긴-것-2026-12-06-수현) |
 | 2026-12-09 | **사용자 글 "번역 보기"는 MVP 이후로 미룸** (수현). 출시 때 버튼을 숨기고 코드는 남김. UI 언어(한국어·영어)는 그대로 | [language-and-translation](./language-and-translation.md#번역-보기), [dev-plan 6-1](../dev-plan.md#6-1-mvp-이후로-넘긴-것-2026-12-06-수현) |
 | 2026-12-09 | **게시한 공고는 고칠 수 없음** (수현). 공고 상세의 "수정" 버튼을 뺌. 바꿔야 하면 마감하고 새 공고를 올림. 임시저장은 그대로 이어서 작성 | [jobs-and-applications](./jobs-and-applications.md#공고), [dev-plan 6-1](../dev-plan.md#6-1-mvp-이후로-넘긴-것-2026-12-06-수현) |
