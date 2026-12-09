@@ -3,6 +3,7 @@
 import { Languages } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { createContext, useContext, useState } from 'react';
+import { TRANSLATION_ENABLED } from '@/shared/config/features';
 
 interface TranslationState {
   isTranslated: boolean;
@@ -24,7 +25,7 @@ export function JobTranslationProvider({ children }: { children: React.ReactNode
   );
 }
 
-export function TranslateToggleButton() {
+function TranslateToggleButtonInner() {
   const t = useTranslations('jobDetail.translate');
   const { isTranslated, toggle } = useContext(TranslationContext);
 
@@ -63,4 +64,9 @@ export function TranslatableText({
       {isTranslated ? translated : original}
     </span>
   );
+}
+
+// 번역은 MVP 이후 (TRANSLATION_ENABLED). 꺼져 있으면 버튼을 그리지 않는다.
+export function TranslateToggleButton() {
+  return TRANSLATION_ENABLED ? <TranslateToggleButtonInner /> : null;
 }

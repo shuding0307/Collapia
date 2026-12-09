@@ -97,6 +97,11 @@
 - **마이그레이션 `20261209000600_save_job_draft`**: `security invoker` 라 새 권한을 주지 않고 지금의 RLS(그 브랜드 멤버만)·컬럼 권한을 그대로 씀. 게시 중인 공고는 임시저장으로 고칠 수 없음(NOT_FOUND, 지금과 같음). 빠진 칸은 기본값. pgTAP `054_save_job_draft` 8개 (잘못된 질문 하나면 공고 행도 남지 않음). **원격 DB 적용 필요 (`supabase db push --remote`)**.
 - 검증: 로컬 Supabase 로 빌드한 `next start` 에서 서버 액션으로 임시저장(캔버스 자동 질문 2개 + 직접 질문 1개 + 웜업 1개) → 다시 저장(질문·웜업 통째로 바뀜) → 게시(open) → 게시된 공고를 임시저장 → NOT_FOUND. typecheck·lint·check:rls·test:db·build 통과.
 - 남은 일: 크리에이터 프로필 저장도 같은 방식으로 묶기 (5단계 TODO, `creatorProfileDb`).
+### 번역 보기를 MVP 이후로 (수현)
+
+- 정한 것 (수현): 사용자 글 "번역 보기"(채팅 메시지·공고 본문·지원서 답변)는 MVP 이후로 미룸. `shared/config/features.ts` 의 `TRANSLATION_ENABLED = false` 로 세 버튼을 그리지 않게 함 (코드는 남김, 켜면 다시 보임). UI 언어(한국어·영어)는 그대로. policy/language-and-translation·결정 기록·dev-plan 6-1 에 적음.
+- 확인 필요: dev-plan 6-1 에 "관심 공고 저장(버튼과 목록)은 MVP 이후" 로 적혀 있었는데, #106 에서 공고 상세의 저장 버튼을 DB 에 연결했음 (이 결정을 놓침). 저장 목록 화면은 없음. 버튼을 남길지 숨길지 정해야 함.
+- 검증: typecheck·lint·build 통과. 번역 버튼은 플래그만 보고 그리지 않음 (훅 규칙 때문에 바깥 컴포넌트에서 거름).
 
 ## 2026-12-08
 
