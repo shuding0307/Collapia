@@ -207,7 +207,7 @@ export async function TrendCharts({ stats }: { stats: AdminStats }) {
 export async function BreakdownCards({ stats }: { stats: AdminStats }) {
   const [t, tIndustry, locale] = await Promise.all([
     getTranslations('adminStats.breakdown'),
-    getTranslations('onboarding.industries'),
+    getTranslations('job.type'),
     getLocale(),
   ]);
   const regionNames = new Intl.DisplayNames(locale, { type: 'region' });
@@ -330,13 +330,13 @@ export async function TopJobsCard({ stats }: { stats: AdminStats }) {
                 </td>
                 <td className="py-3 pr-4 text-neutral-900">{job.brandName}</td>
                 <td className="py-3 pr-4 text-right text-neutral-900 tabular-nums">
-                  {nf.format(job.views)}
+                  {job.views === null ? '—' : nf.format(job.views)}
                 </td>
                 <td className="py-3 pr-4 text-right text-neutral-900 tabular-nums">
                   {job.applications}
                 </td>
                 <td className="py-3 pr-4 text-right text-neutral-900 tabular-nums">
-                  {percent(job.views > 0 ? job.applications / job.views : 0, locale, 1)}
+                  {job.views ? percent(job.applications / job.views, locale, 1) : '—'}
                 </td>
                 <td className="py-3 text-right text-neutral-900 tabular-nums">{job.selections}</td>
               </tr>

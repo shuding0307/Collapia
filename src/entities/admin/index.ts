@@ -1,6 +1,5 @@
 export { getAdminUserContact } from './api/listAdminUsers.query';
 export { getReportedSampleUrl } from './api/listAdminReports.query';
-export { getAdminStats } from './api/getAdminStats.query';
 export {
   DASHBOARD_RANGES,
   parseDashboardRange,
@@ -88,6 +87,7 @@ export {
 } from './model/reports';
 export {
   parseStatsQuery,
+  statsEarliest,
   STATS_EARLIEST,
   STATS_LATEST,
   STATS_RANGES,
