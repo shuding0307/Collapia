@@ -7,7 +7,10 @@ import { createSupabasePublicClient } from '@/shared/api/supabase/public';
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
 import { getAvatarUrl } from '@/shared/api/uploads/avatar';
 
+import { isUuid } from '@/shared/lib';
+
 import type { StudioJobRow } from './listStudioJobs.query';
+import type { JobFilters } from '../model/filters';
 import type {
   CurrencyCode,
   JobDetail,
@@ -117,20 +120,97 @@ function toSummary(row: SummaryRow, applicantCount: number): JobSummary {
   };
 }
 
-// 게시 중인 공고 전체 (익명으로 읽는다. 관리자가 숨긴 공고는 RLS 가 걸러 준다).
-// TODO(5단계 후반): 필터·정렬·페이지를 DB 쿼리로 내린다. 지금은 목업과 합쳐 같은 코드로 거르려고 한 번에 가져온다.
-export async function readOpenJobs(options?: { orgId?: string }): Promise<JobSummary[]> {
+// 한 브랜드의 게시 중 공고 (익명으로 읽는다. 관리자가 숨긴 공고는 RLS 가 걸러 준다).
+export async function readOpenJobs(options: { orgId: string }): Promise<JobSummary[]> {
   await connection();
-  const base = createSupabasePublicClient()
+  const { data } = await createSupabasePublicClient()
     .from('jobs')
     .select(SUMMARY_SELECT)
     .eq('status', 'open')
+    .eq('org_id', options.orgId)
     .order('published_at', { ascending: false })
     .limit(500);
-  const { data } = await (options?.orgId ? base.eq('org_id', options.orgId) : base);
   const rows = (data ?? []) as unknown as SummaryRow[];
   const { applicants } = await countApplications(rows.map((row) => row.id));
   return rows.map((row) => toSummary(row, applicants.get(row.id) ?? 0));
+}
+
+// LIKE 의 와일드카드(% _)와 이스케이프 문자를 글자 그대로 찾게 한다.
+function likePattern(keyword: string) {
+  return `%${keyword.replace(/[\\%_]/g, (char) => `\\${char}`)}%`;
+}
+
+// or() 안의 값은 큰따옴표로 감싸고 \ 와 " 를 이스케이프한다 (PostgREST 문법).
+function quoteForOr(value: string) {
+  return `"${value.replace(/[\\"]/g, (char) => `\\${char}`)}"`;
+}
+
+// 검색어는 공고 제목·브랜드 이름·담당 매니저 이름에서 찾는다. 익명은 RPC 를 못 쓰므로 브랜드·매니저 id 를 먼저 찾아 or 조건에 넣는다 (각 100개까지).
+async function keywordCondition(keyword: string) {
+  const pattern = likePattern(keyword);
+  const supabase = createSupabasePublicClient();
+  const [{ data: orgs }, { data: managers }] = await Promise.all([
+    supabase.from('organizations').select('id').ilike('name', pattern).limit(100),
+    supabase
+      .from('profiles')
+      .select('id')
+      .eq('account_type', 'manager')
+      .ilike('display_name', pattern)
+      .limit(100),
+  ]);
+  return [
+    `title.ilike.${quoteForOr(pattern)}`,
+    ...(orgs?.length ? [`org_id.in.(${orgs.map((org) => org.id).join(',')})`] : []),
+    ...(managers?.length ? [`posted_by.in.(${managers.map((item) => item.id).join(',')})`] : []),
+  ].join(',');
+}
+
+// 공고 찾기: 게시 중 공고를 검색·필터·정렬해 앞에서부터 limit 개와 전체 개수를 돌려준다 (limit 0 이면 개수만).
+// 정렬은 getJobs.query 의 compareJobs 와 같다. 지원 수는 채우지 않는다 (화면에 보일 공고만 withApplicantCounts 로).
+export async function searchOpenJobs(
+  filters: JobFilters,
+  limit: number,
+): Promise<{ jobs: JobSummary[]; total: number }> {
+  await connection();
+  const keyword = filters.q.trim();
+  const condition = keyword ? await keywordCondition(keyword) : null;
+
+  let query = createSupabasePublicClient()
+    .from('jobs')
+    .select(SUMMARY_SELECT, { count: 'exact', head: limit === 0 })
+    .eq('status', 'open');
+  if (condition) query = query.or(condition);
+  if (filters.types.length > 0) query = query.in('job_type', filters.types);
+  if (filters.platforms.length > 0) query = query.overlaps('platforms', filters.platforms);
+  if (filters.face) query = query.eq('face_requirement', filters.face);
+  if (filters.language) query = query.contains('languages', [filters.language]);
+  if (filters.country) query = query.contains('countries', [filters.country]);
+  if (filters.payType) query = query.eq('pay_type', filters.payType);
+  if (filters.minPay !== null) query = query.gte('pay_usd_equiv', filters.minPay * 100);
+  if (filters.maxPay !== null) query = query.lte('pay_usd_equiv', filters.maxPay * 100);
+  if (filters.hasShipping) query = query.eq('product_shipping', true);
+  if (filters.sampleOptional) query = query.eq('sample_required', false);
+  if (filters.verifiedOnly) query = query.eq('organizations.verification_status', 'verified');
+  if (filters.rollingOnly) query = query.eq('is_rolling', true);
+
+  if (filters.sort === 'pay_desc') {
+    query = query.order('pay_usd_equiv', { ascending: false, nullsFirst: false });
+  } else if (filters.sort === 'deadline') {
+    query = query.order('deadline', { ascending: true, nullsFirst: false });
+  }
+  query = query.order('published_at', { ascending: false }).order('id', { ascending: true });
+
+  const { data, count } = await (limit > 0 ? query.range(0, limit - 1) : query);
+  const rows = (data ?? []) as unknown as SummaryRow[];
+  return { jobs: rows.map((row) => toSummary(row, 0)), total: count ?? 0 };
+}
+
+// DB 공고의 지원 수를 채운다 (목업 공고는 그대로).
+export async function withApplicantCounts(jobs: JobSummary[]): Promise<JobSummary[]> {
+  const { applicants } = await countApplications(jobs.map((job) => job.id).filter(isUuid));
+  return jobs.map((job) =>
+    isUuid(job.id) ? { ...job, applicantCount: applicants.get(job.id) ?? 0 } : job,
+  );
 }
 
 const REFERENCE_HOSTS: [JobPlatform, string[]][] = [
