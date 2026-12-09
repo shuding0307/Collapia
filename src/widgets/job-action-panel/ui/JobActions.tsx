@@ -41,17 +41,10 @@ export async function JobActions({ jobId, jobTitle, orgSlug, jobStatus, variant 
         >
           {t('viewApplicants')}
         </Link>
-        <div className="flex gap-2">
-          <Link
-            href={`/studio/jobs/${jobId}/edit`}
-            className={buttonStyles({ className: 'flex-1' })}
-          >
-            {t('edit')}
-          </Link>
-          {jobStatus === 'open' && (
-            <CloseJobButton jobId={jobId} title={jobTitle} className="flex-1" />
-          )}
-        </div>
+        {/* 게시한 공고는 고칠 수 없다 (policy/jobs-and-applications). 할 수 있는 일은 마감뿐 */}
+        {jobStatus === 'open' && (
+          <CloseJobButton jobId={jobId} title={jobTitle} className={mainClass} />
+        )}
       </div>
     );
   }
