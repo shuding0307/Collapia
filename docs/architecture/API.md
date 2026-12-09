@@ -121,7 +121,7 @@ DB 함수(④)는 오류를 낼 때 `message` 에 위 코드를 담는다 (예: 
 | `/me/brands` | 05-2 브랜드 연결 · 초대 받기 | 매니저 | SSR | `listMyOrgInvites`, `listMyConnectionRequests`, `searchBrands` |
 | `/me/brands/new` | 05-2 새 브랜드 등록 | 매니저 | SSR | `createOrganization` |
 | `/studio/jobs` | 내/브랜드 공고 목록 | 🏢 | SSR | `listMyJobs` |
-| `/studio/jobs/new` · `/studio/jobs/[id]/edit` | 07 공고 등록·수정 | 🏢 | SSR | `listMyOrgsForPosting`, `getJobForEdit` |
+| `/studio/jobs/new` | 07 공고 등록 (`?draft={id}` 면 임시저장 이어서 작성) | 🏢 | SSR | `listMyOrgsForPosting`, `loadJobDraft` |
 | `/studio/jobs/[id]/applicants` | 13 지원자 관리 | 🏢 | SSR | `listApplicants`, `getJobStats` |
 | `/studio/brands/[orgId]/managers` | 05-1 담당 매니저 관리 (초대·연결 요청·담당 매니저) | 👑 | SSR | `listOrgMembers`, `listOrgInvites` |
 | `/studio/brands/[orgId]/settings` | 브랜드 정보·기본 웜업 템플릿 | 👑 | SSR | `getOrganization`, `listOrgMembers`, `getWarmupTemplate` |
@@ -225,7 +225,7 @@ DB 함수(④)는 오류를 낼 때 `message` 에 위 코드를 담는다 (예: 
 | ② | `listQuestionPresets` | 🏢 | jobType? | 질문 템플릿 목록 (예: canvas_ugc → "전용 계정 운영 가능?", "하루 업로드 가능 개수") |
 | ③ | `saveJobQuestions` | 🏢 | jobId, questions[]: { id?, kind, label, helpText?, options?[], required, knockout?, sortOrder } (최대 10개) | 공고 등록 화면의 "지원서 질문" 편집. 지원자가 1명이라도 생기면 기존 질문 수정·삭제 불가, 선택 질문 추가만 가능 |
 | ② | `getJobQuestionsForApplicant` | 👤 | jobId | 지원 화면용. **자동 불합격 조건(knockout)은 빼고** 질문만 반환 |
-| ③ | `updateJob` | 🏢 | jobId, 변경 필드 | open 상태에서 보수·조건 변경 시 기존 지원자에게 알림 |
+| ~~③~~ | ~~`updateJob`~~ | | | **없음 (2026-12-09, 수현)**: 게시한 공고는 고칠 수 없다 ([정책](../policy/jobs-and-applications.md#공고)) |
 | ③ | `closeJob` | 🏢 | jobId | `closed`, 남은 지원자에게 안내 |
 | ③ | `deleteJobDraft` | 🏢 | jobId | draft 만 삭제 가능 |
 | ③ | `saveJob` / `unsaveJob` | 🎨 | jobId | 관심 공고 |
@@ -451,7 +451,7 @@ MVP 는 영상을 업로드받지 않는다 (ADR-0011). 아래 흐름은 이미�
 
 | 변경 | 갱신할 태그 |
 |---|---|
-| publishJob / updateJob / closeJob | `job:{id}`, `jobs:list`, `org:{orgId}` |
+| publishJob / closeJob | `job:{id}`, `jobs:list`, `org:{orgId}` |
 | applyToJob / withdrawApplication | `job:{id}` (지원자 수) |
 | updateCreatorProfile / 포트폴리오 변경 | `creator:{handle}` |
 | updateOrganization / 인증 승인 | `org:{orgId}`, 해당 org 공고 전부 |
