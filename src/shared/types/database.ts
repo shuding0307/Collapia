@@ -2885,6 +2885,8 @@ export type Database = {
         };
         Returns: undefined;
       };
+      save_creator_basic_info: { Args: { p_creator: Json; p_profile: Json }; Returns: undefined };
+      save_creator_experiences: { Args: { p_experiences: Json }; Returns: Json };
       save_job_draft: {
         Args: {
           p_job: Json;
@@ -2895,6 +2897,8 @@ export type Database = {
         };
         Returns: string;
       };
+      save_portfolio_items: { Args: { p_items: Json }; Returns: Json };
+      save_social_accounts: { Args: { p_accounts: Json }; Returns: Json };
       send_application_feedback: {
         Args: { p_application_id: string; p_body: string };
         Returns: string;
