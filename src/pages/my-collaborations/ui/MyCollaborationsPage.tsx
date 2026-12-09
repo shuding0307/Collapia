@@ -11,6 +11,7 @@ import { listCreatorCollaborations } from '@/entities/collaboration/server';
 import { toSocialHandle } from '@/entities/creator';
 import { getViewer } from '@/entities/viewer';
 import { WriteReviewButton } from '@/features/write-review';
+import { REVIEWS_ENABLED } from '@/shared/config/features';
 import { Link, redirect, type Locale } from '@/shared/i18n';
 import {
   Avatar,
@@ -225,7 +226,7 @@ export async function MyCollaborationsPage({ params, searchParams }: Props) {
                         {t('chat')}
                       </Link>
                     )}
-                    {canWriteReview(item) && (
+                    {REVIEWS_ENABLED && canWriteReview(item) && (
                       <WriteReviewButton
                         collaborationId={item.id}
                         side="creator"

@@ -1105,7 +1105,7 @@
       "startBody": "The creator is notified and the official activity begins. Who did it is recorded.",
       "end": "End collaboration",
       "endTitle": "End this collaboration?",
-      "endBody": "An ended collaboration can't be reopened; start a new job to work together again. Reviews can be written for 14 days after it ends.",
+      "endBody": "An ended collaboration can't be reopened; start a new job to work together again.",
       "close": "Close",
       "agreement": "Agreement"
     },
@@ -1297,7 +1297,7 @@
       "accountNotYet": "Account not yet",
       "detail": "Details",
       "chat": "Chat",
-      "note": "Grouped by brand and visible only to you. Ended collaborations keep \"Write review\" for 14 days. Agreements, account registration, warm-up submissions and change requests are collected at the top."
+      "note": "Grouped by brand and visible only to you. Agreements, account registration, warm-up submissions and change requests are collected at the top."
     },
     "detail": {
       "back": "My collaborations",
@@ -1326,14 +1326,14 @@
       "companyNote": "Company note:",
       "requires": "Submission",
       "revisionTitle": "Changes requested",
-      "singleNote": "Single collaborations have no steps. Use chat and reviews while active; it ends when the company ends it.",
+      "singleNote": "Single collaborations have no steps. Talk in chat while active; it ends when the company ends it.",
       "guide": {
         "title": "How it works",
         "agreement": "Read the collaboration terms and agree to start. If you don't respond within 7 days, the collaboration ends.",
         "warmup": "Once every step is in, it shows \"waiting for review\"; when the company starts the activity, it becomes official.",
         "review": "The company is reviewing. If changes are requested, read the reason and resubmit.",
-        "active": "The collaboration is active. Ask questions in chat and leave a review when you're done.",
-        "ended": "The collaboration has ended. You can write a review for 14 days."
+        "active": "The collaboration is active. Ask questions in chat.",
+        "ended": "The collaboration has ended."
       },
       "openChat": "Open chat",
       "chatWaiting": "Chat opens after the company starts a conversation.",

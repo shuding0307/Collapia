@@ -19,6 +19,7 @@ import { ReportButton } from '@/features/report-content';
 import { AgreementCard } from '@/features/respond-to-agreement';
 import { StepSubmitForm, type WarmupSubmission } from '@/features/submit-warmup-step';
 import { WriteReviewButton } from '@/features/write-review';
+import { REVIEWS_ENABLED } from '@/shared/config/features';
 import { Link } from '@/shared/i18n';
 import { cn } from '@/shared/lib';
 import { Avatar, Badge, buttonStyles, Card, Notice } from '@/shared/ui';
@@ -306,7 +307,7 @@ export function CollaborationWorkspace({ initial }: Props) {
         <Link href={`/brands/${org.slug}`} className={buttonStyles({ isFullWidth: true })}>
           {t('brandPage')}
         </Link>
-        {collaboration.reviewed ? (
+        {!REVIEWS_ENABLED ? null : collaboration.reviewed ? (
           <p className="text-sm text-neutral-600">{t('reviewed')}</p>
         ) : canWriteReview(collaboration) ? (
           <WriteReviewButton
@@ -325,7 +326,7 @@ export function CollaborationWorkspace({ initial }: Props) {
             {t('review')}
           </button>
         )}
-        <p className="text-xs text-neutral-500">{t('reviewHint')}</p>
+        {REVIEWS_ENABLED && <p className="text-xs text-neutral-500">{t('reviewHint')}</p>}
         <ReportButton
           target={{ type: 'collaboration', id: collaboration.id }}
           className={buttonStyles({ variant: 'ghost', isFullWidth: true })}

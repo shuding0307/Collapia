@@ -1,8 +1,12 @@
 import 'server-only';
 
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
+import { REVIEWS_ENABLED } from '@/shared/config/features';
 
 import type { AppNotification, NotificationType } from '../model/types';
+
+// 후기를 숨긴 동안(MVP 이후)에는 협업 종료 때 DB 가 보내는 후기 요청·공개 알림도 보여주지 않는다
+const HIDDEN_TYPE_PATTERN = REVIEWS_ENABLED ? null : 'review.%';
 
 // 알림 센터에 보여줄 최근 알림 수 (헤더 종 드롭다운은 부르는 쪽이 더 적게 정한다)
 const NOTIFICATION_LIMIT = 50;
@@ -205,12 +209,12 @@ export async function readNotifications(
   limit = NOTIFICATION_LIMIT,
 ): Promise<AppNotification[]> {
   const supabase = await createSupabaseServerClient();
-  const { data } = await supabase
+  let query = supabase
     .from('notifications')
     .select('id, type, link, payload, read_at, created_at')
-    .eq('user_id', viewerId)
-    .order('created_at', { ascending: false })
-    .limit(limit);
+    .eq('user_id', viewerId);
+  if (HIDDEN_TYPE_PATTERN) query = query.not('type', 'like', HIDDEN_TYPE_PATTERN);
+  const { data } = await query.order('created_at', { ascending: false }).limit(limit);
   const rows = (data ?? []) as NotificationRow[];
   if (rows.length === 0) return [];
   const names = await readNames(rows.map((row) => (row.payload ?? {}) as Payload));
@@ -231,6 +235,7 @@ export async function readNotification(
     .maybeSingle();
   if (!data) return null;
   const row = data as NotificationRow;
+  if (!REVIEWS_ENABLED && row.type.startsWith('review.')) return null;
   const names = await readNames([(row.payload ?? {}) as Payload]);
   return toNotification(row, names, viewerId);
 }
@@ -238,10 +243,12 @@ export async function readNotification(
 // 안 읽은 알림 수만 (헤더 종 배지). 목록은 종을 열 때 읽는다.
 export async function countUnreadNotifications(viewerId: string): Promise<number> {
   const supabase = await createSupabaseServerClient();
-  const { count } = await supabase
+  let query = supabase
     .from('notifications')
     .select('id', { count: 'exact', head: true })
     .eq('user_id', viewerId)
     .is('read_at', null);
+  if (HIDDEN_TYPE_PATTERN) query = query.not('type', 'like', HIDDEN_TYPE_PATTERN);
+  const { count } = await query;
   return count ?? 0;
 }
