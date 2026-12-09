@@ -15,6 +15,7 @@ import { validateLogin, type LoginInput } from '../model/validate';
 export async function logInWithEmail(
   input: LoginInput,
   next: string | undefined,
+  captchaToken?: string,
 ): Promise<ActionResult<null>> {
   const [tErrors, t, locale] = await Promise.all([
     getTranslations('errors'),
@@ -34,6 +35,7 @@ export async function logInWithEmail(
   const { data, error } = await supabase.auth.signInWithPassword({
     email: input.email.trim(),
     password: input.password,
+    options: { captchaToken },
   });
 
   if (error) {
@@ -45,6 +47,9 @@ export async function logInWithEmail(
     }
     if (error.code === 'email_not_confirmed') {
       return fail('UNAUTHENTICATED', t('emailNotConfirmed'));
+    }
+    if (error.code === 'captcha_failed') {
+      return fail('VALIDATION_FAILED', tErrors('CAPTCHA_FAILED'));
     }
     if (error.code === 'over_request_rate_limit' || error.status === 429) {
       return fail('RATE_LIMITED', tErrors('RATE_LIMITED'));

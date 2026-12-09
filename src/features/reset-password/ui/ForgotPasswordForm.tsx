@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { useState, useTransition } from 'react';
 
-import { Button, Field, Input, Notice } from '@/shared/ui';
+import { Button, Field, Input, Notice, useTurnstile } from '@/shared/ui';
 
 import { requestPasswordReset } from '../api/resetPassword.action';
 import { RESET_LINK_HOURS } from '../model/validate';
@@ -15,11 +15,18 @@ export function ForgotPasswordForm() {
   const [error, setError] = useState('');
   const [sentTo, setSentTo] = useState('');
   const [isPending, startTransition] = useTransition();
+  const turnstile = useTurnstile();
+  const tCaptcha = useTranslations('captcha');
 
   function submit(event: React.FormEvent) {
     event.preventDefault();
+    if (turnstile.isEnabled && !turnstile.token) {
+      setError(tCaptcha('required'));
+      return;
+    }
     startTransition(async () => {
-      const result = await requestPasswordReset(email);
+      const result = await requestPasswordReset(email, turnstile.token);
+      turnstile.reset();
       if (result.ok) {
         setSentTo(email.trim());
         setError('');
@@ -66,6 +73,7 @@ export function ForgotPasswordForm() {
           }}
         />
       </Field>
+      {turnstile.widget}
       <Button type="submit" variant="primary" disabled={isPending}>
         {isPending ? t('sending') : t('submit')}
       </Button>

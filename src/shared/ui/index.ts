@@ -41,3 +41,4 @@ export { ChipGroup } from './ChipGroup';
 export { ConsentCheckbox } from './ConsentCheckbox';
 export { HoneypotField } from './HoneypotField';
 export { ResultPanel } from './ResultPanel';
+export { Turnstile, useTurnstile } from './Turnstile';

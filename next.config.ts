@@ -13,18 +13,21 @@ const gtmScript = hasGtm ? ' https://www.googletagmanager.com' : '';
 const gaConnect = hasGtm
   ? ' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com'
   : '';
+// Cloudflare Turnstile (봇 차단): 사이트 키가 있을 때만 허용한다.
+const hasTurnstile = Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim());
+const turnstileOrigin = hasTurnstile ? ' https://challenges.cloudflare.com' : '';
 const gaImg = hasGtm ? ' https://www.googletagmanager.com https://*.google-analytics.com' : '';
 
 // Nonce 없는 정적 CSP: 공개 페이지 캐시(ISR)를 유지하기 위해 (ADR-0019).
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}${gtmScript}`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}${gtmScript}${turnstileOrigin}`,
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' blob: data: ${supabaseUrl}${gaImg}`,
   "font-src 'self'",
-  `connect-src 'self' ${supabaseUrl} ${supabaseWs}${gaConnect}`,
+  `connect-src 'self' ${supabaseUrl} ${supabaseWs}${gaConnect}${turnstileOrigin}`,
   // 포트폴리오·샘플 링크 영상 플레이어 (ADR-0011)
-  'frame-src https://www.youtube.com https://www.youtube-nocookie.com https://www.tiktok.com https://www.instagram.com https://drive.google.com',
+  `frame-src${turnstileOrigin} https://www.youtube.com https://www.youtube-nocookie.com https://www.tiktok.com https://www.instagram.com https://drive.google.com`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
