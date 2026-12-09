@@ -20,7 +20,10 @@ export async function AdminUsersPage({ params }: Props) {
   if (!viewer) redirect({ href: loginHref('/admin/users'), locale: locale as Locale });
   if (viewer?.role !== 'admin') redirect({ href: '/', locale: locale as Locale });
 
-  const [t, users] = await Promise.all([getTranslations('adminUsers'), listAdminUsers(viewer?.id ?? '')]);
+  const [t, users] = await Promise.all([
+    getTranslations('adminUsers'),
+    listAdminUsers(viewer?.id ?? ''),
+  ]);
 
   return (
     <PageContainer className="flex flex-col gap-6">
