@@ -1,6 +1,7 @@
 import { Star } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 
+import { REVIEWS_ENABLED } from '@/shared/config/features';
 import { Link } from '@/shared/i18n';
 import { Avatar } from '@/shared/ui';
 
@@ -38,15 +39,17 @@ export function BrandCardItem({ brand }: Props) {
         <span className="font-semibold text-neutral-900 tabular-nums">
           {t('openJobs', { count: brand.openJobCount })}
         </span>
-        <span className="flex items-center gap-1 text-neutral-600 tabular-nums">
-          {brand.average !== null && (
-            <>
-              <Star aria-hidden size={14} strokeWidth={1.5} className="fill-current" />
-              {brand.average} ·{' '}
-            </>
-          )}
-          {brand.reviewCount > 0 ? t('reviews', { count: brand.reviewCount }) : t('noReviews')}
-        </span>
+        {REVIEWS_ENABLED && (
+          <span className="flex items-center gap-1 text-neutral-600 tabular-nums">
+            {brand.average !== null && (
+              <>
+                <Star aria-hidden size={14} strokeWidth={1.5} className="fill-current" />
+                {brand.average} ·{' '}
+              </>
+            )}
+            {brand.reviewCount > 0 ? t('reviews', { count: brand.reviewCount }) : t('noReviews')}
+          </span>
+        )}
       </div>
     </Link>
   );

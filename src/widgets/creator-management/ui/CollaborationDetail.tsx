@@ -23,6 +23,7 @@ import { AgreementChangeSection } from '@/features/change-agreement-terms';
 import { ReportButton } from '@/features/report-content';
 import { StartChatButton } from '@/features/start-chat-with-creator';
 import { WriteReviewButton } from '@/features/write-review';
+import { REVIEWS_ENABLED } from '@/shared/config/features';
 import { Link, useLanguageLabel } from '@/shared/i18n';
 import { cn } from '@/shared/lib';
 import { Avatar, Badge, Button, buttonStyles, Dialog } from '@/shared/ui';
@@ -315,7 +316,7 @@ export function CollaborationDetail({
           creatorName={creator.name}
           conversationId={collaboration.conversationId}
         />
-        {collaboration.reviewed ? (
+        {!REVIEWS_ENABLED ? null : collaboration.reviewed ? (
           <p className="flex items-center text-sm text-neutral-600">{t('reviewed')}</p>
         ) : canWriteReview(collaboration) ? (
           <WriteReviewButton

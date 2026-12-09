@@ -3,6 +3,7 @@ import 'server-only';
 import { connection } from 'next/server';
 
 import { createSupabasePublicClient } from '@/shared/api/supabase/public';
+import { REVIEWS_ENABLED } from '@/shared/config/features';
 
 import type { BrandCard, BrandFilters } from '../model/brandDirectory';
 import { INDUSTRY_KEYS } from '../model/industries';
@@ -76,7 +77,7 @@ export async function searchBrandCards(
 // DB 브랜드의 후기 수·평균 별점을 채운다 (공개 후기에서 센다, 목업 브랜드는 그대로).
 export async function withReviewStats(cards: (BrandCard | DbBrandCard)[]): Promise<BrandCard[]> {
   const ids = cards.flatMap((card) => ('orgId' in card ? [card.orgId] : []));
-  const reviews = await readOrgReviewStats(ids);
+  const reviews = REVIEWS_ENABLED ? await readOrgReviewStats(ids) : new Map();
   return cards.map((card) => {
     if (!('orgId' in card)) return card;
     const { orgId, ...rest } = card;

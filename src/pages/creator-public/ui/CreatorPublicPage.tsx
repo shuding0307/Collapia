@@ -20,6 +20,7 @@ import {
 import { listOrgJobs } from '@/entities/job/server';
 import { getOrganizationBySlug } from '@/entities/org/server';
 import { getViewer } from '@/entities/viewer';
+import { REVIEWS_ENABLED } from '@/shared/config/features';
 import { Link, type Locale } from '@/shared/i18n';
 import { buttonStyles, Card, Notice, PageContainer } from '@/shared/ui';
 
@@ -53,7 +54,7 @@ export async function CreatorPublicPage({ params }: Props) {
 
   const [t, reviews, contactStates, jobLists] = await Promise.all([
     getTranslations('creatorPublic'),
-    canSeeAll ? listCreatorReviews(profile.handle) : null,
+    canSeeAll && REVIEWS_ENABLED ? listCreatorReviews(profile.handle) : null,
     isVerifiedBrand
       ? Promise.all(
           verifiedBrands.map(
