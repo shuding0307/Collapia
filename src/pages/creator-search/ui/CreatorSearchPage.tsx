@@ -15,6 +15,7 @@ import { searchCreatorsFor } from '@/entities/creator/server';
 import { getOrganizationBySlug } from '@/entities/org/server';
 import { getViewer } from '@/entities/viewer';
 import { Link, redirect, type Locale } from '@/shared/i18n';
+import { loginHref } from '@/shared/lib';
 import { buttonStyles, Card, EmptyState, PageContainer, Pagination } from '@/shared/ui';
 
 type SearchParams = Record<string, string | string[] | undefined>;
@@ -40,7 +41,7 @@ export async function CreatorSearchPage({ params, searchParams }: Props) {
   const typedLocale = locale as Locale;
 
   const viewer = await getViewer();
-  if (!viewer) redirect({ href: '/login', locale: typedLocale });
+  if (!viewer) redirect({ href: loginHref('/creators'), locale: typedLocale });
   if (viewer?.role !== 'company' && viewer?.role !== 'manager') {
     redirect({ href: '/', locale: typedLocale });
   }

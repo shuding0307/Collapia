@@ -10,6 +10,7 @@ import { BrandProfileForm } from '@/features/edit-brand-profile';
 import { WarmupTemplateForm } from '@/features/edit-warmup-template';
 import { BrandIdentitySettings } from '@/features/register-brand-identity';
 import { Link, redirect, type Locale } from '@/shared/i18n';
+import { loginHref } from '@/shared/lib';
 import { Card, PageContainer, SectionHeading } from '@/shared/ui';
 
 interface Props {
@@ -35,7 +36,8 @@ export async function BrandSettingsPage({ params }: Props) {
   const typedLocale = locale as Locale;
 
   const viewer = await getViewer();
-  if (!viewer) redirect({ href: '/login', locale: typedLocale });
+  if (!viewer)
+    redirect({ href: loginHref(`/studio/brands/${orgId}/settings`), locale: typedLocale });
   const org = await getOrganizationById(orgId);
   if (!org) notFound();
 

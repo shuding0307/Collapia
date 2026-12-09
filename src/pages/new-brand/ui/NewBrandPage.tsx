@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { NewBrandForm } from '@/features/create-brand';
 import { getViewer } from '@/entities/viewer';
 import { Link, redirect, type Locale } from '@/shared/i18n';
+import { loginHref } from '@/shared/lib';
 import { Notice, PageContainer } from '@/shared/ui';
 
 interface Props {
@@ -17,7 +18,7 @@ export async function NewBrandPage({ params }: Props) {
   const typedLocale = locale as Locale;
 
   const viewer = await getViewer();
-  if (!viewer) redirect({ href: '/login', locale: typedLocale });
+  if (!viewer) redirect({ href: loginHref('/me/brands/new'), locale: typedLocale });
   if (viewer?.role !== 'manager') redirect({ href: '/', locale: typedLocale });
 
   const t = await getTranslations('newBrand');

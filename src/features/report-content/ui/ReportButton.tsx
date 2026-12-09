@@ -3,7 +3,8 @@
 import { useTranslations } from 'next-intl';
 import { useState, useTransition } from 'react';
 
-import { Link } from '@/shared/i18n';
+import { Link, usePathname } from '@/shared/i18n';
+import { loginHref } from '@/shared/lib';
 import { Button, Chip, Dialog, Field, FieldGroup, Notice, Textarea } from '@/shared/ui';
 
 import { submitReport, type SubmitReportResult } from '../api/submitReport.action';
@@ -55,6 +56,7 @@ export function ReportButton({ target, children, className }: Props) {
 
 function ReportForm({ target, onClose }: { target: ReportTarget; onClose: () => void }) {
   const t = useTranslations('reportDialog');
+  const pathname = usePathname();
   const dispute = isDispute(target);
   const [reason, setReason] = useState<ReportReason | ''>('');
   const [details, setDetails] = useState('');
@@ -105,7 +107,10 @@ function ReportForm({ target, onClose }: { target: ReportTarget; onClose: () => 
           {isGuest && (
             <>
               {' '}
-              <Link href="/login" className="text-neutral-900 underline underline-offset-4">
+              <Link
+                href={loginHref(pathname)}
+                className="text-neutral-900 underline underline-offset-4"
+              >
                 {t('login')}
               </Link>
             </>

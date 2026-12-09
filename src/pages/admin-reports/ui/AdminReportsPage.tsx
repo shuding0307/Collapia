@@ -4,7 +4,7 @@ import { ADMIN_MOCK_TODAY } from '@/entities/admin';
 import { listAdminReports } from '@/entities/admin/server';
 import { getViewer } from '@/entities/viewer';
 import { redirect, type Locale } from '@/shared/i18n';
-import { isUuid } from '@/shared/lib';
+import { isUuid, loginHref } from '@/shared/lib';
 import { PageContainer, PageHeader } from '@/shared/ui';
 import { ReportsBoard } from '@/widgets/admin-reports';
 
@@ -27,7 +27,7 @@ export async function AdminReportsPage({ params }: Props) {
   setRequestLocale(locale as Locale);
 
   const viewer = await getViewer();
-  if (!viewer) redirect({ href: '/login', locale: locale as Locale });
+  if (!viewer) redirect({ href: loginHref('/admin/reports'), locale: locale as Locale });
   if (viewer?.role !== 'admin') redirect({ href: '/', locale: locale as Locale });
 
   const viewerId = viewer?.id ?? '';

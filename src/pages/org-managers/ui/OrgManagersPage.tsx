@@ -7,6 +7,7 @@ import { listOrgConnections } from '@/entities/org/server';
 import { getOrganizationById } from '@/entities/org/server';
 import { getViewer } from '@/entities/viewer';
 import { Link, redirect, type Locale } from '@/shared/i18n';
+import { loginHref } from '@/shared/lib';
 import { PageContainer } from '@/shared/ui';
 
 interface Props {
@@ -26,7 +27,8 @@ export async function OrgManagersPage({ params, searchParams }: Props) {
   const typedLocale = locale as Locale;
 
   const viewer = await getViewer();
-  if (!viewer) redirect({ href: '/login', locale: typedLocale });
+  if (!viewer)
+    redirect({ href: loginHref(`/studio/brands/${orgId}/managers`), locale: typedLocale });
   const org = await getOrganizationById(orgId);
   if (!org) notFound();
 
