@@ -109,6 +109,10 @@
 - **고친 버그**: 포트폴리오 링크 칸(`external_url`)은 고치는 권한이 없는데(컬럼 권한) 예전 코드는 저장할 때마다 이 칸까지 고쳐서, 저장된 포트폴리오가 하나라도 있으면 포트폴리오를 다시 저장할 때 "permission denied" 로 실패했음 (로컬에서 재현). 이제 제목만 바뀐 항목은 고치고, 주소가 바뀐 항목은 지우고 새로 만듦.
 - **마이그레이션 `20261209000700_save_creator_profile`**: `save_creator_basic_info` · `save_social_accounts`(찾기용 플랫폼 목록도 함께) · `save_creator_experiences`(연결 계정도 함께) · `save_portfolio_items`. 모두 `security invoker` (지금의 RLS·컬럼 권한 그대로). 반환값은 { 임시 id: 새 id }. pgTAP `055_save_creator_profile` 13개 (하나라도 잘못되면 앞의 고침도 되돌림, 다른 크리에이터가 내 행을 못 건드림). **원격 DB 적용 필요 (`supabase db push --remote`)**.
 - 검증: 로컬 Supabase 로 빌드한 `next start` 에서 서버 액션으로 네 섹션 저장 → DB 확인, 포트폴리오 제목만 바꾸기(예전에 실패하던 경우) → 성공, 주소 바꾸기 → 새 항목. typecheck·lint·check:rls·test:db·build 통과.
+### 관심 공고 저장 버튼 숨김 (수현)
+
+- 정한 것 (수현): 관심 공고 저장은 원래 결정(dev-plan 6-1)대로 MVP 이후. #106 에서 연결한 공고 상세의 저장 버튼을 `shared/config/features.ts` 의 `SAVED_JOBS_ENABLED = false` 로 숨기고, 저장 여부 조회도 하지 않음. 저장 액션·`saved_jobs` 는 남김 (켤 때 저장 목록 화면을 함께 만든다). 위의 "확인 필요"는 이것으로 정리됨.
+- 검증: typecheck·lint·build 통과, 공고 상세에 저장 버튼이 없음.
 
 ## 2026-12-08
 

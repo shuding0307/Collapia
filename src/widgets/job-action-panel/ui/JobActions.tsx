@@ -5,6 +5,7 @@ import { SaveJobButton } from '@/features/save-job';
 import { getMyApplicationForJob } from '@/entities/application/server';
 import { isJobSaved } from '@/entities/job/server';
 import { getViewer } from '@/entities/viewer';
+import { SAVED_JOBS_ENABLED } from '@/shared/config/features';
 import { Link } from '@/shared/i18n';
 import { buttonStyles } from '@/shared/ui';
 
@@ -74,7 +75,7 @@ export async function JobActions({ jobId, jobTitle, orgSlug, jobStatus, variant 
   const [application, isSaved] = viewer
     ? await Promise.all([
         getMyApplicationForJob(viewer.id, jobId),
-        viewer.role === 'creator' ? isJobSaved(viewer.id, jobId) : false,
+        SAVED_JOBS_ENABLED && viewer.role === 'creator' ? isJobSaved(viewer.id, jobId) : false,
       ])
     : [null, false];
   const status = application?.status;
@@ -113,7 +114,8 @@ export async function JobActions({ jobId, jobTitle, orgSlug, jobStatus, variant 
     );
   }
 
-  const save = viewer ? (
+  // 관심 공고 저장은 MVP 이후 (SAVED_JOBS_ENABLED)
+  const save = !SAVED_JOBS_ENABLED ? null : viewer ? (
     <SaveJobButton
       jobId={jobId}
       initialSaved={isSaved}
