@@ -1938,9 +1938,11 @@ export type Database = {
           description: string | null;
           id: string;
           industry: string | null;
+          latest_job_at: string | null;
           logo_path: string | null;
           name: string;
           name_normalized: string | null;
+          open_job_count: number;
           slug: string;
           updated_at: string;
           verification_status: Database['public']['Enums']['verification_status'];
@@ -1957,9 +1959,11 @@ export type Database = {
           description?: string | null;
           id?: string;
           industry?: string | null;
+          latest_job_at?: string | null;
           logo_path?: string | null;
           name: string;
           name_normalized?: never;
+          open_job_count?: number;
           slug: string;
           updated_at?: string;
           verification_status?: Database['public']['Enums']['verification_status'];
@@ -1975,9 +1979,11 @@ export type Database = {
           description?: string | null;
           id?: string;
           industry?: string | null;
+          latest_job_at?: string | null;
           logo_path?: string | null;
           name?: string;
           name_normalized?: never;
+          open_job_count?: number;
           slug?: string;
           updated_at?: string;
           verification_status?: Database['public']['Enums']['verification_status'];
