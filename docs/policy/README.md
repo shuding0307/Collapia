@@ -133,3 +133,4 @@
 | 2026-12-09 | 웜업 목표 수치는 단계 설명 글에 적음 (숫자 칸 없음). 기본 템플릿 저장은 owner · admin 만 | [collaboration](./collaboration.md#웜업-요구사항-장기-협업만) |
 | 2026-12-09 | **사용자 글 "번역 보기"는 MVP 이후로 미룸** (수현). 출시 때 버튼을 숨기고 코드는 남김. UI 언어(한국어·영어)는 그대로 | [language-and-translation](./language-and-translation.md#번역-보기), [dev-plan 6-1](../dev-plan.md#6-1-mvp-이후로-넘긴-것-2026-12-06-수현) |
 | 2026-12-09 | **게시한 공고는 고칠 수 없음** (수현). 공고 상세의 "수정" 버튼을 뺌. 바꿔야 하면 마감하고 새 공고를 올림. 임시저장은 그대로 이어서 작성 | [jobs-and-applications](./jobs-and-applications.md#공고), [dev-plan 6-1](../dev-plan.md#6-1-mvp-이후로-넘긴-것-2026-12-06-수현) |
+| 2026-12-09 | 신고 처리 메모는 신고자에게만 보이고 대상에게는 경고·정지 사실만 알림. 브랜드 쪽 대상의 경고·정지는 그 일을 한 계정(공고 게시자 등)이 받음. 기간 정지는 예약 작업이 풂 | [reports-and-sanctions](./reports-and-sanctions.md#처리와-제재) |
