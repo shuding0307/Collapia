@@ -41,7 +41,7 @@ type Raw = {
   countries: Counts;
   operations: AdminStats['operations'];
   consent: AdminStats['consent'];
-  topJobs: Array<Omit<TopJob, 'views'>>;
+  topJobs: TopJob[];
 };
 
 const round1 = (value: number) => Math.round(value * 10) / 10;
@@ -99,6 +99,6 @@ export async function readAdminStats(query: StatsQuery): Promise<AdminStats> {
     ],
     operations: raw.operations,
     consent: raw.consent,
-    topJobs: raw.topJobs.map((job) => ({ ...job, views: null })),
+    topJobs: raw.topJobs,
   };
 }

@@ -88,8 +88,6 @@ export interface TopJob {
   id: string;
   title: string;
   brandName: string;
-  /** 공고 조회수는 아직 모으지 않는다 (열린 결정). 모으기 전에는 null */
-  views: number | null;
   applications: number;
   selections: number;
 }

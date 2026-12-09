@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 
 import { JobActionBar, JobActionCard } from '@/widgets/job-action-panel';
+import { JobViewRecorder } from '@/features/record-job-view';
 import { JobTranslationProvider } from '@/features/translate-job-content';
 import { JobSummaryList } from '@/entities/job';
 import { getJobById, isJobHidden } from '@/entities/job/server';
@@ -64,6 +65,7 @@ export async function JobDetailPage({ params }: Props) {
       </JobTranslationProvider>
 
       <JobActionBar job={job} />
+      <JobViewRecorder jobId={job.id} />
     </PageContainer>
   );
 }

@@ -1332,6 +1332,40 @@ export type Database = {
           },
         ];
       };
+      job_views: {
+        Row: {
+          job_id: string;
+          viewed_on: string;
+          viewer_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          job_id: string;
+          viewed_on: string;
+          viewer_id: string;
+        };
+        Update: {
+          job_id?: string;
+          viewed_on?: string;
+          viewer_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'job_views_job_id_fkey';
+            columns: ['job_id'];
+            isOneToOne: false;
+            referencedRelation: 'jobs';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'job_views_viewer_id_fkey';
+            columns: ['viewer_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       job_warmup_steps: {
         Row: {
           created_at: string;
@@ -2975,6 +3009,7 @@ export type Database = {
         Returns: string;
       };
       publish_job: { Args: { p_job_id: string }; Returns: undefined };
+      record_job_view: { Args: { p_job_id: string }; Returns: undefined };
       reply_to_feedback: { Args: { p_feedback_id: string; p_reply: string }; Returns: string };
       report_subjects: {
         Args: { p_report_ids: string[] };
