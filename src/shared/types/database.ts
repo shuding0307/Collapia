@@ -3011,6 +3011,12 @@ export type Database = {
       publish_job: { Args: { p_job_id: string }; Returns: undefined };
       record_job_view: { Args: { p_job_id: string }; Returns: undefined };
       reply_to_feedback: { Args: { p_feedback_id: string; p_reply: string }; Returns: string };
+      report_has_sample: {
+        Args: { p_report_ids: string[] };
+        Returns: {
+          report_id: string;
+        }[];
+      };
       report_subjects: {
         Args: { p_report_ids: string[] };
         Returns: {
@@ -3166,6 +3172,12 @@ export type Database = {
           p_status?: Database['public']['Enums']['feedback_status'];
         };
         Returns: undefined;
+      };
+      view_reported_sample: {
+        Args: { p_reason: string; p_report_id: string };
+        Returns: {
+          url: string;
+        }[];
       };
       withdraw_agreement_change: { Args: { p_agreement_id: string }; Returns: undefined };
       withdraw_application: { Args: { p_application_id: string }; Returns: undefined };
