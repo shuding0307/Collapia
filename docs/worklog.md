@@ -8,6 +8,15 @@
 
 ## 2026-12-10
 
+### Turnstile (봇 차단): 가입 · 로그인 · 비밀번호 찾기 · 인증 메일 다시 보내기
+
+- 새 마이그레이션 없음. `NEXT_PUBLIC_TURNSTILE_SITE_KEY` 가 있을 때만 위젯을 그리고 CSP(script·frame·connect)에 Cloudflare 를 엶. 키가 없으면 아무것도 안 바뀜(로컬·프리뷰는 그대로).
+- 서버 액션(`signUpWithEmail`, `resendSignupEmail`, `logInWithEmail`, `requestPasswordReset`)이 토큰을 `captchaToken` 으로 Supabase Auth 에 넘기고, Supabase 가 Cloudflare 에 확인함(`captcha_failed` → "사람인지 확인하지 못했어요"). 토큰은 한 번만 써서 제출 뒤 위젯을 다시 풂.
+- 정한 것: Supabase 의 CAPTCHA 는 가입·비밀번호 찾기만 고를 수 없고 **로그인도 함께 막음**이라 로그인 화면에도 위젯을 넣음(정책 문서는 가입·비밀번호 찾기만 적었음). 카카오 로그인은 해당 없음.
+- **켜는 법 (배포 때)**: ① Cloudflare 에서 Turnstile 사이트를 만들어 사이트 키·시크릿 키 발급 ② Vercel 환경 변수 `NEXT_PUBLIC_TURNSTILE_SITE_KEY` ③ Supabase 대시보드 Authentication → Attack Protection → CAPTCHA 켜고 Turnstile 시크릿 키 입력 (dev · prod 따로). ②와 ③을 같이 해야 함: ③만 켜면 모든 로그인이 막히고, ②만 하면 위젯만 보임.
+- 확인: 로컬 Supabase 에 Cloudflare 테스트 키(항상 통과)로 CAPTCHA 를 켜고 확인 — 토큰 없이 로그인·비밀번호 찾기는 거절, 토큰이 있으면 통과, CSP 에 Cloudflare 포함. 실제 위젯 렌더는 브라우저 + 실제 키로 배포 환경에서 한 번 확인 필요.
+- 남은 것: 크리에이터 열람 한도의 "사람인지 확인(챌린지)"는 아직 임시 차단(이 위젯을 열람 한도 화면에 붙이는 건 따로), 사전 신청 폼은 기존 함정 입력칸·제출 속도 검사만.
+
 ### 관리자 · 회사 owner MFA (2단계 인증)
 
 - 수현 결정: 관리자와 회사(owner)부터 MFA 를 건다. 인증 앱(TOTP) 6자리 숫자 방식.

@@ -116,7 +116,7 @@ MVP 는 영상을 업로드받지 않는다 (ADR-0011). 영상은 SNS·구글 �
   - 지원: 사용자당 시간당 20건
   - 메시지: 사용자당 분당 30건
   - 업로드: 사용자당 시간당 20건
-- **봇 차단**: 가입·비밀번호 찾기에 Cloudflare Turnstile (Supabase Auth CAPTCHA 연동).
+- **봇 차단**: 가입·비밀번호 찾기에 Cloudflare Turnstile (Supabase Auth CAPTCHA 연동). 구현(2026-12-10): 가입·로그인·비밀번호 찾기·인증 메일 다시 보내기에 위젯을 넣고 토큰을 `captchaToken` 으로 Supabase 에 넘긴다. Supabase CAPTCHA 는 로그인도 함께 막아서 로그인에도 위젯이 있다. `NEXT_PUBLIC_TURNSTILE_SITE_KEY` 가 있을 때만 켜지고 CSP 에 Cloudflare 가 열린다.
 - **회사 인증**: 인증은 선택(ADR-0009). 미인증도 게시할 수 있지만 동시 게시 수 제한·"미인증 브랜드" 표시 ([policy/brand-verification](../policy/brand-verification.md)). 무료 메일 도메인(gmail 등)은 도메인 인증 불가. 사업자등록증은 국세청 사업자 상태 조회로 휴·폐업 확인.
 - **사칭 방지**: 유명 브랜드명 사용 org 는 수동 검토 우선, 인증 배지 없는 공고에 안내 문구.
 - **크리에이터 보호**: "외부 결제·외부 연락 요구"를 신고 사유로 제공, 공고에 보수 금액 필수.
