@@ -107,7 +107,15 @@ async function readCreatorProfile(
 }
 
 export const readCreatorProfileById = (profileId: string) => readCreatorProfile({ profileId });
-export const readCreatorProfileByHandle = (handle: string) => readCreatorProfile({ handle });
+
+// 남의 프로필을 열기 전에 open_creator_profile 로 열람 한도를 세고 기록한다 (policy/crawling.md 크리에이터 열람 한도).
+// 인증된 회사·매니저가 지원·채팅 관계 없는 크리에이터를 열 때만 세고, 오늘 한도에 도달했으면 전체 정보가 안 읽혀서 viewLimited 를 붙인다.
+export async function readCreatorProfileByHandle(handle: string): Promise<CreatorProfile | null> {
+  const supabase = await createSupabaseServerClient();
+  const { data: status } = await supabase.rpc('open_creator_profile', { p_handle: handle });
+  const profile = await readCreatorProfile({ handle });
+  return profile && status === 'limited' ? { ...profile, viewLimited: true } : profile;
+}
 
 // 검색엔진용 기본 정보. 쿠키를 읽지 않는 익명 클라이언트라 generateMetadata 에서 쓸 수 있다 (공개 프로필만).
 export async function readCreatorMeta(handle: string) {

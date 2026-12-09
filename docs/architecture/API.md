@@ -317,6 +317,7 @@ DB 함수(④)는 오류를 낼 때 `message` 에 위 코드를 담는다 (예: 
 | ③ | `adminRevealUserContact` | 🛡 | userId, reason(1~200자) | `reveal_user_contact` RPC (2026-12-09). 사유 필수, 관리자당 시간당 20회(`RATE_LIMITED`), `contact_reveal_logs` + 감사 로그. 관리자 MFA(aal2) 확인은 MFA 등록 화면과 함께 추가 예정 |
 | ③ | `adminStats` | 🛡 | from, to (서울 기준 날짜, 최대 1년) | `admin_stats` RPC (2026-12-09). 관리자만, 개수·비율만. 조회수는 아직 안 모아서 공고 성과의 조회·전환은 비어 있음 |
 | ③ | `adminViewReportedSample` | 🛡 | reportId, reason(1~200자) | `view_reported_sample` RPC (2026-12-10). 협업 분쟁 신고의 지원 샘플 링크만, 사유 필수, 관리자당 시간당 20회, 감사 로그 `report.view_sample`. 팀 메모는 안 열림 |
+| ③ | `openCreatorProfile` | 🔑 | handle | `open_creator_profile` RPC (2026-12-10). 인증된 회사·매니저가 관계 없는 크리에이터 프로필 전체를 읽기 전에 부름. 'ok' 면 오늘 열람 기록이 생겨 전체 정보가 읽히고, 'limited' 면 하루 100명·1분 20명 한도 도달. `can_view_full_creator` 가 열람 기록을 확인 |
 | ③ | `adminHideJob` | 🛡 | id, reason | |
 | ② | `adminListJobs` | 🛡 | status?, reported?(신고된 것만), q?, page | A3 공고 관리: 브랜드, 인증 여부, 게시일, 지원자 수, 신고 수 |
 | ② | `adminListUsers` | 🛡 | q?, accountType?, status?(active\|suspended), page | A4 회원 관리: 가입일, 역할, 경고 수, 신고 수. 연락처는 `adminRevealContact` 로만 |

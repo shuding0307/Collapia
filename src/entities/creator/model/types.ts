@@ -64,6 +64,8 @@ export interface CreatorProfile {
   socialAccounts: SocialAccount[];
   experiences: Experience[];
   portfolio: PortfolioItem[];
+  /** 오늘 프로필 전체 열람 한도에 도달해 기본 정보만 담겼다 (인증된 회사·매니저가 보는 경우) */
+  viewLimited?: boolean;
 }
 
 export const CREATOR_CATEGORIES = [
