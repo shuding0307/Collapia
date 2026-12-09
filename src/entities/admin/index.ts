@@ -1,4 +1,3 @@
-export { getAdminDashboard } from './api/getAdminDashboard.query';
 export { getAdminUserContact } from './api/listAdminUsers.query';
 export { getReportedSampleUrl } from './api/listAdminReports.query';
 export { getAdminStats } from './api/getAdminStats.query';

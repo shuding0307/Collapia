@@ -4,3 +4,4 @@ export { getVerificationRequest, listVerificationRequests } from './api/adminVer
 export { getAdminReport, listAdminReports } from './api/adminReports.server';
 export { getAdminJob, listAdminJobs } from './api/adminJobs.server';
 export { getAdminUser, listAdminUsers } from './api/adminUsers.server';
+export { getAdminDashboard } from './api/adminDashboard.server';

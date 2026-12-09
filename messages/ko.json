@@ -1604,7 +1604,9 @@
       "feedback": "의견"
     },
     "methods": {
-      "businessLicense": "사업자등록증"
+      "domainEmail": "도메인 메일",
+      "businessLicense": "사업자등록증",
+      "other": "기타 증빙"
     },
     "flow": {
       "title": {
