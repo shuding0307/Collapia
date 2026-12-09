@@ -31,6 +31,7 @@ const TYPE_KEYS: Record<string, NotificationType> = {
   'chat_request.accepted': 'chatRequestAccepted',
   'collaboration.activated': 'collaborationActivated',
   'job.closed': 'jobClosed',
+  'application.expired': 'applicationExpired',
   'job.headcount_filled': 'jobHeadcountFilled',
   'job.deadline_soon': 'jobDeadlineSoon',
   'member.accepted': 'memberAccepted',

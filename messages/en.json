@@ -3387,6 +3387,7 @@
       "chatRequestAccepted": "{name} accepted your chat request.",
       "collaborationActivated": "Your collaboration with {brand} is now active.",
       "jobClosed": "\"{job}\", which you applied to, has closed.",
+      "applicationExpired": "Your application to \"{job}\" expired without a response.",
       "jobHeadcountFilled": "\"{job}\" has filled all its spots. Close the job?",
       "memberAccepted": "You joined the {brand} team.",
       "offerDeclined": "Your offer for \"{job}\" was declined.",

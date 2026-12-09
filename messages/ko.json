@@ -3387,6 +3387,7 @@
       "chatRequestAccepted": "{name}님이 채팅 요청을 수락했어요.",
       "collaborationActivated": "{brand}와의 정식 활동이 시작됐어요.",
       "jobClosed": "지원한 \"{job}\" 공고가 마감됐어요.",
+      "applicationExpired": "\"{job}\" 공고에 낸 지원이 응답 없이 만료됐어요.",
       "jobHeadcountFilled": "\"{job}\" 선정 인원이 다 찼어요. 공고를 마감할까요?",
       "memberAccepted": "{brand} 팀원으로 등록됐어요.",
       "offerDeclined": "\"{job}\" 제안이 거절됐어요.",
