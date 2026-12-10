@@ -2670,6 +2670,33 @@ export type Database = {
         };
         Relationships: [];
       };
+      upload_requests: {
+        Row: {
+          created_at: string;
+          id: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'upload_requests_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       user_warnings: {
         Row: {
           created_at: string;
@@ -2915,6 +2942,7 @@ export type Database = {
         };
         Returns: undefined;
       };
+      consume_upload_slot: { Args: Record<PropertyKey, never>; Returns: undefined };
       count_creators: {
         Args: {
           p_categories?: string[];

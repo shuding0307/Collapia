@@ -6,9 +6,10 @@ import { signChatAttachmentUpload } from '@/shared/api/uploads/chatAttachment.se
 import { signEvidenceUpload } from '@/shared/api/uploads/evidence.server';
 import { signFeedbackShotUpload } from '@/shared/api/uploads/feedbackShot.server';
 import { signWarmupProofUpload } from '@/shared/api/uploads/warmupProof.server';
+import { createSupabaseServerClient } from '@/shared/api/supabase/server';
 import { isUuid } from '@/shared/lib';
 
-// POST /api/uploads/sign — 업로드 토큰 발급 (API 5장). 프로필 사진(avatar)·웜업 인증 사진(warmup)·채팅 첨부(chat)·의견 스크린샷(feedback)·인증 증빙(evidence). 로그인 필요.
+// POST /api/uploads/sign — 업로드 토큰 발급 (API 5장). 프로필 사진(avatar)·웜업 인증 사진(warmup)·채팅 첨부(chat)·의견 스크린샷(feedback)·인증 증빙(evidence). 로그인 필요. 사용자당 시간당 20건까지.
 export async function POST(request: Request) {
   const user = await getAuthUser();
   const body = (await request.json().catch(() => null)) as {
@@ -28,6 +29,13 @@ export async function POST(request: Request) {
     // 로그인 세션이 없는 미리보기 역할은 올리지 않고 화면에서만 미리 본다 (로컬·Preview 전용).
     if (IS_PREVIEW_ROLE_ENABLED) return NextResponse.json({ ok: true, data: { preview: true } });
     return NextResponse.json({ ok: false, reason: 'FORBIDDEN' }, { status: 401 });
+  }
+
+  // 사용자당 시간당 20건 (policy/reports-and-sanctions 이용 한도). 토큰을 발급하기 전에 센다.
+  const supabase = await createSupabaseServerClient();
+  const { error: limitError } = await supabase.rpc('consume_upload_slot');
+  if (limitError?.message === 'RATE_LIMITED') {
+    return NextResponse.json({ ok: false, reason: 'RATE_LIMITED' }, { status: 429 });
   }
 
   const file = { contentType: String(body.contentType ?? ''), size: Number(body.size) };

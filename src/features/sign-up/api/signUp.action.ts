@@ -4,6 +4,7 @@ import { cookies } from 'next/headers';
 import { redirect as redirectTo } from 'next/navigation';
 import { getLocale, getTranslations } from 'next-intl/server';
 
+import { allowAuthAttempt } from '@/shared/api/auth-attempt-limit';
 import { isEmailRegistered } from '@/shared/api/supabase/email-registered';
 import { isOAuthProviderEnabled } from '@/shared/api/supabase/oauth-providers';
 import { getRequestOrigin } from '@/shared/api/supabase/request-origin';
@@ -48,6 +49,8 @@ export async function signUpWithEmail(
     );
     return fail('VALIDATION_FAILED', tErrors('VALIDATION_FAILED'), fieldErrors);
   }
+
+  if (!(await allowAuthAttempt('signup'))) return fail('RATE_LIMITED', tErrors('RATE_LIMITED'));
 
   const email = input.email.trim();
   if (await isEmailRegistered(email)) {
@@ -101,6 +104,7 @@ export async function resendSignupEmail(
   captchaToken?: string,
 ): Promise<ActionResult<null>> {
   const [tErrors, origin] = await Promise.all([getTranslations('errors'), getRequestOrigin()]);
+  if (!(await allowAuthAttempt('resend'))) return fail('RATE_LIMITED', tErrors('RATE_LIMITED'));
   const supabase = await createSupabaseServerClient();
   const { error } = await supabase.auth.resend({
     type: 'signup',
