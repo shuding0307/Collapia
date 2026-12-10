@@ -2920,6 +2920,20 @@ export type Database = {
         };
         Returns: Json;
       };
+      claim_email_outbox: {
+        Args: { p_limit?: number };
+        Returns: {
+          attempts: number;
+          display_name: string;
+          email: string;
+          id: string;
+          link: string;
+          locale: string;
+          payload: Json;
+          type: string;
+          user_id: string;
+        }[];
+      };
       close_job: { Args: { p_job_id: string }; Returns: undefined };
       complete_onboarding: {
         Args: {
@@ -2961,6 +2975,10 @@ export type Database = {
       decline_agreement: { Args: { p_agreement_id: string }; Returns: undefined };
       decline_offer: { Args: { p_offer_id: string }; Returns: undefined };
       end_collaboration: { Args: { p_collaboration_id: string }; Returns: undefined };
+      finish_email_outbox: {
+        Args: { p_error?: string; p_id: string; p_provider_id?: string; p_result: string };
+        Returns: undefined;
+      };
       get_job_questions_for_brand: {
         Args: { p_job_id: string };
         Returns: {
