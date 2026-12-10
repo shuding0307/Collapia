@@ -8,6 +8,16 @@
 
 ## 2026-12-10
 
+### 메일 발송 (Resend)
+
+- **마이그레이션 `20261209002200_email_outbox`**: `claim_email_outbox` · `finish_email_outbox`(service role 전용) — 보낼 줄 가져오기(동의·설정이 없으면 건너뜀, 멈춘 줄은 다시), 결과 기록(1분 → 5분 → 30분 재시도, 3번째 실패면 failed), 한 달 지난 줄 정리. pgTAP `072_email_outbox` 15개. **원격 DB 적용 필요 (`supabase db push --remote`)**.
+- 발송 코드: `shared/api/email/resend.ts`(Resend API, 키가 없으면 건너뜀) · `entities/notification` 의 `renderEmail`(한국어·영어, 인라인 스타일 HTML + 일반 글) · `dispatchPendingEmails`. 받은 채팅 요청·받은 브랜드 의견 액션이 끝난 직후 `after()` 로 바로 보내고, 안전망으로 `/api/cron/dispatch-notifications`(Vercel Cron 하루 1번, `CRON_SECRET` 필요)가 남은 줄을 다시 보냄. 비밀번호 변경 보안 알림 메일(`account.security`)은 대기열 없이 바로.
+- 가입 인증·비밀번호 재설정 메일 템플릿(한국어·영어): `supabase/templates/`, 로컬 `config.toml` 에 연결. 클라우드는 대시보드에 붙여 넣기.
+- 정한 것: Edge Function 대신 **Next.js 서버 코드**로 보냄(설정이 환경 변수만이라서, 정확한 이유는 NOTIFICATIONS 1-1장). 알림 설정 화면이 아직 목업이라 설정 행이 없으면 "켜진 것"으로 봄(채팅 요청 메일은 `job_info_email` 동의가 있어야 보냄).
+- **켜는 법 (배포 때)**: ① Resend 에서 보내는 도메인 인증(SPF · DKIM) + API 키 ② Vercel 환경 변수 `RESEND_API_KEY`, `RESEND_FROM`(예: `COLLAPIA <noreply@도메인>`), `CRON_SECRET`(아무 긴 문자열, Vercel Cron 이 이 값으로 호출) ③ Supabase 대시보드 Authentication → SMTP 에 Resend(`smtp.resend.com`, 포트 465, 사용자 `resend`, 비밀번호 = API 키, 보내는 사람 = `RESEND_FROM`) 연결 ④ 같은 곳 Emails 에서 가입 확인·비밀번호 재설정 템플릿을 `supabase/templates/*.html` 내용으로 바꾸고 제목도 `config.toml` 과 같게. 키가 없으면 아무 메일도 안 나가고 대기열은 "건너뜀"으로 남음.
+- 확인: 가짜 Resend 서버로 확인 — 동의 없는 크리에이터는 건너뜀(`not_allowed`), 동의 있으면 즉시 발송(제목·보내는 사람·재전송 방지 키·`List-Unsubscribe`), 크론 주소는 비밀값 없으면 401. Mailpit 으로 한국어·영어 비밀번호 재설정 템플릿 확인. 실제 Resend 로의 발송은 키를 넣은 배포에서 한 번 확인 필요.
+- 남은 것: 알림 설정 화면을 DB 와 연결(지금은 목업이라 켜고 끄기가 저장되지 않음), 초대 메일(`org.invite_received` 메일), 같은 지원 하루 1통 규칙은 이미 DB 에 있음.
+
 ### 이용 한도: 지원·업로드 시간당 20건, 로그인·가입·비밀번호 찾기 IP 분당 5회
 
 - **마이그레이션 `20261209002100_usage_limits`**: 지원(`apply_to_job`) 사용자당 시간당 20건(넘으면 `RATE_LIMITED`), 업로드 토큰 발급 사용자당 시간당 20건(`upload_requests` + `consume_upload_slot`, 오래된 기록은 `purge_old_logs` 가 지움). 제안(하루 30건)·메시지(분당 30건)·신고(하루 10건)·의견(하루 10건)·열람은 이미 있었음 → 정책의 이용 한도 표가 모두 구현됨. pgTAP `071_usage_limits` 8개. **원격 DB 적용 필요 (`supabase db push --remote`)**.
