@@ -3612,5 +3612,31 @@
   },
   "captcha": {
     "required": "Please confirm you are human first."
+  },
+  "email": {
+    "footer": {
+      "sentBy": "This email was sent by COLLAPIA.",
+      "settings": "Notification settings",
+      "settingsHint": "If you do not want these emails, you can turn them off in your notification settings.",
+      "ignore": "If this was not you, you can ignore this email."
+    },
+    "chatRequest": {
+      "subject": "{brand} sent you a chat request",
+      "title": "You have a chat request",
+      "body": "{brand} asked to chat with you on COLLAPIA. If you accept, a chat room opens. If you do not reply, the request closes automatically after 14 days.",
+      "button": "View chat request"
+    },
+    "feedback": {
+      "subject": "{brand} sent feedback on your application",
+      "title": "You received feedback on your application",
+      "body": "{brand} sent feedback on your application to \"{job}\". Take a look and send a new sample if you like.",
+      "button": "View feedback"
+    },
+    "passwordChanged": {
+      "subject": "Your password was changed",
+      "title": "Your password was changed",
+      "body": "Your account password was just changed and you were signed out of all devices. If this was not you, reset your password right away.",
+      "button": "Reset password"
+    }
   }
 }

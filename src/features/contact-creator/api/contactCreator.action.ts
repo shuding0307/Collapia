@@ -1,12 +1,15 @@
 'use server';
 
 import { getTranslations } from 'next-intl/server';
+import { after } from 'next/server';
 
 import { getCreatorContactState, type CreatorContactState } from '@/entities/creator';
 import { getCreatorByHandle, getCreatorIdByHandle } from '@/entities/creator/server';
 import { listOrgJobs } from '@/entities/job/server';
 import { getOrganizationBySlug } from '@/entities/org/server';
+import { dispatchPendingEmails } from '@/entities/notification/server';
 import { getViewer } from '@/entities/viewer';
+import { getRequestOrigin } from '@/shared/api/supabase/request-origin';
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
 import { ERROR_CODES, fail, ok, type ActionResult, type ErrorCode } from '@/shared/lib';
 
@@ -15,7 +18,7 @@ import { CONTACT_MESSAGE_MAX } from '../model/limits';
 // 프로필에서 채팅 요청 보내기·공고 제안하기 (API 3-7 sendChatRequest · 3-6 sendOffer).
 // 실제 크리에이터는 send_chat_request / send_offer RPC (인증 브랜드만, 하루 한도·차단·중복 검사, 크리에이터 알림). 목업 크리에이터는 저장하지 않는다.
 // 채팅 요청은 크리에이터가 수락해야 방이 열리고, 제안은 방을 열지 않는다 (ADR-0020).
-// TODO(10단계): 받은 채팅 요청 메일.
+// 새 채팅 요청이면 받은 채팅 요청 메일을 응답 뒤에 바로 보낸다 (동의·설정은 발송 쪽이 확인, 실패하면 예약 호출이 다시 보낸다).
 
 function errorCodeOf(message: string): ErrorCode {
   return (ERROR_CODES as readonly string[]).includes(message) ? (message as ErrorCode) : 'INTERNAL';
@@ -93,6 +96,10 @@ export async function sendChatRequest(
     return fail(code, tErrors(code));
   }
   const result = data as { conversationId: string; existing: boolean };
+  if (!result.existing) {
+    const origin = await getRequestOrigin();
+    after(() => dispatchPendingEmails({ origin }));
+  }
   // 이미 열린 방이 있으면 새 요청 없이 그 방으로 안내한다
   return ok(
     result.existing

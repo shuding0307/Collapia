@@ -1,6 +1,9 @@
 'use server';
 
 import { getLocale, getTranslations } from 'next-intl/server';
+import { after } from 'next/server';
+
+import { sendPasswordChangedEmail } from '@/entities/notification/server';
 
 import { allowAuthAttempt } from '@/shared/api/auth-attempt-limit';
 import { isEmailRegistered } from '@/shared/api/supabase/email-registered';
@@ -58,7 +61,7 @@ export async function requestPasswordReset(
 }
 
 // 새 비밀번호 저장 (API 3-1 updatePassword). 메일 링크로 들어와 세션이 생긴 사람만 할 수 있다. 저장하면 모든 기기에서 로그아웃하고 로그인 화면으로 보낸다.
-// TODO(10단계): 변경 알림 메일(account.security).
+// 바꾸고 나면 "비밀번호가 변경됐어요" 보안 알림 메일을 보낸다 (account.security, 동의와 상관없이).
 export async function updatePassword(
   password: string,
   passwordConfirm: string,
@@ -89,7 +92,11 @@ export async function updatePassword(
     }
     return fail('INTERNAL', tErrors('INTERNAL'));
   }
+  const { data: auth } = await supabase.auth.getUser();
+  const to = auth.user?.email;
+  const origin = await getRequestOrigin();
   await supabase.auth.signOut({ scope: 'global' });
+  if (to) after(() => sendPasswordChangedEmail({ to, locale, origin }));
   redirect({ href: '/login?reset=1', locale: locale as Locale });
   return fail('INTERNAL', tErrors('INTERNAL'));
 }
