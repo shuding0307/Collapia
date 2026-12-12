@@ -27,7 +27,7 @@ export function ManagerProfileCard({ manager, footer }: Props) {
   return (
     <Card as="aside" aria-label={t('label')} className="flex flex-col gap-5 p-6">
       <div className="flex flex-col gap-3">
-        <Avatar name={manager.name} size="xl" />
+        <Avatar name={manager.name} src={manager.avatarUrl} size="xl" />
         <div className="flex flex-col gap-0.5">
           <h1 className="text-xl font-semibold text-neutral-900">{manager.name}</h1>
           {manager.agencyName && <p className="text-sm text-neutral-600">{manager.agencyName}</p>}
