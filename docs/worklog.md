@@ -6,6 +6,16 @@
 
 ---
 
+## 2026-12-13
+
+### 보관 기간 정리: 샘플 링크 · 웜업 사진 · 증빙 · 연결 안 된 업로드
+
+- **마이그레이션 `20261209002500_file_retention`**: 공고가 닫히면(직접 마감·마감일·정원 충족) 트리거가 샘플 링크 기록에 삭제 예정일을 걺(선정 안 된 지원 30일, 선정된 지원 90일). `purge_sample_links()` 가 예정일이 지난 링크 기록을 지우고 크리에이터에게 "이제 드라이브에서 그 파일을 지워도 돼요"(`application.sample_purged`)를 알림, pg_cron 매일 등록. 파일 정리 대상 함수 `due_file_cleanups`(웜업 사진 협업 종료 90일 뒤, 증빙 결정 90일 뒤) · `finish_file_cleanup` · `orphan_storage_objects`(24시간 넘게 어디에도 연결 안 된 업로드)는 service role 전용. pgTAP `075_file_retention` 14개. **원격 DB 적용 필요 (`supabase db push --remote`)**.
+- 파일 삭제는 `/api/cron/cleanup-files`(Vercel Cron 매일, `CRON_SECRET`)가 Storage API 로 함. 대상 목록은 DB 가 정하고, **파일을 지운 뒤에만** DB 의 경로 목록을 비움(지우다 실패하면 다음에 다시).
+- 정한 것: 문서에는 Supabase Edge Function 이라고 돼 있었는데 메일 발송과 같은 이유로 **Next.js 서버 코드 + Vercel Cron**으로 함(별도 배포·시크릿 설정 없이 `CRON_SECRET` 하나). Vercel Hobby 는 크론 2개·하루 1번까지라 지금 2개(메일 재전송, 파일 정리)를 다 씀. 나중에 Supabase Edge Function 으로 옮기려면 `cleanupFiles()` 를 그대로 옮기면 됨.
+- 확인: 로컬 Storage 에 실제 파일을 올려 확인 — 연결된 사진·새로 올린 사진은 남고, 연결 안 된 오래된 파일·90일 지난 증빙은 지워지고 DB 경로 목록이 비워짐, 두 번째 실행은 아무것도 안 함, 비밀값 없으면 401.
+- 남은 것: 탈퇴 회원 파일 삭제는 탈퇴 기능이 없어서 아직. `refresh_admin_daily_stats`는 통계를 바로 집계하게 해서 만들지 않음. 공고 종료 때 알림(`application.sample_purged`)은 지원마다 한 번.
+
 ## 2026-12-10
 
 ### 메일 발송 (Resend)
