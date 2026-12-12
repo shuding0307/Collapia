@@ -48,6 +48,12 @@
 | 서비스 안 알림 | 2장 표의 나머지 전부 (선정·불합격, 지원 상태, 제안, 인증 결과, 매니저 초대, 채팅 요청 만료 임박, 새 공고 추천 등) |
 
 - 가입 인증·비밀번호 재설정 메일은 Supabase Auth 가 보내지만, 운영에서는 Supabase 기본 발송기 대신 Resend 를 SMTP 로 연결한다 (기본 발송기는 개발용으로 알고 있음, 확인 필요). 그래서 이 메일들도 Resend 발송량에 포함된다. 카카오 로그인은 메일이 나가지 않는다.
+- **구현(2026-12-10)**: 보내는 코드는 Supabase Edge Function 이 아니라 Next.js 서버 코드다 (`dispatchPendingEmails`, Edge Function 배포·시크릿 설정이 따로 필요 없고 Vercel 환경 변수만 쓰려고).
+  - 대기열 처리는 DB 함수 `claim_email_outbox`(보낼 줄 가져오기, 동의·설정이 없으면 건너뜀) · `finish_email_outbox`(결과 기록, 1분 → 5분 → 30분 뒤 재시도, 3번째 실패면 failed)로만 한다.
+  - 보내는 때: 받은 채팅 요청·받은 브랜드 의견 서버 액션이 끝난 직후(`after`)에 바로, 그리고 안전망으로 Vercel Cron 이 하루 한 번 `/api/cron/dispatch-notifications` 를 부른다 (Hobby 요금제는 하루 1번까지. 더 자주 필요하면 요금제를 올리거나 pg_cron + pg_net 으로 부른다).
+  - 규칙: 필수 서비스(브랜드 의견)는 그 그룹의 메일을 끄지 않았으면 보내고, 공고·지원 정보(채팅 요청)는 `job_info_email` 동의가 있고 끄지 않았을 때만 보낸다. 비밀번호 변경 알림(`account.security`)은 대기열 없이 동의와 상관없이 바로 보낸다.
+  - 메일 문구는 받는 사람의 `profiles.locale` 로 쓴다 (messages 의 `email`). 환경 변수: `RESEND_API_KEY`, `RESEND_FROM`, `CRON_SECRET` (비워 두면 메일을 보내지 않고 건너뜀 처리). 알림 설정 화면은 아직 목업이라 설정 행이 없으면 켜진 것으로 본다.
+  - 가입 인증·비밀번호 재설정 메일 템플릿은 `supabase/templates/` (한국어·영어를 가입 때 저장한 언어로 나눔). 로컬은 `config.toml` 이 읽고, 클라우드는 대시보드 Authentication → Emails 에 같은 내용을 붙여 넣는다.
 - 광고성 메일(`promo.*`)은 보내지 않는다. 그래서 가입 화면에서 **광고성 정보 수신 동의를 받지 않고**, `consent.changed`·`consent.reconfirm` 도 없다. 광고 메일을 시작할 때 2-1장 규칙대로 동의를 받는다.
 - 웹 푸시를 허용하지 않은 사용자는 새 메시지를 서비스 안 배지로만 안다. 푸시 권한은 첫 대화가 열릴 때 요청한다 (가입 직후에 묻지 않음).
 - iPhone 은 사이트를 홈 화면에 추가한 경우에만 웹 푸시를 받는다. 그래서 **안내와 추가 방법 화면이 MVP 에 필요하다** (1-2장).

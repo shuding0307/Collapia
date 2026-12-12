@@ -1,10 +1,13 @@
 'use server';
 
 import { getTranslations } from 'next-intl/server';
+import { after } from 'next/server';
 
 import { APPLICANT_MOCK_NOW, getApplicantById, type SentFeedback } from '@/entities/applicant';
 import { toSeoulMinute } from '@/entities/applicant/server';
+import { dispatchPendingEmails } from '@/entities/notification/server';
 import { getViewer } from '@/entities/viewer';
+import { getRequestOrigin } from '@/shared/api/supabase/request-origin';
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
 import { ERROR_CODES, fail, isUuid, ok, type ActionResult, type ErrorCode } from '@/shared/lib';
 
@@ -50,6 +53,8 @@ export async function sendApplicationFeedback(
         : 'INTERNAL';
       return fail(code, tErrors(code));
     }
+    const origin = await getRequestOrigin();
+    after(() => dispatchPendingEmails({ origin }));
     return ok({
       id: data,
       authorName: viewer.name,

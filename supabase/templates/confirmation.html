@@ -1,0 +1,133 @@
+<!doctype html>
+<html>
+  <body
+    style="
+      margin: 0;
+      padding: 24px 12px;
+      background: #f5f5f5;
+      font-family:
+        -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif;
+      color: #171717;
+    "
+  >
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+      <tr>
+        <td align="center">
+          <table
+            role="presentation"
+            width="100%"
+            cellpadding="0"
+            cellspacing="0"
+            style="
+              max-width: 520px;
+              background: #ffffff;
+              border: 1px solid #e5e5e5;
+              border-radius: 8px;
+            "
+          >
+            <tr>
+              <td
+                style="
+                  padding: 28px 28px 8px;
+                  font-size: 13px;
+                  font-weight: 600;
+                  letter-spacing: 0.02em;
+                "
+              >
+                COLLAPIA
+              </td>
+            </tr>
+            {{ if eq .Data.locale "en" }}
+            <tr>
+              <td style="padding: 8px 28px 0; font-size: 20px; font-weight: 600; line-height: 1.4">
+                Confirm your email address
+              </td>
+            </tr>
+            <tr>
+              <td style="padding: 12px 28px 0; font-size: 15px; line-height: 1.7; color: #404040">
+                Press the button below to confirm your email address and finish signing up for
+                COLLAPIA.
+              </td>
+            </tr>
+            <tr>
+              <td style="padding: 24px 28px 8px">
+                <a
+                  href="{{ .ConfirmationURL }}"
+                  style="
+                    display: inline-block;
+                    background: #171717;
+                    color: #ffffff;
+                    text-decoration: none;
+                    font-size: 15px;
+                    font-weight: 600;
+                    padding: 12px 20px;
+                    border-radius: 6px;
+                  "
+                  >Confirm email</a
+                >
+              </td>
+            </tr>
+            <tr>
+              <td
+                style="
+                  padding: 24px 28px 28px;
+                  font-size: 12px;
+                  line-height: 1.6;
+                  color: #737373;
+                  border-top: 1px solid #e5e5e5;
+                "
+              >
+                If the button does not work, paste this address into your browser.<br />{{
+                .ConfirmationURL }}<br /><br />If you did not sign up, you can ignore this email.
+              </td>
+            </tr>
+            {{ else }}
+            <tr>
+              <td style="padding: 8px 28px 0; font-size: 20px; font-weight: 600; line-height: 1.4">
+                이메일 주소를 확인해 주세요
+              </td>
+            </tr>
+            <tr>
+              <td style="padding: 12px 28px 0; font-size: 15px; line-height: 1.7; color: #404040">
+                COLLAPIA 가입을 마치려면 아래 버튼을 눌러 이메일 주소를 확인해 주세요.
+              </td>
+            </tr>
+            <tr>
+              <td style="padding: 24px 28px 8px">
+                <a
+                  href="{{ .ConfirmationURL }}"
+                  style="
+                    display: inline-block;
+                    background: #171717;
+                    color: #ffffff;
+                    text-decoration: none;
+                    font-size: 15px;
+                    font-weight: 600;
+                    padding: 12px 20px;
+                    border-radius: 6px;
+                  "
+                  >이메일 확인하기</a
+                >
+              </td>
+            </tr>
+            <tr>
+              <td
+                style="
+                  padding: 24px 28px 28px;
+                  font-size: 12px;
+                  line-height: 1.6;
+                  color: #737373;
+                  border-top: 1px solid #e5e5e5;
+                "
+              >
+                버튼이 눌러지지 않으면 이 주소를 브라우저에 붙여 넣어 주세요.<br />{{
+                .ConfirmationURL }}<br /><br />본인이 가입한 게 아니라면 이 메일은 무시해도 돼요.
+              </td>
+            </tr>
+            {{ end }}
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>
