@@ -32,6 +32,7 @@ const TYPE_KEYS: Record<string, NotificationType> = {
   'collaboration.activated': 'collaborationActivated',
   'job.closed': 'jobClosed',
   'application.expired': 'applicationExpired',
+  'application.sample_purged': 'applicationSamplePurged',
   'job.edit_requested': 'jobEditRequested',
   'job.hidden': 'jobHidden',
   'job.deleted': 'jobDeleted',

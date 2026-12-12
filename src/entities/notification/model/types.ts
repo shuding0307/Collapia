@@ -23,6 +23,7 @@ export const NOTIFICATION_TYPES = [
   'collaborationActivated',
   'jobClosed',
   'applicationExpired',
+  'applicationSamplePurged',
   'jobEditRequested',
   'jobHidden',
   'jobDeleted',

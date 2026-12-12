@@ -3403,6 +3403,7 @@
       "collaborationActivated": "{brand}와의 정식 활동이 시작됐어요.",
       "jobClosed": "지원한 \"{job}\" 공고가 마감됐어요.",
       "applicationExpired": "\"{job}\" 공고에 낸 지원이 응답 없이 만료됐어요.",
+      "applicationSamplePurged": "\"{job}\" 지원에 올린 샘플 링크 기록을 지웠어요. 이제 드라이브에서 그 파일을 지워도 돼요.",
       "jobEditRequested": "운영팀이 \"{job}\" 공고의 수정을 요청했어요. 게시한 공고는 고칠 수 없어서 마감하고 고쳐서 새로 올려 주세요. 사유: {note}",
       "jobHidden": "운영팀이 \"{job}\" 공고를 숨겼어요. 사유: {note}",
       "jobDeleted": "운영팀이 \"{job}\" 공고를 삭제했어요. 사유: {note}",
