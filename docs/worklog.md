@@ -6,6 +6,17 @@
 
 ---
 
+## 2026-12-14
+
+### 출시용 robots.txt · sitemap.xml, 랜딩 후기 문구
+
+- **robots.txt**: 사전 신청 모드가 꺼지면 공개 화면은 열고(`Allow: /`), 로그인 뒤 화면(`/admin` `/studio` `/messages` `/me` `/notifications` `/managers` 등)·로그인·가입·`/api/` 는 막음. AI 학습·수집 크롤러 19종(GPTBot, ClaudeBot, CCBot, Google-Extended, Bytespider, PerplexityBot 등)은 사이트 전체를 막음. robots.txt 는 규칙을 지키는 봇만 따르므로 방화벽 봇 차단(수현 몫)이 같이 필요 ([policy/crawling](./policy/crawling.md)).
+- **sitemap.xml**: 랜딩 · `/jobs` · `/brands` + 열린 공고 + 브랜드 페이지 + "검색엔진에 내 프로필 노출"을 켠 공개 크리에이터만(매니저 프로필 제외), 한국어·영어 주소 모두. 익명 클라이언트로 읽어 RLS 가 비공개·숨김 공고를 거르고, 1시간 캐시. 한 종류당 5,000개까지(두 언어 합쳐도 sitemap 한 파일 한도 5만 안). 5,000개를 넘기면 나눠서 내야 함.
+- 사전 신청 모드의 본문은 그대로이고, 모드가 꺼져 있을 때만 새 본문이 나옴(예전엔 404).
+- **랜딩 후기 문구**: 후기를 MVP 이후로 미뤘는데 크리에이터·브랜드 랜딩의 "안전한 협업" 섹션에 후기 항목이 남아 있었음. `REVIEWS_ENABLED` 가 꺼져 있는 동안 두 섹션에서 숨김(문구는 남겨 둠, 켜면 돌아옴).
+- 확인: 로컬 DB 에서 sitemap 22개(고정 3 + 공고 3 + 브랜드 3 + 검색 노출 크리에이터 2, 두 언어)가 DB 수와 일치.
+- **남은 일**: 배포 뒤 Google Search Console · 네이버 서치어드바이저에 sitemap 제출(dev-plan 배포 후 할 일). 페이지별 `hreflang` 대체 링크는 sitemap 에 넣지 않았음(필요하면 따로).
+
 ## 2026-12-13
 
 ### 보관 기간 정리: 샘플 링크 · 웜업 사진 · 증빙 · 연결 안 된 업로드
