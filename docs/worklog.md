@@ -8,6 +8,12 @@
 
 ## 2026-12-13
 
+### 매니저 프로필 편집 (04)
+
+- **마이그레이션 `20261209002400_save_manager_profile`**: `save_manager_profile` RPC(security invoker, 본인 행만) — 이름·언어(profiles)와 소속·유형·활동 국가·전문 분야(manager_profiles)를 한 트랜잭션으로 저장. pgTAP `074_save_manager_profile` 7개. **원격 DB 적용 필요 (`supabase db push --remote`)**.
+- 화면 `/me/manager-profile`(매니저만): 사진, 이름, 소속 에이전시(선택), 유형(개인 매니저 / 에이전시), 활동 국가, 사용 언어, 전문 분야. 프로필 카드의 "프로필 편집" 버튼이 여기로 감. 매니저 프로필 카드에 프로필 사진이 나옴.
+- 사진 올리기·섹션 저장 카드·저장 상태 훅(`AvatarUploader`, `ProfileSection`, `useSectionSave`)을 크리에이터 편집에서 shared 로 옮겨 두 편집 화면이 같이 씀(동작 변화 없음).
+- 남은 것: 브랜드 연결(`/me/brands`)은 이미 있음. 매니저 프로필은 계속 검색엔진에 올리지 않음(`noindex`).
 ### 알림·수신 동의 설정을 DB 와 연결
 
 - **마이그레이션 `20261209002300_update_notification_setting`**: `update_notification_setting(key, value, 문서 버전, IP, 기기)` — 브랜드 의견 메일(progress 그룹 메일 켜기·끄기, 동의 없음), 공고·지원 소식(동의 `job_info_email` 기록 + activity · recommendation 그룹 메일을 같이 켜고 끔), 마케팅 이용(동의 `marketing_use` 기록). 동의 항목은 켜기·끄기마다 `consent_records` 에 한 줄(일시·문서 버전·출처 settings·IP·기기)이 쌓이고 지우지 않음. 관리자는 못 씀. pgTAP `073_update_notification_setting` 13개. **원격 DB 적용 필요 (`supabase db push --remote`)**.

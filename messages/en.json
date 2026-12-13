@@ -3638,5 +3638,22 @@
       "body": "Your account password was just changed and you were signed out of all devices. If this was not you, reset your password right away.",
       "button": "Reset password"
     }
+  },
+  "editManagerProfile": {
+    "pageTitle": "Edit my profile",
+    "viewProfile": "View my profile",
+    "title": "Basic info",
+    "description": "This is the manager or agency profile that brands and creators see.",
+    "displayName": "Name",
+    "agencyName": "Agency",
+    "agencyHint": "Leave empty if you work on your own.",
+    "type": "Type",
+    "types": {
+      "individual": "Individual manager",
+      "agency": "Agency"
+    },
+    "countries": "Countries you work in",
+    "languages": "Languages",
+    "specialties": "Specialties"
   }
 }
