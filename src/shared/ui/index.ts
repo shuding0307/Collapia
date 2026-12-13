@@ -42,3 +42,5 @@ export { ConsentCheckbox } from './ConsentCheckbox';
 export { HoneypotField } from './HoneypotField';
 export { ResultPanel } from './ResultPanel';
 export { Turnstile, useTurnstile } from './Turnstile';
+export { AvatarUploader } from './AvatarUploader';
+export { ProfileSection } from './ProfileSection';

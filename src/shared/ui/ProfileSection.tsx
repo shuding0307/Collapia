@@ -2,8 +2,8 @@
 
 import { useTranslations } from 'next-intl';
 
-import { Card } from '@/shared/ui';
-import { Button } from '@/shared/ui';
+import { Button } from './Button';
+import { Card } from './Card';
 
 interface Props {
   id: string;

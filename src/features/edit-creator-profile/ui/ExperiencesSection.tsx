@@ -4,13 +4,11 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import { toSocialHandle, type CreatorProfile } from '@/entities/creator';
-import { Button, Checkbox, Field, FieldGroup, Input, Textarea } from '@/shared/ui';
+import { Button, Checkbox, Field, FieldGroup, Input, ProfileSection, Textarea } from '@/shared/ui';
+import { useSectionSave } from '@/shared/lib';
 
 import { saveExperiences } from '../api/updateCreatorProfile.action';
-import { useSectionSave } from '../model/useSectionSave';
 import { LIMITS, type ExperienceInput, type SocialAccountInput } from '../model/validate';
-
-import { ProfileSection } from './ProfileSection';
 
 interface Props {
   profile: CreatorProfile;

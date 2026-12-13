@@ -2,6 +2,7 @@ import 'server-only';
 
 import { createSupabaseAdminClient } from '@/shared/api/supabase/admin';
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
+import { getAvatarUrl } from '@/shared/api/uploads/avatar';
 
 import {
   MANAGER_SPECIALTIES,
@@ -22,7 +23,7 @@ export async function readManagerProfile(id: string): Promise<ManagerProfile | n
   const { data: row } = await supabase
     .from('manager_profiles')
     .select(
-      'profile_id, agency_name, manager_type, countries, specialties, profiles!inner(display_name, languages, status)',
+      'profile_id, agency_name, manager_type, countries, specialties, profiles!inner(display_name, avatar_path, languages, status)',
     )
     .eq('profile_id', id)
     .maybeSingle();
@@ -40,6 +41,7 @@ export async function readManagerProfile(id: string): Promise<ManagerProfile | n
     id: row.profile_id,
     name: row.profiles.display_name ?? '',
     agencyName: row.agency_name,
+    avatarUrl: getAvatarUrl(row.profiles.avatar_path),
     type: row.manager_type,
     countries: row.countries,
     languages: row.profiles.languages,

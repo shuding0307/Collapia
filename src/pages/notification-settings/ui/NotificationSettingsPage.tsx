@@ -1,6 +1,6 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
-import { getNotificationSettings } from '@/entities/notification-settings';
+import { getNotificationSettings } from '@/entities/notification-settings/server';
 import { getViewer } from '@/entities/viewer';
 import { PushNotificationCard } from '@/features/enable-web-push';
 import { LocaleSwitch } from '@/features/switch-locale';

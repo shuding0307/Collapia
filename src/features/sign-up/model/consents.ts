@@ -1,8 +1,10 @@
+import { LEGAL_DOCUMENT_VERSION } from '@/shared/config/legal';
+
 import type { SignupConsents } from './validate';
 
 // 가입 화면에서 받은 동의를 계정 메타데이터에 실어 두었다가 온보딩 완료 때 consent_records 로 저장한다 (API 3-1 completeOnboarding).
 // 문서 버전은 약관·개인정보처리방침 초안 버전 (정식 문서가 legal_documents 에 들어가면 그 버전으로 바꾼다).
-export const SIGNUP_DOCUMENT_VERSION = 'draft-2026-12-06';
+export const SIGNUP_DOCUMENT_VERSION = LEGAL_DOCUMENT_VERSION;
 
 export interface ConsentPayload {
   age_14: boolean;

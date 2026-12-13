@@ -15,6 +15,19 @@
 - 정한 것: 문서에는 Supabase Edge Function 이라고 돼 있었는데 메일 발송과 같은 이유로 **Next.js 서버 코드 + Vercel Cron**으로 함(별도 배포·시크릿 설정 없이 `CRON_SECRET` 하나). Vercel Hobby 는 크론 2개·하루 1번까지라 지금 2개(메일 재전송, 파일 정리)를 다 씀. 나중에 Supabase Edge Function 으로 옮기려면 `cleanupFiles()` 를 그대로 옮기면 됨.
 - 확인: 로컬 Storage 에 실제 파일을 올려 확인 — 연결된 사진·새로 올린 사진은 남고, 연결 안 된 오래된 파일·90일 지난 증빙은 지워지고 DB 경로 목록이 비워짐, 두 번째 실행은 아무것도 안 함, 비밀값 없으면 401.
 - 남은 것: 탈퇴 회원 파일 삭제는 탈퇴 기능이 없어서 아직. `refresh_admin_daily_stats`는 통계를 바로 집계하게 해서 만들지 않음. 공고 종료 때 알림(`application.sample_purged`)은 지원마다 한 번.
+### 매니저 프로필 편집 (04)
+
+- **마이그레이션 `20261209002400_save_manager_profile`**: `save_manager_profile` RPC(security invoker, 본인 행만) — 이름·언어(profiles)와 소속·유형·활동 국가·전문 분야(manager_profiles)를 한 트랜잭션으로 저장. pgTAP `074_save_manager_profile` 7개. **원격 DB 적용 필요 (`supabase db push --remote`)**.
+- 화면 `/me/manager-profile`(매니저만): 사진, 이름, 소속 에이전시(선택), 유형(개인 매니저 / 에이전시), 활동 국가, 사용 언어, 전문 분야. 프로필 카드의 "프로필 편집" 버튼이 여기로 감. 매니저 프로필 카드에 프로필 사진이 나옴.
+- 사진 올리기·섹션 저장 카드·저장 상태 훅(`AvatarUploader`, `ProfileSection`, `useSectionSave`)을 크리에이터 편집에서 shared 로 옮겨 두 편집 화면이 같이 씀(동작 변화 없음).
+- 남은 것: 브랜드 연결(`/me/brands`)은 이미 있음. 매니저 프로필은 계속 검색엔진에 올리지 않음(`noindex`).
+### 알림·수신 동의 설정을 DB 와 연결
+
+- **마이그레이션 `20261209002300_update_notification_setting`**: `update_notification_setting(key, value, 문서 버전, IP, 기기)` — 브랜드 의견 메일(progress 그룹 메일 켜기·끄기, 동의 없음), 공고·지원 소식(동의 `job_info_email` 기록 + activity · recommendation 그룹 메일을 같이 켜고 끔), 마케팅 이용(동의 `marketing_use` 기록). 동의 항목은 켜기·끄기마다 `consent_records` 에 한 줄(일시·문서 버전·출처 settings·IP·기기)이 쌓이고 지우지 않음. 관리자는 못 씀. pgTAP `073_update_notification_setting` 13개. **원격 DB 적용 필요 (`supabase db push --remote`)**.
+- 설정 화면(`/me/settings/notifications`)이 실제 계정은 DB 의 설정을 읽고 저장함(미리보기 역할은 목업). 메일 발송 규칙(`outbox_allows_email`)과 맞물림: 브랜드 의견 메일을 끄면 안 가고, 공고·지원 소식을 끄면(동의 철회) 채팅 요청 메일이 안 감.
+- `LEGAL_DOCUMENT_VERSION` 을 shared/config 로 옮겨 가입과 설정이 같은 문서 버전을 남김.
+- 정한 것(수현, 2026-12-13): **채팅 안 연락처 가림은 추후 결정으로 둠**(`docs/policy/README.md` 열린 결정에 후보 두 가지와 지금 상태를 적음). 지금은 정책 그대로(채팅 안 연락처는 가리지 않음).
+- 남은 것: 설정 화면의 "푸시 알림"·"언어" 부분은 따로(이번 범위 아님), 동의 변경 알림 메일은 광고 메일을 시작할 때.
 
 ## 2026-12-10
 

@@ -5,14 +5,12 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import type { CreatorProfile } from '@/entities/creator';
-import { Button, Field, InfoDisclosure, Input } from '@/shared/ui';
+import { Button, Field, InfoDisclosure, Input, ProfileSection } from '@/shared/ui';
+import { useSectionSave } from '@/shared/lib';
 
 import { savePortfolioLinks } from '../api/updateCreatorProfile.action';
 import { classifyPortfolioUrl } from '../model/links';
-import { useSectionSave } from '../model/useSectionSave';
 import { LIMITS, type PortfolioLinkInput } from '../model/validate';
-
-import { ProfileSection } from './ProfileSection';
 
 interface Props {
   profile: CreatorProfile;

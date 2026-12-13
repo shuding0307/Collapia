@@ -9,13 +9,11 @@ import {
   type CreatorProfile,
   type SocialPlatform,
 } from '@/entities/creator';
-import { Button, Field, Input, Textarea } from '@/shared/ui';
+import { Button, Field, Input, ProfileSection, Textarea } from '@/shared/ui';
+import { useSectionSave } from '@/shared/lib';
 
 import { saveSocialAccounts } from '../api/updateCreatorProfile.action';
-import { useSectionSave } from '../model/useSectionSave';
 import { LIMITS, type SocialAccountInput } from '../model/validate';
-
-import { ProfileSection } from './ProfileSection';
 
 interface Props {
   profile: CreatorProfile;

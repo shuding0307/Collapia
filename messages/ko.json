@@ -3639,5 +3639,22 @@
       "body": "방금 계정의 비밀번호가 바뀌었고, 모든 기기에서 로그아웃됐어요. 직접 바꾼 게 아니라면 아래에서 바로 비밀번호를 다시 설정해 주세요.",
       "button": "비밀번호 다시 설정"
     }
+  },
+  "editManagerProfile": {
+    "pageTitle": "내 프로필 편집",
+    "viewProfile": "내 프로필 보기",
+    "title": "기본 정보",
+    "description": "브랜드와 크리에이터가 보는 매니저·에이전시 프로필이에요.",
+    "displayName": "이름",
+    "agencyName": "소속 에이전시",
+    "agencyHint": "개인 매니저면 비워 둬도 돼요.",
+    "type": "유형",
+    "types": {
+      "individual": "개인 매니저",
+      "agency": "에이전시"
+    },
+    "countries": "활동 국가",
+    "languages": "사용 언어",
+    "specialties": "전문 분야"
   }
 }

@@ -12,7 +12,7 @@ interface Props {
   params: Promise<{ locale: string }>;
 }
 
-// 02 내 프로필 편집 (크리에이터). 매니저의 프로필(04)은 아직 이 주소를 쓰지 않는다. params 는 호출하는 쪽의 <Suspense> 안에서 읽는다.
+// 02 내 프로필 편집 (크리에이터). 매니저의 프로필(04) 편집은 /me/manager-profile. params 는 호출하는 쪽의 <Suspense> 안에서 읽는다.
 export async function CreatorProfileEditPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale as Locale);
