@@ -1,6 +1,8 @@
 import { BadgeCheck, Star, type LucideIcon } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 
+import { REVIEWS_ENABLED } from '@/shared/config/features';
+
 import { LandingSection } from '../LandingSection';
 
 const ITEMS: { key: 'badge' | 'review'; icon: LucideIcon }[] = [
@@ -8,9 +10,10 @@ const ITEMS: { key: 'badge' | 'review'; icon: LucideIcon }[] = [
   { key: 'review', icon: Star },
 ];
 
-// 인증 배지와 후기 (policy 문서에 있는 규칙만).
+// 인증 배지와 후기 (policy 문서에 있는 규칙만). 후기는 REVIEWS_ENABLED 가 켜질 때까지 숨긴다.
 export async function BrandTrustSection() {
   const t = await getTranslations('landing.brand.trust');
+  const items = ITEMS.filter(({ key }) => key !== 'review' || REVIEWS_ENABLED);
 
   return (
     <LandingSection id="brand-trust">
@@ -22,7 +25,7 @@ export async function BrandTrustSection() {
           {t('title')}
         </h2>
         <ul className="grid gap-x-12 gap-y-8 md:grid-cols-2">
-          {ITEMS.map(({ key, icon: Icon }) => (
+          {items.map(({ key, icon: Icon }) => (
             <li key={key} className="flex gap-4">
               <Icon
                 aria-hidden

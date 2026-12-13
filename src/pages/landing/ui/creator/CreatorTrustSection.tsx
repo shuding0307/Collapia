@@ -1,6 +1,8 @@
 import { BadgeCheck, FileText, Star, type LucideIcon } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 
+import { REVIEWS_ENABLED } from '@/shared/config/features';
+
 import { LandingSection } from '../LandingSection';
 
 const ITEMS: { key: 'verification' | 'agreement' | 'review'; icon: LucideIcon }[] = [
@@ -9,9 +11,12 @@ const ITEMS: { key: 'verification' | 'agreement' | 'review'; icon: LucideIcon }[
   { key: 'review', icon: Star },
 ];
 
-// 안전한 협업 환경: 인증 표시 · 협업 조건 · 후기 (policy 문서에 있는 규칙만).
+const COLUMNS = { 2: 'md:grid-cols-2', 3: 'md:grid-cols-3' } as const;
+
+// 안전한 협업 환경: 인증 표시 · 협업 조건 · 후기 (policy 문서에 있는 규칙만). 후기는 REVIEWS_ENABLED 가 켜질 때까지 숨긴다.
 export async function CreatorTrustSection() {
   const t = await getTranslations('landing.creator.trust');
+  const items = ITEMS.filter(({ key }) => key !== 'review' || REVIEWS_ENABLED);
 
   return (
     <LandingSection id="creator-trust">
@@ -22,8 +27,8 @@ export async function CreatorTrustSection() {
         >
           {t('title')}
         </h2>
-        <ul className="grid gap-x-12 gap-y-8 md:grid-cols-3">
-          {ITEMS.map(({ key, icon: Icon }) => (
+        <ul className={`grid gap-x-12 gap-y-8 ${COLUMNS[items.length as 2 | 3]}`}>
+          {items.map(({ key, icon: Icon }) => (
             <li key={key} className="flex gap-4">
               <Icon
                 aria-hidden
