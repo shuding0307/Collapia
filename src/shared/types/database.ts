@@ -2974,11 +2974,21 @@ export type Database = {
       };
       decline_agreement: { Args: { p_agreement_id: string }; Returns: undefined };
       decline_offer: { Args: { p_offer_id: string }; Returns: undefined };
+      due_file_cleanups: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          bucket: string;
+          kind: string;
+          paths: string[];
+          ref_id: string;
+        }[];
+      };
       end_collaboration: { Args: { p_collaboration_id: string }; Returns: undefined };
       finish_email_outbox: {
         Args: { p_error?: string; p_id: string; p_provider_id?: string; p_result: string };
         Returns: undefined;
       };
+      finish_file_cleanup: { Args: { p_id: string; p_kind: string }; Returns: undefined };
       get_job_questions_for_brand: {
         Args: { p_job_id: string };
         Returns: {
@@ -3039,6 +3049,13 @@ export type Database = {
           average: number;
           org_id: string;
           review_count: number;
+        }[];
+      };
+      orphan_storage_objects: {
+        Args: { p_limit?: number; p_min_age?: string };
+        Returns: {
+          bucket_id: string;
+          name: string;
         }[];
       };
       propose_agreement_change: {

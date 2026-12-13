@@ -398,7 +398,7 @@ DB 함수(④)는 오류를 낼 때 `message` 에 위 코드를 담는다 (예: 
 
 ### 4-1. 예약 작업 (Supabase pg_cron, [ADR-0014](../adr/0014-scheduled-jobs-pg-cron.md))
 
-`/api/cron/*` 는 만들지 않는다. DB 만 바꾸는 작업은 pg_cron 이 SQL 함수를 직접 실행하고, 파일 삭제·메일이 필요한 작업은 pg_cron 이 Edge Function 을 부른다.
+`/api/cron/*` 는 만들지 않는다. DB 만 바꾸는 작업은 pg_cron 이 SQL 함수를 직접 실행하고, 파일 삭제·메일이 필요한 작업은 Vercel Cron 이 서버 주소(`/api/cron/*`)를 부른다 (2026-12-13 변경: Edge Function 대신, 배포·비밀값 설정을 Vercel 환경 변수 하나로 모으려고).
 
 | 작업 | 주기 | 실행 | 내용 |
 |---|---|---|---|
@@ -409,9 +409,8 @@ DB 함수(④)는 오류를 낼 때 `message` 에 위 코드를 담는다 (예: 
 | `lift_expired_suspensions()` | 매시간 (등록됨) | SQL | 기간이 끝난 이용 정지 해제 |
 | `purge_old_logs()` | 매일 (등록됨) | SQL | 7일 지난 크리에이터 찾기 열람 기록(`creator_search_log`) 삭제 |
 | `process_reviews()` | 매일 (후기를 MVP 이후로 미뤄 아직 만들지·등록하지 않음) | SQL | 종료 후 14일 지난 협업의 한쪽만 쓴 후기 공개(`review.published`) |
-| `purge_sample_links()` | 매일 | SQL | `application_samples.delete_after` 지난 링크 기록 삭제 + 크리에이터 알림 |
-| `purge-warmup-photos` | 매일 | Edge Function | 협업 종료 90일 지난 웜업 인증 사진 삭제 (3-11장) |
-| `cleanup-files` | 매일 | Edge Function | 90일 지난 증빙, 24시간 넘게 연결 안 된 업로드, 탈퇴 회원 파일 삭제 (Storage API 사용) |
+| `purge_sample_links()` | 매일 (등록됨 2026-12-13) | SQL | `application_samples.delete_after` 지난 링크 기록 삭제 + 크리에이터 알림(`application.sample_purged`). 공고가 닫히면(직접 마감·마감일·정원 충족) 트리거가 삭제 예정일을 건다 (선정 안 된 지원 30일, 선정된 지원 90일) |
+| `cleanup-files` (웜업 인증 사진 + 증빙 + 연결 안 된 업로드) | 매일 (구현 2026-12-13) | **Next.js 서버 코드** `/api/cron/cleanup-files` (Vercel Cron, `CRON_SECRET`) | 협업 종료 90일 지난 웜업 인증 사진, 결정 90일 지난 인증 증빙, 24시간 넘게 어디에도 연결 안 된 업로드를 Storage API 로 삭제. 대상은 DB 함수(`due_file_cleanups`, `orphan_storage_objects`)가 정하고 파일을 지운 뒤에만 경로 목록을 비움. 탈퇴 회원 파일은 탈퇴 기능이 생기면 |
 | `refresh_admin_daily_stats()` | 매시간 | SQL | 관리자 통계 뷰 갱신 |
 | 알림 outbox 재처리 · 매일 요약 메일 | 1분마다 · 매일 09:00 KST | Edge Function | [NOTIFICATIONS 3장](./NOTIFICATIONS.md) |
 | (광고 메일 시작 후) `consent-reconfirm` | 매일 | Edge Function | 광고 수신 동의 2년 경과자 재확인 메일 (MVP 는 광고 메일이 없어 해당 없음) |
