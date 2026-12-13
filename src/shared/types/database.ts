@@ -3221,6 +3221,16 @@ export type Database = {
         };
         Returns: undefined;
       };
+      update_notification_setting: {
+        Args: {
+          p_document_version?: string;
+          p_ip?: unknown;
+          p_key: string;
+          p_user_agent?: string;
+          p_value: boolean;
+        };
+        Returns: Json;
+      };
       view_reported_sample: {
         Args: { p_reason: string; p_report_id: string };
         Returns: {

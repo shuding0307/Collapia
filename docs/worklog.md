@@ -14,6 +14,13 @@
 - 화면 `/me/manager-profile`(매니저만): 사진, 이름, 소속 에이전시(선택), 유형(개인 매니저 / 에이전시), 활동 국가, 사용 언어, 전문 분야. 프로필 카드의 "프로필 편집" 버튼이 여기로 감. 매니저 프로필 카드에 프로필 사진이 나옴.
 - 사진 올리기·섹션 저장 카드·저장 상태 훅(`AvatarUploader`, `ProfileSection`, `useSectionSave`)을 크리에이터 편집에서 shared 로 옮겨 두 편집 화면이 같이 씀(동작 변화 없음).
 - 남은 것: 브랜드 연결(`/me/brands`)은 이미 있음. 매니저 프로필은 계속 검색엔진에 올리지 않음(`noindex`).
+### 알림·수신 동의 설정을 DB 와 연결
+
+- **마이그레이션 `20261209002300_update_notification_setting`**: `update_notification_setting(key, value, 문서 버전, IP, 기기)` — 브랜드 의견 메일(progress 그룹 메일 켜기·끄기, 동의 없음), 공고·지원 소식(동의 `job_info_email` 기록 + activity · recommendation 그룹 메일을 같이 켜고 끔), 마케팅 이용(동의 `marketing_use` 기록). 동의 항목은 켜기·끄기마다 `consent_records` 에 한 줄(일시·문서 버전·출처 settings·IP·기기)이 쌓이고 지우지 않음. 관리자는 못 씀. pgTAP `073_update_notification_setting` 13개. **원격 DB 적용 필요 (`supabase db push --remote`)**.
+- 설정 화면(`/me/settings/notifications`)이 실제 계정은 DB 의 설정을 읽고 저장함(미리보기 역할은 목업). 메일 발송 규칙(`outbox_allows_email`)과 맞물림: 브랜드 의견 메일을 끄면 안 가고, 공고·지원 소식을 끄면(동의 철회) 채팅 요청 메일이 안 감.
+- `LEGAL_DOCUMENT_VERSION` 을 shared/config 로 옮겨 가입과 설정이 같은 문서 버전을 남김.
+- 정한 것(수현, 2026-12-13): **채팅 안 연락처 가림은 추후 결정으로 둠**(`docs/policy/README.md` 열린 결정에 후보 두 가지와 지금 상태를 적음). 지금은 정책 그대로(채팅 안 연락처는 가리지 않음).
+- 남은 것: 설정 화면의 "푸시 알림"·"언어" 부분은 따로(이번 범위 아님), 동의 변경 알림 메일은 광고 메일을 시작할 때.
 
 ## 2026-12-10
 
