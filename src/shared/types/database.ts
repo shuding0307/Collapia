@@ -1459,6 +1459,7 @@ export type Database = {
           usage_rights: Database['public']['Enums']['usage_rights'] | null;
           usage_rights_detail: Json | null;
           video_count: number | null;
+          video_count_text: string | null;
           video_length_sec: number | null;
         };
         ComputedFields: never;
@@ -1506,6 +1507,7 @@ export type Database = {
           usage_rights?: Database['public']['Enums']['usage_rights'] | null;
           usage_rights_detail?: Json | null;
           video_count?: number | null;
+          video_count_text?: string | null;
           video_length_sec?: number | null;
         };
         Update: {
@@ -1552,6 +1554,7 @@ export type Database = {
           usage_rights?: Database['public']['Enums']['usage_rights'] | null;
           usage_rights_detail?: Json | null;
           video_count?: number | null;
+          video_count_text?: string | null;
           video_length_sec?: number | null;
         };
         Relationships: [
@@ -3359,7 +3362,7 @@ export type Database = {
       review_direction: 'creator_to_brand' | 'brand_to_creator';
       review_status: 'submitted' | 'published' | 'hidden';
       translation_source: 'message' | 'job';
-      usage_rights: 'organic' | 'ads_30d' | 'ads_90d' | 'unlimited';
+      usage_rights: 'organic' | 'ads_30d' | 'ads_90d' | 'unlimited' | 'custom';
       verification_approved_via: 'admin' | 'domain_auto';
       verification_method:
         'domain_email' | 'business_registration' | 'brand_invite' | 'other_proof';
@@ -3562,7 +3565,7 @@ export const Constants = {
       review_direction: ['creator_to_brand', 'brand_to_creator'],
       review_status: ['submitted', 'published', 'hidden'],
       translation_source: ['message', 'job'],
-      usage_rights: ['organic', 'ads_30d', 'ads_90d', 'unlimited'],
+      usage_rights: ['organic', 'ads_30d', 'ads_90d', 'unlimited', 'custom'],
       verification_approved_via: ['admin', 'domain_auto'],
       verification_method: ['domain_email', 'business_registration', 'brand_invite', 'other_proof'],
       verification_request_status: ['pending', 'approved', 'rejected', 'needs_info', 'revoked'],
