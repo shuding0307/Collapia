@@ -1420,6 +1420,7 @@ export type Database = {
           attachment_paths: string[];
           auto_reject_on_knockout: boolean;
           brief: string | null;
+          brief_en: string | null;
           brief_ko: string | null;
           closed_at: string | null;
           content_lang: Database['public']['Enums']['locale_code'] | null;
@@ -1427,6 +1428,8 @@ export type Database = {
           created_at: string;
           currency: Database['public']['Enums']['currency_code'] | null;
           deadline: string | null;
+          en_source: string | null;
+          en_updated_at: string | null;
           face_requirement: Database['public']['Enums']['face_requirement'];
           headcount: number | null;
           hidden_at: string | null;
@@ -1450,6 +1453,7 @@ export type Database = {
           selected_count: number;
           status: Database['public']['Enums']['job_status'];
           title: string | null;
+          title_en: string | null;
           title_ko: string | null;
           updated_at: string;
           usage_rights: Database['public']['Enums']['usage_rights'] | null;
@@ -1463,6 +1467,7 @@ export type Database = {
           attachment_paths?: string[];
           auto_reject_on_knockout?: boolean;
           brief?: string | null;
+          brief_en?: string | null;
           brief_ko?: string | null;
           closed_at?: string | null;
           content_lang?: Database['public']['Enums']['locale_code'] | null;
@@ -1470,6 +1475,8 @@ export type Database = {
           created_at?: string;
           currency?: Database['public']['Enums']['currency_code'] | null;
           deadline?: string | null;
+          en_source?: string | null;
+          en_updated_at?: string | null;
           face_requirement?: Database['public']['Enums']['face_requirement'];
           headcount?: number | null;
           hidden_at?: string | null;
@@ -1493,6 +1500,7 @@ export type Database = {
           selected_count?: number;
           status?: Database['public']['Enums']['job_status'];
           title?: string | null;
+          title_en?: string | null;
           title_ko?: string | null;
           updated_at?: string;
           usage_rights?: Database['public']['Enums']['usage_rights'] | null;
@@ -1505,6 +1513,7 @@ export type Database = {
           attachment_paths?: string[];
           auto_reject_on_knockout?: boolean;
           brief?: string | null;
+          brief_en?: string | null;
           brief_ko?: string | null;
           closed_at?: string | null;
           content_lang?: Database['public']['Enums']['locale_code'] | null;
@@ -1512,6 +1521,8 @@ export type Database = {
           created_at?: string;
           currency?: Database['public']['Enums']['currency_code'] | null;
           deadline?: string | null;
+          en_source?: string | null;
+          en_updated_at?: string | null;
           face_requirement?: Database['public']['Enums']['face_requirement'];
           headcount?: number | null;
           hidden_at?: string | null;
@@ -1535,6 +1546,7 @@ export type Database = {
           selected_count?: number;
           status?: Database['public']['Enums']['job_status'];
           title?: string | null;
+          title_en?: string | null;
           title_ko?: string | null;
           updated_at?: string;
           usage_rights?: Database['public']['Enums']['usage_rights'] | null;
@@ -3199,8 +3211,13 @@ export type Database = {
         Args: { p_creator_id: string; p_job_id: string; p_message?: string };
         Returns: string;
       };
-      set_job_korean_version: {
-        Args: { p_brief_ko: string; p_job_id: string; p_title_ko: string };
+      set_job_translation: {
+        Args: {
+          p_brief: string;
+          p_job_id: string;
+          p_lang: Database['public']['Enums']['locale_code'];
+          p_title: string;
+        };
         Returns: undefined;
       };
       start_chat_with_selected: {
