@@ -19,6 +19,7 @@
     "db:types": "supabase gen types typescript --local > src/shared/types/database.ts && prettier --write --log-level warn src/shared/types/database.ts"
   },
   "dependencies": {
+    "@sentry/nextjs": "^10.78.1",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.0",
     "clsx": "^2.1.1",
