@@ -40,6 +40,7 @@ export {
   parseAdminJobTab,
   statusAfterUnhide,
   type AdminJob,
+  type AdminJobKoreanVersion,
   type AdminJobSort,
   type AdminJobStatus,
   type AdminJobTab,

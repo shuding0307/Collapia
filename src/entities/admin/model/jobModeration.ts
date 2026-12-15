@@ -21,6 +21,13 @@ export type AdminJobType = (typeof ADMIN_JOB_TYPES)[number];
 export const ADMIN_JOB_SORTS = ['recent', 'deadline', 'applicants'] as const;
 export type AdminJobSort = (typeof ADMIN_JOB_SORTS)[number];
 
+// 공고 글의 한국어 버전 (선택). 회사가 작성 화면에서 올리거나 운영팀이 번역해서 올린다 (2026-12-15)
+export interface AdminJobKoreanVersion {
+  title: string;
+  brief: string;
+  source: 'brand' | 'admin';
+}
+
 export interface AdminJob {
   id: string;
   title: string;
@@ -44,6 +51,10 @@ export interface AdminJob {
   reportCount: number;
   /** 브리프 앞부분 (검토 사유가 된 문장 근처) */
   briefPreview: string;
+  /** 브리프 전체 (영어 버전, 한국어 번역을 올릴 때 원문으로 보여준다) */
+  brief: string;
+  /** 한국어 버전. 없으면 null (한국어 화면에도 영어 버전이 보인다) */
+  koVersion: AdminJobKoreanVersion | null;
   /** 수정 요청을 보냈는지 */
   isEditRequested: boolean;
   /** 숨김 · 수정 요청 때 등록자에게 보인 사유 */

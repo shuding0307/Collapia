@@ -7,6 +7,8 @@ const base = {
   decidedOn: null,
   reportCount: 0,
   reviewFlags: [],
+  brief: '',
+  koVersion: null,
 } satisfies Partial<AdminJob>;
 
 const JOBS: AdminJob[] = [
@@ -182,5 +184,10 @@ const JOBS: AdminJob[] = [
 ];
 
 export async function listAdminJobs(): Promise<AdminJob[]> {
-  return JOBS.map((job) => ({ ...job, reviewFlags: [...job.reviewFlags] }));
+  // 목업은 브리프 전체 대신 미리보기 문장을 원문으로 쓴다
+  return JOBS.map((job) => ({
+    ...job,
+    reviewFlags: [...job.reviewFlags],
+    brief: job.brief || job.briefPreview.replace(/…/g, ''),
+  }));
 }

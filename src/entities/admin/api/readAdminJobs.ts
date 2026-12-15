@@ -24,6 +24,9 @@ type Row = {
   id: string;
   title: string | null;
   brief: string | null;
+  title_ko: string | null;
+  brief_ko: string | null;
+  ko_source: 'brand' | 'admin' | null;
   status: 'draft' | 'open' | 'closed' | 'filled';
   hidden_at: string | null;
   job_type: string | null;
@@ -51,7 +54,7 @@ export async function readAdminJobs(filter?: { id: string }): Promise<AdminJob[]
   let query = supabase
     .from('jobs')
     .select(
-      `id, title, brief, status, hidden_at, job_type, pay_type, pay_amount, currency, applicant_count, deadline, is_rolling, created_at,
+      `id, title, brief, title_ko, brief_ko, ko_source, status, hidden_at, job_type, pay_type, pay_amount, currency, applicant_count, deadline, is_rolling, created_at,
       organizations(name, verification_status),
       profiles!jobs_posted_by_fkey(display_name, account_type)`,
     )
@@ -86,7 +89,12 @@ export async function readAdminJobs(filter?: { id: string }): Promise<AdminJob[]
     ).length;
     const brief = row.brief ?? '';
     const flags: JobReviewFlag[] = [
-      ...(cleared ? [] : detectJobFlags(`${row.title ?? ''}\n${brief}`, row.pay_amount ?? 0)),
+      ...(cleared
+        ? []
+        : detectJobFlags(
+            [row.title, brief, row.title_ko, row.brief_ko].filter(Boolean).join('\n'),
+            row.pay_amount ?? 0,
+          )),
       ...(reportCount > 0 ? (['reported'] as const) : []),
     ];
     return {
@@ -110,6 +118,11 @@ export async function readAdminJobs(filter?: { id: string }): Promise<AdminJob[]
       reviewFlags: status === 'draft' ? [] : flags,
       reportCount,
       briefPreview: status === 'draft' ? '' : briefExcerpt(brief),
+      brief,
+      koVersion:
+        row.title_ko && row.ko_source
+          ? { title: row.title_ko, brief: row.brief_ko ?? '', source: row.ko_source }
+          : null,
       isEditRequested: decision?.edit_requested ?? false,
       message: decision?.message ?? null,
       decidedOn: decision?.decided_at ? toSeoulDay(decision.decided_at) : null,

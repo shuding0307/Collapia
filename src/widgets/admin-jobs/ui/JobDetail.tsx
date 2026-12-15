@@ -1,17 +1,19 @@
 import { useTranslations } from 'next-intl';
 
-import { type AdminJob } from '@/entities/admin';
+import { type AdminJob, type AdminJobKoreanVersion } from '@/entities/admin';
 import { JobReviewPanel, type JobReviewResult } from '@/features/review-job';
+import { JobKoreanVersionPanel } from '@/features/translate-job-korean';
 import { Link } from '@/shared/i18n';
 
 interface Props {
   job: AdminJob;
   payText: string;
   onReviewed: (result: JobReviewResult) => void;
+  onKoreanSaved: (koVersion: AdminJobKoreanVersion | null) => void;
 }
 
-// 상세: 브랜드 · 등록자 · 보수 · 자동 감지 결과 · 브리프 미리보기 · 처리 패널.
-export function JobDetail({ job, payText, onReviewed }: Props) {
+// 상세: 브랜드 · 등록자 · 보수 · 자동 감지 결과 · 브리프 미리보기 · 한국어 버전 · 처리 패널.
+export function JobDetail({ job, payText, onReviewed, onKoreanSaved }: Props) {
   const t = useTranslations('adminJobs.detail');
   const tFlag = useTranslations('adminJobs.flags');
   const tRole = useTranslations('adminJobs.roles');
@@ -54,6 +56,8 @@ export function JobDetail({ job, payText, onReviewed }: Props) {
           </p>
         </section>
       )}
+
+      <JobKoreanVersionPanel job={job} onSaved={onKoreanSaved} />
 
       <JobReviewPanel job={job} onReviewed={onReviewed} />
 
