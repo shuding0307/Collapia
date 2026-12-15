@@ -1,13 +1,12 @@
-import { prelaunchRobotsTxt } from '@/shared/lib';
+import { launchRobotsTxt, prelaunchRobotsTxt } from '@/shared/lib';
 import { routing } from '@/shared/i18n';
 
-// 사전 신청 모드에서만 랜딩 · 사전 신청 폼을 허용하는 robots.txt 를 내놓는다. 모드가 꺼져 있으면 지금처럼 404.
+// 사전 신청 모드에서는 랜딩 · 사전 신청 폼만 허용하고, 출시 후에는 공개 화면을 열되 로그인 뒤 화면과 AI 크롤러를 막는다 (policy/crawling).
 export function GET(request: Request) {
-  const body = prelaunchRobotsTxt(
-    new URL(request.url).origin,
-    routing.locales,
-    routing.defaultLocale,
-  );
-  if (!body) return new Response('Not found', { status: 404 });
+  const origin = new URL(request.url).origin;
+  const { locales, defaultLocale } = routing;
+  const body =
+    prelaunchRobotsTxt(origin, locales, defaultLocale) ??
+    launchRobotsTxt(origin, locales, defaultLocale);
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 }
