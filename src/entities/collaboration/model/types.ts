@@ -41,10 +41,15 @@ export interface AgreementTerms {
   /** 통화별 최소 단위 (USD·EUR = cent, KRW = 원) */
   payAmount: number;
   currency: 'USD' | 'KRW' | 'EUR';
-  videoCount: number;
+  /** 1인당 영상 수. 공고에 글자로만 적었으면 null 이고 videoCountText 에 있다 (2026-12-15) */
+  videoCount: number | null;
+  /** 공고에 글자로 적은 영상 수 (예: "3~5개") */
+  videoCountText?: string | null;
   maxLengthSec: number;
   platforms: ('tiktok' | 'instagram' | 'youtube')[];
-  usageRights: 'organic' | 'ads_30d' | 'ads_90d' | 'unlimited';
+  usageRights: 'organic' | 'ads_30d' | 'ads_90d' | 'unlimited' | 'custom';
+  /** 사용 권한을 직접 입력했을 때의 글 (usageRights = custom) */
+  usageRightsText?: string | null;
   productShipping: boolean;
   /** 회사가 적은 추가 조건 (최대 2,000자) */
   additional: string | null;

@@ -1480,7 +1480,8 @@
       "organic": "Organic only",
       "ads_30d": "Ads for 30 days",
       "ads_90d": "Ads for 90 days",
-      "unlimited": "No time limit"
+      "unlimited": "No time limit",
+      "custom": "Custom"
     },
     "sampleRequiredLong": "Sample video required",
     "applicants": "{count} applied"
@@ -2528,7 +2529,8 @@
       "shippingShort": "Shipping",
       "yes": "Yes",
       "no": "No",
-      "usageRights": "Usage rights"
+      "usageRights": "Usage rights",
+      "videoSpecText": "Up to {seconds}s · {videos} per creator"
     },
     "partyNotice": "COLLAPIA connects brands and creators and is not a party to collaboration agreements. When you are selected, both sides must accept the collaboration terms before the collaboration starts."
   },
@@ -2927,19 +2929,17 @@
       "seconds": "{seconds}s",
       "deadline": "Application deadline",
       "rolling": "Open-ended (no deadline)",
-      "rollingHint": "The date box is disabled and the job stays open until you close it.",
       "rollingRulesLabel": "Open-ended rules",
       "rollingRulesTitle": "Expiry of open-ended applications",
-      "rollingRules": "If an application has no status change for 90 days, it becomes “expired” and the creator is notified. The sample video of an expired application is deleted 30 days later."
+      "rollingRules": "If an application has no status change for 90 days, it becomes “expired” and the creator is notified. The sample video of an expired application is deleted 30 days later.",
+      "videosPerCreatorPlaceholder": "e.g. 3, 3–5"
     },
     "conditions": {
       "title": "Creator requirements",
       "platforms": "Platforms (choose any)",
-      "platformsHint": "You need at least one platform or other platform to publish.",
       "otherPlatforms": "Other platforms",
-      "otherPlatformsHint": "Type platforms that aren’t listed. Up to {max}.",
       "otherPlatformItem": "Other platform {n}",
-      "addOtherPlatform": "+ Add other platform",
+      "addOtherPlatform": "+ Other",
       "removeOtherPlatform": "Remove other platform {n}",
       "remove": "Remove",
       "face": "Face on camera",
@@ -2950,7 +2950,8 @@
       },
       "languages": "Languages (choose any)",
       "countries": "Countries (choose any)",
-      "anyCountry": "Any"
+      "anyCountry": "Any",
+      "otherPlatformPlaceholder": "Platform name"
     },
     "production": {
       "title": "Production and rights",
@@ -2965,7 +2966,8 @@
         "organic": "Organic posts only",
         "ads_30d": "Ads for 30 days",
         "ads_90d": "Ads for 90 days",
-        "unlimited": "No time limit"
+        "unlimited": "No time limit",
+        "custom": "Custom"
       },
       "brief": "Brief (English)",
       "briefCount": "{count}/{max}",
@@ -2981,7 +2983,9 @@
       "addAttachment": "Add files",
       "removeAttachment": "Remove {name}",
       "briefKo": "Brief (Korean)",
-      "briefPlaceholderKo": "제품 설명, 꼭 넣을 내용, 금지 사항, 참고 링크"
+      "briefPlaceholderKo": "제품 설명, 꼭 넣을 내용, 금지 사항, 참고 링크",
+      "usageCustom": "Usage rights details",
+      "usageCustomPlaceholder": "e.g. Ads for 60 days, reposting on brand channels"
     },
     "questions": {
       "title": "Application questions",
@@ -3002,7 +3006,6 @@
           "galaxy": "Galaxy"
         }
       },
-      "intro": "Questions creators answer when they apply. You don’t need to ask what their profile or portfolio already shows (country, language, face on camera). Required answers and auto-reject rules are never shown to creators.",
       "canvasAuto": "Can you run a dedicated account for this app? (added automatically for canvas UGC)",
       "autoAdded": "Added automatically",
       "questionLabel": "Question {n}",
@@ -3031,8 +3034,7 @@
     "warmup": {
       "title": "Dedicated account and warm-up after selection",
       "aside": "(canvas UGC only · up to {max})",
-      "autoAccount": "Registering an activity account is added automatically for each platform of the job and can’t be removed.",
-      "optional": "You can leave warm-up steps empty. Registering an activity account and your approval to start stay as they are.",
+      "autoAccount": "Before warm-up starts, selected creators first register the account they'll use on each platform of this job ({platforms}). This step is added automatically.",
       "loadTemplate": "Load brand default template",
       "stepTitle": "Step {n} title",
       "platform": "Platform",
@@ -3064,7 +3066,8 @@
           "title": "Reposts",
           "description": "Repost at least 5 videos related to the niche."
         }
-      }
+      },
+      "autoAccountNoPlatform": "Before warm-up starts, selected creators first register the account they'll use on each of the job's platforms. This step is added automatically."
     },
     "preview": {
       "label": "Preview card",
@@ -3075,18 +3078,22 @@
       "note": "You can publish right away, verified or not. Unverified brands are marked “Unverified brand”.",
       "unverified": "If you choose an unverified brand ({name}), it is marked “Unverified brand”",
       "postCount": "{count}/{limit} open",
-      "applyVerification": "Apply for verification"
+      "applyVerification": "Apply for verification",
+      "stepOne": "Pressing Next saves what you've written as a draft."
     },
     "actions": {
       "saveDraft": "Save draft",
       "publish": "Publish job",
-      "saving": "Working"
+      "saving": "Working",
+      "next": "Next",
+      "back": "Back"
     },
     "status": {
       "draftSaved": "Draft saved.",
       "publishedTitle": "Your job is live",
       "publishedBody": "We’ll let you know when creators apply.",
-      "viewMyJobs": "View my jobs"
+      "viewMyJobs": "View my jobs",
+      "stepOneMissing": "Some fields still need filling in. Check the messages in red."
     },
     "errors": {
       "required": "This field is required.",
@@ -3113,7 +3120,12 @@
       "ko": "Korean",
       "filled": "· added",
       "hasError": "· check",
-      "hint": "Write in English or Korean. If you write both, visitors see the one in their language. If you write one, everyone sees it."
+      "hint": "Write in English or Korean. If you write both, visitors see the one in their language."
+    },
+    "steps": {
+      "label": "Job posting steps",
+      "content": "Job details",
+      "application": "Application · publish"
     }
   },
   "manager": {

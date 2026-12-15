@@ -60,6 +60,8 @@ export interface JobDraft {
   productShipping: boolean;
   sampleRequired: boolean;
   usageRights: UsageRights;
+  /** 사용 권한을 직접 입력할 때의 글 (usageRights = custom) */
+  usageRightsText: string;
   /** 브리프 영어 버전 (영어 제목과 함께) */
   brief: string;
   /** 브리프 한국어 버전 (한국어 제목과 함께) */
@@ -93,6 +95,7 @@ export const EMPTY_JOB_DRAFT: JobDraft = {
   productShipping: false,
   sampleRequired: true,
   usageRights: 'organic',
+  usageRightsText: '',
   brief: '',
   briefKo: '',
   referenceUrls: [],
@@ -106,7 +109,10 @@ export const JOB_LIMITS = {
   title: 100,
   brief: 5000,
   headcountMax: 100,
+  /** 1인당 영상 수는 글자로 받는다 (예: "3~5개", 2026-12-15). 숫자만 쓰면 1~50 */
+  videosText: 50,
   videosMax: 50,
+  usageRightsText: 200,
   videoLengthMax: 90,
   otherPlatformsMax: 3,
   otherPlatformLength: 30,

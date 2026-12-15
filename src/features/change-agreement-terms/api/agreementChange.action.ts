@@ -158,7 +158,8 @@ export async function proposeAgreementChange(
       p_collaboration_id: collaborationId,
       p_pay_type: parsed.terms.payType,
       p_pay_amount: parsed.terms.payAmount,
-      p_video_count: parsed.terms.videoCount,
+      // 변경안은 숫자로만 받는다 (검증을 통과한 값)
+      p_video_count: parsed.terms.videoCount ?? 0,
       p_max_length_sec: parsed.terms.maxLengthSec,
       p_usage_rights: parsed.terms.usageRights,
       p_product_shipping: parsed.terms.productShipping,

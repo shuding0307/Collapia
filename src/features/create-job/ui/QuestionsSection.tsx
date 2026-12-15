@@ -71,8 +71,6 @@ export function QuestionsSection({ draft, errors, onChange }: SectionProps) {
         </Select>
       }
     >
-      <p className="text-sm text-neutral-600">{t('intro')}</p>
-
       {draft.jobType === 'canvas_ugc' && (
         <div className="flex items-center justify-between gap-3 rounded-card border border-neutral-200 bg-neutral-50 p-4 text-sm">
           <p className="text-neutral-900">{t('canvasAuto')}</p>

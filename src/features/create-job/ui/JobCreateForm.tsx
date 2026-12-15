@@ -1,11 +1,11 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
-import { useState, useTransition } from 'react';
+import { useEffect, useState, useTransition } from 'react';
 
 import { CollaborationTermsNotice } from '@/entities/org';
 import { Link } from '@/shared/i18n';
-import { buttonStyles, Checkbox, Notice } from '@/shared/ui';
+import { buttonStyles, Checkbox, Notice, StepIndicator } from '@/shared/ui';
 
 import { publishJob, saveJobDraft } from '../api/jobDraft.action';
 import {
@@ -15,6 +15,7 @@ import {
   type JobDraft,
   type PostingOrg,
 } from '../model/draft';
+import { isStepOneField, validateJobDraft } from '../model/validate';
 
 import { BasicSection } from './BasicSection';
 import { ConditionsSection } from './ConditionsSection';
@@ -24,11 +25,15 @@ import { QuestionsSection } from './QuestionsSection';
 import { RecruitSection } from './RecruitSection';
 import { WarmupSection } from './WarmupSection';
 
+type Step = 1 | 2;
+
 interface Props {
   orgs: PostingOrg[];
   managerName: string | null;
   /** 임시저장을 이어서 작성할 때 불러온 공고 */
   initial?: { jobId: string; draft: JobDraft };
+  /** 처음 보여줄 단계 (주소의 step=2, 임시저장을 이어서 작성할 때만) */
+  initialStep?: Step;
 }
 
 type Status =
@@ -37,9 +42,18 @@ type Status =
   | { kind: 'published' }
   | { kind: 'error'; message: string };
 
-// 07 공고 등록. 임시저장은 형식만, 게시는 모든 필수 항목과 미인증 동시 게시 한도를 서버가 다시 확인한다.
-export function JobCreateForm({ orgs, managerName, initial }: Props) {
+function seoulToday() {
+  return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date());
+}
+
+// 07 공고 등록. 두 단계로 나눈다 (2026-12-15, 수현):
+//   1단계 = 1~4 (기본 정보 · 모집 · 조건 · 제작). "다음"을 누르면 임시저장하고 1~4 의 필수 항목을 확인한 뒤 2단계로.
+//   2단계 = 5 지원서 질문 · 6 웜업(캔버스 UGC) · 협업 계약 책임 동의 · 게시.
+// 단계는 주소의 step 으로도 남겨서(?draft=id&step=2) 새로고침 · 뒤로 가기에도 같은 단계가 열린다.
+// 임시저장은 형식만, 게시는 모든 필수 항목과 미인증 동시 게시 한도를 서버가 다시 확인한다.
+export function JobCreateForm({ orgs, managerName, initial, initialStep = 1 }: Props) {
   const t = useTranslations('jobCreate');
+  const tIssue = useTranslations('jobCreate.errors');
   const tTerms = useTranslations('brandTerms.ack');
   const [draft, setDraft] = useState<JobDraft>(
     initial?.draft ?? {
@@ -51,6 +65,7 @@ export function JobCreateForm({ orgs, managerName, initial }: Props) {
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
   // 한 번 저장하면 생기는 공고 id. 이어서 저장하면 같은 공고를 고친다 (새 공고를 또 만들지 않는다).
   const [jobId, setJobId] = useState<string | null>(initial?.jobId ?? null);
+  const [step, setStep] = useState<Step>(initial ? initialStep : 1);
   const [isPending, startTransition] = useTransition();
   const locale = useLocale();
   // 제목·브리프 언어 탭 (English | 한국어, 하나 이상). 제목·브리프 칸의 탭이 함께 바뀐다.
@@ -62,6 +77,27 @@ export function JobCreateForm({ orgs, managerName, initial }: Props) {
     return locale === 'ko' ? 'ko' : 'en';
   });
   const org = orgs.find((item) => item.id === draft.orgId);
+
+  // 브라우저 뒤로 · 앞으로 가기로 주소의 step 이 바뀌면 단계도 따라간다
+  useEffect(() => {
+    function onPopState() {
+      const next = new URL(window.location.href).searchParams.get('step') === '2' ? 2 : 1;
+      setStep(next);
+    }
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  function goTo(next: Step, savedJobId: string | null) {
+    const url = new URL(window.location.href);
+    if (savedJobId) url.searchParams.set('draft', savedJobId);
+    if (next === 2) url.searchParams.set('step', '2');
+    else url.searchParams.delete('step');
+    window.history.pushState(null, '', url);
+    setStep(next);
+    setStatus({ kind: 'idle' });
+    window.scrollTo({ top: 0 });
+  }
 
   function change(patch: Partial<JobDraft>) {
     setDraft((prev) => ({ ...prev, ...patch }));
@@ -75,6 +111,14 @@ export function JobCreateForm({ orgs, managerName, initial }: Props) {
       ),
     );
     if (status.kind !== 'idle') setStatus({ kind: 'idle' });
+  }
+
+  // 지금 탭에는 오류가 없고 다른 언어 탭에만 있으면 그 탭을 연다
+  function showLangTabWithError(fieldErrors: Record<string, string>) {
+    const enError = Boolean(fieldErrors.title || fieldErrors.brief);
+    const koError = Boolean(fieldErrors.titleKo || fieldErrors.briefKo);
+    if (contentLang === 'en' && koError && !enError) setContentLang('ko');
+    if (contentLang === 'ko' && enError && !koError) setContentLang('en');
   }
 
   function submit(mode: 'draft' | 'publish') {
@@ -92,12 +136,45 @@ export function JobCreateForm({ orgs, managerName, initial }: Props) {
         if (savedJobId) setJobId(savedJobId);
         setErrors(fieldErrors);
         setStatus({ kind: 'error', message: result.message });
-        // 지금 탭에는 오류가 없고 다른 언어 탭에만 있으면 그 탭을 연다
-        const enError = Boolean(fieldErrors.title || fieldErrors.brief);
-        const koError = Boolean(fieldErrors.titleKo || fieldErrors.briefKo);
-        if (contentLang === 'en' && koError && !enError) setContentLang('ko');
-        if (contentLang === 'ko' && enError && !koError) setContentLang('en');
+        showLangTabWithError(fieldErrors);
+        // 게시하다 1단계 칸에서 막히면 1단계로 돌아가 보여준다
+        if (step === 2 && Object.keys(fieldErrors).some(isStepOneField))
+          goTo(1, savedJobId ?? jobId);
       }
+    });
+  }
+
+  // 1단계 → 2단계: 임시저장하고, 1~4 의 필수 항목을 게시 기준으로 확인한다
+  function next() {
+    startTransition(async () => {
+      const saved = await saveJobDraft(draft, jobId);
+      if (!saved.ok) {
+        const { jobId: savedJobId, ...fieldErrors } = saved.fieldErrors ?? {};
+        if (savedJobId) setJobId(savedJobId);
+        setErrors(fieldErrors);
+        setStatus({ kind: 'error', message: saved.message });
+        showLangTabWithError(fieldErrors);
+        return;
+      }
+      setJobId(saved.data.jobId);
+      const issues = validateJobDraft(draft, {
+        mode: 'publish',
+        today: seoulToday(),
+        org: org ?? null,
+      });
+      const stepOne = Object.fromEntries(
+        Object.entries(issues)
+          .filter(([field]) => isStepOneField(field))
+          .map(([field, issue]) => [field, tIssue(issue.code, issue.params)]),
+      );
+      if (Object.keys(stepOne).length > 0) {
+        setErrors(stepOne);
+        setStatus({ kind: 'error', message: t('status.stepOneMissing') });
+        showLangTabWithError(stepOne);
+        return;
+      }
+      setErrors({});
+      goTo(2, saved.data.jobId);
     });
   }
 
@@ -105,102 +182,142 @@ export function JobCreateForm({ orgs, managerName, initial }: Props) {
   const langProps = { contentLang, onContentLangChange: setContentLang };
   const isCanvas = draft.jobType === 'canvas_ugc';
 
-  return (
-    <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-      <form
-        noValidate
-        onSubmit={(event) => event.preventDefault()}
-        className="flex min-w-0 flex-col gap-4 md:gap-6"
+  const draftButton = (className?: string) => (
+    <button
+      type="button"
+      disabled={isPending}
+      onClick={() => submit('draft')}
+      className={buttonStyles({ className })}
+    >
+      {t('actions.saveDraft')}
+    </button>
+  );
+  const primaryButton = (className?: string) =>
+    step === 1 ? (
+      <button
+        type="button"
+        disabled={isPending}
+        onClick={next}
+        className={buttonStyles({ variant: 'primary', className })}
       >
-        {status.kind === 'error' && <Notice tone="warning">{status.message}</Notice>}
-        {status.kind === 'draftSaved' && <Notice>{t('status.draftSaved')}</Notice>}
-        {status.kind === 'published' && (
-          <Notice title={t('status.publishedTitle')}>
-            {t('status.publishedBody')}{' '}
-            <Link href="/studio/jobs" className="text-neutral-900 underline underline-offset-2">
-              {t('status.viewMyJobs')}
-            </Link>
-          </Notice>
-        )}
+        {isPending ? t('actions.saving') : t('actions.next')}
+      </button>
+    ) : (
+      <button
+        type="button"
+        disabled={isPending || status.kind === 'published'}
+        onClick={() => submit('publish')}
+        className={buttonStyles({ variant: 'primary', className })}
+      >
+        {isPending ? t('actions.saving') : t('actions.publish')}
+      </button>
+    );
+  const backButton = (className?: string) => (
+    <button
+      type="button"
+      disabled={isPending}
+      onClick={() => goTo(1, jobId)}
+      className={buttonStyles({ variant: 'ghost', className })}
+    >
+      {t('actions.back')}
+    </button>
+  );
 
-        <BasicSection {...sectionProps} {...langProps} orgs={orgs} managerName={managerName} />
-        <RecruitSection {...sectionProps} />
-        <ConditionsSection {...sectionProps} />
-        <ProductionSection {...sectionProps} {...langProps} />
-        <QuestionsSection {...sectionProps} />
-        {isCanvas && <WarmupSection {...sectionProps} />}
-
-        <section aria-label={t('termsNotice.label')} className="flex flex-col gap-3">
-          <CollaborationTermsNotice variant="short" />
-          <Checkbox
-            label={tTerms('publish')}
-            checked={draft.termsAck}
-            aria-invalid={errors.termsAck ? true : undefined}
-            onChange={(event) => change({ termsAck: event.target.checked })}
-          />
-          {errors.termsAck && (
-            <p role="alert" className="text-xs text-danger">
-              {errors.termsAck}
-            </p>
+  return (
+    <div className="flex flex-col gap-6">
+      <StepIndicator
+        label={t('steps.label')}
+        steps={[t('steps.content'), t('steps.application')]}
+        currentIndex={step - 1}
+      />
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <form
+          noValidate
+          onSubmit={(event) => event.preventDefault()}
+          className="flex min-w-0 flex-col gap-4 md:gap-6"
+        >
+          {status.kind === 'error' && <Notice tone="warning">{status.message}</Notice>}
+          {status.kind === 'draftSaved' && <Notice>{t('status.draftSaved')}</Notice>}
+          {status.kind === 'published' && (
+            <Notice title={t('status.publishedTitle')}>
+              {t('status.publishedBody')}{' '}
+              <Link href="/studio/jobs" className="text-neutral-900 underline underline-offset-2">
+                {t('status.viewMyJobs')}
+              </Link>
+            </Notice>
           )}
-        </section>
 
-        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-          <p className="text-sm text-neutral-600">
-            {org && !org.isVerified ? (
-              <>
-                {t('footer.unverified', { name: org.name })} ·{' '}
-                {t('footer.postCount', { count: org.openJobCount, limit: UNVERIFIED_POST_LIMIT })} ·{' '}
-                <Link href="/me/verify" className="text-neutral-900 underline underline-offset-2">
-                  {t('footer.applyVerification')}
-                </Link>
-              </>
-            ) : (
-              t('footer.note')
-            )}
-          </p>
-          <div className="hidden gap-2 md:flex">
-            <button
-              type="button"
-              disabled={isPending}
-              onClick={() => submit('draft')}
-              className={buttonStyles()}
-            >
-              {t('actions.saveDraft')}
-            </button>
-            <button
-              type="button"
-              disabled={isPending || status.kind === 'published'}
-              onClick={() => submit('publish')}
-              className={buttonStyles({ variant: 'primary' })}
-            >
-              {isPending ? t('actions.saving') : t('actions.publish')}
-            </button>
+          {step === 1 ? (
+            <>
+              <BasicSection
+                {...sectionProps}
+                {...langProps}
+                orgs={orgs}
+                managerName={managerName}
+              />
+              <RecruitSection {...sectionProps} />
+              <ConditionsSection {...sectionProps} />
+              <ProductionSection {...sectionProps} {...langProps} />
+            </>
+          ) : (
+            <>
+              <QuestionsSection {...sectionProps} />
+              {isCanvas && <WarmupSection {...sectionProps} />}
+
+              <section aria-label={t('termsNotice.label')} className="flex flex-col gap-3">
+                <CollaborationTermsNotice variant="short" />
+                <Checkbox
+                  label={tTerms('publish')}
+                  checked={draft.termsAck}
+                  aria-invalid={errors.termsAck ? true : undefined}
+                  onChange={(event) => change({ termsAck: event.target.checked })}
+                />
+                {errors.termsAck && (
+                  <p role="alert" className="text-xs text-danger">
+                    {errors.termsAck}
+                  </p>
+                )}
+              </section>
+            </>
+          )}
+
+          <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+            <p className="text-sm text-neutral-600">
+              {step === 2 && org && !org.isVerified ? (
+                <>
+                  {t('footer.unverified', { name: org.name })} ·{' '}
+                  {t('footer.postCount', {
+                    count: org.openJobCount,
+                    limit: UNVERIFIED_POST_LIMIT,
+                  })}{' '}
+                  ·{' '}
+                  <Link href="/me/verify" className="text-neutral-900 underline underline-offset-2">
+                    {t('footer.applyVerification')}
+                  </Link>
+                </>
+              ) : step === 1 ? (
+                t('footer.stepOne')
+              ) : (
+                t('footer.note')
+              )}
+            </p>
+            <div className="hidden gap-2 md:flex">
+              {step === 2 && backButton()}
+              {draftButton()}
+              {primaryButton()}
+            </div>
           </div>
-        </div>
 
-        <div className="fixed inset-x-0 bottom-0 z-30 flex gap-2 border-t border-neutral-200 bg-neutral-0 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
-          <button
-            type="button"
-            disabled={isPending}
-            onClick={() => submit('draft')}
-            className={buttonStyles({ className: 'flex-1' })}
-          >
-            {t('actions.saveDraft')}
-          </button>
-          <button
-            type="button"
-            disabled={isPending || status.kind === 'published'}
-            onClick={() => submit('publish')}
-            className={buttonStyles({ variant: 'primary', className: 'flex-[2]' })}
-          >
-            {isPending ? t('actions.saving') : t('actions.publish')}
-          </button>
-        </div>
-      </form>
+          <div className="fixed inset-x-0 bottom-0 z-30 flex gap-2 border-t border-neutral-200 bg-neutral-0 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
+            {step === 2 && backButton('flex-1')}
+            {draftButton('flex-1')}
+            {primaryButton('flex-[2]')}
+          </div>
+        </form>
 
-      <div className="lg:sticky lg:top-24">
-        <JobPreview draft={draft} org={org} managerName={managerName} contentLang={contentLang} />
+        <div className="lg:sticky lg:top-24">
+          <JobPreview draft={draft} org={org} managerName={managerName} contentLang={contentLang} />
+        </div>
       </div>
     </div>
   );

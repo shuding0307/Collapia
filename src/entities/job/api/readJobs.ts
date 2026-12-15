@@ -31,7 +31,7 @@ const SUMMARY_SELECT = `id, title, title_en, title_ko, job_type, platforms, othe
   organizations!inner(id, slug, name, logo_path, verification_status),
   profiles!jobs_posted_by_fkey(id, display_name, account_type)`;
 
-const DETAIL_SELECT = `${SUMMARY_SELECT}, status, brief, brief_en, brief_ko, content_lang, reference_video_urls, usage_rights, video_count, hidden_at`;
+const DETAIL_SELECT = `${SUMMARY_SELECT}, status, brief, brief_en, brief_ko, content_lang, reference_video_urls, usage_rights, usage_rights_detail, video_count, video_count_text, hidden_at`;
 
 type SummaryRow = {
   id: string;
@@ -264,6 +264,8 @@ export async function readJobById(id: string): Promise<JobDetail | null> {
     reference_video_urls: string[];
     usage_rights: JobDetail['usageRights'] | null;
     video_count: number | null;
+    video_count_text: string | null;
+    usage_rights_detail: { text?: string } | null;
     hidden_at: string | null;
   };
 
@@ -297,7 +299,9 @@ export async function readJobById(id: string): Promise<JobDetail | null> {
     translation: null,
     referenceVideos: toReferenceVideos(row.reference_video_urls),
     usageRights: row.usage_rights ?? 'organic',
-    videosPerCreator: row.video_count ?? 1,
+    usageRightsText: row.usage_rights_detail?.text ?? null,
+    videosPerCreator: row.video_count ?? 0,
+    videosPerCreatorText: row.video_count_text,
     deadline: row.deadline,
     selectedCount: row.selected_count,
     managerId: row.profiles?.account_type === 'manager' ? row.profiles.id : null,

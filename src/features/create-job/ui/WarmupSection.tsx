@@ -65,12 +65,10 @@ export function WarmupSection({ draft, errors, onChange }: SectionProps) {
       }
     >
       <Notice>
-        {t('autoAccount')}
-        {platformNames.length > 0 && (
-          <span className="font-medium text-neutral-900"> ({platformNames.join(', ')})</span>
-        )}
+        {platformNames.length > 0
+          ? t('autoAccount', { platforms: platformNames.join(', ') })
+          : t('autoAccountNoPlatform')}
       </Notice>
-      <p className="text-sm text-neutral-600">{t('optional')}</p>
 
       {errors.warmupSteps && (
         <p role="alert" className="text-sm text-danger">

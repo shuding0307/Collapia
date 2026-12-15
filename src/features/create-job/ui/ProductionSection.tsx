@@ -10,7 +10,8 @@ import { ContentLangTabs } from './ContentLangTabs';
 import { FormSection } from './FormSection';
 import type { ContentLangProps, SectionProps } from './section-types';
 
-const USAGE_RIGHTS = ['organic', 'ads_30d', 'ads_90d', 'unlimited'] as const;
+// custom = 직접 입력 (2026-12-15)
+const USAGE_RIGHTS = ['organic', 'ads_30d', 'ads_90d', 'unlimited', 'custom'] as const;
 
 // 4. 제작 · 권리: 제품 배송, 샘플 영상 필수, 사용 권한, 브리프, 레퍼런스 영상 링크, 첨부 파일.
 export function ProductionSection({
@@ -65,21 +66,39 @@ export function ProductionSection({
         </FieldGroup>
       </div>
 
-      <Field label={t('usageRights')} htmlFor="job-usage">
-        <Select
-          id="job-usage"
-          value={draft.usageRights}
-          onChange={(event) =>
-            onChange({ usageRights: event.target.value as (typeof USAGE_RIGHTS)[number] })
-          }
-        >
-          {USAGE_RIGHTS.map((value) => (
-            <option key={value} value={value}>
-              {t(`usageOptions.${value}`)}
-            </option>
-          ))}
-        </Select>
-      </Field>
+      <div className="flex flex-col gap-2">
+        <Field label={t('usageRights')} htmlFor="job-usage">
+          <Select
+            id="job-usage"
+            value={draft.usageRights}
+            onChange={(event) =>
+              onChange({ usageRights: event.target.value as (typeof USAGE_RIGHTS)[number] })
+            }
+          >
+            {USAGE_RIGHTS.map((value) => (
+              <option key={value} value={value}>
+                {t(`usageOptions.${value}`)}
+              </option>
+            ))}
+          </Select>
+        </Field>
+        {draft.usageRights === 'custom' && (
+          <Field
+            label={t('usageCustom')}
+            htmlFor="job-usage-text"
+            error={errors.usageRightsText}
+            isRequired
+          >
+            <Input
+              id="job-usage-text"
+              value={draft.usageRightsText}
+              maxLength={JOB_LIMITS.usageRightsText}
+              placeholder={t('usageCustomPlaceholder')}
+              onChange={(event) => onChange({ usageRightsText: event.target.value })}
+            />
+          </Field>
+        )}
+      </div>
 
       <div className="flex flex-col gap-3">
         <ContentLangTabs

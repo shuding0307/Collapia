@@ -102,12 +102,16 @@ export async function saveJobDraftDb(
     platforms: draft.platforms,
     other_platforms: draft.otherPlatforms.map((value) => value.trim()).filter(Boolean),
     video_length_sec: toInt(draft.videoLengthSec),
-    video_count: toInt(draft.videosPerCreator),
+    // 1인당 영상 수는 글자 그대로, 숫자만 썼으면 숫자 칸에도 (협업 조건 변경 등은 숫자를 쓴다)
+    video_count: /^\d+$/.test(draft.videosPerCreator.trim()) ? toInt(draft.videosPerCreator) : null,
+    video_count_text: draft.videosPerCreator.trim() || null,
     is_rolling: draft.isRolling,
     // 마감일은 그날 끝(한국 시간)까지
     deadline: draft.isRolling || draft.deadline === '' ? null : `${draft.deadline}T23:59:59+09:00`,
     product_shipping: draft.productShipping,
     usage_rights: draft.usageRights,
+    usage_rights_detail:
+      draft.usageRights === 'custom' ? { text: draft.usageRightsText.trim() } : null,
     sample_required: draft.sampleRequired,
     auto_reject_on_knockout: draft.questions.some(
       (question) =>
