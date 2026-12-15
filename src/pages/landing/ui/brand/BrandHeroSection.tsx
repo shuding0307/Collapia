@@ -1,6 +1,10 @@
 import { getTranslations } from 'next-intl/server';
 
-import { isPrelaunchMode, PRE_REGISTER_PATHS } from '@/shared/config/prelaunch';
+import {
+  isCompanySignupOpen,
+  isPrelaunchMode,
+  PRE_REGISTER_PATHS,
+} from '@/shared/config/prelaunch';
 import { Link } from '@/shared/i18n';
 import { buttonStyles, PageContainer } from '@/shared/ui';
 
@@ -29,7 +33,7 @@ export async function BrandHeroSection({ isLead = true }: Props) {
         <p className="max-w-xl text-base leading-relaxed text-neutral-600 md:text-lg">
           {t('description')}
         </p>
-        {isPrelaunchMode() ? (
+        {isPrelaunchMode() && !isCompanySignupOpen() ? (
           <div className="flex flex-col items-start gap-3">
             <Link
               href={PRE_REGISTER_PATHS.brand}
