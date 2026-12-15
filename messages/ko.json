@@ -2921,11 +2921,9 @@
       "headcount": "모집 인원",
       "payType": "보수 방식",
       "amount": "금액",
-      "amountHint": "통화의 기본 단위로 적어요. (달러면 20 = $20)",
       "currency": "통화",
       "videosPerCreator": "1인당 영상 수",
       "videoLength": "영상 길이 (초)",
-      "videoLengthHint": "버튼을 누르면 칸에 값이 들어가요. 최대 {max}초예요.",
       "seconds": "{seconds}초",
       "deadline": "지원 마감일",
       "rolling": "상시 모집 (마감일 없음)",
@@ -3034,7 +3032,6 @@
     "warmup": {
       "title": "선정 후 활동 계정 · 웜업",
       "aside": "(캔버스 UGC 만 · 최대 {max}개)",
-      "autoAccount": "선정된 크리에이터는 웜업을 시작하기 전에 이 공고의 플랫폼({platforms})마다 활동할 계정을 먼저 등록해요. 이 단계는 자동으로 들어가요.",
       "loadTemplate": "브랜드 기본 템플릿 불러오기",
       "stepTitle": "단계 {n} 제목",
       "platform": "플랫폼",
@@ -3067,7 +3064,11 @@
           "description": "분야와 관련된 영상을 5개 이상 리포스트해 주세요."
         }
       },
-      "autoAccountNoPlatform": "선정된 크리에이터는 웜업을 시작하기 전에 공고의 플랫폼마다 활동할 계정을 먼저 등록해요. 이 단계는 자동으로 들어가요."
+      "infoLabel": "활동 계정 · 웜업 안내",
+      "infoTitle": "선정 후 활동 계정 · 웜업",
+      "infoAccount": "활동 계정: 선정된 크리에이터가 이 공고에서 쓸 계정 링크를 플랫폼({platforms})마다 올리는 단계예요. 자동으로 들어가고 뺄 수 없어요.",
+      "infoAccountNoPlatform": "활동 계정: 선정된 크리에이터가 이 공고에서 쓸 계정 링크를 공고의 플랫폼마다 올리는 단계예요. 자동으로 들어가고 뺄 수 없어요.",
+      "infoWarmup": "웜업: 영상을 올리기 전에 그 계정을 키우려고 크리에이터에게 부탁하는 활동이에요 (예: 하루 이용 시간, 좋아요, 팔로우). 필요할 때만 단계를 넣으면 되는 선택 항목이에요."
     },
     "preview": {
       "label": "미리보기 카드",
@@ -3075,7 +3076,7 @@
       "brandPlaceholder": "브랜드"
     },
     "footer": {
-      "note": "인증 여부와 상관없이 바로 게시할 수 있어요. 미인증 브랜드는 \"미인증 브랜드\"로 표시돼요.",
+      "note": "미인증 브랜드도 바로 게시되고 \"미인증 브랜드\"로 표시돼요.",
       "unverified": "미인증 브랜드({name})를 고르면 \"미인증 브랜드\"로 표시돼요",
       "postCount": "게시 중 {count}/{limit}",
       "applyVerification": "인증 배지 신청",

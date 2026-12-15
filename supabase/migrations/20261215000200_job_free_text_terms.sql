@@ -3,6 +3,8 @@
 --     (협업 조건 변경 등 숫자가 필요한 곳은 video_count). 게시할 때는 둘 중 하나가 있으면 된다.
 --   사용 권한을 직접 입력할 수 있다: usage_rights = 'custom' + usage_rights_detail.text.
 --   협업 조건(계약) 첫 제안에 두 글자 값을 함께 담는다 (video_count_text, usage_rights_text).
+--   얼굴 노출은 화면에서 기본값 없이 직접 고른다: 임시저장에서는 비워 둘 수 있고(null), 게시하려면 있어야 한다.
+--     (열 기본값 'any' 는 테스트 · 시드처럼 직접 넣는 행을 위해 남긴다)
 
 alter type public.usage_rights add value if not exists 'custom';
 
@@ -10,6 +12,10 @@ alter table public.jobs
   add column video_count_text text check (char_length(video_count_text) <= 50);
 
 grant insert (video_count_text), update (video_count_text) on public.jobs to authenticated;
+
+alter table public.jobs
+  alter column face_requirement drop not null,
+  add constraint jobs_face_requirement_when_published check (status = 'draft' or face_requirement is not null);
 
 -- 임시저장: 영상 수 글자, 사용 권한 직접 입력 글을 함께 쓴다 (나머지는 20261215000100 과 같다)
 create or replace function public.save_job_draft(
@@ -40,7 +46,7 @@ begin
     values (
       p_org_id, (select auth.uid()), job.title_en, job.brief_en, job.title_ko, job.brief_ko, job.job_type,
       coalesce(job.reference_video_urls, '{}'), job.headcount, job.pay_type, job.pay_amount, job.currency,
-      coalesce(job.face_requirement, 'any'), coalesce(job.languages, '{}'), coalesce(job.countries, '{}'),
+      job.face_requirement, coalesce(job.languages, '{}'), coalesce(job.countries, '{}'),
       coalesce(job.platforms, '{}'), coalesce(job.other_platforms, '{}'), job.video_length_sec, job.video_count,
       job.video_count_text, coalesce(job.is_rolling, false), job.deadline, coalesce(job.product_shipping, false),
       job.usage_rights, job.usage_rights_detail,
@@ -53,7 +59,7 @@ begin
         job_type = job.job_type,
         reference_video_urls = coalesce(job.reference_video_urls, '{}'), headcount = job.headcount,
         pay_type = job.pay_type, pay_amount = job.pay_amount, currency = job.currency,
-        face_requirement = coalesce(job.face_requirement, 'any'), languages = coalesce(job.languages, '{}'),
+        face_requirement = job.face_requirement, languages = coalesce(job.languages, '{}'),
         countries = coalesce(job.countries, '{}'), platforms = coalesce(job.platforms, '{}'),
         other_platforms = coalesce(job.other_platforms, '{}'), video_length_sec = job.video_length_sec,
         video_count = job.video_count, video_count_text = job.video_count_text, is_rolling = coalesce(job.is_rolling, false), deadline = job.deadline,
@@ -118,6 +124,7 @@ begin
   if job.pay_amount is null then missing := array_append(missing, 'pay_amount'); end if;
   if job.currency is null then missing := array_append(missing, 'currency'); end if;
   if job.video_length_sec is null then missing := array_append(missing, 'video_length_sec'); end if;
+  if job.face_requirement is null then missing := array_append(missing, 'face_requirement'); end if;
   if job.video_count is null and coalesce(trim(job.video_count_text), '') = '' then missing := array_append(missing, 'video_count'); end if;
   if cardinality(job.platforms) = 0 and cardinality(job.other_platforms) = 0 then missing := array_append(missing, 'platforms'); end if;
   if job.usage_rights is null

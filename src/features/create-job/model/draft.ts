@@ -53,7 +53,8 @@ export interface JobDraft {
   deadlineDaysLeft: number | null;
   platforms: JobPlatform[];
   otherPlatforms: string[];
-  faceRequirement: FaceRequirement;
+  /** 기본값 없음: 게시하려면 골라야 한다 (2026-12-15) */
+  faceRequirement: FaceRequirement | null;
   languages: string[];
   /** 비어 있으면 국가 무관 */
   countries: string[];
@@ -89,7 +90,7 @@ export const EMPTY_JOB_DRAFT: JobDraft = {
   deadlineDaysLeft: null,
   platforms: [],
   otherPlatforms: [],
-  faceRequirement: 'any',
+  faceRequirement: null,
   languages: [],
   countries: [],
   productShipping: false,

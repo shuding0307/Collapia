@@ -158,7 +158,7 @@ export async function readApplicants(jobId: string, viewerId: string): Promise<A
       failed.push('language');
     }
     if (job.countries.length > 0 && !job.countries.includes(country)) failed.push('country');
-    const allowedFaces = FACE_MATCH[job.face_requirement];
+    const allowedFaces = job.face_requirement ? FACE_MATCH[job.face_requirement] : undefined;
     if (allowedFaces && !allowedFaces.includes(face)) failed.push('face');
     if (!row.meets_requirements || rowAnswers.some((answer) => !answer.passes_knockout)) {
       failed.push('question');

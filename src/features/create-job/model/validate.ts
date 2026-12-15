@@ -58,7 +58,8 @@ export function validateJobDraft(
   if (isPublish && !draft.termsAck) issues.termsAck = { code: 'termsAckRequired' };
   if (!JOB_TYPES.includes(draft.jobType)) issues.jobType = { code: 'unknownOption' };
   if (!PAY_TYPES.includes(draft.payType)) issues.payType = { code: 'unknownOption' };
-  if (!FACE_REQUIREMENTS.includes(draft.faceRequirement))
+  if (draft.faceRequirement === null) need('faceRequirement', true);
+  else if (!FACE_REQUIREMENTS.includes(draft.faceRequirement))
     issues.faceRequirement = { code: 'unknownOption' };
 
   const checkInteger = (field: string, value: string, min: number, max: number) => {

@@ -57,7 +57,6 @@ export function RecruitSection({ draft, errors, onChange }: SectionProps) {
           label={t('amount')}
           htmlFor="job-pay-amount"
           error={errors.payAmount}
-          hint={t('amountHint')}
           isRequired
         >
           <div className="grid grid-cols-[1fr_6rem] gap-2">
@@ -102,7 +101,6 @@ export function RecruitSection({ draft, errors, onChange }: SectionProps) {
           label={t('videoLength')}
           htmlFor="job-video-length"
           error={errors.videoLengthSec}
-          hint={t('videoLengthHint', { max: JOB_LIMITS.videoLengthMax })}
           isRequired
         >
           <div className="flex flex-col gap-2">

@@ -1430,7 +1430,7 @@ export type Database = {
           deadline: string | null;
           en_source: string | null;
           en_updated_at: string | null;
-          face_requirement: Database['public']['Enums']['face_requirement'];
+          face_requirement: Database['public']['Enums']['face_requirement'] | null;
           headcount: number | null;
           hidden_at: string | null;
           id: string;
@@ -1478,7 +1478,7 @@ export type Database = {
           deadline?: string | null;
           en_source?: string | null;
           en_updated_at?: string | null;
-          face_requirement?: Database['public']['Enums']['face_requirement'];
+          face_requirement?: Database['public']['Enums']['face_requirement'] | null;
           headcount?: number | null;
           hidden_at?: string | null;
           id?: string;
@@ -1525,7 +1525,7 @@ export type Database = {
           deadline?: string | null;
           en_source?: string | null;
           en_updated_at?: string | null;
-          face_requirement?: Database['public']['Enums']['face_requirement'];
+          face_requirement?: Database['public']['Enums']['face_requirement'] | null;
           headcount?: number | null;
           hidden_at?: string | null;
           id?: string;

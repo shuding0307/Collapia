@@ -87,7 +87,13 @@ export function ConditionsSection({ draft, errors, onChange }: SectionProps) {
       </FieldGroup>
 
       <div className="grid gap-5 md:grid-cols-3">
-        <FieldGroup legend={t('face')}>
+        <FieldGroup
+          legend={
+            <>
+              {t('face')} <span className="text-danger">*</span>
+            </>
+          }
+        >
           <div className="flex flex-wrap gap-2">
             {FACE_REQUIREMENTS.map((value) => (
               <Chip
@@ -100,6 +106,11 @@ export function ConditionsSection({ draft, errors, onChange }: SectionProps) {
               />
             ))}
           </div>
+          {errors.faceRequirement && (
+            <p role="alert" className="text-xs text-danger">
+              {errors.faceRequirement}
+            </p>
+          )}
         </FieldGroup>
 
         <FieldGroup legend={t('languages')}>

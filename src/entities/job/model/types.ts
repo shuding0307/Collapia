@@ -24,7 +24,8 @@ export interface JobSummary {
   jobType: JobType;
   platforms: JobPlatform[];
   otherPlatforms: string[];
-  faceRequirement: FaceRequirement;
+  /** 게시된 공고는 항상 있다. 작성 중 미리보기에서만 비어 있을 수 있다 */
+  faceRequirement: FaceRequirement | null;
   languages: string[];
   countries: string[];
   payType: PayType;

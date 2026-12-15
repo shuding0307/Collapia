@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useTransition } from 'react';
 
 import { buildDefaultWarmupSteps, WarmupStepsEditor, type WarmupStepDraft } from '@/entities/job';
-import { Button, Notice } from '@/shared/ui';
+import { Button, InfoDisclosure } from '@/shared/ui';
 
 import { loadWarmupTemplate } from '../api/loadWarmupTemplate.action';
 import { JOB_LIMITS } from '../model/draft';
@@ -13,6 +13,7 @@ import { FormSection } from './FormSection';
 import type { SectionProps } from './section-types';
 
 // 6. 선정 후 활동 계정 · 웜업 (캔버스 UGC 일 때만, ADR-0018). 활동 계정 등록은 공고 플랫폼마다 자동으로 들어가고 지울 수 없다.
+// 설명은 제목 옆 아이콘에 마우스를 올리면 보인다 (2026-12-15, 수현). 웜업 단계는 필요할 때만 넣는 선택 항목.
 // "브랜드 기본 템플릿 불러오기"는 브랜드 설정에 저장한 템플릿을, 저장한 적이 없으면 기본 항목 4개를 뒤에 붙인다.
 export function WarmupSection({ draft, errors, onChange }: SectionProps) {
   const t = useTranslations('jobCreate.warmup');
@@ -54,6 +55,16 @@ export function WarmupSection({ draft, errors, onChange }: SectionProps) {
       number={6}
       title={t('title')}
       aside={t('aside', { max: JOB_LIMITS.warmupStepsMax })}
+      info={
+        <InfoDisclosure trigger="hover" iconOnly label={t('infoLabel')} title={t('infoTitle')}>
+          <p>
+            {platformNames.length > 0
+              ? t('infoAccount', { platforms: platformNames.join(', ') })
+              : t('infoAccountNoPlatform')}
+          </p>
+          <p className="mt-2">{t('infoWarmup')}</p>
+        </InfoDisclosure>
+      }
       action={
         <Button
           size="sm"
@@ -64,12 +75,6 @@ export function WarmupSection({ draft, errors, onChange }: SectionProps) {
         </Button>
       }
     >
-      <Notice>
-        {platformNames.length > 0
-          ? t('autoAccount', { platforms: platformNames.join(', ') })
-          : t('autoAccountNoPlatform')}
-      </Notice>
-
       {errors.warmupSteps && (
         <p role="alert" className="text-sm text-danger">
           {errors.warmupSteps}

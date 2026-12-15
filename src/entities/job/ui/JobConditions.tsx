@@ -32,7 +32,7 @@ function useConditionValues(job: JobDetail) {
       : t('videoSpec', { seconds: job.videoLengthSec, count: job.videosPerCreator }),
     videosPerCreator:
       job.videosPerCreatorText || t('videosPerCreatorValue', { count: job.videosPerCreator }),
-    face: t(`faceValue.${job.faceRequirement}`),
+    face: t(`faceValue.${job.faceRequirement ?? 'any'}`),
     languageCountry: formatLanguageAndCountry(
       job.languages,
       job.countries,

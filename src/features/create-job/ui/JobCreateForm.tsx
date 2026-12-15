@@ -281,8 +281,9 @@ export function JobCreateForm({ orgs, managerName, initial, initialStep = 1 }: P
             </>
           )}
 
-          <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-            <p className="text-sm text-neutral-600">
+          {/* 안내 글은 버튼 바로 왼쪽에 한 줄로 (2026-12-15, 수현) */}
+          <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-end">
+            <p className="min-w-0 text-xs text-neutral-600 md:text-right">
               {step === 2 && org && !org.isVerified ? (
                 <>
                   {t('footer.unverified', { name: org.name })} ·{' '}

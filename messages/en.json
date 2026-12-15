@@ -2921,11 +2921,9 @@
       "headcount": "Creators wanted",
       "payType": "Pay type",
       "amount": "Amount",
-      "amountHint": "In the currency’s main unit (20 = $20).",
       "currency": "Currency",
       "videosPerCreator": "Videos per creator",
       "videoLength": "Video length (seconds)",
-      "videoLengthHint": "The buttons fill in the box. Up to {max} seconds.",
       "seconds": "{seconds}s",
       "deadline": "Application deadline",
       "rolling": "Open-ended (no deadline)",
@@ -3034,7 +3032,6 @@
     "warmup": {
       "title": "Dedicated account and warm-up after selection",
       "aside": "(canvas UGC only · up to {max})",
-      "autoAccount": "Before warm-up starts, selected creators first register the account they'll use on each platform of this job ({platforms}). This step is added automatically.",
       "loadTemplate": "Load brand default template",
       "stepTitle": "Step {n} title",
       "platform": "Platform",
@@ -3067,7 +3064,11 @@
           "description": "Repost at least 5 videos related to the niche."
         }
       },
-      "autoAccountNoPlatform": "Before warm-up starts, selected creators first register the account they'll use on each of the job's platforms. This step is added automatically."
+      "infoLabel": "About active accounts and warm-up",
+      "infoTitle": "Active account · warm-up after selection",
+      "infoAccount": "Active account: selected creators post the link of the account they'll use for this job on each platform ({platforms}). This step is added automatically and can't be removed.",
+      "infoAccountNoPlatform": "Active account: selected creators post the link of the account they'll use for this job on each of the job's platforms. This step is added automatically and can't be removed.",
+      "infoWarmup": "Warm-up: activities you ask creators to do to grow that account before posting (e.g. daily use, likes, follows). It's optional, so add steps only if you need them."
     },
     "preview": {
       "label": "Preview card",
@@ -3075,7 +3076,7 @@
       "brandPlaceholder": "Brand"
     },
     "footer": {
-      "note": "You can publish right away, verified or not. Unverified brands are marked “Unverified brand”.",
+      "note": "Unverified brands can publish right away and are marked “Unverified brand”.",
       "unverified": "If you choose an unverified brand ({name}), it is marked “Unverified brand”",
       "postCount": "{count}/{limit} open",
       "applyVerification": "Apply for verification",
