@@ -94,7 +94,6 @@ export function ProductionSection({
           htmlFor="job-brief"
           error={isKo ? errors.briefKo : errors.brief}
           hint={t('briefCount', { count: brief.length, max: JOB_LIMITS.brief })}
-          isRequired={!isKo}
         >
           <Textarea
             id="job-brief"

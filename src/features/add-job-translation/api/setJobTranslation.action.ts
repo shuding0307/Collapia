@@ -2,13 +2,13 @@
 
 import { getTranslations } from 'next-intl/server';
 
-import type { AdminJobKoreanVersion } from '@/entities/admin';
+import type { AdminJobLang, AdminJobLangVersion } from '@/entities/admin';
 import { getAdminJob } from '@/entities/admin/server';
 import { getViewer } from '@/entities/viewer';
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
 import { ERROR_CODES, fail, isUuid, ok, type ActionResult, type ErrorCode } from '@/shared/lib';
 
-// 공고 한도와 같다 (jobs.title·brief check, create-job JOB_LIMITS)
+// 공고 한도와 같다 (jobs.title_en·title_ko · brief_en·brief_ko check, create-job JOB_LIMITS)
 const TITLE_MAX = 100;
 const BRIEF_MAX = 5000;
 
@@ -16,15 +16,17 @@ function errorCodeOf(message: string): ErrorCode {
   return (ERROR_CODES as readonly string[]).includes(message) ? (message as ErrorCode) : 'INTERNAL';
 }
 
-// 관리자가 공고의 한국어 버전을 올린다·고친다·지운다 (A3 공고 관리, 2026-12-15). 제목·브리프 둘 다 넣거나 둘 다 비운다(지우기).
-// 실제 공고는 set_job_korean_version RPC (관리자 확인, 임시저장 제외, audit_logs). 목업 공고는 저장하지 않고 결과만 돌려준다.
-export async function setJobKoreanVersion(
+// 관리자가 공고의 빈 언어 버전을 번역해 올린다 · 고친다 · 지운다 (A3 공고 관리, 2026-12-15). 제목 · 브리프 둘 다 넣거나 둘 다 비운다(지우기).
+// 회사가 쓴 버전은 건드리지 않는다. 실제 공고는 set_job_translation RPC (관리자 확인, 임시저장 제외, audit_logs).
+// 목업 공고는 저장하지 않고 결과만 돌려준다.
+export async function setJobTranslation(
   jobId: string,
+  lang: AdminJobLang,
   input: { title: string; brief: string },
-): Promise<ActionResult<{ koVersion: AdminJobKoreanVersion | null }>> {
+): Promise<ActionResult<{ version: AdminJobLangVersion | null }>> {
   const [tErrors, t, viewer] = await Promise.all([
     getTranslations('errors'),
-    getTranslations('adminJobs.korean'),
+    getTranslations('adminJobs.translation'),
     getViewer(),
   ]);
   if (!viewer) return fail('UNAUTHENTICATED', tErrors('UNAUTHENTICATED'));
@@ -32,6 +34,7 @@ export async function setJobKoreanVersion(
   const job = await getAdminJob(jobId);
   if (!job) return fail('NOT_FOUND', tErrors('NOT_FOUND'));
   if (job.status === 'draft') return fail('INVALID_TRANSITION', t('draft'));
+  if (job.versions[lang]?.source === 'brand') return fail('INVALID_TRANSITION', t('brandVersion'));
 
   const title = input.title.trim();
   const brief = input.brief.trim();
@@ -46,15 +49,17 @@ export async function setJobKoreanVersion(
 
   if (isUuid(jobId)) {
     const supabase = await createSupabaseServerClient();
-    const { error } = await supabase.rpc('set_job_korean_version', {
+    const { error } = await supabase.rpc('set_job_translation', {
       p_job_id: jobId,
-      p_title_ko: title,
-      p_brief_ko: brief,
+      p_lang: lang,
+      p_title: title,
+      p_brief: brief,
     });
     if (error) {
       const code = errorCodeOf(error.message);
-      return fail(code, code === 'INVALID_TRANSITION' ? t('draft') : tErrors(code));
+      if (code !== 'INVALID_TRANSITION') return fail(code, tErrors(code));
+      return fail(code, error.details === 'brand_version' ? t('brandVersion') : t('draft'));
     }
   }
-  return ok({ koVersion: title === '' ? null : { title, brief, source: 'admin' } });
+  return ok({ version: title === '' ? null : { title, brief, source: 'admin' } });
 }

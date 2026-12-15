@@ -85,10 +85,10 @@ export async function saveJobDraftDb(
   const amount = draft.payAmount.trim();
   const isCanvas = draft.jobType === 'canvas_ugc';
   const row = {
-    title: draft.title.trim() || null,
     job_type: draft.jobType,
-    brief: draft.brief.trim() || null,
-    // 한국어 버전 (선택). 비우면 지운다
+    // 공고 글 언어별 칸 (비우면 지운다). 대표 글 title · brief 는 DB 트리거가 채운다
+    title_en: draft.title.trim() || null,
+    brief_en: draft.brief.trim() || null,
     title_ko: draft.titleKo.trim() || null,
     brief_ko: draft.briefKo.trim() || null,
     reference_video_urls: draft.referenceUrls.map((url) => url.trim()).filter(Boolean),

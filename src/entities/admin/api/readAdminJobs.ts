@@ -24,6 +24,9 @@ type Row = {
   id: string;
   title: string | null;
   brief: string | null;
+  title_en: string | null;
+  brief_en: string | null;
+  en_source: 'brand' | 'admin' | null;
   title_ko: string | null;
   brief_ko: string | null;
   ko_source: 'brand' | 'admin' | null;
@@ -54,7 +57,7 @@ export async function readAdminJobs(filter?: { id: string }): Promise<AdminJob[]
   let query = supabase
     .from('jobs')
     .select(
-      `id, title, brief, title_ko, brief_ko, ko_source, status, hidden_at, job_type, pay_type, pay_amount, currency, applicant_count, deadline, is_rolling, created_at,
+      `id, title, brief, title_en, brief_en, en_source, title_ko, brief_ko, ko_source, status, hidden_at, job_type, pay_type, pay_amount, currency, applicant_count, deadline, is_rolling, created_at,
       organizations(name, verification_status),
       profiles!jobs_posted_by_fkey(display_name, account_type)`,
     )
@@ -92,7 +95,9 @@ export async function readAdminJobs(filter?: { id: string }): Promise<AdminJob[]
       ...(cleared
         ? []
         : detectJobFlags(
-            [row.title, brief, row.title_ko, row.brief_ko].filter(Boolean).join('\n'),
+            [row.title_en, row.brief_en, row.title_ko, row.brief_ko, row.title, brief]
+              .filter(Boolean)
+              .join('\n'),
             row.pay_amount ?? 0,
           )),
       ...(reportCount > 0 ? (['reported'] as const) : []),
@@ -118,11 +123,16 @@ export async function readAdminJobs(filter?: { id: string }): Promise<AdminJob[]
       reviewFlags: status === 'draft' ? [] : flags,
       reportCount,
       briefPreview: status === 'draft' ? '' : briefExcerpt(brief),
-      brief,
-      koVersion:
-        row.title_ko && row.ko_source
-          ? { title: row.title_ko, brief: row.brief_ko ?? '', source: row.ko_source }
-          : null,
+      versions: {
+        en:
+          row.title_en && row.en_source
+            ? { title: row.title_en, brief: row.brief_en ?? '', source: row.en_source }
+            : null,
+        ko:
+          row.title_ko && row.ko_source
+            ? { title: row.title_ko, brief: row.brief_ko ?? '', source: row.ko_source }
+            : null,
+      },
       isEditRequested: decision?.edit_requested ?? false,
       message: decision?.message ?? null,
       decidedOn: decision?.decided_at ? toSeoulDay(decision.decided_at) : null,

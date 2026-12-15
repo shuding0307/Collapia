@@ -75,7 +75,7 @@ export async function listStudioJobs(orgIds: string[]): Promise<StudioJobRow[]> 
   );
 }
 
-// 검색엔진용 메타데이터. 쿠키를 읽지 않는다. 제목은 그 주소 언어의 버전 (한국어 버전이 없으면 영어)
+// 검색엔진용 메타데이터. 쿠키를 읽지 않는다. 제목은 그 주소 언어의 버전 (없으면 다른 언어)
 export async function getJobMeta(id: string, locale: string) {
   const mock = await getMockJobById(id);
   if (mock) return { title: mock.title, orgName: mock.org.name };

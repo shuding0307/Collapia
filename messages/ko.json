@@ -1836,24 +1836,29 @@
         "hasCollaboration": "협업이 시작된 공고는 삭제할 수 없어요. 숨김을 사용해 주세요."
       }
     },
-    "korean": {
-      "title": "한국어 버전",
-      "sourceBrand": "회사가 올림",
+    "translation": {
+      "title": "공고 글 언어",
+      "langs": {
+        "en": "영어",
+        "ko": "한국어"
+      },
+      "sourceBrand": "회사가 씀",
       "sourceAdmin": "운영팀 번역",
-      "none": "한국어 버전이 없어요. 한국어 화면에도 영어 버전이 보여요.",
-      "draft": "임시저장 공고예요. 게시된 뒤에 한국어 번역을 올릴 수 있어요.",
-      "english": "영어 원문",
-      "titleKo": "한국어 제목",
-      "briefKo": "한국어 브리프",
+      "none": "이 언어 버전이 없어요. 이 언어 화면에는 다른 언어 버전이 보여요.",
+      "draft": "임시저장 공고예요. 게시된 뒤에 번역을 올릴 수 있어요.",
+      "brandVersion": "회사가 쓴 버전은 운영팀이 고칠 수 없어요.",
+      "original": "원문",
+      "titleField": "제목",
+      "briefField": "브리프",
       "count": "{count}/{max}자",
-      "add": "한국어 번역 올리기",
-      "edit": "한국어 버전 고치기",
+      "add": "번역 올리기",
+      "edit": "번역 고치기",
       "save": "저장",
       "cancel": "취소",
-      "remove": "한국어 버전 지우기",
-      "removeConfirm": "한국어 버전을 지울까요? 한국어 화면에는 영어 버전이 보여요.",
-      "saved": "한국어 버전을 저장했어요.",
-      "removed": "한국어 버전을 지웠어요.",
+      "remove": "번역 지우기",
+      "removeConfirm": "이 번역을 지울까요? 이 언어 화면에는 다른 언어 버전이 보여요.",
+      "saved": "번역을 저장했어요.",
+      "removed": "번역을 지웠어요.",
       "pair": "제목과 브리프를 함께 써 주세요.",
       "tooLong": "{max}자 이하로 적어 주세요."
     }
@@ -2897,7 +2902,7 @@
       "brand": "브랜드",
       "brandPlaceholder": "브랜드를 골라 주세요",
       "verified": "✓ 인증",
-      "jobTitle": "공고 제목",
+      "jobTitle": "공고 제목 (영어)",
       "jobTitlePlaceholder": "e.g. App review Canvas UGC · 30 videos",
       "displayedAs": "게시 시 표시:",
       "jobType": "공고 유형",
@@ -2962,7 +2967,7 @@
         "ads_90d": "광고 사용 90일",
         "unlimited": "기간 제한 없음"
       },
-      "brief": "브리프",
+      "brief": "브리프 (영어)",
       "briefCount": "{count}/{max}자",
       "briefPlaceholder": "Product, must-include points, don'ts, reference links",
       "references": "레퍼런스 영상 링크",
@@ -3096,20 +3101,19 @@
       "unknownOption": "고를 수 없는 값이에요.",
       "orgPostLimit": "미인증 브랜드는 동시에 {limit}개까지 게시할 수 있어요. 기존 공고를 마감하거나 인증 배지를 신청해 주세요.",
       "termsAckRequired": "게시하려면 협업 계약 책임에 동의해 주세요.",
-      "needEnglish": "English 탭에는 영어로 써 주세요. 한국어는 한국어 탭에 따로 적을 수 있어요.",
-      "koPair": "한국어 버전은 제목과 브리프를 함께 써 주세요."
+      "needOneLang": "영어나 한국어 중 한 언어로 제목과 브리프를 써 주세요.",
+      "langPair": "이 언어로 쓰려면 제목과 브리프를 함께 써 주세요."
     },
     "termsNotice": {
       "label": "협업 계약 고지"
     },
     "contentLang": {
       "label": "공고 글 언어",
-      "en": "English · 필수",
-      "ko": "한국어 · 선택",
+      "en": "English",
+      "ko": "한국어",
       "filled": "· 작성됨",
       "hasError": "· 확인 필요",
-      "enHint": "영어 버전은 꼭 써야 해요. 영어 화면과, 한국어 버전이 없을 때 한국어 화면에도 이 글이 보여요.",
-      "koHint": "한국어 버전은 선택이에요. 쓰면 한국어 화면에서 이 글이 먼저 보여요. 비워 두면 운영팀이 한국어 번역을 올릴 수 있어요."
+      "hint": "영어나 한국어 중 하나로 쓰면 돼요. 둘 다 쓰면 보는 사람의 언어에 맞춰 보여주고, 하나만 쓰면 모두에게 그 글이 보여요."
     }
   },
   "manager": {

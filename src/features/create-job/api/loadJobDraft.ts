@@ -48,7 +48,7 @@ export async function loadJobDraft(jobId: string): Promise<JobDraft | null> {
   const { data: job } = await supabase
     .from('jobs')
     .select(
-      'org_id, status, title, title_ko, job_type, brief, brief_ko, reference_video_urls, headcount, pay_type, pay_amount, currency, face_requirement, languages, countries, platforms, other_platforms, video_length_sec, video_count, is_rolling, deadline, product_shipping, usage_rights, sample_required',
+      'org_id, status, title_en, title_ko, job_type, brief_en, brief_ko, reference_video_urls, headcount, pay_type, pay_amount, currency, face_requirement, languages, countries, platforms, other_platforms, video_length_sec, video_count, is_rolling, deadline, product_shipping, usage_rights, sample_required',
     )
     .eq('id', jobId)
     .maybeSingle();
@@ -63,7 +63,7 @@ export async function loadJobDraft(jobId: string): Promise<JobDraft | null> {
   return {
     ...EMPTY_JOB_DRAFT,
     orgId: job.org_id,
-    title: job.title ?? '',
+    title: job.title_en ?? '',
     titleKo: job.title_ko ?? '',
     jobType: job.job_type ?? EMPTY_JOB_DRAFT.jobType,
     headcount: job.headcount === null ? '' : String(job.headcount),
@@ -85,7 +85,7 @@ export async function loadJobDraft(jobId: string): Promise<JobDraft | null> {
     productShipping: job.product_shipping,
     sampleRequired: job.sample_required,
     usageRights: job.usage_rights ?? EMPTY_JOB_DRAFT.usageRights,
-    brief: job.brief ?? '',
+    brief: job.brief_en ?? '',
     briefKo: job.brief_ko ?? '',
     referenceUrls: job.reference_video_urls,
     questions: (questions.data ?? []).filter((row) => row.preset_key === null).map(toQuestionDraft),

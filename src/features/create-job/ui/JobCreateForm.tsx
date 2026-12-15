@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useState, useTransition } from 'react';
 
 import { CollaborationTermsNotice } from '@/entities/org';
@@ -52,8 +52,15 @@ export function JobCreateForm({ orgs, managerName, initial }: Props) {
   // 한 번 저장하면 생기는 공고 id. 이어서 저장하면 같은 공고를 고친다 (새 공고를 또 만들지 않는다).
   const [jobId, setJobId] = useState<string | null>(initial?.jobId ?? null);
   const [isPending, startTransition] = useTransition();
-  // 제목·브리프 언어 탭 (English 필수 | 한국어 선택). 제목·브리프 칸의 탭이 함께 바뀐다
-  const [contentLang, setContentLang] = useState<JobContentLang>('en');
+  const locale = useLocale();
+  // 제목·브리프 언어 탭 (English | 한국어, 하나 이상). 제목·브리프 칸의 탭이 함께 바뀐다.
+  // 처음에는 화면 언어 탭. 이어서 작성하는 임시저장이 한 언어만 있으면 그 탭.
+  const [contentLang, setContentLang] = useState<JobContentLang>(() => {
+    const hasEn = Boolean(initial?.draft.title.trim() || initial?.draft.brief.trim());
+    const hasKo = Boolean(initial?.draft.titleKo.trim() || initial?.draft.briefKo.trim());
+    if (hasEn !== hasKo) return hasKo ? 'ko' : 'en';
+    return locale === 'ko' ? 'ko' : 'en';
+  });
   const org = orgs.find((item) => item.id === draft.orgId);
 
   function change(patch: Partial<JobDraft>) {

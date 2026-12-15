@@ -34,9 +34,9 @@ export interface JobDraft {
   orgId: string;
   /** "이 공고의 협업 계약은 우리 브랜드가 책임집니다" (게시할 때마다 필수, 임시저장에는 필요 없다) */
   termsAck: boolean;
-  /** 공고 제목 (영어 버전, 필수) */
+  /** 공고 제목 영어 버전. 영어 · 한국어 중 한 언어(제목 + 브리프)는 있어야 게시된다 */
   title: string;
-  /** 공고 제목 한국어 버전 (선택). 비워 두면 한국어 화면에도 영어 버전이 보이고, 운영팀이 번역을 올릴 수 있다 */
+  /** 공고 제목 한국어 버전. 한 언어만 쓰면 다른 언어 화면에도 그 글이 보이고, 운영팀이 번역을 올릴 수 있다 */
   titleKo: string;
   jobType: JobType;
   headcount: string;
@@ -60,9 +60,9 @@ export interface JobDraft {
   productShipping: boolean;
   sampleRequired: boolean;
   usageRights: UsageRights;
-  /** 브리프 (영어 버전, 필수) */
+  /** 브리프 영어 버전 (영어 제목과 함께) */
   brief: string;
-  /** 브리프 한국어 버전 (선택, 제목과 함께) */
+  /** 브리프 한국어 버전 (한국어 제목과 함께) */
   briefKo: string;
   referenceUrls: string[];
   attachmentNames: string[];
@@ -122,7 +122,7 @@ export const JOB_LIMITS = {
   warmupDescription: WARMUP_LIMITS.description,
 } as const;
 
-// 공고 글(제목·브리프)의 언어 버전. 영어가 기본(필수), 한국어는 선택 (2026-12-15, policy/language-and-translation)
+// 공고 글(제목·브리프)의 언어 버전. 영어 · 한국어 중 하나 이상 (2026-12-15, policy/language-and-translation)
 export type JobContentLang = 'en' | 'ko';
 export const JOB_CONTENT_LANGS: readonly JobContentLang[] = ['en', 'ko'];
 

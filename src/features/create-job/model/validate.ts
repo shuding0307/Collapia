@@ -18,8 +18,8 @@ export interface Issue {
     | 'notAllowedDomain'
     | 'unknownOption'
     | 'orgPostLimit'
-    | 'needEnglish'
-    | 'koPair';
+    | 'needOneLang'
+    | 'langPair';
   params?: Record<string, number>;
 }
 export type Issues = Record<string, Issue>;
@@ -36,8 +36,6 @@ function tooLong(value: string, max: number): Issue | null {
   return value.length > max ? { code: 'tooLong', params: { max } } : null;
 }
 
-const HANGUL = /[가-힣ㄱ-ㅎㅏ-ㅣ]/;
-
 // 임시저장은 형식만 본다 (인증 전에도 부분 저장 가능, API saveJobDraft). 게시는 모든 필수 항목을 본다 (publishJob).
 export function validateJobDraft(
   draft: JobDraft,
@@ -51,10 +49,6 @@ export function validateJobDraft(
 
   need('orgId', !draft.orgId);
   if (isPublish && !draft.termsAck) issues.termsAck = { code: 'termsAckRequired' };
-  const title = draft.title.trim();
-  need('title', title === '');
-  const titleLong = tooLong(title, JOB_LIMITS.title);
-  if (titleLong) issues.title = titleLong;
   if (!JOB_TYPES.includes(draft.jobType)) issues.jobType = { code: 'unknownOption' };
   if (!PAY_TYPES.includes(draft.payType)) issues.payType = { code: 'unknownOption' };
   if (!FACE_REQUIREMENTS.includes(draft.faceRequirement))
@@ -104,26 +98,39 @@ export function validateJobDraft(
   if (draft.countries.length > JOB_LIMITS.countriesMax)
     issues.countries = { code: 'tooMany', params: { max: JOB_LIMITS.countriesMax } };
 
-  const briefLong = tooLong(draft.brief, JOB_LIMITS.brief);
-  if (briefLong) issues.brief = briefLong;
-  need('brief', draft.brief.trim() === '');
-
-  // 영어 버전(제목·브리프)은 영어로 쓴다: 게시할 때 한글이 있으면 막고 한국어 탭으로 안내한다 (2026-12-15)
-  if (isPublish && !issues.title && HANGUL.test(title)) issues.title = { code: 'needEnglish' };
-  if (isPublish && !issues.brief && HANGUL.test(draft.brief))
-    issues.brief = { code: 'needEnglish' };
-
-  // 한국어 버전은 선택. 쓰면 제목·브리프를 함께 (게시할 때만 짝을 본다)
-  const titleKo = draft.titleKo.trim();
-  const briefKo = draft.briefKo.trim();
-  const titleKoLong = tooLong(titleKo, JOB_LIMITS.title);
-  if (titleKoLong) issues.titleKo = titleKoLong;
-  const briefKoLong = tooLong(briefKo, JOB_LIMITS.brief);
-  if (briefKoLong) issues.briefKo = briefKoLong;
-  if (isPublish && !issues.titleKo && titleKo === '' && briefKo !== '')
-    issues.titleKo = { code: 'koPair' };
-  if (isPublish && !issues.briefKo && briefKo === '' && titleKo !== '')
-    issues.briefKo = { code: 'koPair' };
+  // 공고 글: 영어 · 한국어 중 한 언어 이상 (2026-12-15). 쓴 언어는 제목 · 브리프를 함께 (게시할 때만 짝을 본다)
+  const versions = [
+    {
+      title: 'title',
+      brief: 'brief',
+      titleText: draft.title.trim(),
+      briefText: draft.brief.trim(),
+    },
+    {
+      title: 'titleKo',
+      brief: 'briefKo',
+      titleText: draft.titleKo.trim(),
+      briefText: draft.briefKo.trim(),
+    },
+  ];
+  versions.forEach((version) => {
+    const titleLong = tooLong(version.titleText, JOB_LIMITS.title);
+    if (titleLong) issues[version.title] = titleLong;
+    const briefLong = tooLong(version.briefText, JOB_LIMITS.brief);
+    if (briefLong) issues[version.brief] = briefLong;
+    if (!isPublish) return;
+    if (version.titleText === '' && version.briefText !== '' && !issues[version.title])
+      issues[version.title] = { code: 'langPair' };
+    if (version.briefText === '' && version.titleText !== '' && !issues[version.brief])
+      issues[version.brief] = { code: 'langPair' };
+  });
+  if (
+    isPublish &&
+    versions.every((version) => version.titleText === '' && version.briefText === '')
+  ) {
+    issues.title = { code: 'needOneLang' };
+    issues.titleKo = { code: 'needOneLang' };
+  }
 
   if (draft.referenceUrls.length > JOB_LIMITS.referenceUrlsMax) {
     issues.referenceUrls = { code: 'tooMany', params: { max: JOB_LIMITS.referenceUrlsMax } };

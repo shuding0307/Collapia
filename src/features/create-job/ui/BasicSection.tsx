@@ -62,7 +62,6 @@ export function BasicSection({
           label={isKo ? t('jobTitleKo') : t('jobTitle')}
           htmlFor="job-title"
           error={isKo ? errors.titleKo : errors.title}
-          isRequired={!isKo}
         >
           <Input
             id="job-title"

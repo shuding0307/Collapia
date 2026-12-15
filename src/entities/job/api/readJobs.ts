@@ -25,17 +25,18 @@ import type {
 
 const DAY = 24 * 60 * 60 * 1000;
 
-const SUMMARY_SELECT = `id, title, title_ko, job_type, platforms, other_platforms, face_requirement, languages, countries,
+const SUMMARY_SELECT = `id, title, title_en, title_ko, job_type, platforms, other_platforms, face_requirement, languages, countries,
   pay_type, pay_amount, currency, pay_usd_equiv, headcount, video_length_sec, is_rolling, deadline,
   product_shipping, sample_required, published_at, created_at, applicant_count, selected_count,
   organizations!inner(id, slug, name, logo_path, verification_status),
   profiles!jobs_posted_by_fkey(id, display_name, account_type)`;
 
-const DETAIL_SELECT = `${SUMMARY_SELECT}, status, brief, brief_ko, content_lang, reference_video_urls, usage_rights, video_count, hidden_at`;
+const DETAIL_SELECT = `${SUMMARY_SELECT}, status, brief, brief_en, brief_ko, content_lang, reference_video_urls, usage_rights, video_count, hidden_at`;
 
 type SummaryRow = {
   id: string;
   title: string | null;
+  title_en: string | null;
   title_ko: string | null;
   job_type: JobSummary['jobType'] | null;
   platforms: JobPlatform[];
@@ -73,7 +74,7 @@ function daysLeft(deadline: string | null) {
 }
 
 // 지원 수(취소·만료 제외)·선정 수는 applications 트리거가 고치는 jobs 컬럼이다. 지원서를 볼 수 없는 사람에게도 숫자만 보인다.
-// 제목은 보는 사람 화면 언어의 버전 (한국어 버전이 없으면 영어 버전, pickJobText)
+// 제목은 보는 사람 화면 언어의 버전 (없으면 다른 언어, pickJobText)
 function toSummary(row: SummaryRow, locale: string): JobSummary {
   const org = row.organizations;
   const poster = row.profiles;
@@ -147,7 +148,7 @@ async function keywordCondition(keyword: string) {
       .limit(100),
   ]);
   return [
-    `title.ilike.${quoteForOr(pattern)}`,
+    `title_en.ilike.${quoteForOr(pattern)}`,
     `title_ko.ilike.${quoteForOr(pattern)}`,
     ...(orgs?.length ? [`org_id.in.(${orgs.map((org) => org.id).join(',')})`] : []),
     ...(managers?.length ? [`posted_by.in.(${managers.map((item) => item.id).join(',')})`] : []),
@@ -257,6 +258,7 @@ export async function readJobById(id: string): Promise<JobDetail | null> {
   const row = data as unknown as SummaryRow & {
     status: JobDetail['status'];
     brief: string | null;
+    brief_en: string | null;
     brief_ko: string | null;
     content_lang: 'ko' | 'en' | null;
     reference_video_urls: string[];
@@ -279,7 +281,7 @@ export async function readJobById(id: string): Promise<JobDetail | null> {
       .maybeSingle(),
   ]);
 
-  // 화면 언어의 버전 (한국어 버전이 있으면 한국어 화면에서 그것, 없으면 영어 버전)
+  // 화면 언어의 버전, 없으면 다른 언어 버전
   const text = pickJobText(row, locale);
   return {
     ...toSummary(row, locale),
@@ -290,7 +292,7 @@ export async function readJobById(id: string): Promise<JobDetail | null> {
       row.status === 'open',
       moderation ?? undefined,
     ),
-    contentLang: text.isKoVersion ? 'ko' : (row.content_lang ?? 'en'),
+    contentLang: text.lang,
     brief: text.brief,
     translation: null,
     referenceVideos: toReferenceVideos(row.reference_video_urls),
@@ -318,7 +320,7 @@ export async function readJobIsHidden(id: string): Promise<boolean> {
 export async function readJobMeta(id: string, locale: string) {
   const { data } = await createSupabasePublicClient()
     .from('jobs')
-    .select('title, title_ko, organizations!inner(name)')
+    .select('title, title_en, title_ko, organizations!inner(name)')
     .eq('id', id)
     .eq('status', 'open')
     .maybeSingle();

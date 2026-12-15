@@ -1836,24 +1836,29 @@
         "hasCollaboration": "A job with started collaborations cannot be deleted. Hide it instead."
       }
     },
-    "korean": {
-      "title": "Korean version",
-      "sourceBrand": "Added by the company",
+    "translation": {
+      "title": "Job post languages",
+      "langs": {
+        "en": "English",
+        "ko": "Korean"
+      },
+      "sourceBrand": "Written by the company",
       "sourceAdmin": "Translated by our team",
-      "none": "No Korean version. The Korean site shows the English version.",
-      "draft": "This is a draft. You can add a Korean translation after it's published.",
-      "english": "English original",
-      "titleKo": "Korean title",
-      "briefKo": "Korean brief",
+      "none": "No version in this language. Visitors in this language see the other version.",
+      "draft": "This is a draft. You can add a translation after it's published.",
+      "brandVersion": "Our team can't edit the version the company wrote.",
+      "original": "Original",
+      "titleField": "Title",
+      "briefField": "Brief",
       "count": "{count}/{max}",
-      "add": "Add Korean translation",
-      "edit": "Edit Korean version",
+      "add": "Add translation",
+      "edit": "Edit translation",
       "save": "Save",
       "cancel": "Cancel",
-      "remove": "Remove Korean version",
-      "removeConfirm": "Remove the Korean version? The Korean site will show the English version.",
-      "saved": "Korean version saved.",
-      "removed": "Korean version removed.",
+      "remove": "Remove translation",
+      "removeConfirm": "Remove this translation? Visitors in this language will see the other version.",
+      "saved": "Translation saved.",
+      "removed": "Translation removed.",
       "pair": "Add both a title and a brief.",
       "tooLong": "Keep it to {max} characters or fewer."
     }
@@ -2897,7 +2902,7 @@
       "brand": "Brand",
       "brandPlaceholder": "Choose a brand",
       "verified": "✓ Verified",
-      "jobTitle": "Job title",
+      "jobTitle": "Job title (English)",
       "jobTitlePlaceholder": "e.g. App review Canvas UGC · 30 videos",
       "displayedAs": "Shown as:",
       "jobType": "Job type",
@@ -2962,7 +2967,7 @@
         "ads_90d": "Ads for 90 days",
         "unlimited": "No time limit"
       },
-      "brief": "Brief",
+      "brief": "Brief (English)",
       "briefCount": "{count}/{max}",
       "briefPlaceholder": "Product, must-include points, don'ts, reference links",
       "references": "Reference video links",
@@ -3096,20 +3101,19 @@
       "unknownOption": "That value isn’t available.",
       "orgPostLimit": "An unverified brand can have {limit} jobs open at a time. Close an existing job or apply for verification.",
       "termsAckRequired": "To publish, please accept responsibility for the collaboration agreement.",
-      "needEnglish": "Please write the English tab in English. You can add Korean in the Korean tab.",
-      "koPair": "Add both a title and a brief for the Korean version."
+      "needOneLang": "Add a title and brief in English or Korean.",
+      "langPair": "To use this language, add both a title and a brief."
     },
     "termsNotice": {
       "label": "Collaboration agreement notice"
     },
     "contentLang": {
       "label": "Job post language",
-      "en": "English · required",
-      "ko": "Korean · optional",
+      "en": "English",
+      "ko": "Korean",
       "filled": "· added",
       "hasError": "· check",
-      "enHint": "The English version is required. It's shown on the English site, and on the Korean site when there's no Korean version.",
-      "koHint": "The Korean version is optional. If you add it, Korean-language visitors see it first. If you leave it empty, our team may add a Korean translation."
+      "hint": "Write in English or Korean. If you write both, visitors see the one in their language. If you write one, everyone sees it."
     }
   },
   "manager": {

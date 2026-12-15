@@ -137,9 +137,13 @@ export function JobsBoard({ initialJobs }: Props) {
       job={selected}
       payText={payText(selected)}
       onReviewed={(result) => applyResult(selected.id, result)}
-      onKoreanSaved={(koVersion) =>
+      onTranslationSaved={(lang, version) =>
         setJobs((current) =>
-          current.map((job) => (job.id === selected.id ? { ...job, koVersion } : job)),
+          current.map((job) =>
+            job.id === selected.id
+              ? { ...job, versions: { ...job.versions, [lang]: version } }
+              : job,
+          ),
         )
       }
     />

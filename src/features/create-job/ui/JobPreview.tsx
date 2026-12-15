@@ -10,7 +10,7 @@ interface Props {
   draft: JobDraft;
   org: PostingOrg | undefined;
   managerName: string | null;
-  /** 보고 있는 언어 탭. 한국어 탭이면 한국어 제목(없으면 영어 제목)으로 보여준다 */
+  /** 보고 있는 언어 탭. 그 언어 제목, 없으면 다른 언어 제목으로 보여준다 */
   contentLang: JobContentLang;
 }
 
@@ -26,7 +26,9 @@ export function JobPreview({ draft, org, managerName, contentLang }: Props) {
   const job: JobSummary = {
     id: 'preview',
     title:
-      (contentLang === 'ko' && draft.titleKo.trim()) || draft.title.trim() || t('titlePlaceholder'),
+      (contentLang === 'ko'
+        ? draft.titleKo.trim() || draft.title.trim()
+        : draft.title.trim() || draft.titleKo.trim()) || t('titlePlaceholder'),
     org: {
       id: org?.id ?? 'preview',
       slug: 'preview',

@@ -7,8 +7,7 @@ const base = {
   decidedOn: null,
   reportCount: 0,
   reviewFlags: [],
-  brief: '',
-  koVersion: null,
+  versions: { en: null, ko: null },
 } satisfies Partial<AdminJob>;
 
 const JOBS: AdminJob[] = [
@@ -184,10 +183,18 @@ const JOBS: AdminJob[] = [
 ];
 
 export async function listAdminJobs(): Promise<AdminJob[]> {
-  // 목업은 브리프 전체 대신 미리보기 문장을 원문으로 쓴다
-  return JOBS.map((job) => ({
-    ...job,
-    reviewFlags: [...job.reviewFlags],
-    brief: job.brief || job.briefPreview.replace(/…/g, ''),
-  }));
+  // 목업은 제목 언어로 회사가 쓴 한 버전만 있고, 브리프 전체 대신 미리보기 문장을 쓴다
+  return JOBS.map((job) => {
+    const lang = /[가-힣]/.test(job.title) ? 'ko' : 'en';
+    const version = {
+      title: job.title,
+      brief: job.briefPreview.replace(/…/g, ''),
+      source: 'brand' as const,
+    };
+    return {
+      ...job,
+      reviewFlags: [...job.reviewFlags],
+      versions: { en: lang === 'en' ? version : null, ko: lang === 'ko' ? version : null },
+    };
+  });
 }
