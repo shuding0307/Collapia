@@ -53,7 +53,7 @@ export function JobPreview({ draft, org, managerName, contentLang }: Props) {
     isRolling: draft.isRolling,
     daysLeft: draft.isRolling ? null : draft.deadlineDaysLeft,
     productShipping: draft.productShipping,
-    sampleRequired: draft.sampleRequired,
+    sampleRequired: draft.sampleRequired === true,
     createdAt: '',
   };
 

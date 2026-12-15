@@ -59,7 +59,8 @@ export interface JobDraft {
   /** 비어 있으면 국가 무관 */
   countries: string[];
   productShipping: boolean;
-  sampleRequired: boolean;
+  /** 기본값 없음: 게시하려면 골라야 한다 (2026-12-15) */
+  sampleRequired: boolean | null;
   usageRights: UsageRights;
   /** 사용 권한을 직접 입력할 때의 글 (usageRights = custom) */
   usageRightsText: string;
@@ -94,7 +95,7 @@ export const EMPTY_JOB_DRAFT: JobDraft = {
   languages: [],
   countries: [],
   productShipping: false,
-  sampleRequired: true,
+  sampleRequired: null,
   usageRights: 'organic',
   usageRightsText: '',
   brief: '',

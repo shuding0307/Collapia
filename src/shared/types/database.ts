@@ -1449,7 +1449,7 @@ export type Database = {
           product_shipping: boolean;
           published_at: string | null;
           reference_video_urls: string[];
-          sample_required: boolean;
+          sample_required: boolean | null;
           selected_count: number;
           status: Database['public']['Enums']['job_status'];
           title: string | null;
@@ -1497,7 +1497,7 @@ export type Database = {
           product_shipping?: boolean;
           published_at?: string | null;
           reference_video_urls?: string[];
-          sample_required?: boolean;
+          sample_required?: boolean | null;
           selected_count?: number;
           status?: Database['public']['Enums']['job_status'];
           title?: string | null;
@@ -1544,7 +1544,7 @@ export type Database = {
           product_shipping?: boolean;
           published_at?: string | null;
           reference_video_urls?: string[];
-          sample_required?: boolean;
+          sample_required?: boolean | null;
           selected_count?: number;
           status?: Database['public']['Enums']['job_status'];
           title?: string | null;

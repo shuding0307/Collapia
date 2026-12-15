@@ -3,7 +3,7 @@
 --     (협업 조건 변경 등 숫자가 필요한 곳은 video_count). 게시할 때는 둘 중 하나가 있으면 된다.
 --   사용 권한을 직접 입력할 수 있다: usage_rights = 'custom' + usage_rights_detail.text.
 --   협업 조건(계약) 첫 제안에 두 글자 값을 함께 담는다 (video_count_text, usage_rights_text).
---   얼굴 노출은 화면에서 기본값 없이 직접 고른다: 임시저장에서는 비워 둘 수 있고(null), 게시하려면 있어야 한다.
+--   얼굴 노출 · 샘플 영상 필수 여부는 화면에서 기본값 없이 직접 고른다: 임시저장에서는 비워 둘 수 있고(null), 게시하려면 있어야 한다.
 --     (열 기본값 'any' 는 테스트 · 시드처럼 직접 넣는 행을 위해 남긴다)
 
 alter type public.usage_rights add value if not exists 'custom';
@@ -15,7 +15,9 @@ grant insert (video_count_text), update (video_count_text) on public.jobs to aut
 
 alter table public.jobs
   alter column face_requirement drop not null,
-  add constraint jobs_face_requirement_when_published check (status = 'draft' or face_requirement is not null);
+  alter column sample_required drop not null,
+  add constraint jobs_face_requirement_when_published check (status = 'draft' or face_requirement is not null),
+  add constraint jobs_sample_required_when_published check (status = 'draft' or sample_required is not null);
 
 -- 임시저장: 영상 수 글자, 사용 권한 직접 입력 글을 함께 쓴다 (나머지는 20261215000100 과 같다)
 create or replace function public.save_job_draft(
@@ -50,7 +52,7 @@ begin
       coalesce(job.platforms, '{}'), coalesce(job.other_platforms, '{}'), job.video_length_sec, job.video_count,
       job.video_count_text, coalesce(job.is_rolling, false), job.deadline, coalesce(job.product_shipping, false),
       job.usage_rights, job.usage_rights_detail,
-      coalesce(job.sample_required, false), coalesce(job.auto_reject_on_knockout, false)
+      job.sample_required, coalesce(job.auto_reject_on_knockout, false)
     )
     returning id into target_id;
   else
@@ -65,7 +67,7 @@ begin
         video_count = job.video_count, video_count_text = job.video_count_text, is_rolling = coalesce(job.is_rolling, false), deadline = job.deadline,
         product_shipping = coalesce(job.product_shipping, false), usage_rights = job.usage_rights,
         usage_rights_detail = job.usage_rights_detail,
-        sample_required = coalesce(job.sample_required, false),
+        sample_required = job.sample_required,
         auto_reject_on_knockout = coalesce(job.auto_reject_on_knockout, false)
     where j.id = target_id and j.status = 'draft';
     if not found then
@@ -125,6 +127,7 @@ begin
   if job.currency is null then missing := array_append(missing, 'currency'); end if;
   if job.video_length_sec is null then missing := array_append(missing, 'video_length_sec'); end if;
   if job.face_requirement is null then missing := array_append(missing, 'face_requirement'); end if;
+  if job.sample_required is null then missing := array_append(missing, 'sample_required'); end if;
   if job.video_count is null and coalesce(trim(job.video_count_text), '') = '' then missing := array_append(missing, 'video_count'); end if;
   if cardinality(job.platforms) = 0 and cardinality(job.other_platforms) = 0 then missing := array_append(missing, 'platforms'); end if;
   if job.usage_rights is null

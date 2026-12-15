@@ -46,23 +46,34 @@ export function ProductionSection({
             />
           </div>
         </FieldGroup>
-        <FieldGroup legend={t('sample')}>
+        <FieldGroup
+          legend={
+            <>
+              {t('sample')} <span className="text-danger">*</span>
+            </>
+          }
+        >
           <div className="flex flex-wrap gap-2">
             <Chip
               type="radio"
               name="job-sample"
               label={t('sampleYes')}
-              checked={draft.sampleRequired}
+              checked={draft.sampleRequired === true}
               onChange={() => onChange({ sampleRequired: true })}
             />
             <Chip
               type="radio"
               name="job-sample"
               label={t('sampleNo')}
-              checked={!draft.sampleRequired}
+              checked={draft.sampleRequired === false}
               onChange={() => onChange({ sampleRequired: false })}
             />
           </div>
+          {errors.sampleRequired && (
+            <p role="alert" className="text-xs text-danger">
+              {errors.sampleRequired}
+            </p>
+          )}
         </FieldGroup>
       </div>
 

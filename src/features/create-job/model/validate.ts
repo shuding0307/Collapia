@@ -61,6 +61,7 @@ export function validateJobDraft(
   if (draft.faceRequirement === null) need('faceRequirement', true);
   else if (!FACE_REQUIREMENTS.includes(draft.faceRequirement))
     issues.faceRequirement = { code: 'unknownOption' };
+  need('sampleRequired', draft.sampleRequired === null);
 
   const checkInteger = (field: string, value: string, min: number, max: number) => {
     if (value.trim() === '' && !isPublish) return;
