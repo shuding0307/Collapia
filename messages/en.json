@@ -1835,6 +1835,27 @@
         "closed": "That action isn't available in the current state. Please refresh.",
         "hasCollaboration": "A job with started collaborations cannot be deleted. Hide it instead."
       }
+    },
+    "korean": {
+      "title": "Korean version",
+      "sourceBrand": "Added by the company",
+      "sourceAdmin": "Translated by our team",
+      "none": "No Korean version. The Korean site shows the English version.",
+      "draft": "This is a draft. You can add a Korean translation after it's published.",
+      "english": "English original",
+      "titleKo": "Korean title",
+      "briefKo": "Korean brief",
+      "count": "{count}/{max}",
+      "add": "Add Korean translation",
+      "edit": "Edit Korean version",
+      "save": "Save",
+      "cancel": "Cancel",
+      "remove": "Remove Korean version",
+      "removeConfirm": "Remove the Korean version? The Korean site will show the English version.",
+      "saved": "Korean version saved.",
+      "removed": "Korean version removed.",
+      "pair": "Add both a title and a brief.",
+      "tooLong": "Keep it to {max} characters or fewer."
     }
   },
   "adminUsers": {
@@ -2877,14 +2898,16 @@
       "brandPlaceholder": "Choose a brand",
       "verified": "✓ Verified",
       "jobTitle": "Job title",
-      "jobTitlePlaceholder": "e.g. App review canvas UGC · 30 videos",
+      "jobTitlePlaceholder": "e.g. App review Canvas UGC · 30 videos",
       "displayedAs": "Shown as:",
       "jobType": "Job type",
       "jobTypes": {
         "canvas_ugc": "Canvas UGC (dedicated account)",
         "single_ugc": "Single UGC",
         "review_unboxing": "Review · unboxing"
-      }
+      },
+      "jobTitleKo": "Job title (Korean)",
+      "jobTitlePlaceholderKo": "예: 앱 리뷰 캔버스 UGC · 영상 30개"
     },
     "recruit": {
       "title": "Recruiting and pay",
@@ -2941,7 +2964,7 @@
       },
       "brief": "Brief",
       "briefCount": "{count}/{max}",
-      "briefPlaceholder": "Product description, must-haves, don’ts and reference links",
+      "briefPlaceholder": "Product, must-include points, don'ts, reference links",
       "references": "Reference video links",
       "referencesHint": "TikTok, Instagram or YouTube links, or Google Drive links. Up to {max}.",
       "referenceItem": "Reference video link {n}",
@@ -2951,7 +2974,9 @@
       "attachments": "Brief files",
       "attachmentsHint": "PDFs or images, up to {max}.",
       "addAttachment": "Add files",
-      "removeAttachment": "Remove {name}"
+      "removeAttachment": "Remove {name}",
+      "briefKo": "Brief (Korean)",
+      "briefPlaceholderKo": "제품 설명, 꼭 넣을 내용, 금지 사항, 참고 링크"
     },
     "questions": {
       "title": "Application questions",
@@ -3070,10 +3095,21 @@
       "notAllowedDomain": "Only TikTok, Instagram, YouTube and Google Drive links are accepted.",
       "unknownOption": "That value isn’t available.",
       "orgPostLimit": "An unverified brand can have {limit} jobs open at a time. Close an existing job or apply for verification.",
-      "termsAckRequired": "To publish, please accept responsibility for the collaboration agreement."
+      "termsAckRequired": "To publish, please accept responsibility for the collaboration agreement.",
+      "needEnglish": "Please write the English tab in English. You can add Korean in the Korean tab.",
+      "koPair": "Add both a title and a brief for the Korean version."
     },
     "termsNotice": {
       "label": "Collaboration agreement notice"
+    },
+    "contentLang": {
+      "label": "Job post language",
+      "en": "English · required",
+      "ko": "Korean · optional",
+      "filled": "· added",
+      "hasError": "· check",
+      "enHint": "The English version is required. It's shown on the English site, and on the Korean site when there's no Korean version.",
+      "koHint": "The Korean version is optional. If you add it, Korean-language visitors see it first. If you leave it empty, our team may add a Korean translation."
     }
   },
   "manager": {

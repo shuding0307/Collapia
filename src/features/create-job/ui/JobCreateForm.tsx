@@ -11,6 +11,7 @@ import { publishJob, saveJobDraft } from '../api/jobDraft.action';
 import {
   EMPTY_JOB_DRAFT,
   UNVERIFIED_POST_LIMIT,
+  type JobContentLang,
   type JobDraft,
   type PostingOrg,
 } from '../model/draft';
@@ -51,6 +52,8 @@ export function JobCreateForm({ orgs, managerName, initial }: Props) {
   // 한 번 저장하면 생기는 공고 id. 이어서 저장하면 같은 공고를 고친다 (새 공고를 또 만들지 않는다).
   const [jobId, setJobId] = useState<string | null>(initial?.jobId ?? null);
   const [isPending, startTransition] = useTransition();
+  // 제목·브리프 언어 탭 (English 필수 | 한국어 선택). 제목·브리프 칸의 탭이 함께 바뀐다
+  const [contentLang, setContentLang] = useState<JobContentLang>('en');
   const org = orgs.find((item) => item.id === draft.orgId);
 
   function change(patch: Partial<JobDraft>) {
@@ -82,11 +85,17 @@ export function JobCreateForm({ orgs, managerName, initial }: Props) {
         if (savedJobId) setJobId(savedJobId);
         setErrors(fieldErrors);
         setStatus({ kind: 'error', message: result.message });
+        // 지금 탭에는 오류가 없고 다른 언어 탭에만 있으면 그 탭을 연다
+        const enError = Boolean(fieldErrors.title || fieldErrors.brief);
+        const koError = Boolean(fieldErrors.titleKo || fieldErrors.briefKo);
+        if (contentLang === 'en' && koError && !enError) setContentLang('ko');
+        if (contentLang === 'ko' && enError && !koError) setContentLang('en');
       }
     });
   }
 
   const sectionProps = { draft, errors, onChange: change };
+  const langProps = { contentLang, onContentLangChange: setContentLang };
   const isCanvas = draft.jobType === 'canvas_ugc';
 
   return (
@@ -107,10 +116,10 @@ export function JobCreateForm({ orgs, managerName, initial }: Props) {
           </Notice>
         )}
 
-        <BasicSection {...sectionProps} orgs={orgs} managerName={managerName} />
+        <BasicSection {...sectionProps} {...langProps} orgs={orgs} managerName={managerName} />
         <RecruitSection {...sectionProps} />
         <ConditionsSection {...sectionProps} />
-        <ProductionSection {...sectionProps} />
+        <ProductionSection {...sectionProps} {...langProps} />
         <QuestionsSection {...sectionProps} />
         {isCanvas && <WarmupSection {...sectionProps} />}
 
@@ -184,7 +193,7 @@ export function JobCreateForm({ orgs, managerName, initial }: Props) {
       </form>
 
       <div className="lg:sticky lg:top-24">
-        <JobPreview draft={draft} org={org} managerName={managerName} />
+        <JobPreview draft={draft} org={org} managerName={managerName} contentLang={contentLang} />
       </div>
     </div>
   );

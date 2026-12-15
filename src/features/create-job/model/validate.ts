@@ -17,7 +17,9 @@ export interface Issue {
     | 'invalidUrl'
     | 'notAllowedDomain'
     | 'unknownOption'
-    | 'orgPostLimit';
+    | 'orgPostLimit'
+    | 'needEnglish'
+    | 'koPair';
   params?: Record<string, number>;
 }
 export type Issues = Record<string, Issue>;
@@ -33,6 +35,8 @@ function integerIn(value: string, min: number, max: number): Issue | null {
 function tooLong(value: string, max: number): Issue | null {
   return value.length > max ? { code: 'tooLong', params: { max } } : null;
 }
+
+const HANGUL = /[가-힣ㄱ-ㅎㅏ-ㅣ]/;
 
 // 임시저장은 형식만 본다 (인증 전에도 부분 저장 가능, API saveJobDraft). 게시는 모든 필수 항목을 본다 (publishJob).
 export function validateJobDraft(
@@ -103,6 +107,23 @@ export function validateJobDraft(
   const briefLong = tooLong(draft.brief, JOB_LIMITS.brief);
   if (briefLong) issues.brief = briefLong;
   need('brief', draft.brief.trim() === '');
+
+  // 영어 버전(제목·브리프)은 영어로 쓴다: 게시할 때 한글이 있으면 막고 한국어 탭으로 안내한다 (2026-12-15)
+  if (isPublish && !issues.title && HANGUL.test(title)) issues.title = { code: 'needEnglish' };
+  if (isPublish && !issues.brief && HANGUL.test(draft.brief))
+    issues.brief = { code: 'needEnglish' };
+
+  // 한국어 버전은 선택. 쓰면 제목·브리프를 함께 (게시할 때만 짝을 본다)
+  const titleKo = draft.titleKo.trim();
+  const briefKo = draft.briefKo.trim();
+  const titleKoLong = tooLong(titleKo, JOB_LIMITS.title);
+  if (titleKoLong) issues.titleKo = titleKoLong;
+  const briefKoLong = tooLong(briefKo, JOB_LIMITS.brief);
+  if (briefKoLong) issues.briefKo = briefKoLong;
+  if (isPublish && !issues.titleKo && titleKo === '' && briefKo !== '')
+    issues.titleKo = { code: 'koPair' };
+  if (isPublish && !issues.briefKo && briefKo === '' && titleKo !== '')
+    issues.briefKo = { code: 'koPair' };
 
   if (draft.referenceUrls.length > JOB_LIMITS.referenceUrlsMax) {
     issues.referenceUrls = { code: 'tooMany', params: { max: JOB_LIMITS.referenceUrlsMax } };

@@ -88,6 +88,9 @@ export async function saveJobDraftDb(
     title: draft.title.trim() || null,
     job_type: draft.jobType,
     brief: draft.brief.trim() || null,
+    // 한국어 버전 (선택). 비우면 지운다
+    title_ko: draft.titleKo.trim() || null,
+    brief_ko: draft.briefKo.trim() || null,
     reference_video_urls: draft.referenceUrls.map((url) => url.trim()).filter(Boolean),
     headcount: toInt(draft.headcount),
     pay_type: draft.payType,

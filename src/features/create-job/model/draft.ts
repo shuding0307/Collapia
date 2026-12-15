@@ -34,7 +34,10 @@ export interface JobDraft {
   orgId: string;
   /** "이 공고의 협업 계약은 우리 브랜드가 책임집니다" (게시할 때마다 필수, 임시저장에는 필요 없다) */
   termsAck: boolean;
+  /** 공고 제목 (영어 버전, 필수) */
   title: string;
+  /** 공고 제목 한국어 버전 (선택). 비워 두면 한국어 화면에도 영어 버전이 보이고, 운영팀이 번역을 올릴 수 있다 */
+  titleKo: string;
   jobType: JobType;
   headcount: string;
   payType: PayType;
@@ -57,7 +60,10 @@ export interface JobDraft {
   productShipping: boolean;
   sampleRequired: boolean;
   usageRights: UsageRights;
+  /** 브리프 (영어 버전, 필수) */
   brief: string;
+  /** 브리프 한국어 버전 (선택, 제목과 함께) */
+  briefKo: string;
   referenceUrls: string[];
   attachmentNames: string[];
   questions: QuestionDraft[];
@@ -68,6 +74,7 @@ export const EMPTY_JOB_DRAFT: JobDraft = {
   termsAck: false,
   orgId: '',
   title: '',
+  titleKo: '',
   jobType: 'canvas_ugc',
   headcount: '',
   payType: 'per_video',
@@ -87,6 +94,7 @@ export const EMPTY_JOB_DRAFT: JobDraft = {
   sampleRequired: true,
   usageRights: 'organic',
   brief: '',
+  briefKo: '',
   referenceUrls: [],
   attachmentNames: [],
   questions: [],
@@ -113,6 +121,10 @@ export const JOB_LIMITS = {
   warmupTitle: WARMUP_LIMITS.title,
   warmupDescription: WARMUP_LIMITS.description,
 } as const;
+
+// 공고 글(제목·브리프)의 언어 버전. 영어가 기본(필수), 한국어는 선택 (2026-12-15, policy/language-and-translation)
+export type JobContentLang = 'en' | 'ko';
+export const JOB_CONTENT_LANGS: readonly JobContentLang[] = ['en', 'ko'];
 
 // 미인증 브랜드가 동시에 게시할 수 있는 공고 수 (policy/brand-verification 미인증 브랜드 안전장치)
 export const UNVERIFIED_POST_LIMIT = 3;

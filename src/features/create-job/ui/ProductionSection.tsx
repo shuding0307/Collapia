@@ -6,14 +6,23 @@ import { Button, Chip, Field, FieldGroup, Input, Select, Textarea } from '@/shar
 
 import { JOB_LIMITS } from '../model/draft';
 
+import { ContentLangTabs } from './ContentLangTabs';
 import { FormSection } from './FormSection';
-import type { SectionProps } from './section-types';
+import type { ContentLangProps, SectionProps } from './section-types';
 
 const USAGE_RIGHTS = ['organic', 'ads_30d', 'ads_90d', 'unlimited'] as const;
 
 // 4. 제작 · 권리: 제품 배송, 샘플 영상 필수, 사용 권한, 브리프, 레퍼런스 영상 링크, 첨부 파일.
-export function ProductionSection({ draft, errors, onChange }: SectionProps) {
+export function ProductionSection({
+  draft,
+  errors,
+  onChange,
+  contentLang,
+  onContentLangChange,
+}: SectionProps & ContentLangProps) {
   const t = useTranslations('jobCreate.production');
+  const isKo = contentLang === 'ko';
+  const brief = isKo ? draft.briefKo : draft.brief;
 
   return (
     <FormSection id="job-production" number={4} title={t('title')}>
@@ -72,22 +81,34 @@ export function ProductionSection({ draft, errors, onChange }: SectionProps) {
         </Select>
       </Field>
 
-      <Field
-        label={t('brief')}
-        htmlFor="job-brief"
-        error={errors.brief}
-        hint={t('briefCount', { count: draft.brief.length, max: JOB_LIMITS.brief })}
-        isRequired
-      >
-        <Textarea
-          id="job-brief"
-          rows={8}
-          value={draft.brief}
-          maxLength={JOB_LIMITS.brief}
-          placeholder={t('briefPlaceholder')}
-          onChange={(event) => onChange({ brief: event.target.value })}
+      <div className="flex flex-col gap-3">
+        <ContentLangTabs
+          value={contentLang}
+          onChange={onContentLangChange}
+          draft={draft}
+          errors={errors}
         />
-      </Field>
+        <Field
+          key={contentLang}
+          label={isKo ? t('briefKo') : t('brief')}
+          htmlFor="job-brief"
+          error={isKo ? errors.briefKo : errors.brief}
+          hint={t('briefCount', { count: brief.length, max: JOB_LIMITS.brief })}
+          isRequired={!isKo}
+        >
+          <Textarea
+            id="job-brief"
+            lang={contentLang}
+            rows={8}
+            value={brief}
+            maxLength={JOB_LIMITS.brief}
+            placeholder={isKo ? t('briefPlaceholderKo') : t('briefPlaceholder')}
+            onChange={(event) =>
+              onChange(isKo ? { briefKo: event.target.value } : { brief: event.target.value })
+            }
+          />
+        </Field>
+      </div>
 
       <FieldGroup
         legend={t('references')}
