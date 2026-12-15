@@ -15,7 +15,8 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const job = await getJobMeta((await params).id);
+  const { id, locale } = await params;
+  const job = await getJobMeta(id, locale);
   return job ? { title: `${job.title} · ${job.orgName}` } : {};
 }
 

@@ -75,11 +75,11 @@ export async function listStudioJobs(orgIds: string[]): Promise<StudioJobRow[]> 
   );
 }
 
-// 검색엔진용 메타데이터. 쿠키를 읽지 않는다.
-export async function getJobMeta(id: string) {
+// 검색엔진용 메타데이터. 쿠키를 읽지 않는다. 제목은 그 주소 언어의 버전 (한국어 버전이 없으면 영어)
+export async function getJobMeta(id: string, locale: string) {
   const mock = await getMockJobById(id);
   if (mock) return { title: mock.title, orgName: mock.org.name };
-  return isUuid(id) ? readJobMeta(id) : null;
+  return isUuid(id) ? readJobMeta(id, locale) : null;
 }
 
 // 관심 공고로 저장했는지. 실제 크리에이터·실제 공고만 DB 를 읽고, 미리보기 역할이나 목업 공고는 저장하지 않았다고 본다.
