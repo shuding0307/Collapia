@@ -638,6 +638,7 @@
     "industryPlaceholder": "Choose an industry",
     "country": "Country",
     "cancel": "Cancel",
+    "representativeAck": "I'm authorized to create and manage this company's brand page",
     "submit": "Create brand page",
     "submitting": "Creating…",
     "created": {
@@ -650,7 +651,8 @@
       "required": "This field is required.",
       "tooLong": "Up to {max} characters.",
       "invalidUrl": "Enter an address that starts with https.",
-      "brandNameTaken": "This matches an already verified brand. Search for it and send a connection request instead."
+      "brandNameTaken": "This matches an already verified brand. Search for it and send a connection request instead.",
+      "representativeAckRequired": "Please confirm you're authorized to create this brand page."
     }
   },
   "creatorSearch": {
