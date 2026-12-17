@@ -6,6 +6,328 @@
 
 ---
 
+## 2026-12-17
+
+### 공고 찾기 금액 필터 삭제
+
+- **정한 것 (수현)**: 공고 찾기(08) 필터에서 금액 범위(최소 · 최대, 달러 환산)를 뺌. 보수 방식(영상당 / 고정) 필터와 보수 높은 순 정렬은 그대로. 예전 주소의 `min` · `max` 쿼리는 무시됨.
+
+### 비밀번호 보기 토글
+
+- **정한 것 (수현)**: 가입 · 로그인 비밀번호 칸 오른쪽에 눈 아이콘. 누르면 입력한 비밀번호가 보이고 다시 누르면 가려짐. 칸마다 따로 동작. 같은 칸을 쓰는 비밀번호 재설정 화면에도 넣음 (`shared/ui/PasswordInput`).
+
+## 2026-12-15
+
+### 공고 영어 · 한국어 버전
+
+- **정한 것 (수현, MVP)**: 공고 작성 화면에서 제목 · 브리프를 "English | 한국어" 탭으로 나눔. **둘 중 하나 이상**만 쓰면 게시됨 (처음엔 영어 필수로 만들었다가 수현이 "둘 중에 선택"으로 정정). 한 언어만 있으면 관리자가 공고 관리(A3)에서 빈 언어로 직접 번역을 올림. 사용자에게는 화면 언어의 버전, 없으면 다른 언어 버전. 자동 번역은 하지 않음.
+- **정한 것 (문서 기준으로 정함)**: `jobs` 에 언어별 칸 `title_en` · `brief_en` · `title_ko` · `brief_ko` 와 출처(`en_source` · `ko_source`: brand / admin) 추가. 기존 `title` · `brief` 는 "대표 글"로 남겨 트리거가 채움(영어 있으면 영어) → 알림 · 채팅 · 지원 목록 등 한 버전만 쓰는 곳은 그대로 동작. 사용자는 대표 글을 직접 못 씀. 관리자 번역은 회사가 쓰지 않은 언어만, 게시 뒤 공고에도 가능, `set_job_translation` RPC 로 감사 로그에 남김. 기존 공고는 마이그레이션이 한글 여부로 언어 칸에 옮김. 검색은 두 제목 모두.
+- **남은 일**: 마이그레이션 `20261215000100_job_lang_versions.sql` 을 로컬 `db:reset` · `test:db` · `db:types` 로 확인 (이 작업 환경에 Docker 가 없어 `database.ts` 는 손으로 맞춤). 지원서 질문 · 웜업 단계는 아직 한 버전만. ESLint 는 이 환경에서 실행 못 함.
+
+### 공고 작성 화면 정리
+
+- **정한 것 (수현)**: 공고 등록을 두 단계로 (1~4 공고 내용 → "다음" → 5 지원서 질문 · 6 웜업 · 동의 · 게시). 1인당 영상 수는 글자로 입력(`jobs.video_count_text`, 숫자만 쓰면 `video_count` 에도). 사용 권한 "직접 입력"(`usage_rights = custom` + `usage_rights_detail.text`, 협업 조건에도 담음). 기타 플랫폼은 플랫폼 칩 옆 "+ 기타" 버튼, 추가한 칸은 필수. 상시모집 규칙은 마우스를 올리면 보임. 안내 문구 몇 개 삭제(상시모집 회색 설명, 플랫폼 안내 2개, 지원서 질문 안내, 웜업 비워 둘 수 있다는 안내). 누를 수 있는 모든 것에 손가락 커서(`globals.css`).
+- **바꾼 문구**: 웜업의 "활동 계정 등록은 … 지울 수 없어요" 가 무슨 뜻인지 모호하다는 의견 → "선정된 크리에이터는 웜업 전에 이 공고의 플랫폼마다 활동할 계정을 먼저 등록해요. 이 단계는 자동으로 들어가요" 로 바꿈.
+- **추가 (수현)**: 얼굴 노출은 기본값 없이 직접 골라야 게시됨 (임시저장은 비워 둘 수 있게 `jobs.face_requirement` null 허용, 게시된 공고는 체크 제약으로 막음). 금액의 통화 단위 안내 · 영상 길이 버튼 안내 삭제. 버튼 줄 안내 글을 버튼 바로 왼쪽 한 줄로 줄임. 웜업 안내 박스 대신 섹션 제목 옆 ⓘ 에 마우스를 올리면 설명(활동 계정 = 크리에이터가 공고 플랫폼마다 계정 링크를 올리는 단계, 웜업 = 필요할 때만 넣는 선택).
+- **추가 (수현)**: 샘플 영상 필수 여부도 기본값("예") 없이 직접 골라야 게시됨 (`jobs.sample_required` 도 임시저장은 null, 게시된 공고는 체크 제약).
+- **남은 일**: 마이그레이션 `20261215000200_job_free_text_terms.sql` 로컬 확인(`db:reset` · `test:db` · `db:types`). 협업 조건 변경안은 영상 수를 숫자로만 받음(글자로 적은 공고도 변경할 때는 숫자).
+
+### 사전 신청 중 회사 가입만 열기
+
+- **정한 것 (수현)**: 사전 신청 모드(`NEXT_PUBLIC_PRELAUNCH_MODE=true`)를 유지한 채 `NEXT_PUBLIC_COMPANY_SIGNUP_OPEN=true` 를 켜면 회사 쪽만 열림. 크리에이터 · 매니저는 아직 사전 신청만.
+- **열리는 화면**: 가입 · 로그인 · 비밀번호 찾기 · 온보딩 · 스튜디오 · 내 정보 · 메시지 · 알림 · 관리자 · 브랜드 · 공고 상세. 닫힌 채: 공고 목록 `/jobs`, 크리에이터 · 매니저 프로필, 사전 신청 폼(그대로 열려 있음). 열리면 헤더에 로그인 · 메뉴가 다시 나오고, 브랜드 랜딩의 버튼이 사전 신청 대신 가입으로 바뀜.
+- **막는 방법**: 온보딩에서 회사만 고르게 하고, 크리에이터 · 매니저로 가는 주소는 역할 선택으로 돌려보냄. 서버 액션(`completeCreatorOnboarding` · `completeManagerOnboarding`)도 거절. 확인: 새 계정으로 화면 · 직접 호출 모두 막히고, 회사 가입은 프로필과 브랜드까지 만들어짐.
+- **한계**: 막는 곳은 Next 서버뿐이라, 가입한 사람이 Supabase 에 `complete_onboarding` 을 직접 호출하면 역할을 크리에이터로 정할 수 있음(DB 는 모드를 모름). 필요하면 DB 쪽 스위치를 따로 둘 것.
+- **남은 일**: 가입 화면 동의의 `/terms` · `/privacy` 페이지가 아직 없음(Claude 앱 스레드에서 작성 중). 열기 전에 필요. 사전 신청 모드 푸터는 약관 링크를 계속 숨김.
+- 배포: Vercel 환경변수 `NEXT_PUBLIC_COMPANY_SIGNUP_OPEN=true` 추가 후 다시 배포(빌드 때 들어감).
+
+## 2026-12-14
+
+### 출시용 robots.txt · sitemap.xml, 랜딩 후기 문구
+
+- **robots.txt**: 사전 신청 모드가 꺼지면 공개 화면은 열고(`Allow: /`), 로그인 뒤 화면(`/admin` `/studio` `/messages` `/me` `/notifications` `/managers` 등)·로그인·가입·`/api/` 는 막음. AI 학습·수집 크롤러 19종(GPTBot, ClaudeBot, CCBot, Google-Extended, Bytespider, PerplexityBot 등)은 사이트 전체를 막음. robots.txt 는 규칙을 지키는 봇만 따르므로 방화벽 봇 차단(수현 몫)이 같이 필요 ([policy/crawling](./policy/crawling.md)).
+- **sitemap.xml**: 랜딩 · `/jobs` · `/brands` + 열린 공고 + 브랜드 페이지 + "검색엔진에 내 프로필 노출"을 켠 공개 크리에이터만(매니저 프로필 제외), 한국어·영어 주소 모두. 익명 클라이언트로 읽어 RLS 가 비공개·숨김 공고를 거르고, 1시간 캐시. 한 종류당 5,000개까지(두 언어 합쳐도 sitemap 한 파일 한도 5만 안). 5,000개를 넘기면 나눠서 내야 함.
+- 사전 신청 모드의 본문은 그대로이고, 모드가 꺼져 있을 때만 새 본문이 나옴(예전엔 404).
+- **랜딩 후기 문구**: 후기를 MVP 이후로 미뤘는데 크리에이터·브랜드 랜딩의 "안전한 협업" 섹션에 후기 항목이 남아 있었음. `REVIEWS_ENABLED` 가 꺼져 있는 동안 두 섹션에서 숨김(문구는 남겨 둠, 켜면 돌아옴).
+- 확인: 로컬 DB 에서 sitemap 22개(고정 3 + 공고 3 + 브랜드 3 + 검색 노출 크리에이터 2, 두 언어)가 DB 수와 일치.
+- **남은 일**: 배포 뒤 Google Search Console · 네이버 서치어드바이저에 sitemap 제출(dev-plan 배포 후 할 일). 페이지별 `hreflang` 대체 링크는 sitemap 에 넣지 않았음(필요하면 따로).
+
+## 2026-12-13
+
+### 보관 기간 정리: 샘플 링크 · 웜업 사진 · 증빙 · 연결 안 된 업로드
+
+- **마이그레이션 `20261209002500_file_retention`**: 공고가 닫히면(직접 마감·마감일·정원 충족) 트리거가 샘플 링크 기록에 삭제 예정일을 걺(선정 안 된 지원 30일, 선정된 지원 90일). `purge_sample_links()` 가 예정일이 지난 링크 기록을 지우고 크리에이터에게 "이제 드라이브에서 그 파일을 지워도 돼요"(`application.sample_purged`)를 알림, pg_cron 매일 등록. 파일 정리 대상 함수 `due_file_cleanups`(웜업 사진 협업 종료 90일 뒤, 증빙 결정 90일 뒤) · `finish_file_cleanup` · `orphan_storage_objects`(24시간 넘게 어디에도 연결 안 된 업로드)는 service role 전용. pgTAP `075_file_retention` 14개. **원격 DB 적용 필요 (`supabase db push --remote`)**.
+- 파일 삭제는 `/api/cron/cleanup-files`(Vercel Cron 매일, `CRON_SECRET`)가 Storage API 로 함. 대상 목록은 DB 가 정하고, **파일을 지운 뒤에만** DB 의 경로 목록을 비움(지우다 실패하면 다음에 다시).
+- 정한 것: 문서에는 Supabase Edge Function 이라고 돼 있었는데 메일 발송과 같은 이유로 **Next.js 서버 코드 + Vercel Cron**으로 함(별도 배포·시크릿 설정 없이 `CRON_SECRET` 하나). Vercel Hobby 는 크론 2개·하루 1번까지라 지금 2개(메일 재전송, 파일 정리)를 다 씀. 나중에 Supabase Edge Function 으로 옮기려면 `cleanupFiles()` 를 그대로 옮기면 됨.
+- 확인: 로컬 Storage 에 실제 파일을 올려 확인 — 연결된 사진·새로 올린 사진은 남고, 연결 안 된 오래된 파일·90일 지난 증빙은 지워지고 DB 경로 목록이 비워짐, 두 번째 실행은 아무것도 안 함, 비밀값 없으면 401.
+- 남은 것: 탈퇴 회원 파일 삭제는 탈퇴 기능이 없어서 아직. `refresh_admin_daily_stats`는 통계를 바로 집계하게 해서 만들지 않음. 공고 종료 때 알림(`application.sample_purged`)은 지원마다 한 번.
+### 매니저 프로필 편집 (04)
+
+- **마이그레이션 `20261209002400_save_manager_profile`**: `save_manager_profile` RPC(security invoker, 본인 행만) — 이름·언어(profiles)와 소속·유형·활동 국가·전문 분야(manager_profiles)를 한 트랜잭션으로 저장. pgTAP `074_save_manager_profile` 7개. **원격 DB 적용 필요 (`supabase db push --remote`)**.
+- 화면 `/me/manager-profile`(매니저만): 사진, 이름, 소속 에이전시(선택), 유형(개인 매니저 / 에이전시), 활동 국가, 사용 언어, 전문 분야. 프로필 카드의 "프로필 편집" 버튼이 여기로 감. 매니저 프로필 카드에 프로필 사진이 나옴.
+- 사진 올리기·섹션 저장 카드·저장 상태 훅(`AvatarUploader`, `ProfileSection`, `useSectionSave`)을 크리에이터 편집에서 shared 로 옮겨 두 편집 화면이 같이 씀(동작 변화 없음).
+- 남은 것: 브랜드 연결(`/me/brands`)은 이미 있음. 매니저 프로필은 계속 검색엔진에 올리지 않음(`noindex`).
+### 알림·수신 동의 설정을 DB 와 연결
+
+- **마이그레이션 `20261209002300_update_notification_setting`**: `update_notification_setting(key, value, 문서 버전, IP, 기기)` — 브랜드 의견 메일(progress 그룹 메일 켜기·끄기, 동의 없음), 공고·지원 소식(동의 `job_info_email` 기록 + activity · recommendation 그룹 메일을 같이 켜고 끔), 마케팅 이용(동의 `marketing_use` 기록). 동의 항목은 켜기·끄기마다 `consent_records` 에 한 줄(일시·문서 버전·출처 settings·IP·기기)이 쌓이고 지우지 않음. 관리자는 못 씀. pgTAP `073_update_notification_setting` 13개. **원격 DB 적용 필요 (`supabase db push --remote`)**.
+- 설정 화면(`/me/settings/notifications`)이 실제 계정은 DB 의 설정을 읽고 저장함(미리보기 역할은 목업). 메일 발송 규칙(`outbox_allows_email`)과 맞물림: 브랜드 의견 메일을 끄면 안 가고, 공고·지원 소식을 끄면(동의 철회) 채팅 요청 메일이 안 감.
+- `LEGAL_DOCUMENT_VERSION` 을 shared/config 로 옮겨 가입과 설정이 같은 문서 버전을 남김.
+- 정한 것(수현, 2026-12-13): **채팅 안 연락처 가림은 추후 결정으로 둠**(`docs/policy/README.md` 열린 결정에 후보 두 가지와 지금 상태를 적음). 지금은 정책 그대로(채팅 안 연락처는 가리지 않음).
+- 남은 것: 설정 화면의 "푸시 알림"·"언어" 부분은 따로(이번 범위 아님), 동의 변경 알림 메일은 광고 메일을 시작할 때.
+
+## 2026-12-10
+
+### 메일 발송 (Resend)
+
+- **마이그레이션 `20261209002200_email_outbox`**: `claim_email_outbox` · `finish_email_outbox`(service role 전용) — 보낼 줄 가져오기(동의·설정이 없으면 건너뜀, 멈춘 줄은 다시), 결과 기록(1분 → 5분 → 30분 재시도, 3번째 실패면 failed), 한 달 지난 줄 정리. pgTAP `072_email_outbox` 15개. **원격 DB 적용 필요 (`supabase db push --remote`)**.
+- 발송 코드: `shared/api/email/resend.ts`(Resend API, 키가 없으면 건너뜀) · `entities/notification` 의 `renderEmail`(한국어·영어, 인라인 스타일 HTML + 일반 글) · `dispatchPendingEmails`. 받은 채팅 요청·받은 브랜드 의견 액션이 끝난 직후 `after()` 로 바로 보내고, 안전망으로 `/api/cron/dispatch-notifications`(Vercel Cron 하루 1번, `CRON_SECRET` 필요)가 남은 줄을 다시 보냄. 비밀번호 변경 보안 알림 메일(`account.security`)은 대기열 없이 바로.
+- 가입 인증·비밀번호 재설정 메일 템플릿(한국어·영어): `supabase/templates/`, 로컬 `config.toml` 에 연결. 클라우드는 대시보드에 붙여 넣기.
+- 정한 것: Edge Function 대신 **Next.js 서버 코드**로 보냄(설정이 환경 변수만이라서, 정확한 이유는 NOTIFICATIONS 1-1장). 알림 설정 화면이 아직 목업이라 설정 행이 없으면 "켜진 것"으로 봄(채팅 요청 메일은 `job_info_email` 동의가 있어야 보냄).
+- **켜는 법 (배포 때)**: ① Resend 에서 보내는 도메인 인증(SPF · DKIM) + API 키 ② Vercel 환경 변수 `RESEND_API_KEY`, `RESEND_FROM`(예: `COLLAPIA <noreply@도메인>`), `CRON_SECRET`(아무 긴 문자열, Vercel Cron 이 이 값으로 호출) ③ Supabase 대시보드 Authentication → SMTP 에 Resend(`smtp.resend.com`, 포트 465, 사용자 `resend`, 비밀번호 = API 키, 보내는 사람 = `RESEND_FROM`) 연결 ④ 같은 곳 Emails 에서 가입 확인·비밀번호 재설정 템플릿을 `supabase/templates/*.html` 내용으로 바꾸고 제목도 `config.toml` 과 같게. 키가 없으면 아무 메일도 안 나가고 대기열은 "건너뜀"으로 남음.
+- 확인: 가짜 Resend 서버로 확인 — 동의 없는 크리에이터는 건너뜀(`not_allowed`), 동의 있으면 즉시 발송(제목·보내는 사람·재전송 방지 키·`List-Unsubscribe`), 크론 주소는 비밀값 없으면 401. Mailpit 으로 한국어·영어 비밀번호 재설정 템플릿 확인. 실제 Resend 로의 발송은 키를 넣은 배포에서 한 번 확인 필요.
+- 남은 것: 알림 설정 화면을 DB 와 연결(지금은 목업이라 켜고 끄기가 저장되지 않음), 초대 메일(`org.invite_received` 메일), 같은 지원 하루 1통 규칙은 이미 DB 에 있음.
+
+### 이용 한도: 지원·업로드 시간당 20건, 로그인·가입·비밀번호 찾기 IP 분당 5회
+
+- **마이그레이션 `20261209002100_usage_limits`**: 지원(`apply_to_job`) 사용자당 시간당 20건(넘으면 `RATE_LIMITED`), 업로드 토큰 발급 사용자당 시간당 20건(`upload_requests` + `consume_upload_slot`, 오래된 기록은 `purge_old_logs` 가 지움). 제안(하루 30건)·메시지(분당 30건)·신고(하루 10건)·의견(하루 10건)·열람은 이미 있었음 → 정책의 이용 한도 표가 모두 구현됨. pgTAP `071_usage_limits` 8개. **원격 DB 적용 필요 (`supabase db push --remote`)**.
+- `/api/uploads/sign` 이 토큰을 발급하기 전에 `consume_upload_slot` 을 부름. 한도를 넘으면 429 `RATE_LIMITED`, 화면에는 기존 "잠시 뒤 다시 시도" 업로드 실패 안내로 보임(보통 사용으로는 닿지 않아 따로 문구 안 둠).
+- 로그인 · 가입 · 비밀번호 찾기 · 인증 메일 다시 보내기: IP 당 분당 5회(행동마다 따로)를 서버 액션에서 셈(`allowAuthAttempt`). **서버 인스턴스 메모리라 인스턴스마다 따로 셈**: 서버리스에서는 전체 합산 한도가 아니라 보조 장치이고, 실제 한도는 Vercel 방화벽 규칙(dev-plan 7-1 ② 로그인·가입·비밀번호 찾기 한도, ① 공개 페이지 IP 한도)이 맡음 → **배포 때 대시보드에서 설정 필요**.
+- 정한 것: 공개 페이지 IP 한도(1분 60페이지)는 코드가 아니라 방화벽 규칙으로만 함(요청마다 DB 를 부르지 않기 위해, 정책도 처음 몇 주는 기록만).
+- 이 브랜치는 Turnstile(#137)의 로그인·가입·비밀번호 찾기 액션 변경 위에 쌓음.
+
+### Turnstile (봇 차단): 가입 · 로그인 · 비밀번호 찾기 · 인증 메일 다시 보내기
+
+- 새 마이그레이션 없음. `NEXT_PUBLIC_TURNSTILE_SITE_KEY` 가 있을 때만 위젯을 그리고 CSP(script·frame·connect)에 Cloudflare 를 엶. 키가 없으면 아무것도 안 바뀜(로컬·프리뷰는 그대로).
+- 서버 액션(`signUpWithEmail`, `resendSignupEmail`, `logInWithEmail`, `requestPasswordReset`)이 토큰을 `captchaToken` 으로 Supabase Auth 에 넘기고, Supabase 가 Cloudflare 에 확인함(`captcha_failed` → "사람인지 확인하지 못했어요"). 토큰은 한 번만 써서 제출 뒤 위젯을 다시 풂.
+- 정한 것: Supabase 의 CAPTCHA 는 가입·비밀번호 찾기만 고를 수 없고 **로그인도 함께 막음**이라 로그인 화면에도 위젯을 넣음(정책 문서는 가입·비밀번호 찾기만 적었음). 카카오 로그인은 해당 없음.
+- **켜는 법 (배포 때)**: ① Cloudflare 에서 Turnstile 사이트를 만들어 사이트 키·시크릿 키 발급 ② Vercel 환경 변수 `NEXT_PUBLIC_TURNSTILE_SITE_KEY` ③ Supabase 대시보드 Authentication → Attack Protection → CAPTCHA 켜고 Turnstile 시크릿 키 입력 (dev · prod 따로). ②와 ③을 같이 해야 함: ③만 켜면 모든 로그인이 막히고, ②만 하면 위젯만 보임.
+- 확인: 로컬 Supabase 에 Cloudflare 테스트 키(항상 통과)로 CAPTCHA 를 켜고 확인 — 토큰 없이 로그인·비밀번호 찾기는 거절, 토큰이 있으면 통과, CSP 에 Cloudflare 포함. 실제 위젯 렌더는 브라우저 + 실제 키로 배포 환경에서 한 번 확인 필요.
+- 남은 것: 크리에이터 열람 한도의 "사람인지 확인(챌린지)"는 아직 임시 차단(이 위젯을 열람 한도 화면에 붙이는 건 따로), 사전 신청 폼은 기존 함정 입력칸·제출 속도 검사만.
+
+### 관리자 · 회사 owner MFA (2단계 인증)
+
+- 수현 결정: 관리자와 회사(owner)부터 MFA 를 건다. 인증 앱(TOTP) 6자리 숫자 방식.
+- **마이그레이션 `20261209002000_admin_mfa`**: `private.is_admin()` 이 "admins 행 + 세션이 MFA 를 마침(aal2)"을 요구 → `is_admin` 을 쓰는 모든 관리자 정책·RPC(회원 처리, 연락처 열람, 샘플 보기, 통계, 공고·신고 처리 등)가 한꺼번에 MFA 를 요구함. MFA 전 관리자는 자기 `admins` 행만 읽게 해서(정책 변경) 인증 화면으로 보낼 수 있게 함. pgTAP `069_admin_mfa` 8개, 테스트 도우미 `authenticate_as` 는 aal2, `authenticate_as_aal1` 추가. **원격 DB 적용 필요 (`supabase db push --remote`)**.
+- 화면: `/me/security`(인증 앱 등록: QR · 직접 입력 키 · 6자리 확인), `/login/mfa`(로그인 뒤 6자리 확인). 관리자 화면 7개와 회사 owner 화면 3개(브랜드 설정, 담당 매니저 관리, 인증 신청)는 MFA 를 안 마쳤으면 등록 상태에 따라 위 두 화면으로 보내고 끝나면 돌아옴. `requireMfa` 가드(entities/viewer). 미리보기 역할(가짜 계정)은 건너뜀. `safeNextPath` 를 shared 로 옮김.
+- 정한 것: 회사 owner 는 **브랜드 설정 · 담당 매니저 관리 · 인증 신청**에서만 MFA 를 요구(공고 올리기·지원자 관리는 그대로). owner 는 앱 가드만이고(DB 는 안 막음), 관리자는 DB 도 막음. 브랜드 `admin` 역할·매니저는 요구하지 않음.
+- **원격에서 할 일**: Supabase 대시보드 Authentication → MFA 에서 TOTP 의 enroll · verify 를 켜기(로컬은 `config.toml` 로 켬). 마이그레이션을 올리면 **기존 관리자는 `/me/security` 에서 인증 앱을 먼저 등록해야 관리자 기능을 씀**(등록 화면은 MFA 없이도 열림).
+- 남은 것: 분실한 기기 복구(지금은 Supabase 대시보드에서 그 계정의 factor 를 지워야 함, 화면 없음), 등록 해제 화면, 복구 코드, 회사 owner 의 DB 쪽 강제.
+
+### 스튜디오에서 숨김·수정 요청 사유 다시 보기
+
+- 새 마이그레이션 없음: 등록자(그 브랜드 멤버)는 이미 `job_moderation` 을 읽을 수 있음. 스튜디오 공고 목록의 카드와 공고 상세에 "운영팀이 숨긴 공고예요 / 수정을 요청했어요"와 사유를 보여줌. 수정 요청은 "게시한 공고는 고칠 수 없어서 마감하고 고쳐서 새로 올려 달라"는 안내를 같이 보여주고, 공고를 마감하면 사라짐. 사유 없이 숨긴 공고(신고 처리로 숨김)는 "자세한 사유는 알림을 확인해 주세요".
+- 남은 것: 숨김·수정 요청 알림에서 바로 공고로 가는 링크는 이미 있음. 지원자에게는 사유를 안 보여줌(내려갔다는 안내만).
+
+### 크리에이터 프로필 열람 한도
+
+- **마이그레이션 `20261209001900_creator_view_limits`**: `open_creator_profile(handle)` RPC + `can_view_full_creator` 변경. 인증된 회사·매니저가 지원·채팅 관계 없는 크리에이터의 프로필 전체를 읽으려면 **오늘(서울) 열람 기록**이 있어야 하고, 기록은 이 RPC 만 만들며 **하루 100명 · 1분 20명**을 넘으면 만들어 주지 않음 → 앱이 아니라 DB(RLS)가 한도를 지켜서 PostgREST 로 직접 읽어도 못 가져감. 같은 날 다시 보는 건 안 셈. 내 브랜드 공고에 지원했거나 열린 채팅방이 있는 크리에이터는 한도와 무관하게 읽음(정책의 "채팅 중인 크리에이터 안 셈" 반영). 누가 누구를 봤는지 `creator_profile_views` 에 남음. pgTAP `068_creator_view_limits` 14개(+ 030·040 테스트는 "프로필을 열면"으로 고침). **원격 DB 적용 필요 (`supabase db push --remote`)**.
+- 화면: 한도에 도달하면 프로필이 기본 정보 + "오늘 볼 수 있는 크리에이터 프로필을 다 봤어요" 안내.
+- 정한 것: 정책의 "1분 20명 초과 → 사람인지 확인(챌린지)"는 봇 차단(Turnstile 등)이 아직 없어서 **임시로 막기**로 대신함. 챌린지·반복 시 계정 잠금·관리자 상향 요청은 봇 차단과 함께.
+- 남은 것: 비공개(`is_public` 끈) 크리에이터는 한도에 도달한 회사에게 404 로 보임(기본 정보도 못 읽기 때문). 검색 50페이지 한도는 이미 있음. 이 한도는 초안 값(출시 전 확정).
+
+### 신고된 샘플 영상 보기 (A5)
+
+- **마이그레이션 `20261209001800_view_reported_sample`**: `view_reported_sample(reportId, reason)` RPC — 관리자만, **협업 분쟁(신고 대상이 collaboration)** 이 접수된 지원의 샘플만, 사유 필수(200자)·관리자당 시간당 20회, 열 때마다 감사 로그(`report.view_sample`: 누가·언제·어떤 지원·왜). 평소에는 관리자도 `application_samples` 를 직접 못 읽음(브랜드 멤버·지원자만). `report_has_sample`(service role 전용)로 신고 목록에 "샘플 보기" 표시. 팀 메모는 열지 않음. pgTAP `067_view_reported_sample` 12개. **원격 DB 적용 필요 (`supabase db push --remote`)**.
+- 정한 것: 샘플이 붙는 신고는 협업 분쟁(협업 → 지원 → 샘플). 지원 단계에서 바로 신고하는 길은 아직 없어서(신고 대상에 지원이 없음) 선정 전 지원의 샘플은 신고로 열 수 없음. 샘플이 여러 개면 링크를 모두 보여줌.
+- 남은 것: 관리자 MFA(aal2) 확인은 MFA 등록 화면과 함께(연락처 열람과 동일).
+
+### 정지 계정의 공고 숨김
+
+- 정책의 "정지 = 쓰기 차단 + 공개 프로필·공고 숨김" 중 남아 있던 공고 쪽을 구현. 공개 프로필(크리에이터·매니저)은 이미 `is_profile_active` 로 숨고 있었음.
+- **마이그레이션 `20261209001700_hide_suspended_jobs`**: 공고 공개 조건에 "올린 사람이 정지 아님" 추가(`jobs_select`), 지원·제안(`apply_to_job`, `send_offer`)도 막음, 브랜드 게시 중 공고 수·최근 공고 시각에서 뺌(정지·해제 때 트리거가 다시 셈). 정지가 풀리면 공고가 그대로 돌아옴(`hidden_at` 을 건드리지 않음). pgTAP `066_hide_suspended_jobs` 9개. **원격 DB 적용 필요 (`supabase db push --remote`)**.
+- 정한 것: 공고를 숨기는 기준은 **올린 사람(`posted_by`)** 이 정지됐는지. 같은 브랜드의 다른 멤버 공고는 그대로. 이미 지원해 진행 중인 협업·채팅은 건드리지 않음(공고 상세는 지원자·협업 상대에게 계속 보임).
+- 남은 것: 정지한 계정이 진행 중인 협업·채팅 처리 정책(지금은 쓰기 차단만).
+
+### 공고 상세 조회 기록 (화면에 안 보임)
+
+- 수현 결정: 조회수는 **넣되 화면에 보여주지 않음**, 나중에 회사(그 브랜드 멤버)만 열람(이건 나중에). 정책 `accounts.md` 조회수와 결정 기록에 반영. 통계(A6) 공고 성과의 조회·지원 전환 열은 뺌.
+- **마이그레이션 `20261209001600_job_views`**: `job_views` 테이블(읽는 권한 없음) + `record_job_view` RPC. 로그인한 사람만, 같은 공고는 하루(서울) 1번, 그 브랜드 멤버·숨긴·임시저장 공고는 안 셈. 공고 상세에서 클라이언트 컴포넌트가 열 때 한 번 호출. pgTAP `065_job_views` 7개. **원격 DB 적용 필요 (`supabase db push --remote`)**.
+- 남은 것: 회사 열람 화면·집계 RPC, 오래된 기록 정리(보관 기간 미정).
+- **논의 필요 (수현)**: "공고에 카테고리 입력"과 "단건인지만 토글"을 어떻게 할지(아래 질문) 정해야 구현 시작. 통계의 "유형별 공고"는 그 결과에 맞춰 다시 바꿈.
+
+### 관리자 통계(A6) DB 연결
+
+- 실제 관리자 계정은 `/admin/stats` 에서 DB 집계를 봄. 미리보기 역할은 목업 그대로.
+- **마이그레이션 `20261209001500_admin_stats`**: `admin_stats(from, to)` RPC (관리자만, 개수·비율만) 한 번으로 날짜별 가입·공고·지원·선정·인증 브랜드 누적, 합계, 크리에이터 전환 흐름, 가입 경로, 첫 응답 평균, 유형·플랫폼·국가 분포, 채팅·운영, 수신 동의 비율, 공고 성과 상위를 돌려줌. 날짜는 서울 기준, 관리자 계정은 회원으로 안 셈. pgTAP `064_admin_stats` 9개. **원격 DB 적용 필요 (`supabase db push --remote`)**.
+- 정한 것: 공고에는 카테고리가 없어서 "카테고리별 공고"를 **공고 유형별**(캔버스·단건·리뷰)로 바꿈. 기간의 "오늘"은 서울 기준(목업은 목업 날짜).
+- 남은 것: 공고 성과의 **조회·지원 전환은 조회수를 안 모아서 "—"** 로 나옴 (열린 결정). 수신 동의 비율은 전체 회원 대비 현재 동의한 비율. 선정 수는 지금 선정 상태인 지원 기준.
+
+### 관리자 대시보드(A1) DB 연결
+
+- 실제 관리자 계정은 `/admin` 에서 DB 숫자를 봄. 미리보기 역할은 목업 그대로. 새 마이그레이션 없음.
+- 처리할 일 · 현황 카드는 각 관리 화면(인증·공고·회원·신고·의견함)의 목록에서 만들어 두 화면의 숫자가 맞음 (`buildAdminDashboard` 를 목업과 같이 씀). 흐름(새 가입·공고·지원·선정·열린 채팅방)은 기간(서울 기준 오늘 0시부터)으로 개수만 세고, 관리자 계정은 가입자로 안 셈. 최근 처리 기록은 감사 로그의 경고·정지(회원 관리와 신고 처리)·인증 승인 10건.
+- 이 브랜치는 회원 관리(#128) 위에 쌓음(정지 검토 대상을 회원 목록에서 가져옴).
+- 남은 것: 경고 3회 정지 검토·"보수를 못 받았어요" 분쟁은 각 목록이 채워지는 만큼만 나옴, 통계(A6)는 아직 목업.
+
+## 2026-12-09
+
+### 관리자 회원 관리(A4) DB 연결
+
+- 실제 관리자 계정은 `/admin/users` 에서 DB 의 회원(관리자 계정 제외)을 보고 처리함. 미리보기 역할은 목업 그대로.
+- **마이그레이션 `20261209001400_moderate_user`**: `moderate_user` RPC — 경고 / 정지(7일·30일·기간 없음) / 정지 해제 / 인증 취소(그 회원이 속한 인증된 브랜드의 배지 취소, 승인된 신청은 `revoked`), `reveal_user_contact` RPC — 사유 필수·관리자당 시간당 20회·`contact_reveal_logs` 기록, `admin_user_facts`(service role 전용) — 이메일·가입 경로·활동 수. 목록의 이메일은 `mark@●●●.com` 처럼 가려서 내려보냄. 처리 이력은 `user_warnings` + `audit_logs`(`user.*`, 신고로 정지한 `report.suspend`) 에서 합쳐 읽음. pgTAP `063_moderate_user` 25개. **원격 DB 적용 필요 (`supabase db push --remote`)**.
+- 정한 것: 직접 처리하면 사유를 회원 알림에 그대로 보냄(신고 처리는 신고자 보호 때문에 보내지 않음). 정지 해제는 알림 없음.
+- 남은 것: 관리자 MFA(aal2) 확인은 MFA 등록 화면이 없어 아직 안 검(연락처 열람 정책의 "MFA 를 마친 관리자만"). 정지된 계정의 공개 프로필·공고 숨김 미구현. 경고 3회 정지 검토의 대시보드(A1) 연결은 A1 에서.
+
+### 관리자 공고 관리(A3) DB 연결
+
+- 실제 관리자 계정은 `/admin/jobs` 에서 DB 의 모든 공고(임시저장 포함)를 보고 처리함. 미리보기 역할은 목업 그대로.
+- **마이그레이션 `20261209001300_moderate_job`**: `moderate_job` RPC (관리자만) — 문제 없음 / 수정 요청 / 숨김 / 숨김 해제 / 삭제, 모두 감사 로그. 처리 사유·수정 요청 표시·"문제 없음" 시각은 `job_moderation` 에 둠 (jobs 는 누구나 읽어서 거기 두지 않음, 그 브랜드 멤버와 관리자만 읽음). 숨기면 등록자에게 사유와 함께, 지원자에게는 "공고가 내려갔어요" 알림. 삭제는 협업이 시작된 공고는 막고(숨김을 쓰도록 안내) 등록자·지원자에게 알림. 숨김 해제 때 마감일이 지났으면 마감으로. pgTAP `062_moderate_job` 17개. **원격 DB 적용 필요 (`supabase db push --remote`)**.
+- 검토 필요는 읽을 때 계산함: 제목·브리프의 전화번호·이메일·메신저 아이디, 보수 0원 (정규식, 초안), "문제 없음"을 누른 뒤에 접수된 신고만 다시 검토 사유가 됨. 정규식은 `entities/admin/model/jobModeration.ts` 에 있어 다듬을 수 있음.
+- 확인한 것: 게시한 공고는 고칠 수 없으므로(2026-12-09) "수정 요청"은 등록자에게 "마감하고 고쳐서 새로 올려 달라"는 알림이 감. 알림 4종(`job.edit_requested`·`job.hidden`·`job.deleted`·`job.taken_down`) 한국어·영어 문구 추가.
+- 검증: 로컬 Supabase 로 빌드한 `next start` 에서 목록(검토 필요 사유: 이메일·메신저, 신고)과 서버 액션 확인 — 회사 계정 호출 FORBIDDEN, 임시저장·이미 숨긴 공고 INVALID_TRANSITION, 사유 없는 숨김 거절, 수정 요청·숨김·해제·삭제 반영과 알림·감사 로그. typecheck·lint·check:messages·test:db·build 통과.
+- 남은 일: 회원 관리(A4), 대시보드(A1), 통계(A6). 숨긴 공고 사유를 등록자가 스튜디오에서 다시 보는 화면(지금은 알림으로만).
+
+### 예약 작업(pg_cron) 등록 (10단계 일부)
+
+- **마이그레이션 `20261209001200_scheduled_jobs`**: pg_cron 을 켜고 6개를 등록함 (시각은 UTC). 매시간: `close_expired_jobs`(마감일 지난 공고 닫기 + 지원자 알림), `expire_chat_requests`(14일 지난 채팅 요청), `expire_agreements`(조건서·변경안, 7단계에서 만든 함수), `lift_expired_suspensions`(기간 정지 해제, 신고 처리 PR). 매일: `expire_rolling_applications`(상시모집 90일 무응답 지원 만료 + 이력 + 샘플 삭제 예정 + 새 알림 `application.expired`), `purge_old_logs`(7일 지난 크리에이터 찾기 열람 기록). pgTAP `061_scheduled_jobs` 11개. **원격 DB 적용 필요 (`supabase db push --remote`), Supabase 의 Database → Extensions 에서 pg_cron 이 켜져 있어야 함**. 돌았는지는 `cron.job_run_details` 에서 확인.
+- 정한 것: 후기 공개(`process_reviews`)는 후기가 MVP 이후라 만들지 않고 등록하지 않음 (켤 때 함께). 채팅 요청 "하루 전 알림"(`chat_request.expiring`)은 아직 없음.
+- 남은 예약 작업: Edge Function 으로 하는 파일 정리(`purge-warmup-photos`, `cleanup-files`), 샘플 링크 기록 삭제 `purge_sample_links`, 관리자 통계 뷰 `refresh_admin_daily_stats`, 알림 outbox 재처리(메일).
+- 검증: 로컬 DB 에서 `cron.job` 6개 등록, 각 함수를 테스트에서 직접 실행해 확인. typecheck·lint·check:messages·test:db 통과.
+
+### 로그인한 뒤 보던 화면으로 돌아오기
+
+- 변경: 위 "정한 것"의 "로그인한 뒤 보던 공고로 돌아오게 함"을 했음. 로그인은 원래 `next` 를 받았는데 대부분의 화면이 `/login` 만 붙여 보냈음.
+- 로그인이 필요한 화면 23곳이 보던 주소를 `next` 로 붙여 보냄 (`loginHref`). 공고 상세의 "로그인하고 지원하기"는 지원 화면으로, "저장"은 그 공고로, 헤더의 "로그인"과 신고 창의 로그인 링크는 지금 보는 화면으로. 이미 로그인한 사람이 로그인 화면을 열면 가려던 곳(없으면 홈)으로 보냄. `next` 는 같은 사이트 안의 경로만 받음 (`//evil` 은 홈).
+- 검증: 로컬에서 비로그인(미리보기 역할 guest)으로 화면마다 `/login?next=…` 로 가는 것, 공고 상세·헤더 링크, 로그인 서버 액션이 `next` 로 보내는 것과 `//evil.example` 을 홈으로 돌리는 것을 확인. typecheck·lint·build 통과.
+- 정한 것 (수현): 새로 가입한 사람은 보던 화면으로 돌려보내지 않고 온보딩 뒤 메인(홈)으로 보냄. 가입 링크·인증 메일·온보딩에 `next` 를 잇지 않음.
+- 확인 방법: 로컬·Preview 에서 아무 쿠키 없는 요청은 비로그인이 아니라 미리보기 역할이 적용되므로 `collapia-preview-role=guest` 를 씀.
+- 남은 일: 가입 → 이메일 인증 → 온보딩을 거치는 새 사용자는 보던 공고로 돌아오지 않고 온보딩 뒤 홈으로 감 (가입 링크·인증 메일·온보딩에 `next` 를 이어 줘야 함). 로컬·Preview 에서 아무 쿠키 없는 요청은 비로그인이 아니라 미리보기 역할이 적용되므로 확인할 때 `collapia-preview-role=guest` 를 씀.
+### 매니저 프로필(04) DB 연결
+
+- 확인한 것: 실제 매니저 계정의 프로필 링크(`/managers/<uuid>`, 헤더·브랜드 페이지의 담당 매니저·공고 상세의 담당 매니저)가 있었는데 화면은 목업만 읽어서 404 였음.
+- 이제 uuid 매니저는 DB 에서 읽음 (마이그레이션 없음). 누구나 보는 것: 이름·소속·유형·활동 국가·언어·전문 분야와 **연결된** 대행 브랜드 (멤버 목록은 RLS 로 브랜드 멤버에게만 보여서 연결된 브랜드 slug 만 service role 로 읽음, 브랜드 페이지의 담당 매니저와 같은 공개 정보). 본인에게만: 연결 요청 중인 브랜드와 내 공고(임시저장·게시 중)는 로그인 세션(RLS)으로 읽어 Suspense 안에서 붙임. 정지된 계정·매니저가 아닌 id 는 404. 목업 매니저는 그대로.
+- 검증: 로컬 Supabase 로 빌드한 `next start` 에서 비로그인은 연결된 브랜드만, 본인은 연결 요청 중 브랜드와 내 공고까지 보임, 없는 id·크리에이터 id 는 404. typecheck·lint·build 통과.
+- 남은 일: 프로필 편집(`/me/profile` 링크만 있음), 브랜드 추가·연결 요청 화면은 이 PR 범위 밖.
+
+### 크리에이터 찾기(06) DB 연결
+
+- 실제 인증 회사·매니저 계정은 `/creators` 에서 DB 의 크리에이터를 검색함. 미리보기 역할은 목업 그대로.
+- **마이그레이션 `20261209001100_search_creators`**: `search_creators` RPC (인증 브랜드 멤버만, "찾기 노출"(is_public)을 켠 활성 크리에이터의 기본 정보만, 키워드·카테고리·플랫폼(등록한 SNS 계정 기준)·국가·언어·얼굴 노출 필터, 20명씩, 범위를 넘은 페이지는 마지막 페이지), `count_creators` (모바일 필터의 "n명 보기", 숫자만), 공통 필터 `private.found_creators`, 열람 기록 `creator_search_log`. 정책의 "하루 50페이지"를 서울 날짜 기준으로 적용해 넘으면 `RATE_LIMITED`, 화면은 안내 문구를 보여줌 (n명 보기는 한도에 세지 않음). pgTAP `059_search_creators` 15개. **원격 DB 적용 필요 (`supabase db push --remote`)**.
+- 검증: 로컬 Supabase 로 빌드한 `next start` 에서 검색(전체·카테고리·키워드), 크리에이터 계정 접근, 50페이지 한도 안내를 확인. typecheck·lint·check:messages·test:db·build 통과.
+- 남은 일: 프로필 전체 열람 하루 100명·분당 20명 한도와 열람 기록(`creator_profile_views`), 크리에이터 찾기 속도 제한(분당), `creator_search_log` 오래된 행 정리 (10단계 예약 작업).
+
+### 정한 것 (수현)
+
+- 브랜드 페이지의 후기는 로그인한 사람에게만 보이게 함 (공고·브랜드 정보는 그대로 공개). 10단계에서 적용, policy/feedback-and-reviews 와 결정 기록에 반영.
+- 공고는 누구나 보지만 지원은 로그인해야 함. 지금도 지원 화면(로그인으로 보냄)·서버 액션·`apply_to_job` RPC 모두 로그인이 필요한 것을 확인함. 10단계에서 다시 확인하고, 로그인한 뒤 보던 공고로 돌아오게 함 (지금은 `/login` 으로만 보냄).
+
+### 관리자 신고 처리(A5) DB 연결 (10단계 관리자 작업 일부)
+
+- 실제 관리자 계정은 `/admin/reports` 에서 DB 의 신고를 보고 처리함. 미리보기 역할은 목업 그대로.
+- **마이그레이션 `20261209001000_resolve_report`**: `resolve_report` RPC (관리자만, 열린 신고만, 메모 필수 500자). 기각·경고(`user_warnings`)·정지(7일·30일·기간 없음)·공고 숨김(`jobs.hidden_at`)·후기 숨김. `reports.outcome` 열 추가. 신고 대상에서 경고·정지 받을 계정과 관련 공고를 찾는 `private.report_subject` 와 관리자 화면용 `report_subjects`(service role 만). 기간 정지 해제 `private.lift_expired_suspensions()` (pg_cron 등록은 10단계 예약 작업 때). pgTAP `058_resolve_report` 19개. **원격 DB 적용 필요 (`supabase db push --remote`)**.
+- 정한 것: 처리 메모는 신고자에게만, 신고당한 사람에게는 경고·정지 사실만 알림. 브랜드 쪽 대상은 그 일을 한 계정이 경고·정지를 받음. policy/reports-and-sanctions 와 결정 기록에 반영.
+- 신고된 내용은 해당 부분만: 메시지는 신고된 것과 앞 2개, 대화방은 신고 전 마지막 3개, 공고·브랜드·크리에이터 소개는 앞 300자, 후기는 별점과 내용.
+- 검증: 로컬 Supabase 로 빌드한 `next start` 에서 관리자 화면과 서버 액션을 HTTP 로 확인. 공고 숨김 → 공고 상세 404, 7일 정지 → 대상 `suspended`, 신고자 알림에 메모 표시, 크리에이터 호출 → FORBIDDEN, 이미 처리한 신고 → "이미 처리된 신고", 후기 아닌 신고에 후기 숨김 → 쓸 수 없는 처리. typecheck·lint·check:messages·test:db·build 통과.
+
+- 변경 (수현 요청): 숨긴 공고의 상세는 404 대신 "운영팀이 숨긴 공고예요" 안내 화면을 보여줌. 브랜드 멤버·지원자는 공고를 그대로 보고 위에 숨김 안내가 붙음. 숨김 여부만 service role 로 읽음 (`readJobIsHidden`, 공고 내용은 읽지 않음). 없는 공고는 그대로 404. 검색엔진용 메타는 게시 중인 공고만이라 숨긴 공고는 노출되지 않음.
+
+### 남은 일 (신고 처리)
+
+- 샘플 보기(`view_reported_sample`)는 아직 목업. DB 신고 대상에 지원(application)이 없어서, 콘텐츠 무단 사용 분쟁에서 지원 샘플을 어떻게 이을지 정해야 함.
+- 정지된 계정의 공개 프로필·공고 숨김(정책 "정지: 공개 프로필·공고 숨김")은 아직 안 함. 지금은 쓰기만 막힘.
+- 대시보드(A1)의 미처리 신고 수·경고 3회 정지 후보, 회원 관리(A4)의 경고 수는 아직 목업.
+
+### 신고 · 분쟁 접수 DB 연결
+
+- 신고하기(공고·크리에이터 프로필·채팅방·후기)와 협업 "문제 신고"(분쟁)가 실제 대상이면 `reports` 에 저장됨. 지금까지는 성공으로 보이지만 저장되지 않았음. 목업 대상은 그대로.
+- **마이그레이션 `20261208000600_submit_report`**: 신고를 RPC `submit_report` 로만 받음 (ADR-0013, 직접 insert 권한·정책 제거). 대상이 있고 볼 수 있는지(채팅방은 참여자만, 자기 자신은 안 됨), 분쟁은 그 협업의 당사자(크리에이터 또는 그 브랜드 멤버)인지, 사유가 맞는지(분쟁 사유는 분쟁에만), 기타·분쟁은 설명이 있는지 검사. 하루 10건 한도는 기존 트리거. 화면에 있던 대상(대화방 `conversation`, 분쟁 `collaboration`)과 분쟁 사유(`unpaid`·`terms_mismatch`·`content_misuse`)를 enum 에 더함. pgTAP `048_reports` 14개. **원격 DB 적용 필요 (`supabase db push --remote`)**.
+- 화면 값 → DB 값: 채팅 신고는 대화방 단위(`message` → `conversation`), 브랜드는 `organization`, 사유 이름(`fraud` → `scam` 등). 크리에이터 신고는 프로필 주소로 크리에이터 id 를 찾음.
+- 정한 것: 접수 확인 알림은 운영팀이 확인한 뒤 보냄 (자동 알림 없음, policy 의 "3영업일 안 접수 확인"). 신고당한 사람에게는 알리지 않음.
+- 검증: 로컬 Supabase 로 빌드한 `next start` 에서 서버 액션을 HTTP 로 호출. 공고·크리에이터(주소)·채팅방 신고 저장, 남의 채팅방·없는 협업 → NOT_FOUND, 11번째 → RATE_LIMITED. typecheck·lint·prettier·test:db·build 통과.
+
+### 남은 일
+
+- 관리자 신고 처리 화면(A5)은 아직 목업 (10단계 관리자 작업 때 `reports` 읽기·처리).
+
+### 관심 공고 저장 · 공고 상세 마감 버튼
+
+- 공고 상세의 "관심 공고 저장"이 실제 크리에이터·공고면 `saved_jobs` 에 저장·해제됨 (본인 행만, RLS). 처음 상태를 서버가 읽어 넘기고, 누르면 바로 바뀌고 실패하면 되돌림. 지금까지는 화면 안에서만 바뀌었음. 회사·매니저는 저장할 수 없음.
+- 공고 상세의 회사·매니저용 "마감" 버튼이 아무 동작이 없었음 → 내 공고 목록에서 쓰던 `CloseJobButton`(확인 창 + `close_job` RPC, 진행 중 지원자에게 알림)을 그대로 씀. 게시 중일 때만 보임. 버튼 너비를 맞추려고 `ConfirmActionButton` 에 `className` 을 더함.
+- 마이그레이션 없음.
+- 검증: 로컬 Supabase 로 빌드한 `next start` 에서 서버 액션을 HTTP 로 호출. 저장 → 행 1개·상세의 `aria-pressed=true`, 다시 저장 → 그대로 1개, 회사가 저장 → FORBIDDEN, 해제 → 0개, 다른 브랜드가 마감 → NOT_FOUND, 마감 → closed, 다시 마감 → INVALID_TRANSITION. typecheck·lint·build 통과.
+- 관심 공고 목록 화면은 명세에 없어서 만들지 않음 (저장은 마감 하루 전 알림 `job.deadline_soon` 대상, 10단계 예약 작업).
+
+### 후기 표시 DB 연결
+
+- 브랜드 페이지(03)의 크리에이터 → 브랜드 후기, 크리에이터 프로필(06-1)의 브랜드 → 크리에이터 후기, 브랜드 둘러보기(17) 카드의 후기 수·평균이 실제 공개 후기를 보여줌. 목업 브랜드·크리에이터는 그대로.
+- **마이그레이션 `20261209000100_review_lists`**: 읽기 전용 `security definer` 함수 3개 (`list_org_reviews`, `list_creator_reviews`, `org_review_stats`). 후기에 붙는 공고 이름·상대 이름은 지원·협업 행에 있어 방문자가 직접 읽을 수 없어서, 공개된·숨기지 않은 후기의 보여줄 칸만 돌려줌 (보수 응답 없음). 크리에이터 후기는 함수 안에서 `can_view_full_creator` 로 프로필 전체를 볼 수 있는 사람만. pgTAP `049_review_lists` 10개. **원격 DB 적용 필요 (`supabase db push --remote`)**.
+- 정한 것: 보안 기준(001_security_baseline, SECURITY 3장 "anon 에게 execute 회수")은 그대로 두고 함수는 `authenticated` 에게만 열었음. 비로그인 방문자도 봐야 하는 브랜드 후기·카드 통계는 서버가 service role 로 이 함수를 부름 (함수가 공개 칸만 돌려줘서 노출 범위는 같음). 크리에이터 후기는 보는 사람이 누구인지가 중요해서 로그인 세션으로 부름.
+- 검증: 로컬에서 hana 의 캔버스 협업을 만들어 양쪽 후기를 공개한 뒤 빌드한 `next start` 로 확인. 브랜드 페이지는 비로그인도 후기·공고 이름을 봄, 둘러보기 카드 "후기 1개", 크리에이터 프로필의 브랜드 후기는 인증 브랜드·본인만 보고 비로그인·다른 크리에이터·미인증 브랜드는 못 봄. typecheck·lint·test:db·build 통과.
+
+### 남은 일
+
+- 한쪽만 쓴 후기를 종료 14일 뒤 공개하는 예약 작업 `process_reviews()` (10단계 pg_cron).
+- 07 웜업 단계 템플릿.
+
+### 브랜드 기본 웜업 템플릿 (07 · 브랜드 설정)
+
+- 브랜드 설정(`/studio/brands/[orgId]/settings`)에 "기본 웜업 템플릿" 섹션 추가 (spec/creator-management "브랜드 설정에 추가"). owner · admin 이 07 과 같은 편집기로 고쳐 `warmup_templates` 에 저장. 매니저는 읽기만.
+- 공고 등록(07)의 "브랜드 기본 템플릿 불러오기"가 저장한 템플릿을 불러옴. 저장한 적이 없거나 목업 브랜드면 기본 항목 4개.
+- **고친 것**: 코드의 기본 웜업 항목이 정책(하루 이용 시간·좋아요·팔로우·리포스트 4개)과 달리 "프로필 세팅·첫 3일 시청·첫 영상 업로드" 3개였음 → 정책대로 4개로 바꿈.
+- 정한 것: 목표 수치는 단계 설명 글에 적음 (숫자 칸 없음, policy 에 "화면·DB 작업 때 정함"으로 남아 있던 것). 예시 수치를 넣어 두고 회사가 고침. 인증은 사진.
+- 웜업 단계 편집기·모양·한도·기본 항목을 `entities/job` 으로 옮겨 07 과 브랜드 설정이 같이 씀 (entities 끼리는 import 할 수 없어서 플랫폼 목록이 있는 job 에 둠).
+- **마이그레이션 `20261209000200_warmup_template_admin_only`**: 템플릿 저장 RLS 를 멤버 → owner · admin 으로 (API 3-10 👑 와 맞춤, 읽기는 멤버 모두). pgTAP `049b_warmup_templates` 5개. **원격 DB 적용 필요 (`supabase db push --remote`)**.
+- 검증: 로컬 Supabase 로 빌드한 `next start` 에서 확인. 설정 화면에 기본 4개, 저장 전 불러오기 → null(기본 4개 사용), 매니저 저장 → FORBIDDEN, 빈 제목 → 칸 오류, owner 저장 → DB 저장, 매니저가 07 에서 불러오기 → 저장한 단계, 매니저의 설정 화면은 읽기 전용. typecheck·lint·check:messages·check:rls·test:db·build 통과. 로컬 DB 를 한 번 `db reset` 함 (지난 후기 확인용 데이터가 예전 테스트를 깨서).
+
+### 의견 보내기 · 관리자 의견함(A7) DB 연결 (9단계 일부)
+
+- 의견 보내기(PC 플로팅 버튼·모바일 메뉴)가 `service_feedback` 에 저장됨 (본인 행만, 하루 10건은 DB 트리거). 스크린샷은 비공개 버킷 `feedback-attachments` 에 올리고(웜업·채팅과 같은 업로드 흐름, 재인코딩·EXIF 제거) 경로를 저장. 보낸 사람은 다시 읽을 수 없고 운영팀만 봄. 내 폴더 경로만 받음.
+- 내 의견(`/me/feedback`)이 DB 에서 읽힘. 내부 메모는 컬럼 권한으로 안 읽힘.
+- 관리자 의견함이 DB 에서 읽힘 (내부 메모 때문에 관리자 확인 뒤 service role, 스크린샷은 5분 서명 URL). 상태·내부 메모·답변이 저장됨.
+- **마이그레이션 `20261209000300_feedback_admin_rpc`**: `update_feedback`(상태·메모), `reply_to_feedback`(답변 + 보낸 사람 알림 `feedback.replied` + `audit_logs`). 관리자만. pgTAP `051_service_feedback` 11개. **원격 DB 적용 필요 (`supabase db push --remote`)**.
+- 정한 것: 답변은 의견 하나에 하나 (DB `reply` 칸 하나). 다시 쓰면 바뀜. 화면의 답변 목록은 0~1개로 보임.
+- 인증 배지(도메인 메일 코드)는 메일 발송(Resend, 10단계)이 필요해서 이번에 하지 않음. 서류 인증·관리자 승인은 다음.
+- 검증: 로컬 Supabase 로 빌드한 `next start` 에서 업로드 → 의견 보내기 → 관리자 처리 → 보낸 사람 확인까지 HTTP 로 호출. 남의 업로드 경로·남의 complete → 거절, 관리자 화면 스크린샷 200 image/webp, 크리에이터가 처리 시도 → FORBIDDEN, 답변 알림 `/me/feedback`·감사 로그 3건, 보낸 사람은 답변은 보고 내부 메모는 못 봄, 11번째 → RATE_LIMITED. typecheck·lint·check:messages·check:rls·test:db·build 통과.
+
+### 인증 배지 신청 DB 연결 (9단계, 서류 인증)
+
+- 인증 배지 신청(05)이 실제 브랜드면 `verification_requests` 에 저장되고 브랜드가 "확인 중"(`pending`)이 됨. 사업자등록증·기타 증빙 → 관리자 검토. 지금까지는 성공으로 보이지만 저장되지 않았음. 미리보기 역할은 그대로 목업.
+- 증빙 파일은 비공개 버킷 `verification`(관리자만 읽음)의 `{브랜드 id}/` 에 올림 (업로드 흐름 같음, 이미지 재인코딩·PDF 확인). 그 브랜드 멤버만 토큰을 받고 complete 도 멤버인지 확인.
+- 신청할 브랜드는 화면에 적은 브랜드 이름으로 내 브랜드 중에서 찾음 (화면은 그대로). 없으면 "내가 연결된 브랜드의 이름을 적어 주세요".
+- **마이그레이션 `20261209000400_submit_verification`**: 신청을 RPC `submit_verification` 으로만 받음 (직접 insert 권한·정책 제거). 멤버만, 이미 인증됨·처리 중 신청이 있으면 막음, 증빙 경로는 그 브랜드 폴더만, 사업자등록증은 파일 필요·기타 증빙은 설명이나 파일 필요. 신청 행 + 브랜드 `pending` 을 함께 씀. pgTAP `052_verification_submit` 10개. **원격 DB 적용 필요 (`supabase db push --remote`)**.
+- 정한 것: 도메인 이메일 인증은 인증 코드 메일(Resend, 10단계)이 있어야 해서 실제 계정에는 "메일 인증은 준비 중, 사업자등록증이나 기타 증빙으로" 안내. "인증된 브랜드의 초대"는 신청이 아니라 내 브랜드에서 초대를 받는 길이라 신청 방법에서 빠짐.
+- 채팅 첨부와 인증 증빙의 파일 검증·정리를 `shared/api/uploads/document.server` 로 합침 (채팅 첨부 업로드 다시 확인함).
+- 검증: 로컬 Supabase 로 빌드한 `next start` 에서 HTTP 로 호출. 다른 브랜드의 업로드 토큰·complete → 거절, 메일 인증 → 준비 중 안내, 내 브랜드가 아닌 이름 → 칸 오류, 가짜 경로 → 다시 올려 달라는 안내, 신청 → 행 저장·브랜드 pending, 다시 신청 → "이미 확인 중". 채팅 첨부(이미지·PDF·가짜 PDF) 다시 확인. typecheck·lint·check:messages·check:rls·test:db·build 통과.
+
+### 남은 일
+
+- 관리자 인증 승인(A2) DB 연결 (승인·반려·추가 자료 요청, 신청자 알림, 감사 로그, 배지·게시 제한 반영) — 다음 PR.
+
+### 관리자 인증 승인(A2) DB 연결 (9단계)
+
+- A2 인증 승인 화면이 실제 신청을 읽음 (증빙 버킷이 관리자 전용이라 관리자 확인 뒤 service role, 증빙은 5분 서명 URL). 신청자·브랜드·도메인·게시 중 공고 수·브랜드 신고 수를 붙임.
+- 승인·반려·추가 자료 요청·자동 승인 사후 확인·배지 취소가 저장됨. 승인 체크리스트는 서버에서 다시 확인. 실제 신청은 화면이 넘긴 상태가 아니라 DB 상태로 검사.
+- **마이그레이션 `20261209000500_review_verification`**: `review_verification` RPC (관리자만, 전이 검사, 사유 필수 검사, 브랜드 배지·상태 반영, 신청자 알림, `audit_logs`). 승인 → 브랜드 verified(미인증 게시 제한·크리에이터 찾기 제한이 풀림), 반려 → rejected(다시 신청 가능), 배지 취소 → unverified. 신청 상태에 `revoked` 를 더함. **추가 자료 요청을 받은 브랜드가 다시 제출하면 새 신청이 아니라 그 신청에 방법·증빙을 더하고 확인 중으로 돌림** (`submit_verification` 수정). pgTAP `053_verification_review` 16개. **원격 DB 적용 필요 (`supabase db push --remote`)**.
+- 알림 문구: 인증 반려·추가 자료 요청·배지 취소 (`verification.rejected` · `needs_info` · `revoked`).
+- 검증: 로컬 Supabase 로 빌드한 `next start` 에서 신청(실제 파일 업로드) → 관리자 목록·증빙 열기 → 회사 계정의 처리 시도 FORBIDDEN → 체크리스트 없이 승인 → 칸 오류 → 추가 자료 요청(알림 `/me/verify`) → 다시 제출(같은 신청, 증빙 2개) → 승인(화면 상태가 오래돼도 DB 상태로 처리) → 브랜드 verified·브랜드 페이지 배지·알림 문구 확인. typecheck·lint·check:messages·check:rls·test:db·build 통과.
+
+### 남은 일
+
+- 9단계: 도메인 이메일 코드 인증(메일 발송 10단계 뒤), 관리자 MFA.
+
+### 공고 임시저장을 한 번에 (dev-plan 1-3)
+
+- 공고 임시저장이 공고 행 → 질문 지우고 넣기 → 웜업 단계 지우고 넣기를 앱에서 순서대로 쓰다가 중간에 실패하면 반쯤 저장된 채로 멈췄음 (5단계 TODO). RPC `save_job_draft` 하나로 바꿔 한 트랜잭션으로 씀.
+- **마이그레이션 `20261209000600_save_job_draft`**: `security invoker` 라 새 권한을 주지 않고 지금의 RLS(그 브랜드 멤버만)·컬럼 권한을 그대로 씀. 게시 중인 공고는 임시저장으로 고칠 수 없음(NOT_FOUND, 지금과 같음). 빠진 칸은 기본값. pgTAP `054_save_job_draft` 8개 (잘못된 질문 하나면 공고 행도 남지 않음). **원격 DB 적용 필요 (`supabase db push --remote`)**.
+- 검증: 로컬 Supabase 로 빌드한 `next start` 에서 서버 액션으로 임시저장(캔버스 자동 질문 2개 + 직접 질문 1개 + 웜업 1개) → 다시 저장(질문·웜업 통째로 바뀜) → 게시(open) → 게시된 공고를 임시저장 → NOT_FOUND. typecheck·lint·check:rls·test:db·build 통과.
+- 남은 일: 크리에이터 프로필 저장도 같은 방식으로 묶기 (5단계 TODO, `creatorProfileDb`).
+### 번역 보기를 MVP 이후로 (수현)
+
+- 정한 것 (수현): 사용자 글 "번역 보기"(채팅 메시지·공고 본문·지원서 답변)는 MVP 이후로 미룸. `shared/config/features.ts` 의 `TRANSLATION_ENABLED = false` 로 세 버튼을 그리지 않게 함 (코드는 남김, 켜면 다시 보임). UI 언어(한국어·영어)는 그대로. policy/language-and-translation·결정 기록·dev-plan 6-1 에 적음.
+- 확인 필요: dev-plan 6-1 에 "관심 공고 저장(버튼과 목록)은 MVP 이후" 로 적혀 있었는데, #106 에서 공고 상세의 저장 버튼을 DB 에 연결했음 (이 결정을 놓침). 저장 목록 화면은 없음. 버튼을 남길지 숨길지 정해야 함.
+- 검증: typecheck·lint·build 통과. 번역 버튼은 플래그만 보고 그리지 않음 (훅 규칙 때문에 바깥 컴포넌트에서 거름).
+
+### 크리에이터 프로필 저장을 섹션마다 한 번에 (dev-plan 1-3)
+
+- 프로필 편집(02)의 기본 정보·SNS 계정·협업 경험·포트폴리오 저장이 앱에서 행을 하나씩 지우고·고치고·넣다가 중간에 실패하면 반쯤 저장된 채로 멈췄음 (5단계 TODO). 섹션마다 RPC 하나로 바꿔 한 트랜잭션으로 씀.
+- **고친 버그**: 포트폴리오 링크 칸(`external_url`)은 고치는 권한이 없는데(컬럼 권한) 예전 코드는 저장할 때마다 이 칸까지 고쳐서, 저장된 포트폴리오가 하나라도 있으면 포트폴리오를 다시 저장할 때 "permission denied" 로 실패했음 (로컬에서 재현). 이제 제목만 바뀐 항목은 고치고, 주소가 바뀐 항목은 지우고 새로 만듦.
+- **마이그레이션 `20261209000700_save_creator_profile`**: `save_creator_basic_info` · `save_social_accounts`(찾기용 플랫폼 목록도 함께) · `save_creator_experiences`(연결 계정도 함께) · `save_portfolio_items`. 모두 `security invoker` (지금의 RLS·컬럼 권한 그대로). 반환값은 { 임시 id: 새 id }. pgTAP `055_save_creator_profile` 13개 (하나라도 잘못되면 앞의 고침도 되돌림, 다른 크리에이터가 내 행을 못 건드림). **원격 DB 적용 필요 (`supabase db push --remote`)**.
+- 검증: 로컬 Supabase 로 빌드한 `next start` 에서 서버 액션으로 네 섹션 저장 → DB 확인, 포트폴리오 제목만 바꾸기(예전에 실패하던 경우) → 성공, 주소 바꾸기 → 새 항목. typecheck·lint·check:rls·test:db·build 통과.
+### 관심 공고 저장 버튼 숨김 (수현)
+
+- 정한 것 (수현): 관심 공고 저장은 원래 결정(dev-plan 6-1)대로 MVP 이후. #106 에서 연결한 공고 상세의 저장 버튼을 `shared/config/features.ts` 의 `SAVED_JOBS_ENABLED = false` 로 숨기고, 저장 여부 조회도 하지 않음. 저장 액션·`saved_jobs` 는 남김 (켤 때 저장 목록 화면을 함께 만든다). 위의 "확인 필요"는 이것으로 정리됨.
+- 검증: typecheck·lint·build 통과, 공고 상세에 저장 버튼이 없음.
+
 ## 2026-12-08
 
 ### 사전 신청 모드 (출시 전, `feat/pre-registration`)
@@ -105,6 +427,116 @@
 
 - 14 의 처리 버튼(단계 승인·보완 요청·활동 시작·협업 종료)과 채팅 걸기, 양쪽 후기, 크리에이터의 웜업·활동 계정 제출은 아직 목업 액션. RPC(`review_warmup_step`·`activate_collaboration`·`end_collaboration`·`submit_warmup_step`·`submit_review`)는 이미 있음. 웜업 인증 사진은 업로드(`warmup-proofs`)가 필요해서 따로.
 - 주의: 실제 협업에서 크리에이터의 웜업 제출은 지금 "성공"으로 보이지만 저장되지 않음(목업 액션이 협업을 찾게 됐기 때문). 다음 PR 에서 바로 연결.
+
+### 7단계: 협업 단계 처리 DB 연결 (웜업 제출 · 승인 · 활동 시작 · 종료)
+
+- 크리에이터의 활동 계정·웜업 제출이 실제 협업에서 `submit_warmup_step` 으로 저장됨 ("내 프로필 계정 링크에도 추가" 포함). 위의 "성공으로 보이지만 저장 안 됨" 문제 해결. 동의 여부도 화면 값 대신 DB 의 조건서 상태로 검사.
+- 회사·매니저의 단계 승인·보완 요청(`review_warmup_step`), 활동 시작(`activate_collaboration`), 협업 종료(`end_collaboration`)가 실제 협업에서 저장됨. 실제 협업은 협업을 다시 읽지 않고 RPC 가 권한·단계를 DB 값으로 검사. 목업 협업은 지금처럼 화면 값으로 검사만.
+- 실제 협업의 날짜(제출일·시작일·종료일·응답일)는 목업 기준일 대신 서울 오늘(`collaborationToday`).
+- 정한 것: 인증 사진이 필요한 단계는 업로드가 생길 때까지 실제 협업에서 낼 수 없다고 안내("준비 중")함. 거짓 성공보다 나음.
+- 검증: 사용자의 dev 서버가 3000 에 떠 있어 두 번째 dev 서버는 띄우지 않고, 시드 크리에이터·회사 세션으로 액션이 부르는 것과 같은 RPC 를 순서대로 호출: 잘못된 링크 → 칸 오류, 이른 활동 시작 → 거절, 제출 → 소셜 계정 추가, 사유 없는 보완 요청 → 거절, 보완 요청 → warmup, 다시 제출 → review, 승인 → 활동 시작 → 종료, 두 번 종료 → 거절. 알림 링크 확인. 화면 버튼을 눌러 보지는 않음. typecheck·lint·prettier·check:messages·build 통과.
+
+### 남은 일
+
+- 웜업 인증 사진 업로드(`warmup-proofs`, 아바타처럼 서명 URL → 검증·재인코딩) — 다음 PR.
+- 후기(`submit_review`)와 선정 크리에이터 채팅 걸기는 아직 목업. 후기 기간 계산(`canWriteReview`)도 아직 목업 기준일.
+
+### 7단계: 웜업 인증 사진 업로드
+
+- 크리에이터가 웜업을 제출할 때 아직 안 올린 사진을 `warmup-proofs`(비공개)에 올리고 그 경로를 `submit_warmup_step` 에 넘김. 프로필 사진과 같은 흐름: `/api/uploads/sign`(kind `warmup`, 협업 id) → Storage 직접 업로드 → `/api/uploads/complete` 가 매직 바이트 확인 후 긴 변 2048px webp 로 다시 만들어(EXIF 등 메타데이터 제거) 새 경로에 저장하고 원본 삭제. 토큰은 Storage 정책상 그 협업의 크리에이터만 받음. complete 는 service role 을 쓰기 전에 로그인한 사람이 그 협업의 크리에이터인지 확인.
+- 회사·매니저의 14 상세에서 인증 사진이 실제 썸네일로 보임 (읽을 때 서명 URL 10분, 누르면 새 탭). 목업은 지금처럼 자리 표시.
+- 정한 것: 인증 사진 한 장 최대 5MB (버킷 설정과 같게. 화면은 10MB 로 안내하고 있었음 → 변경). 업로드·검사 코드는 `shared/api/uploads/image.*` 로 공용화하고 아바타도 같은 함수를 씀.
+- 지난 PR 의 "인증 사진 단계는 준비 중" 안내는 없앰.
+- 검증: 로컬 Supabase 환경으로 빌드해 `next start`(3100)를 띄우고 시드 세션으로 확인. 다른 크리에이터·회사의 업로드 토큰 요청 → 거절, 이미지 아닌 파일 → INVALID_IMAGE 로 거절·삭제, 6MB → TOO_LARGE, 실제 사진(3000×1500 jpeg + EXIF) → 2048×1024 webp·EXIF 없음, 다른 크리에이터의 complete → 거절, 그 경로로 제출 → 단계 저장·review, 회사 화면에 서명 URL 이 있고 열면 200 image/webp. 화면에서 파일을 직접 골라 보지는 않음. typecheck·lint·prettier·check:messages·build 통과.
+
+### 남은 일
+
+- 확인 필요: `/studio/creators/[id]` 를 처음 열 때 서버 로그에 "Date.now() while prerendering" 오류가 한 번 찍힘 (Supabase 세션 읽기 안). 화면은 정상(200)이고 이 PR 전 `dev` 에서도 똑같이 나옴. 따로 고침.
+- 후기(`submit_review`)·선정 크리에이터 채팅 걸기 연결, 후기 기간 계산의 목업 기준일.
+- 연결되지 않은 업로드 파일 정리(`cleanup-files`)와 종료 90일 뒤 인증 사진 삭제(`purge-warmup-photos`)는 10단계 예약 작업.
+
+### 7단계: 후기 · 선정 크리에이터 채팅 걸기 DB 연결
+
+- **DB (마이그레이션 `20261208000200_start_chat_with_selected`)**: ADR-0020 길 2 의 "선정한 크리에이터에게 방을 여는 함수"가 없어서 새로 만듦. `start_chat_with_selected(협업 id, 첫 메시지)`: 그 브랜드 회사·매니저만, 미인증 브랜드도, 수락 없이 `active` 방(origin `application`) + 첫 메시지 + 크리에이터 알림 `chat.started`. 이미 열린 방이면 CONFLICT, 차단된 방이면 FORBIDDEN, 대기 중인 프로필 요청 방은 그대로 연다. pgTAP `045_selected_chat` 11개. API·알림 문서에 반영. **원격 DB 적용 필요 (`supabase db push`)**.
+- 14 의 "채팅" 버튼이 실제 협업에서 이 함수를 부르고, 열린 방으로 가는 링크를 받은 방 id 로 바꿈.
+- 후기(`submit_review`)가 실제 협업에서 저장됨. 양쪽 다 쓰면 바로 공개, 보수 응답은 크리에이터 것만 저장. 화면의 보수 응답 `pending` 을 DB 값 `not_yet` 으로 바꿔 넘김 (값 이름이 달랐음).
+- 후기 기간: 실제 협업은 읽을 때 DB 규칙(활동 중이거나 종료 후 14일 안)으로 `reviewWindowOpen` 을 정함. 목업은 지금처럼 목업 기준일로 계산.
+- 검증: 로컬 Supabase 로 빌드한 `next start` 에서 서버 액션을 HTTP 로 직접 호출. 채팅: 빈 메시지·크리에이터·다른 브랜드 거절, 회사가 열면 방·메시지·알림 생성, 다시 열면 CONFLICT. 후기: 보수 응답 없는 크리에이터 거절, 한쪽만 쓰면 비공개(`not_yet` 저장), 양쪽 다 쓰면 공개, 종료 15일 뒤 거절. typecheck·lint·prettier·check:messages·check:rls·test:db·build 통과. 화면 버튼은 직접 누르지 않음.
+- 로컬 DB 를 `db reset` 해서 지난 테스트 협업은 없어지고, 시드 지원(hana → 캔버스 공고)으로 새 협업을 만들어 씀.
+
+### 남은 일
+
+- 채팅 화면(11)은 아직 목업이라, 새로 열린 방이 `/messages/<id>` 에 보이지 않음. 채팅 DB 연결 때 함께.
+- 기존 채팅 요청 알림 링크가 없는 경로를 가리킴: `send_chat_request` 는 `/me/messages/<id>`, `respond_to_chat_request` 는 `/studio/messages/<id>` (실제 경로는 `/messages/<id>`). 채팅 DB 연결 때 마이그레이션으로 고침.
+- 7단계 협업 쪽 목업 액션은 이것으로 모두 DB 에 연결됨. 알림 화면에 `chat.started` 문구는 알림 화면 연결 때 추가.
+
+### 7단계: 채팅(11) DB 연결
+
+- 로그인한 실제 계정은 대화 목록·대화방을 DB(`conversations`·`messages`·`conversation_reads`)에서 읽음. 미리보기 역할은 그대로 목업. 열린 방과 대기 중인 요청만 보이고, 거절·만료된 요청은 뺌. 안 읽은 수는 내가 마지막으로 읽은 뒤 상대 쪽이 보낸 메시지. 시스템 메시지(지원·상태 변경·제안)는 지원마다 상태를 따라가서 "이전 → 다음"을 채움. 오른쪽 패널의 진행 중 공고는 그 브랜드 공고의 지원(취소·만료 제외)과 응답 전 제안.
+- 액션: 메시지 보내기(`send_message`), 채팅 요청 수락·거절(`respond_to_chat_request`), 차단·해제(`block_conversation`·`unblock_conversation`), 방을 열면 읽음(`mark_conversation_read`, 새 기능 `mark-conversation-read`).
+- "지금" 시각: 렌더 중에 시계를 읽지 않도록 페이지가 요청 시점에 정해 목록·요청 바에 넘김 (실제 계정은 서울 지금, 미리보기는 목업 시각).
+- **마이그레이션 `20261208000300_chat_notification_links`**: 채팅 요청·수락 알림 링크가 없는 경로(`/me/messages/…`, `/studio/messages/…`)였던 것을 `/messages/…` 로 고치고, 이미 보낸 알림 링크도 바꿈. pgTAP 040 에 2개 추가. **원격 DB 적용 필요 (`supabase db push`)**.
+- **고친 것 (지난 PR 에서 미뤄 둔 오류)**: DB 를 읽는 화면마다 서버 로그에 "Date.now() while prerendering" 이 찍히던 원인은 Supabase 클라이언트가 세션 만료를 확인하며 시계를 읽는 것. Next 16.3 즉시 이동 검사의 프리렌더 중에 일어남. `createSupabaseServerClient` 에서 쿠키를 읽은 뒤 `await io()` 를 불러 요청 시점에만 읽게 함 (요청·서버 액션·라우트 핸들러에서는 바로 넘어감). 채팅·내 협업·크리에이터 관리 화면에서 오류 0건 확인.
+- 정한 것: 첨부 파일 보내기는 업로드(`chat-attachments`)가 생길 때까지 실제 방에서 "준비 중, 드라이브 링크로" 안내. 번역 보기는 원문 언어가 없는 DB 메시지에서는 숨김 (번역 API 연결 때).
+- 검증: 로컬 Supabase 로 빌드한 `next start` 에서 시드 세션으로 화면을 열고 서버 액션을 HTTP 로 직접 호출. 목록·대화에 실제 메시지, 보내기 저장, 빈 메시지·첨부·다른 크리에이터 거절, 상대 메시지 2개 → 안 읽음 2 → 읽으면 0, 크리에이터 차단 → 회사 보내기 거절("차단된 대화") → 회사 해제 거절 → 크리에이터 해제, 인증 브랜드의 채팅 요청 → 크리에이터가 요청을 보고 수락 전 보내기 거절 → 수락하면 active·회사 알림, 알림 링크 `/messages/…`. typecheck·lint·prettier·check:messages·check:rls·test:db·build 통과. 화면 버튼은 직접 누르지 않음.
+
+### 남은 일
+
+- 실시간 갱신(Realtime)이 없어 상대 메시지는 새로고침해야 보임. 이전 메시지 더 보기(최근 200개까지만 읽음), 첨부 파일 업로드·보기, 번역 API, 웹 푸시는 다음.
+- 목록의 진행 중 공고 수는 0 으로 보임 (방마다 따로 읽지 않음). 목록에서 세려면 한 번에 읽는 쿼리나 RPC 가 필요.
+- 요청 대화의 만료일을 목록에서 보이려고 요청 방마다 상세를 한 번씩 읽음. 요청이 많아지면 목록 쿼리에 만료일을 넣는 쪽으로.
+
+### 7단계: 채팅 실시간 갱신
+
+- 대화방: `conversation:{id}` 채널로 그 방의 `messages` INSERT 를 구독 (API 6장). 이벤트에는 보낸 사람 이름·공고 이름이 없어서 받은 id 로 서버 액션 `getNewMessage` 가 화면용 메시지를 다시 읽어 붙임 (RLS 로 참여자만). 내가 보낸 메시지는 보내기 결과와 실시간 양쪽으로 와서 id 로 한 번만 넣음. 방이 열려 있으면 새 메시지도 바로 읽음 처리.
+- 대화 목록: 내 방 어디든 새 메시지가 오면 0.5초 모아서 `router.refresh()` 로 목록(마지막 메시지·안 읽은 수·순서)을 다시 그림.
+- 미리보기 역할(목업 방)은 구독하지 않음. 새 기능 `receive-messages`.
+- **알게 된 것**: `realtime.setAuth()` 를 인자 없이 부르면 로그인 토큰이 안 들어가 RLS 에 막혀 이벤트가 하나도 오지 않음. 세션 토큰을 꺼내 넣는 `authorizeRealtime` 을 `shared/api/supabase/browser` 에 둠. 토큰 갱신은 supabase-js 가 Realtime 토큰도 바꿔 줌 (TOKEN_REFRESHED).
+- 검증: 로컬 Realtime 에 시드 세션으로 구독해서 회사가 보낸 메시지를 그 방 크리에이터는 방 채널·목록 채널 둘 다 받고, 다른 크리에이터는 못 받음을 확인. `getNewMessage` 를 HTTP 로 불러 참여자 둘은 메시지, 다른 크리에이터는 null. 브라우저에서 두 창을 열어 보는 확인은 못 함 (자동 브라우저가 없음). typecheck·lint·prettier·build 통과.
+
+### 남은 일
+
+- 방 상태 변화(요청 수락·차단)는 `conversations` 가 Realtime 대상이 아니라 새로고침해야 보임. 필요하면 publication 에 추가.
+- 입력 중 표시(`typing` broadcast), 알림 배지 실시간은 알림 화면 연결 때.
+
+### 7단계: 채팅 첨부 파일
+
+- 정한 것 (수현): 채팅 "입력 중" 표시는 나중에.
+- 실제 방에서 이미지·PDF 를 보낼 수 있음. 보낼 때 아직 안 올린 파일을 `chat-attachments`(비공개)에 올리고 경로와 원래 파일 이름·형식·크기를 `send_message` 에 넘김. 업로드 흐름은 웜업 사진과 같음 (`/api/uploads/sign` kind `chat` → 직접 업로드 → `complete`). 이미지는 매직 바이트 확인 후 긴 변 2048px webp 로 다시 만들고(EXIF 제거) 원본 삭제, PDF 는 `%PDF-` 확인만 하고 그대로 둠. 토큰은 Storage 정책상 그 방 참여자만.
+- **마이그레이션 `20261208000400_chat_attachment_meta`**: `send_message` 가 첨부를 `{path, name, type, size}` 객체로도 받게 함 (SECURITY 4장 "사용자가 올린 파일명은 DB 메타데이터로만"). 경로·형식·이름 200자·10MB·5개를 검사하고 필요한 키만 저장. 예전 형식(경로 문자열)도 받음. pgTAP `046_chat_attachments` 8개. **원격 DB 적용 필요 (`supabase db push`)**.
+- 보기: 대화방을 읽을 때 첨부의 서명 URL(10분)을 한 번에 만듦. 이미지는 썸네일(누르면 새 탭), PDF 는 이름·크기 링크. 보낸 직후에도 서버가 저장된 메시지를 다시 읽어 URL 까지 돌려줌. 글 없이 파일만 보내면 목록에 "파일 n개".
+- 지난 PR 의 "파일 보내기는 준비 중" 안내는 없앰.
+- 검증: 로컬 Supabase 로 빌드한 `next start` 에서 시드 세션으로 확인. 다른 크리에이터의 업로드 토큰 → 거절, 가짜 PDF → 거절·삭제, 11MB → TOO_LARGE, PNG(2500×1200, EXIF) → 2048×983 webp·EXIF 없음, 회사가 PDF 업로드 → 그대로, 두 파일을 메시지로 보내기 → DB 에 이름·형식·크기 저장, 경로 없는 첨부 → 거절, 회사 화면에 서명 URL 2개(열면 200 image/webp · application/pdf), 목록 미리보기. 화면에서 파일을 직접 골라 보지는 않음. typecheck·lint·prettier·check:messages·check:rls·test:db·build 통과.
+
+### 남은 일
+
+- 보내고 버려진 업로드 파일 정리(`cleanup-files`)는 10단계 예약 작업.
+
+### 알림 DB 연결
+
+- 헤더 종과 알림 센터(`/me/notifications`)가 로그인한 실제 계정은 `notifications` 에서 최근 50개를 읽음. 미리보기 역할은 그대로 목업.
+- DB 이벤트 type 마다 문구를 붙임 (조건 확인·변경, 웜업, 활동 시작, 후기, 채팅 시작·요청·수락, 공고 마감·인원 참, 팀원 등록, 제안 거절 등 17개 추가, 모르는 type 은 "새 알림이 있어요"). 알림에는 id 만 있어서 문구에 넣을 브랜드·공고·크리에이터 이름은 payload 의 id 로 한 번에 읽음 (RLS 로 받는 사람이 볼 수 있는 것만).
+- 링크 바로잡기: 링크가 없는 알림(후기 공개 → 받는 쪽 협업 화면, 제안 거절 → 내 공고, 팀원 등록 → 내 브랜드)과 없는 경로 `/me/offers`(→ `/me/applications`, 제안은 지원 현황에서 봄).
+- 읽음: 하나·모두 읽음이 `read_at` 에 저장됨 (본인 행만, RLS).
+- 실시간: `user:{id}` 채널로 내 `notifications` INSERT 를 구독해 종에 바로 붙임 (새 기능 `receive-notifications`, 채팅과 같은 `authorizeRealtime`).
+- 문구 고침: "협업 제안을 보냈어요" 는 보낸 브랜드 이름으로 ({name} → {brand}).
+- 검증: 로컬 Supabase 로 빌드한 `next start` 에서 시드 세션 3명의 알림 화면 문구·이름·링크 확인, 하나 읽음·모두 읽음 저장, 남의 알림 읽음 처리는 바뀌지 않음, 실시간은 받는 사람만 받고(필터 없는 구독도) 다른 사람은 못 받음, `getNewNotification` 은 본인만. 화면에서 종을 직접 눌러 보지는 않음. typecheck·lint·prettier·check:messages·build 통과.
+
+### 남은 일
+
+- 알림 설정 화면(`/me/settings/notifications`)은 아직 목업.
+- 헤더가 페이지마다 알림 50개와 이름을 읽음. 느려지면 안 읽은 수만 먼저 읽고 드롭다운을 열 때 목록을 읽는 쪽으로.
+- 채팅 "입력 중" 표시는 나중에 (수현).
+- 변경 (수현): 헤더 종은 페이지마다 안 읽은 수만 세고(`count`, head 요청), 최근 알림 6개는 종을 열 때 서버 액션 `listRecentNotifications` 로 읽음. 새 알림이 실시간으로 오면 수를 올리고 열어 둔 목록이면 맨 위에 붙임. 확인: 회사 계정으로 공고 목록 화면을 열면 배지 "안 읽은 알림 4개"만 있고 알림 행은 HTML 에 없음, 종 액션은 최근 4개를 돌려줌. typecheck·lint·check:messages·build 통과.
+- 정한 것 (수현): 알림 설정 화면 DB 연결은 후순위.
+
+### 프로필 채팅 요청 · 제안 DB 연결
+
+- 크리에이터 프로필의 "채팅 걸기"(`send_chat_request`)와 "공고 제안"(`send_offer`)이 실제 크리에이터에게 저장됨 (인증 브랜드만, 크리에이터 알림). 지금까지는 성공으로 보이지만 저장되지 않았음. 목업 크리에이터는 그대로.
+- 프로필의 브랜드별 채팅 관계(열린 방 / 요청 대기 / 없음)를 DB `conversations` 에서 읽음. 열린 방이면 "채팅 열기"가 그 방(`/messages/<id>`)으로 감. 대기 중인 요청이 있는데 다시 보내면 요청 상태로 보여 주고, 이미 방이 있으면 그 방으로 안내.
+- **마이그레이션 `20261208000500_offer_without_room`**: ADR-0020 대로 `send_offer` 가 채팅방을 열지 않게 함 (dev-plan 6단계에 적어 둔 "수정 필요"). 이미 열린 방이 있을 때만 제안 카드를 넣고, 차단된 사이면 FORBIDDEN, 받은 제안 알림 링크는 `/me/applications`(이미 보낸 `/me/offers` 링크도 고침). pgTAP `047_offers` 8개. ARCHITECTURE 8장의 방이 열리는 길 목록도 지금 규칙으로 고침. **원격 DB 적용 필요 (`supabase db push`)**.
+- dev-plan 7·8단계 진행 상황을 표에 적음.
+- 검증: 로컬 Supabase 로 빌드한 `next start` 에서 서버 액션을 HTTP 로 호출. 미인증 브랜드 요청 → ORG_NOT_VERIFIED, 요청 → pending 방·첫 메시지(공고 이름 붙음), 다시 요청 → 요청 상태, 크리에이터 수락 뒤 프로필에 그 방 링크, 다시 요청 → 그 방 안내, 방 없는 크리에이터에게 제안 → 새 방 없음·알림 링크 `/me/applications`, 같은 공고 다시 제안·이미 지원한 공고 제안 → 안내 문구, 방 있는 크리에이터에게 제안 → 방에 제안 카드. typecheck·lint·prettier·check:messages·check:rls·test:db·build 통과. 로컬 DB 를 한 번 `db reset` 함 (시드로 돌아감).
 
 ## 2026-12-07
 
@@ -363,3 +795,40 @@
 - UGC 크리에이터 프로그램을 운영하는 회사 28곳 리서치.
 
 - 11 의 목업 한계·확인 필요: 안 읽음·읽음 처리와 새 메시지 실시간 반영(TanStack Query 폴링 또는 Realtime 은 6단계에서 정함), 새 메시지 웹 푸시와 iPhone 홈 화면 추가 안내 시트(NOTIFICATIONS 1-2)는 아직 없음, "공유 파일" 모아 보기 메뉴(PNG M7)는 명세에 없어 뺌, 신고 링크 `/report` 화면 없음. 관리자는 대화방에 들어갈 수 없게 해 둠(신고된 메시지만 별도 열람, 감사 로그). 채팅 안 상태 변경에는 불합격 되돌리기(24시간)가 없고 지원자 관리(13)에서 다룸.
+
+### 공고 찾기 검색·필터·정렬을 DB 쿼리로 (5단계 남은 일)
+
+- 공고 찾기(08)가 게시 중 공고를 500개까지 한꺼번에 읽어 서버 코드로 거르던 것을 DB 쿼리(검색·필터·정렬·페이지·개수)로 바꿈. 익명은 RPC 를 못 쓰므로(보안 기본 규칙) PostgREST 필터로만 거르고, 마이그레이션은 없음.
+- 검색어는 지금처럼 공고 제목·브랜드 이름·담당 매니저 이름에서 찾음: 브랜드·매니저 id 를 먼저 찾아(각 100개까지) or 조건에 넣음. `%` `_` `"` 같은 글자도 글자 그대로 찾음.
+- 목업 공고는 같은 필터로 걸러 DB 결과와 함께 정렬함. 그래서 요청한 페이지 끝까지의 DB 공고를 읽음 (2쪽부터는 개수를 먼저 세서, 없는 페이지면 마지막 페이지). 목업 공고를 목록에서 빼면 바로 `range` 한 번으로 줄일 수 있음.
+- 지원 수는 화면에 보이는 10개만 셈 (예전에는 읽은 공고 전부). 모바일 필터 시트의 "공고 n개 보기"는 개수만 셈(행을 읽지 않음).
+- 검증: 로컬 Supabase 로 빌드한 `next start` 에서 검색(브랜드·매니저 이름·특수문자)·인증 브랜드만·유형·플랫폼·상시모집·최소 금액·언어·세 가지 정렬·2·3·99쪽, 개수 액션 확인. typecheck·lint·build 통과.
+- 남은 일: 브랜드 둘러보기(17)도 같은 방식으로, 지원 수 집계 컬럼(`readJobs` TODO).
+
+### 브랜드 둘러보기 검색·필터·정렬을 DB 쿼리로 (5단계 남은 일)
+
+- 브랜드 둘러보기(17)가 브랜드 500개와 게시 중 공고 2,000개를 한꺼번에 읽어 서버 코드로 세고 거르던 것을 DB 쿼리(검색·필터·정렬·페이지·개수)로 바꿈. 공고 찾기(#116)와 같은 방식으로 목업 브랜드는 같은 필터로 걸러 함께 정렬.
+- **마이그레이션 `20261209000800_org_job_stats`**: 정렬 기준(진행 중 공고 수·마지막 게시 시각)을 익명이 쿼리로 정렬할 수 있게 `organizations.open_job_count`·`latest_job_at` 컬럼을 두고, `jobs` 트리거(게시·마감·숨김·삭제·브랜드 변경)가 고침. 숨긴 공고는 세지 않음(공개 목록과 같게). 사용자는 이 컬럼을 고칠 수 없음(컬럼 권한). 집계만 바뀔 때는 브랜드 `updated_at` 을 올리지 않음. pgTAP `056_org_job_stats` 7개. **원격 DB 적용 필요 (`supabase db push --remote`)**.
+- 검색은 공백·대소문자 없이(`name_normalized`), 업종이 목록 밖이거나 비면 "기타", 국가가 비면 KR 로 거름(카드 표시와 같게). 정렬 동점은 이름순으로 맞춤(진행 중 공고 많은 순에도). 후기 수·평균 별점은 보이는 8개만 셈.
+- 검증: 로컬 Supabase 로 빌드한 `next start` 에서 검색(공백·대소문자·특수문자)·업종(기타 포함)·국가(KR·US)·인증 브랜드만·공고 없는 브랜드 포함·정렬 2가지·2·3·99쪽. typecheck·lint·check:rls·test:db·build 통과.
+
+### 공고 지원 수·선정 수를 집계 컬럼으로 (`readJobs` TODO)
+
+- 공고 목록·상세·내 공고의 지원 수·선정 수를 앱이 service role 로 지원서 행을 읽어 세던 것을 `jobs` 컬럼으로 바꿈. 공고 읽기에서 service role 이 빠짐.
+- **마이그레이션 `20261209000900_job_application_counts`**: `jobs.applicant_count`(취소·만료 제외)·`selected_count` 를 두고 `applications` 트리거(지원·상태 변경·삭제)가 고침. 사용자는 이 컬럼을 고칠 수 없음(컬럼 권한). 숫자만 바뀔 때는 공고 `updated_at` 을 올리지 않음. 기존 지원은 마이그레이션에서 한 번 셈. pgTAP `057_job_application_counts` 7개. **원격 DB 적용 필요 (`supabase db push --remote`)**.
+- 검증: typecheck·lint·check:rls·test:db 통과.
+
+### 정한 것: 게시한 공고는 고칠 수 없음 (수현)
+
+- 게시 중 공고 수정 기능을 넣지 않기로 함. 만들어 둔 수정 화면·`update_open_job` RPC(PR #119)는 머지하지 않고 닫음. 바꿔야 하면 마감하고 새 공고를 올림. policy/jobs-and-applications·결정 기록·dev-plan 6-1 에 반영.
+- 공고 상세(09)의 회사·매니저 버튼에서 "수정"을 뺌 (지금까지 없는 화면 `/studio/jobs/[id]/edit` 로 가서 404). 게시 중이면 지원자 관리 + 마감만 보임.
+- 매니저 작업 공간의 임시저장 공고 링크도 같은 404 주소였음 → "이어서 작성"(`/studio/jobs/new?draft={id}`)으로 고침.
+- 검증: typecheck·lint·check:messages·build 통과.
+
+### 정한 것 · 한 것: 후기를 MVP 이후로 (수현)
+
+- 후기 쓰기 버튼(16 내 협업·15 협업 상세·14 크리에이터 관리), 후기 표시(브랜드 페이지·크리에이터 프로필·브랜드 둘러보기 카드), 후기 알림(협업 종료 때 DB 가 보내는 `review.requested` 등)을 숨김. `shared/config/features` 의 `REVIEWS_ENABLED = false`, 테이블·RPC·쓰기 화면은 남김. 숨긴 동안 브랜드 카드의 후기 통계는 읽지 않음.
+- 협업 안내 문구에서 "종료 후 14일 안에 후기" 안내를 뺌 (ko·en). 다시 켤 때 되살릴 문구는 `features.ts` 주석에 적음.
+- policy/feedback-and-reviews·결정 기록·dev-plan 6-1·10단계(브랜드 페이지 후기 로그인 경계는 다시 켤 때로)에 반영.
+- 정한 것: 사전 신청 화면은 MVP 가 완성되면 닫으므로 더 고치지 않음 (12-08 "논의 필요"로 남긴 히어로 문구·BRAND 머리말·약관 페이지는 하지 않음).
+- 남은 것: 랜딩의 신뢰 섹션(크리에이터·브랜드 탭)에 후기 소개 문구가 있음. 랜딩을 다시 손볼 때 함께 정리.

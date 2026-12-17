@@ -4,12 +4,10 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import type { CreatorProfile } from '@/entities/creator';
-import { Checkbox } from '@/shared/ui';
+import { Checkbox, ProfileSection } from '@/shared/ui';
+import { useSectionSave } from '@/shared/lib';
 
 import { saveSearchSetting } from '../api/updateCreatorProfile.action';
-import { useSectionSave } from '../model/useSectionSave';
-
-import { ProfileSection } from './ProfileSection';
 
 interface Props {
   profile: CreatorProfile;

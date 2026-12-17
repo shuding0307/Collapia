@@ -17,7 +17,7 @@ function matchesKeyword(job: JobSummary, keyword: string) {
   );
 }
 
-function matchesFilters(job: JobSummary, filters: JobFilters) {
+export function matchesFilters(job: JobSummary, filters: JobFilters) {
   if (filters.q && !matchesKeyword(job, filters.q)) return false;
   if (filters.types.length > 0 && !filters.types.includes(job.jobType)) return false;
   if (filters.platforms.length > 0 && !filters.platforms.some((p) => job.platforms.includes(p))) {
@@ -27,8 +27,6 @@ function matchesFilters(job: JobSummary, filters: JobFilters) {
   if (filters.language && !job.languages.includes(filters.language)) return false;
   if (filters.country && !job.countries.includes(filters.country)) return false;
   if (filters.payType && job.payType !== filters.payType) return false;
-  if (filters.minPay !== null && job.payUsdEquiv < filters.minPay * 100) return false;
-  if (filters.maxPay !== null && job.payUsdEquiv > filters.maxPay * 100) return false;
   if (filters.hasShipping && !job.productShipping) return false;
   if (filters.sampleOptional && job.sampleRequired) return false;
   if (filters.verifiedOnly && !job.org.isVerified) return false;
@@ -37,7 +35,8 @@ function matchesFilters(job: JobSummary, filters: JobFilters) {
 }
 
 // 마감 임박순: 마감일이 가까운 순, 상시모집은 맨 뒤. 인증 브랜드를 위로 올리지 않는다 (policy/brand-verification).
-function compareJobs(sort: JobFilters['sort']) {
+// DB 쿼리(readJobs 의 searchOpenJobs)도 같은 순서로 정렬한다.
+export function compareJobs(sort: JobFilters['sort']) {
   return (a: JobSummary, b: JobSummary) => {
     if (sort === 'pay_desc' && a.payUsdEquiv !== b.payUsdEquiv)
       return b.payUsdEquiv - a.payUsdEquiv;
@@ -48,7 +47,7 @@ function compareJobs(sort: JobFilters['sort']) {
   };
 }
 
-// 공고 목록을 거르고 정렬해 한 페이지만 돌려준다 (목업과 DB 공고가 같은 코드를 쓴다).
+// 공고 목록을 거르고 정렬해 한 페이지만 돌려준다 (목업 공고용. DB 공고는 쿼리로 거른다).
 export function filterJobs(jobs: JobSummary[], filters: JobFilters): JobListResult {
   const matched = jobs.filter((job) => matchesFilters(job, filters));
   matched.sort(compareJobs(filters.sort));

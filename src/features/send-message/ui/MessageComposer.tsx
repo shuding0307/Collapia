@@ -5,14 +5,22 @@ import { useTranslations } from 'next-intl';
 import { useRef, useState, useTransition } from 'react';
 
 import {
+  CHAT_ATTACHMENT_MAX_BYTES,
+  CHAT_ATTACHMENT_MAX_COUNT,
   CHAT_ATTACHMENT_TYPES,
   MESSAGE_MAX,
   type ChatAttachment,
   type UserMessage,
 } from '@/entities/chat';
+import type { ImageUploadError } from '@/shared/api/uploads/image.client';
+import { uploadChatAttachment } from '@/shared/api/uploads/chatAttachment.client';
+import { isUuid } from '@/shared/lib';
 import { Button, Textarea } from '@/shared/ui';
 
 import { sendMessage } from '../api/sendMessage.action';
+
+// 고른 파일: 올리기 전에는 파일을, 올린 뒤에는 경로를 가진다 (다시 보낼 때 같은 파일을 또 올리지 않는다)
+type PickedFile = ChatAttachment & { file?: File };
 
 interface Props {
   conversationId: string;
@@ -22,10 +30,12 @@ interface Props {
 }
 
 // 메시지 입력: 글, 파일 첨부(이미지·PDF), 보내기. Enter 로 보내고 Shift+Enter 로 줄을 바꾼다. 영상은 구글 드라이브 링크로 보낸다.
+// 실제 방은 보낼 때 아직 안 올린 파일을 먼저 비공개 버킷에 올리고 경로를 넘긴다. 목업 방은 올리지 않는다.
 export function MessageComposer({ conversationId, lockedReason, onSent }: Props) {
   const t = useTranslations('chat.composer');
+  const tErrors = useTranslations('chat.errors');
   const [body, setBody] = useState('');
-  const [files, setFiles] = useState<ChatAttachment[]>([]);
+  const [files, setFiles] = useState<PickedFile[]>([]);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [message, setMessage] = useState('');
   const [isPending, startTransition] = useTransition();
@@ -35,7 +45,29 @@ export function MessageComposer({ conversationId, lockedReason, onSent }: Props)
   function send() {
     if (isPending || isLocked) return;
     startTransition(async () => {
-      const result = await sendMessage(conversationId, body, files);
+      let picked = files;
+      if (
+        isUuid(conversationId) &&
+        picked.length > 0 &&
+        picked.length <= CHAT_ATTACHMENT_MAX_COUNT
+      ) {
+        const uploaded: PickedFile[] = [];
+        for (const item of picked) {
+          const result =
+            item.path || !item.file ? null : await uploadChatAttachment(item.file, conversationId);
+          if (result && 'error' in result) {
+            setFiles(uploaded.concat(picked.slice(uploaded.length)));
+            setErrors({ attachments: uploadErrorMessage(result.error) });
+            setMessage('');
+            return;
+          }
+          uploaded.push(result && 'path' in result ? { ...item, path: result.path } : item);
+        }
+        picked = uploaded;
+        setFiles(uploaded);
+      }
+      const attachments = picked.map(({ name, size, type, path }) => ({ name, size, type, path }));
+      const result = await sendMessage(conversationId, body, attachments);
       if (result.ok) {
         onSent(result.data);
         setBody('');
@@ -47,6 +79,15 @@ export function MessageComposer({ conversationId, lockedReason, onSent }: Props)
         setMessage(result.fieldErrors ? '' : result.message);
       }
     });
+  }
+
+  function uploadErrorMessage(error: ImageUploadError) {
+    if (error === 'INVALID_TYPE') return tErrors('fileType');
+    if (error === 'TOO_LARGE') {
+      return tErrors('fileTooLarge', { mb: CHAT_ATTACHMENT_MAX_BYTES / 1024 / 1024 });
+    }
+    if (error === 'INVALID_IMAGE') return tErrors('fileInvalid');
+    return tErrors('fileUploadFailed');
   }
 
   const error = errors.body ?? errors.attachments ?? message;
@@ -98,6 +139,7 @@ export function MessageComposer({ conversationId, lockedReason, onSent }: Props)
               name: file.name,
               size: file.size,
               type: file.type,
+              file,
             }));
             setFiles((current) => [...current, ...picked]);
             setErrors({});

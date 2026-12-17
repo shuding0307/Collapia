@@ -1,8 +1,9 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
-import { listAdminJobs } from '@/entities/admin';
-import { getViewer } from '@/entities/viewer';
+import { listAdminJobs } from '@/entities/admin/server';
+import { getViewer, requireMfa } from '@/entities/viewer';
 import { redirect, type Locale } from '@/shared/i18n';
+import { loginHref } from '@/shared/lib';
 import { PageContainer, PageHeader } from '@/shared/ui';
 import { JobsBoard } from '@/widgets/admin-jobs';
 
@@ -16,10 +17,14 @@ export async function AdminJobsPage({ params }: Props) {
   setRequestLocale(locale as Locale);
 
   const viewer = await getViewer();
-  if (!viewer) redirect({ href: '/login', locale: locale as Locale });
+  if (!viewer) redirect({ href: loginHref('/admin/jobs'), locale: locale as Locale });
   if (viewer?.role !== 'admin') redirect({ href: '/', locale: locale as Locale });
+  await requireMfa(viewer, '/admin/jobs', locale as Locale);
 
-  const [t, jobs] = await Promise.all([getTranslations('adminJobs'), listAdminJobs()]);
+  const [t, jobs] = await Promise.all([
+    getTranslations('adminJobs'),
+    listAdminJobs(viewer?.id ?? ''),
+  ]);
 
   return (
     <PageContainer className="flex flex-col gap-6">

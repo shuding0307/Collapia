@@ -39,7 +39,19 @@ as $$
 begin
   perform set_config('role', 'authenticated', true);
   perform set_config('request.jwt.claims',
-    json_build_object('sub', tests.uid(name), 'role', 'authenticated', 'email', name || '@test.local')::text, true);
+    json_build_object('sub', tests.uid(name), 'role', 'authenticated', 'email', name || '@test.local', 'aal', 'aal2')::text, true);
+end;
+$$;
+
+-- MFA 를 아직 마치지 않은 세션 (aal1)
+create or replace function tests.authenticate_as_aal1(name text)
+returns void
+language plpgsql
+as $$
+begin
+  perform set_config('role', 'authenticated', true);
+  perform set_config('request.jwt.claims',
+    json_build_object('sub', tests.uid(name), 'role', 'authenticated', 'email', name || '@test.local', 'aal', 'aal1')::text, true);
 end;
 $$;
 

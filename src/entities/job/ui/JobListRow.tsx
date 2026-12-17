@@ -23,7 +23,7 @@ export function JobListRow({ job }: Props) {
   const summary = [
     `${t(`payType.${job.payType}`)} ${formatMoney(job.payAmount, job.currency, locale)}`,
     ...job.platforms.map((platform) => t(`platform.${platform}`)),
-    t(`face.${job.faceRequirement}`),
+    ...(job.faceRequirement ? [t(`face.${job.faceRequirement}`)] : []),
     deadline,
   ];
 

@@ -10,10 +10,11 @@ import { closeJob } from '../api/closeJob.action';
 interface Props {
   jobId: string;
   title: string;
+  className?: string;
 }
 
-// 내 공고 목록의 "마감하기": 한 번 더 묻고 마감한다. 마감한 공고는 새 지원을 받지 않는다.
-export function CloseJobButton({ jobId, title }: Props) {
+// 내 공고 목록·공고 상세의 "마감하기": 한 번 더 묻고 마감한다. 마감한 공고는 새 지원을 받지 않는다.
+export function CloseJobButton({ jobId, title, className }: Props) {
   const t = useTranslations('closeJob');
   const router = useRouter();
   return (
@@ -23,6 +24,7 @@ export function CloseJobButton({ jobId, title }: Props) {
       description={t('description')}
       confirmLabel={t('confirm')}
       cancelLabel={t('cancel')}
+      className={className}
       onConfirm={() => closeJob(jobId)}
       onDone={() => router.refresh()}
     />

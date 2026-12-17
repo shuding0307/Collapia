@@ -2,8 +2,9 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { VerifyForm } from '@/features/verify-brand';
 import { getOrganizationBySlug } from '@/entities/org/server';
-import { getViewer } from '@/entities/viewer';
+import { getViewer, isBrandOwner, requireMfa } from '@/entities/viewer';
 import { redirect, type Locale } from '@/shared/i18n';
+import { loginHref } from '@/shared/lib';
 import { Badge, PageContainer } from '@/shared/ui';
 
 interface Props {
@@ -17,17 +18,23 @@ export async function VerifyPage({ params }: Props) {
   const typedLocale = locale as Locale;
 
   const viewer = await getViewer();
-  if (!viewer) redirect({ href: '/login', locale: typedLocale });
+  if (!viewer) redirect({ href: loginHref('/me/verify'), locale: typedLocale });
   if (viewer?.role !== 'company' && viewer?.role !== 'manager') {
     redirect({ href: '/', locale: typedLocale });
   }
   if (!viewer) return null;
+  if (isBrandOwner(viewer)) await requireMfa(viewer, '/me/verify', typedLocale);
 
   const isCompany = viewer.role === 'company';
-  const [t, org] = await Promise.all([
+  // 내가 연결된 브랜드 (아직 인증되지 않은 것). 신청할 브랜드를 이름으로 찾는다.
+  const [t, orgs] = await Promise.all([
     getTranslations('verify'),
-    isCompany && viewer.orgs[0] ? getOrganizationBySlug(viewer.orgs[0].slug) : null,
+    Promise.all(viewer.orgs.map((item) => getOrganizationBySlug(item.slug))),
   ]);
+  const org = isCompany ? (orgs[0] ?? null) : null;
+  const brands = orgs.flatMap((item) =>
+    item && !item.verification.isVerified ? [{ id: item.id, name: item.name }] : [],
+  );
 
   return (
     <PageContainer size="medium" className="flex flex-col gap-6">
@@ -39,6 +46,7 @@ export async function VerifyPage({ params }: Props) {
         <p className="text-sm leading-relaxed text-neutral-600">{t('intro')}</p>
       </div>
       <VerifyForm
+        brands={brands}
         defaultBrandName={org?.name ?? ''}
         defaultWebsite={org?.website ?? ''}
         defaultRole={isCompany ? 'employee' : 'external'}

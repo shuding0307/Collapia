@@ -3,11 +3,12 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
+import { allowAuthAttempt } from '@/shared/api/auth-attempt-limit';
 import { isEmailRegistered } from '@/shared/api/supabase/email-registered';
 import { redirect, type Locale } from '@/shared/i18n';
-import { fail, type ActionResult } from '@/shared/lib';
+import { fail, safeNextPath, type ActionResult } from '@/shared/lib';
 
-import { safeNextPath, validateLogin, type LoginInput } from '../model/validate';
+import { validateLogin, type LoginInput } from '../model/validate';
 
 // 이메일 로그인 (API 3-1 signInWithEmail). Supabase Auth 로 확인한다.
 // 실패하면 가입되지 않은 이메일인지, 비밀번호가 틀렸는지를 따로 알려 준다 (수현 결정, 2026-12-06). Supabase 는 둘을 구분해 주지 않아서
@@ -15,6 +16,7 @@ import { safeNextPath, validateLogin, type LoginInput } from '../model/validate'
 export async function logInWithEmail(
   input: LoginInput,
   next: string | undefined,
+  captchaToken?: string,
 ): Promise<ActionResult<null>> {
   const [tErrors, t, locale] = await Promise.all([
     getTranslations('errors'),
@@ -30,10 +32,13 @@ export async function logInWithEmail(
     return fail('VALIDATION_FAILED', tErrors('VALIDATION_FAILED'), fieldErrors);
   }
 
+  if (!(await allowAuthAttempt('login'))) return fail('RATE_LIMITED', tErrors('RATE_LIMITED'));
+
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase.auth.signInWithPassword({
     email: input.email.trim(),
     password: input.password,
+    options: { captchaToken },
   });
 
   if (error) {
@@ -45,6 +50,9 @@ export async function logInWithEmail(
     }
     if (error.code === 'email_not_confirmed') {
       return fail('UNAUTHENTICATED', t('emailNotConfirmed'));
+    }
+    if (error.code === 'captcha_failed') {
+      return fail('VALIDATION_FAILED', tErrors('CAPTCHA_FAILED'));
     }
     if (error.code === 'over_request_rate_limit' || error.status === 429) {
       return fail('RATE_LIMITED', tErrors('RATE_LIMITED'));

@@ -5,6 +5,7 @@ import { BrandLinksBoard } from '@/features/connect-brand';
 import { getMyBrandLinks } from '@/entities/org/server';
 import { getViewer } from '@/entities/viewer';
 import { Link, redirect, type Locale } from '@/shared/i18n';
+import { loginHref } from '@/shared/lib';
 import { PageContainer } from '@/shared/ui';
 
 interface Props {
@@ -18,7 +19,7 @@ export async function ManagerBrandsPage({ params }: Props) {
   const typedLocale = locale as Locale;
 
   const viewer = await getViewer();
-  if (!viewer) redirect({ href: '/login', locale: typedLocale });
+  if (!viewer) redirect({ href: loginHref('/me/brands'), locale: typedLocale });
   if (viewer?.role !== 'manager') redirect({ href: '/', locale: typedLocale });
 
   const [t, links] = await Promise.all([

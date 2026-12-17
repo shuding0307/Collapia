@@ -1,8 +1,10 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
-import { DASHBOARD_RANGES, getAdminDashboard, parseDashboardRange } from '@/entities/admin';
-import { getViewer } from '@/entities/viewer';
+import { DASHBOARD_RANGES, parseDashboardRange } from '@/entities/admin';
+import { getAdminDashboard } from '@/entities/admin/server';
+import { getViewer, requireMfa } from '@/entities/viewer';
 import { redirect, type Locale } from '@/shared/i18n';
+import { loginHref } from '@/shared/lib';
 import { LinkTabs, PageContainer, PageHeader } from '@/shared/ui';
 
 import { ActionLogCard } from './ActionLogCard';
@@ -21,14 +23,15 @@ export async function AdminDashboardPage({ params, searchParams }: Props) {
   setRequestLocale(locale as Locale);
 
   const viewer = await getViewer();
-  if (!viewer) redirect({ href: '/login', locale: locale as Locale });
+  if (!viewer) redirect({ href: loginHref('/admin'), locale: locale as Locale });
   if (viewer?.role !== 'admin') redirect({ href: '/', locale: locale as Locale });
+  await requireMfa(viewer, '/admin', locale as Locale);
 
   const raw = (await searchParams).range;
   const range = parseDashboardRange(typeof raw === 'string' ? raw : undefined);
   const [t, dashboard] = await Promise.all([
     getTranslations('adminDashboard'),
-    getAdminDashboard(range),
+    getAdminDashboard(viewer?.id ?? '', range),
   ]);
 
   return (

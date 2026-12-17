@@ -17,10 +17,19 @@ export interface Issue {
     | 'invalidUrl'
     | 'notAllowedDomain'
     | 'unknownOption'
-    | 'orgPostLimit';
+    | 'orgPostLimit'
+    | 'needOneLang'
+    | 'langPair';
   params?: Record<string, number>;
 }
 export type Issues = Record<string, Issue>;
+
+// 2단계(지원서 질문 · 웜업 · 동의)에 있는 칸. 나머지는 1단계(1~4) 칸이다 (2026-12-15 공고 등록 두 단계)
+const STEP_TWO_FIELDS = ['termsAck', 'questions', 'warmupSteps'];
+
+export function isStepOneField(field: string) {
+  return !STEP_TWO_FIELDS.some((key) => field === key || field.startsWith(`${key}.`));
+}
 
 function integerIn(value: string, min: number, max: number): Issue | null {
   const text = value.trim();
@@ -47,14 +56,12 @@ export function validateJobDraft(
 
   need('orgId', !draft.orgId);
   if (isPublish && !draft.termsAck) issues.termsAck = { code: 'termsAckRequired' };
-  const title = draft.title.trim();
-  need('title', title === '');
-  const titleLong = tooLong(title, JOB_LIMITS.title);
-  if (titleLong) issues.title = titleLong;
   if (!JOB_TYPES.includes(draft.jobType)) issues.jobType = { code: 'unknownOption' };
   if (!PAY_TYPES.includes(draft.payType)) issues.payType = { code: 'unknownOption' };
-  if (!FACE_REQUIREMENTS.includes(draft.faceRequirement))
+  if (draft.faceRequirement === null) need('faceRequirement', true);
+  else if (!FACE_REQUIREMENTS.includes(draft.faceRequirement))
     issues.faceRequirement = { code: 'unknownOption' };
+  need('sampleRequired', draft.sampleRequired === null);
 
   const checkInteger = (field: string, value: string, min: number, max: number) => {
     if (value.trim() === '' && !isPublish) return;
@@ -62,7 +69,12 @@ export function validateJobDraft(
     if (issue) issues[field] = issue;
   };
   checkInteger('headcount', draft.headcount, 1, JOB_LIMITS.headcountMax);
-  checkInteger('videosPerCreator', draft.videosPerCreator, 1, JOB_LIMITS.videosMax);
+  // 1인당 영상 수는 글자 (예: "3~5개"). 숫자만 쓰면 1~50 (2026-12-15)
+  const videos = draft.videosPerCreator.trim();
+  need('videosPerCreator', videos === '');
+  if (videos.length > JOB_LIMITS.videosText)
+    issues.videosPerCreator = { code: 'tooLong', params: { max: JOB_LIMITS.videosText } };
+  else if (/^\d+$/.test(videos)) checkInteger('videosPerCreator', videos, 1, JOB_LIMITS.videosMax);
   checkInteger('videoLengthSec', draft.videoLengthSec, 1, JOB_LIMITS.videoLengthMax);
 
   const amount = draft.payAmount.trim();
@@ -84,6 +96,12 @@ export function validateJobDraft(
   ) {
     issues.otherPlatforms = { code: 'tooLong', params: { max: JOB_LIMITS.otherPlatformLength } };
   }
+  // 기타 플랫폼은 추가하면 입력이 필수 (게시할 때만 본다, 2026-12-15)
+  if (isPublish) {
+    draft.otherPlatforms.forEach((value, index) => {
+      if (value.trim() === '') issues[`otherPlatforms.${index}`] = { code: 'required' };
+    });
+  }
   // 플랫폼이나 기타 플랫폼 중 하나는 있어야 게시할 수 있다 (policy/jobs-and-applications)
   if (
     isPublish &&
@@ -94,15 +112,53 @@ export function validateJobDraft(
   }
 
   // 사용 언어는 목록 코드나 직접 입력한 글자 모두 받는다 (shared/config/languages). 비어 있으면 게시할 때만 막는다.
+  // 사용 권한 직접 입력 (2026-12-15)
+  if (draft.usageRights === 'custom') {
+    const usage = draft.usageRightsText.trim();
+    need('usageRightsText', usage === '');
+    if (usage.length > JOB_LIMITS.usageRightsText)
+      issues.usageRightsText = { code: 'tooLong', params: { max: JOB_LIMITS.usageRightsText } };
+  }
+
   const languageIssue = checkLanguages(draft.languages, { isRequired: false });
   if (languageIssue) issues.languages = languageIssue;
   need('languages', draft.languages.length === 0);
   if (draft.countries.length > JOB_LIMITS.countriesMax)
     issues.countries = { code: 'tooMany', params: { max: JOB_LIMITS.countriesMax } };
 
-  const briefLong = tooLong(draft.brief, JOB_LIMITS.brief);
-  if (briefLong) issues.brief = briefLong;
-  need('brief', draft.brief.trim() === '');
+  // 공고 글: 영어 · 한국어 중 한 언어 이상 (2026-12-15). 쓴 언어는 제목 · 브리프를 함께 (게시할 때만 짝을 본다)
+  const versions = [
+    {
+      title: 'title',
+      brief: 'brief',
+      titleText: draft.title.trim(),
+      briefText: draft.brief.trim(),
+    },
+    {
+      title: 'titleKo',
+      brief: 'briefKo',
+      titleText: draft.titleKo.trim(),
+      briefText: draft.briefKo.trim(),
+    },
+  ];
+  versions.forEach((version) => {
+    const titleLong = tooLong(version.titleText, JOB_LIMITS.title);
+    if (titleLong) issues[version.title] = titleLong;
+    const briefLong = tooLong(version.briefText, JOB_LIMITS.brief);
+    if (briefLong) issues[version.brief] = briefLong;
+    if (!isPublish) return;
+    if (version.titleText === '' && version.briefText !== '' && !issues[version.title])
+      issues[version.title] = { code: 'langPair' };
+    if (version.briefText === '' && version.titleText !== '' && !issues[version.brief])
+      issues[version.brief] = { code: 'langPair' };
+  });
+  if (
+    isPublish &&
+    versions.every((version) => version.titleText === '' && version.briefText === '')
+  ) {
+    issues.title = { code: 'needOneLang' };
+    issues.titleKo = { code: 'needOneLang' };
+  }
 
   if (draft.referenceUrls.length > JOB_LIMITS.referenceUrlsMax) {
     issues.referenceUrls = { code: 'tooMany', params: { max: JOB_LIMITS.referenceUrlsMax } };

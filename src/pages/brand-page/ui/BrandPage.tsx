@@ -4,10 +4,11 @@ import { Suspense } from 'react';
 
 import { ReportButton } from '@/features/report-content';
 import { OrgManagersAdmin, OrgMemberActions } from '@/widgets/org-members';
-import { listOrgReviews, OrgManagersCard, OrgProfileHeader, OrgReviews } from '@/entities/org';
-import { getOrganizationBySlug } from '@/entities/org/server';
+import { OrgManagersCard, OrgProfileHeader, OrgReviews } from '@/entities/org';
+import { getOrganizationBySlug, listOrgReviews } from '@/entities/org/server';
 import { JobListRow } from '@/entities/job';
 import { listOrgJobs } from '@/entities/job/server';
+import { REVIEWS_ENABLED } from '@/shared/config/features';
 import type { Locale } from '@/shared/i18n';
 import { Card, PageContainer } from '@/shared/ui';
 
@@ -27,7 +28,7 @@ export async function BrandPage({ params }: Props) {
     getTranslations('brandPage'),
     getTranslations('org.reviews'),
     listOrgJobs(org.id),
-    listOrgReviews(org.id),
+    REVIEWS_ENABLED ? listOrgReviews(org.id) : null,
   ]);
 
   return (
@@ -74,17 +75,19 @@ export async function BrandPage({ params }: Props) {
         />
       </div>
 
-      <OrgReviews
-        summary={reviews}
-        renderReport={(reviewId) => (
-          <ReportButton
-            target={{ type: 'review', id: reviewId }}
-            className="self-start text-xs text-neutral-500 underline underline-offset-2 hover:text-neutral-900"
-          >
-            {tReviews('report')}
-          </ReportButton>
-        )}
-      />
+      {reviews && (
+        <OrgReviews
+          summary={reviews}
+          renderReport={(reviewId) => (
+            <ReportButton
+              target={{ type: 'review', id: reviewId }}
+              className="self-start text-xs text-neutral-500 underline underline-offset-2 hover:text-neutral-900"
+            >
+              {tReviews('report')}
+            </ReportButton>
+          )}
+        />
+      )}
     </PageContainer>
   );
 }

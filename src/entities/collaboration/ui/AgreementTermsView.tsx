@@ -58,7 +58,12 @@ export function AgreementTermsView({ agreement }: Props) {
           />
           <Row
             label={t('terms.videos')}
-            value={t('terms.videosValue', { count: terms.videoCount })}
+            value={
+              // 숫자가 있으면 숫자 (변경안으로 바뀐 값), 공고에 글자로만 적었으면 그 글
+              terms.videoCount !== null
+                ? t('terms.videosValue', { count: terms.videoCount })
+                : (terms.videoCountText ?? '')
+            }
           />
           <Row
             label={t('terms.length')}
@@ -68,7 +73,14 @@ export function AgreementTermsView({ agreement }: Props) {
             label={t('terms.platforms')}
             value={terms.platforms.map((platform) => tJob(`platform.${platform}`)).join(', ')}
           />
-          <Row label={t('terms.usage')} value={tJob(`usageRights.${terms.usageRights}`)} />
+          <Row
+            label={t('terms.usage')}
+            value={
+              terms.usageRights === 'custom'
+                ? (terms.usageRightsText ?? '')
+                : tJob(`usageRights.${terms.usageRights}`)
+            }
+          />
           <Row
             label={t('terms.shipping')}
             value={terms.productShipping ? t('terms.shippingYes') : t('terms.shippingNo')}

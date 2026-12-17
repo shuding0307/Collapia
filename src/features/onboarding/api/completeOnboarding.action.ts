@@ -6,6 +6,7 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { getAuthUser } from '@/entities/viewer';
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
 import { normalizeLanguages } from '@/shared/config/languages';
+import { isPrelaunchMode } from '@/shared/config/prelaunch';
 import { redirect, type Locale } from '@/shared/i18n';
 import { fail, type ActionResult } from '@/shared/lib';
 
@@ -34,6 +35,13 @@ async function failure(issues: Issues) {
     Object.entries(issues).map(([field, issue]) => [field, t(issue.code, issue.params)]),
   );
   return fail('VALIDATION_FAILED', tErrors('VALIDATION_FAILED'), fieldErrors);
+}
+
+// 사전 신청 모드에서 회사 가입만 열어 둔 동안 크리에이터 · 매니저 가입을 서버에서도 막는다 (화면에서 숨기는 것만으로는 부족하다).
+async function closedRole(): Promise<ActionResult<null> | null> {
+  if (!isPrelaunchMode()) return null;
+  const t = await getTranslations('onboarding.errors');
+  return fail('FORBIDDEN', t('roleClosed'));
 }
 
 async function go(href: string): Promise<ActionResult<null>> {
@@ -104,6 +112,8 @@ async function saveOnboarding(params: RpcParams, nextHref: string): Promise<Acti
 export async function completeCreatorOnboarding(
   raw: CreatorInfoInput,
 ): Promise<ActionResult<null>> {
+  const closed = await closedRole();
+  if (closed) return closed;
   const input = { ...raw, languages: normalizeLanguages(raw.languages) };
   const issues = validateCreatorInfo(input);
   if (Object.keys(issues).length > 0) return failure(issues);
@@ -146,6 +156,8 @@ export async function completeCompanyOnboarding(
 export async function completeManagerOnboarding(
   input: ManagerInfoInput,
 ): Promise<ActionResult<null>> {
+  const closed = await closedRole();
+  if (closed) return closed;
   const issues = validateManagerInfo(input);
   if (Object.keys(issues).length > 0) return failure(issues);
   const country = (await getLocale()) === 'ko' ? 'KR' : 'US';

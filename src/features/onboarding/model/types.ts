@@ -1,6 +1,11 @@
 export const ONBOARDING_ROLES = ['creator', 'company', 'manager'] as const;
 export type OnboardingRole = (typeof ONBOARDING_ROLES)[number];
 
+// 사전 신청 모드에서 회사 가입만 열어 둔 동안은 회사만 고를 수 있다 (shared/config/prelaunch).
+export function openOnboardingRoles(isCompanyOnly: boolean): readonly OnboardingRole[] {
+  return isCompanyOnly ? ['company'] : ONBOARDING_ROLES;
+}
+
 export function isOnboardingRole(value: string | undefined): value is OnboardingRole {
   return ONBOARDING_ROLES.some((role) => role === value);
 }

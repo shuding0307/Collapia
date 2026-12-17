@@ -10,15 +10,21 @@ import {
   type FaceVisibility,
 } from '@/entities/creator';
 import { useRouter } from '@/shared/i18n';
-import { toMajorUnits, type CurrencyCode } from '@/shared/lib';
-import { Chip, Field, FieldGroup, Input, LanguageSelect, Select, Textarea } from '@/shared/ui';
+import { toMajorUnits, type CurrencyCode, useSectionSave } from '@/shared/lib';
+import {
+  AvatarUploader,
+  Chip,
+  Field,
+  FieldGroup,
+  Input,
+  LanguageSelect,
+  ProfileSection,
+  Select,
+  Textarea,
+} from '@/shared/ui';
 
-import { saveBasicInfo } from '../api/updateCreatorProfile.action';
-import { useSectionSave } from '../model/useSectionSave';
+import { saveAvatar, saveBasicInfo } from '../api/updateCreatorProfile.action';
 import { LIMITS } from '../model/validate';
-
-import { AvatarUploader } from './AvatarUploader';
-import { ProfileSection } from './ProfileSection';
 
 interface Props {
   profile: CreatorProfile;
@@ -82,7 +88,11 @@ export function BasicInfoSection({ profile }: Props) {
         message: form.message,
       }}
     >
-      <AvatarUploader name={displayName || profile.displayName} avatarUrl={profile.avatarUrl} />
+      <AvatarUploader
+        name={displayName || profile.displayName}
+        avatarUrl={profile.avatarUrl}
+        onSave={saveAvatar}
+      />
 
       <div className="grid gap-4 md:grid-cols-2">
         <Field

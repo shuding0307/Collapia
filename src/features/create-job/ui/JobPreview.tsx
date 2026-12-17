@@ -4,12 +4,14 @@ import { JobCard, type JobSummary } from '@/entities/job';
 import { toMinorUnits } from '@/shared/lib';
 import { Card } from '@/shared/ui';
 
-import type { JobDraft, PostingOrg } from '../model/draft';
+import type { JobContentLang, JobDraft, PostingOrg } from '../model/draft';
 
 interface Props {
   draft: JobDraft;
   org: PostingOrg | undefined;
   managerName: string | null;
+  /** 보고 있는 언어 탭. 그 언어 제목, 없으면 다른 언어 제목으로 보여준다 */
+  contentLang: JobContentLang;
 }
 
 function toNumber(value: string) {
@@ -18,12 +20,15 @@ function toNumber(value: string) {
 }
 
 // 입력한 값으로 만든 공고 카드 미리보기 (실제 목록 카드와 같은 컴포넌트). 눌러도 이동하지 않는다.
-export function JobPreview({ draft, org, managerName }: Props) {
+export function JobPreview({ draft, org, managerName, contentLang }: Props) {
   const t = useTranslations('jobCreate.preview');
 
   const job: JobSummary = {
     id: 'preview',
-    title: draft.title.trim() || t('titlePlaceholder'),
+    title:
+      (contentLang === 'ko'
+        ? draft.titleKo.trim() || draft.title.trim()
+        : draft.title.trim() || draft.titleKo.trim()) || t('titlePlaceholder'),
     org: {
       id: org?.id ?? 'preview',
       slug: 'preview',
@@ -48,7 +53,7 @@ export function JobPreview({ draft, org, managerName }: Props) {
     isRolling: draft.isRolling,
     daysLeft: draft.isRolling ? null : draft.deadlineDaysLeft,
     productShipping: draft.productShipping,
-    sampleRequired: draft.sampleRequired,
+    sampleRequired: draft.sampleRequired === true,
     createdAt: '',
   };
 

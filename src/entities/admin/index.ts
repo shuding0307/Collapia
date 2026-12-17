@@ -1,10 +1,5 @@
-export { getAdminDashboard } from './api/getAdminDashboard.query';
-export { getAdminUserContact, listAdminUsers } from './api/listAdminUsers.query';
-export { getReportedSampleUrl, listAdminReports } from './api/listAdminReports.query';
-export { getAdminStats } from './api/getAdminStats.query';
-export { listAdminFeedback } from './api/listAdminFeedback.query';
-export { listAdminJobs } from './api/listAdminJobs.query';
-export { listVerificationRequests } from './api/listVerificationRequests.query';
+export { getAdminUserContact } from './api/listAdminUsers.query';
+export { getReportedSampleUrl } from './api/listAdminReports.query';
 export {
   DASHBOARD_RANGES,
   parseDashboardRange,
@@ -37,12 +32,16 @@ export {
   ADMIN_JOB_TABS,
   ADMIN_JOB_TYPES,
   JOB_ACTION_MESSAGE_MAX,
+  briefExcerpt,
+  detectJobFlags,
   JOB_REVIEW_FLAGS,
   matchesAdminJobTab,
   needsReview,
   parseAdminJobTab,
   statusAfterUnhide,
   type AdminJob,
+  type AdminJobLang,
+  type AdminJobLangVersion,
   type AdminJobSort,
   type AdminJobStatus,
   type AdminJobTab,
@@ -90,6 +89,7 @@ export {
 } from './model/reports';
 export {
   parseStatsQuery,
+  statsEarliest,
   STATS_EARLIEST,
   STATS_LATEST,
   STATS_RANGES,

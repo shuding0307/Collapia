@@ -5,7 +5,7 @@ import { listOrgJobs } from '@/entities/job/server';
 import { getOrganizationBySlug } from '@/entities/org/server';
 import { getViewer } from '@/entities/viewer';
 import { redirect, type Locale } from '@/shared/i18n';
-import { isUuid } from '@/shared/lib';
+import { isUuid, loginHref } from '@/shared/lib';
 import { PageContainer } from '@/shared/ui';
 
 interface Props {
@@ -19,7 +19,7 @@ export async function JobCreatePage({ params, searchParams }: Props) {
   setRequestLocale(locale as Locale);
 
   const viewer = await getViewer();
-  if (!viewer) redirect({ href: '/login', locale: locale as Locale });
+  if (!viewer) redirect({ href: loginHref('/studio/jobs/new'), locale: locale as Locale });
   if (viewer?.role !== 'company' && viewer?.role !== 'manager')
     redirect({ href: '/', locale: locale as Locale });
 
@@ -43,6 +43,8 @@ export async function JobCreatePage({ params, searchParams }: Props) {
   const draftParam = Array.isArray(query.draft) ? query.draft[0] : query.draft;
   const draftId = draftParam && isUuid(draftParam) ? draftParam : null;
   const draft = draftId ? await loadJobDraft(draftId) : null;
+  // 두 단계 중 어디서 이어서 쓸지 (step=2 는 임시저장이 있을 때만)
+  const stepParam = Array.isArray(query.step) ? query.step[0] : query.step;
 
   return (
     <PageContainer className="flex flex-col gap-6">
@@ -51,6 +53,7 @@ export async function JobCreatePage({ params, searchParams }: Props) {
         orgs={orgs.filter((org): org is PostingOrg => org !== null)}
         managerName={viewer?.role === 'manager' ? viewer.name : null}
         initial={draft && draftId ? { jobId: draftId, draft } : undefined}
+        initialStep={draft && stepParam === '2' ? 2 : 1}
       />
     </PageContainer>
   );

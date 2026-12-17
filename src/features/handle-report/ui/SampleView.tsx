@@ -20,14 +20,14 @@ export function SampleView({ reportId }: Props) {
   const [isOpen, setIsOpen] = useState(false);
   const [reason, setReason] = useState('');
   const [error, setError] = useState('');
-  const [url, setUrl] = useState<string | null>(null);
+  const [urls, setUrls] = useState<string[]>([]);
   const [isPending, startTransition] = useTransition();
 
   function submit() {
     startTransition(async () => {
       const result = await viewReportedSample(reportId, reason);
       if (result.ok) {
-        setUrl(result.data.url);
+        setUrls(result.data.urls);
         setIsOpen(false);
         setError('');
       } else {
@@ -42,17 +42,23 @@ export function SampleView({ reportId }: Props) {
         {t('title')}
       </h3>
       <p className="text-sm text-neutral-600">{t('description')}</p>
-      {url ? (
+      {urls.length > 0 ? (
         <Notice title={t('logged')}>
-          <a
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 break-all text-neutral-900 underline underline-offset-4"
-          >
-            {t('open')}
-            <ExternalLink aria-hidden size={14} strokeWidth={1.5} />
-          </a>
+          <ul className="flex flex-col gap-1">
+            {urls.map((url, index) => (
+              <li key={url}>
+                <a
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 break-all text-neutral-900 underline underline-offset-4"
+                >
+                  {urls.length > 1 ? `${t('open')} ${index + 1}` : t('open')}
+                  <ExternalLink aria-hidden size={14} strokeWidth={1.5} />
+                </a>
+              </li>
+            ))}
+          </ul>
         </Notice>
       ) : (
         <Button className="w-fit" onClick={() => setIsOpen(true)}>

@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useState, useTransition } from 'react';
 
 import { PASSWORD_MIN_LENGTH } from '@/shared/lib';
-import { Button, Field, Input, Notice } from '@/shared/ui';
+import { Button, Field, Notice, PasswordInput } from '@/shared/ui';
 
 import { updatePassword } from '../api/resetPassword.action';
 
@@ -45,9 +45,8 @@ export function NewPasswordForm() {
     >
       {message && <Notice tone="warning">{message}</Notice>}
       <Field label={t('password')} htmlFor="reset-password" error={errors.password}>
-        <Input
+        <PasswordInput
           id="reset-password"
-          type="password"
           autoComplete="new-password"
           value={password}
           placeholder={t('passwordPlaceholder', { min: PASSWORD_MIN_LENGTH })}
@@ -62,9 +61,8 @@ export function NewPasswordForm() {
         htmlFor="reset-password-confirm"
         error={errors.passwordConfirm}
       >
-        <Input
+        <PasswordInput
           id="reset-password-confirm"
-          type="password"
           autoComplete="new-password"
           value={confirm}
           onChange={(event) => {

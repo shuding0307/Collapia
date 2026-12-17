@@ -6,7 +6,7 @@ import { useCallback, useMemo, useState } from 'react';
 
 import {
   approvedCount,
-  COLLABORATION_MOCK_DAY,
+  collaborationToday,
   COLLABORATION_TABS,
   deriveStage,
   stageOfTab,
@@ -338,14 +338,15 @@ export function CreatorManagement({ initial, initialOpenId }: Props) {
               update(open.id, (item) => ({
                 ...item,
                 stage: 'active',
-                startedOn: COLLABORATION_MOCK_DAY,
+                startedOn: collaborationToday(item.id),
               }))
             }
             onEnded={() =>
               update(open.id, (item) => ({
                 ...item,
                 stage: 'ended',
-                endedOn: COLLABORATION_MOCK_DAY,
+                endedOn: collaborationToday(item.id),
+                reviewWindowOpen: true,
               }))
             }
             onReviewed={() => update(open.id, (item) => ({ ...item, reviewed: true }))}

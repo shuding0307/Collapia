@@ -56,16 +56,31 @@ export function FeedbackDetail({ feedback, onUpdated }: Props) {
           <p className="text-sm text-neutral-500">{t('noScreenshots')}</p>
         ) : (
           <ul className="grid grid-cols-3 gap-2">
-            {feedback.screenshots.map((name) => (
-              <li
-                key={name}
-                role="img"
-                aria-label={t('screenshotLabel', { name })}
-                className="flex aspect-[4/3] items-center justify-center rounded-control border border-neutral-200 bg-neutral-100 p-2 text-center text-xs break-all text-neutral-500"
-              >
-                {name}
-              </li>
-            ))}
+            {feedback.screenshots.map((name, index) => {
+              const url = feedback.screenshotUrls?.[index];
+              return url ? (
+                <li key={name}>
+                  <a href={url} target="_blank" rel="noopener noreferrer">
+                    {/* 비공개 버킷의 5분짜리 서명 URL 이라 이미지 최적화를 거치지 않는다 */}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={url}
+                      alt={t('screenshotLabel', { name })}
+                      className="aspect-[4/3] w-full rounded-control border border-neutral-200 object-cover"
+                    />
+                  </a>
+                </li>
+              ) : (
+                <li
+                  key={name}
+                  role="img"
+                  aria-label={t('screenshotLabel', { name })}
+                  className="flex aspect-[4/3] items-center justify-center rounded-control border border-neutral-200 bg-neutral-100 p-2 text-center text-xs break-all text-neutral-500"
+                >
+                  {name}
+                </li>
+              );
+            })}
           </ul>
         )}
       </section>

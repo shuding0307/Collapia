@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { getCreatorCollaboration } from '@/entities/collaboration/server';
 import { getViewer } from '@/entities/viewer';
 import { Link, redirect, type Locale } from '@/shared/i18n';
+import { loginHref } from '@/shared/lib';
 import { PageContainer } from '@/shared/ui';
 import { CollaborationWorkspace } from '@/widgets/collaboration-workspace';
 
@@ -19,7 +20,7 @@ export async function MyCollaborationPage({ params }: Props) {
   const typedLocale = locale as Locale;
 
   const viewer = await getViewer();
-  if (!viewer) redirect({ href: '/login', locale: typedLocale });
+  if (!viewer) redirect({ href: loginHref(`/me/collaborations/${id}`), locale: typedLocale });
   if (viewer?.role !== 'creator') redirect({ href: '/', locale: typedLocale });
   if (!viewer) return null;
 

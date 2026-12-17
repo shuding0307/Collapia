@@ -27,7 +27,7 @@ export async function JobHeader({ job }: Props) {
     tJob('videoLength', { seconds: job.videoLengthSec }),
     ...job.platforms.map((platform) => tJob(`platform.${platform}`)),
     ...job.otherPlatforms,
-    tJob(`face.${job.faceRequirement}`),
+    ...(job.faceRequirement ? [tJob(`face.${job.faceRequirement}`)] : []),
     ...job.languages.map(toLanguageLabel((code) => tLanguage(code))),
   ];
 

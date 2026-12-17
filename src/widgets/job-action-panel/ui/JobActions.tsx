@@ -1,15 +1,20 @@
 import { getTranslations } from 'next-intl/server';
 
+import { CloseJobButton } from '@/features/close-job';
 import { SaveJobButton } from '@/features/save-job';
 import { getMyApplicationForJob } from '@/entities/application/server';
+import { isJobSaved } from '@/entities/job/server';
 import { getViewer } from '@/entities/viewer';
+import { SAVED_JOBS_ENABLED } from '@/shared/config/features';
 import { Link } from '@/shared/i18n';
+import { loginHref } from '@/shared/lib';
 import { buttonStyles } from '@/shared/ui';
 
 import type { JobStatus } from '@/entities/job';
 
 interface Props {
   jobId: string;
+  jobTitle: string;
   /** 이 공고를 올린 브랜드 (회사·매니저가 그 브랜드 멤버인지 확인한다) */
   orgSlug: string;
   jobStatus: JobStatus;
@@ -19,7 +24,7 @@ interface Props {
 
 // 보는 사람(비로그인·크리에이터·회사/매니저·관리자)과 지원 상태에 따라 버튼이 달라진다 (spec/jobs.md 09, M3).
 // 쿠키를 읽으므로 호출하는 쪽에서 <Suspense> 로 감싼다.
-export async function JobActions({ jobId, orgSlug, jobStatus, variant }: Props) {
+export async function JobActions({ jobId, jobTitle, orgSlug, jobStatus, variant }: Props) {
   const [t, viewer] = await Promise.all([getTranslations('jobDetail.actions'), getViewer()]);
   const isBar = variant === 'bar';
   const mainClass = isBar ? 'flex-1' : 'w-full';
@@ -37,18 +42,10 @@ export async function JobActions({ jobId, orgSlug, jobStatus, variant }: Props) 
         >
           {t('viewApplicants')}
         </Link>
-        <div className="flex gap-2">
-          <Link
-            href={`/studio/jobs/${jobId}/edit`}
-            className={buttonStyles({ className: 'flex-1' })}
-          >
-            {t('edit')}
-          </Link>
-          {/* TODO(5단계): closeJob Server Action 과 확인 창 */}
-          <button type="button" className={buttonStyles({ className: 'flex-1' })}>
-            {t('close')}
-          </button>
-        </div>
+        {/* 게시한 공고는 고칠 수 없다 (policy/jobs-and-applications). 할 수 있는 일은 마감뿐 */}
+        {jobStatus === 'open' && (
+          <CloseJobButton jobId={jobId} title={jobTitle} className={mainClass} />
+        )}
       </div>
     );
   }
@@ -69,7 +66,12 @@ export async function JobActions({ jobId, orgSlug, jobStatus, variant }: Props) 
     );
   }
 
-  const application = viewer ? await getMyApplicationForJob(viewer.id, jobId) : null;
+  const [application, isSaved] = viewer
+    ? await Promise.all([
+        getMyApplicationForJob(viewer.id, jobId),
+        SAVED_JOBS_ENABLED && viewer.role === 'creator' ? isJobSaved(viewer.id, jobId) : false,
+      ])
+    : [null, false];
   const status = application?.status;
   const isClosed = jobStatus !== 'open';
 
@@ -98,7 +100,7 @@ export async function JobActions({ jobId, orgSlug, jobStatus, variant }: Props) 
   } else {
     main = (
       <Link
-        href={viewer ? `/jobs/${jobId}/apply` : '/login'}
+        href={viewer ? `/jobs/${jobId}/apply` : loginHref(`/jobs/${jobId}/apply`)}
         className={buttonStyles({ variant: 'primary', className: mainClass })}
       >
         {status ? t('reapply') : viewer ? t('apply') : t('loginToApply')}
@@ -106,10 +108,19 @@ export async function JobActions({ jobId, orgSlug, jobStatus, variant }: Props) 
     );
   }
 
-  const save = viewer ? (
-    <SaveJobButton isCompact={isBar} className={isBar ? undefined : 'w-full'} />
+  // 관심 공고 저장은 MVP 이후 (SAVED_JOBS_ENABLED)
+  const save = !SAVED_JOBS_ENABLED ? null : viewer ? (
+    <SaveJobButton
+      jobId={jobId}
+      initialSaved={isSaved}
+      isCompact={isBar}
+      className={isBar ? undefined : 'w-full'}
+    />
   ) : (
-    <Link href="/login" className={buttonStyles({ className: isBar ? undefined : 'w-full' })}>
+    <Link
+      href={loginHref(`/jobs/${jobId}`)}
+      className={buttonStyles({ className: isBar ? undefined : 'w-full' })}
+    >
       {isBar ? t('saveShort') : t('save')}
     </Link>
   );

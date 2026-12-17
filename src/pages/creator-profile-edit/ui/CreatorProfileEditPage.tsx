@@ -5,19 +5,20 @@ import { CreatorProfileCard } from '@/entities/creator';
 import { getMyCreatorProfile } from '@/entities/creator/server';
 import { getViewer } from '@/entities/viewer';
 import { Link, redirect, type Locale } from '@/shared/i18n';
+import { loginHref } from '@/shared/lib';
 import { buttonStyles, PageContainer } from '@/shared/ui';
 
 interface Props {
   params: Promise<{ locale: string }>;
 }
 
-// 02 내 프로필 편집 (크리에이터). 매니저의 프로필(04)은 아직 이 주소를 쓰지 않는다. params 는 호출하는 쪽의 <Suspense> 안에서 읽는다.
+// 02 내 프로필 편집 (크리에이터). 매니저의 프로필(04) 편집은 /me/manager-profile. params 는 호출하는 쪽의 <Suspense> 안에서 읽는다.
 export async function CreatorProfileEditPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale as Locale);
 
   const viewer = await getViewer();
-  if (!viewer) redirect({ href: '/login', locale: locale as Locale });
+  if (!viewer) redirect({ href: loginHref('/me/profile'), locale: locale as Locale });
   if (viewer?.role !== 'creator') redirect({ href: '/', locale: locale as Locale });
 
   if (!viewer) return null;

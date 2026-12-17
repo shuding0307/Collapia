@@ -48,6 +48,7 @@ export function FileDrop({ id, label, multiple, files, error, onChange }: Props)
               name: file.name,
               size: file.size,
               type: file.type,
+              file,
             }));
             onChange(multiple ? [...files, ...picked] : picked.slice(0, 1));
             event.target.value = '';

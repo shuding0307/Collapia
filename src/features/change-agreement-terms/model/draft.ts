@@ -37,7 +37,7 @@ export function draftFromTerms(terms: AgreementTerms): ChangeDraft {
   return {
     payType: terms.payType,
     payAmount: String(toMajorUnits(terms.payAmount, terms.currency)),
-    videoCount: String(terms.videoCount),
+    videoCount: terms.videoCount === null ? '' : String(terms.videoCount),
     maxLengthSec: String(terms.maxLengthSec),
     usageRights: terms.usageRights,
     productShipping: terms.productShipping,

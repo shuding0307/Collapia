@@ -7,7 +7,7 @@ import { useState } from 'react';
 import {
   approvedCount,
   canWriteReview,
-  COLLABORATION_MOCK_DAY,
+  collaborationToday,
   deriveStage,
   type Collaboration,
   type CollaborationStage,
@@ -19,6 +19,7 @@ import { ReportButton } from '@/features/report-content';
 import { AgreementCard } from '@/features/respond-to-agreement';
 import { StepSubmitForm, type WarmupSubmission } from '@/features/submit-warmup-step';
 import { WriteReviewButton } from '@/features/write-review';
+import { REVIEWS_ENABLED } from '@/shared/config/features';
 import { Link } from '@/shared/i18n';
 import { cn } from '@/shared/lib';
 import { Avatar, Badge, buttonStyles, Card, Notice } from '@/shared/ui';
@@ -64,7 +65,11 @@ export function CollaborationWorkspace({ initial }: Props) {
     setCollaboration((current) => ({
       ...current,
       stage,
-      agreement: { ...current.agreement, status: 'accepted', respondedOn: COLLABORATION_MOCK_DAY },
+      agreement: {
+        ...current.agreement,
+        status: 'accepted',
+        respondedOn: collaborationToday(current.id),
+      },
     }));
   }
 
@@ -72,9 +77,13 @@ export function CollaborationWorkspace({ initial }: Props) {
     setCollaboration((current) => ({
       ...current,
       stage: 'ended',
-      endedOn: COLLABORATION_MOCK_DAY,
+      endedOn: collaborationToday(current.id),
       endedReason: 'agreement_declined',
-      agreement: { ...current.agreement, status: 'declined', respondedOn: COLLABORATION_MOCK_DAY },
+      agreement: {
+        ...current.agreement,
+        status: 'declined',
+        respondedOn: collaborationToday(current.id),
+      },
     }));
   }
 
@@ -298,7 +307,7 @@ export function CollaborationWorkspace({ initial }: Props) {
         <Link href={`/brands/${org.slug}`} className={buttonStyles({ isFullWidth: true })}>
           {t('brandPage')}
         </Link>
-        {collaboration.reviewed ? (
+        {!REVIEWS_ENABLED ? null : collaboration.reviewed ? (
           <p className="text-sm text-neutral-600">{t('reviewed')}</p>
         ) : canWriteReview(collaboration) ? (
           <WriteReviewButton
@@ -317,7 +326,7 @@ export function CollaborationWorkspace({ initial }: Props) {
             {t('review')}
           </button>
         )}
-        <p className="text-xs text-neutral-500">{t('reviewHint')}</p>
+        {REVIEWS_ENABLED && <p className="text-xs text-neutral-500">{t('reviewHint')}</p>}
         <ReportButton
           target={{ type: 'collaboration', id: collaboration.id }}
           className={buttonStyles({ variant: 'ghost', isFullWidth: true })}

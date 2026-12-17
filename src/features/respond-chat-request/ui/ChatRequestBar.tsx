@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { useTransition } from 'react';
 
-import { daysUntilMock, type ChatSide } from '@/entities/chat';
+import { daysUntil, type ChatSide } from '@/entities/chat';
 import { Button, ConfirmActionButton, Notice } from '@/shared/ui';
 
 import { respondToChatRequest } from '../api/respondToChatRequest.action';
@@ -14,6 +14,8 @@ interface Props {
   brandName: string;
   /** 요청이 닫히는 날 ("YYYY-MM-DD") */
   expiresOn: string;
+  /** 지금 ("YYYY-MM-DDTHH:mm") */
+  now: string;
   onResponded: (status: 'open' | 'declined') => void;
 }
 
@@ -23,11 +25,12 @@ export function ChatRequestBar({
   viewerSide,
   brandName,
   expiresOn,
+  now,
   onResponded,
 }: Props) {
   const t = useTranslations('chat.request');
   const [isPending, startTransition] = useTransition();
-  const days = daysUntilMock(expiresOn);
+  const days = daysUntil(expiresOn, now);
 
   if (viewerSide === 'brand') {
     return <Notice className="m-3">{t('waiting', { days })}</Notice>;

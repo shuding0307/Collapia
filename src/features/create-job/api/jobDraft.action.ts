@@ -74,7 +74,7 @@ async function run(
   if (!invalid.ok) return invalid;
   if (!isUuid(checked.viewer.id)) return ok({ jobId: null });
 
-  const saved = await saveJobDraftDb(checked.viewer.id, draft, jobId);
+  const saved = await saveJobDraftDb(draft, jobId);
   if (saved.error || !saved.jobId) {
     const code = saved.error ?? 'INTERNAL';
     return fail(code, checked.tErrors(code), saved.jobId ? { jobId: saved.jobId } : undefined);

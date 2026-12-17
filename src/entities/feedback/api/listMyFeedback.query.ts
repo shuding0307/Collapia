@@ -1,6 +1,6 @@
 import type { MyFeedback } from '../model/types';
 
-// TODO(9단계): feedback 테이블에서 내 의견만 조회로 바꾼다 (운영팀 내부 메모는 열지 않는다). 지금은 화면 퍼블리싱용 목업이다.
+// 미리보기 역할(가짜 사용자)용 목업. 로그인한 실제 계정은 readMyFeedback 이 DB 를 읽는다.
 const BY_VIEWER: Record<string, MyFeedback[]> = {
   'c-1': [
     {

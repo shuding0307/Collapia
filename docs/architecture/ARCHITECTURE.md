@@ -258,7 +258,7 @@ conversations (org ↔ creator 하나, ADR-0015) 1─N messages, conversation_re
 `id`, `org_id`, `method` enum(domain_email | business_registration | brand_invite | other_proof), `evidence_path`, `email_domain`, `status` (pending | approved | rejected), `approved_via` (admin | domain_auto), `post_reviewed_at` (자동 승인 사후 확인 시각), `reviewed_by`, `review_note`
 
 **jobs** — 공고
-`id`, `org_id`, `posted_by`, `title`, `job_type` (canvas_ugc | single_ugc | review_unboxing), `brief`, `content_lang` (ko | en, 제목·브리프 원문 언어, 저장 때 한글 포함 여부로 판단), `template_steps jsonb`, `reference_video_urls text[]`, `attachment_paths text[]`, `status` enum(draft | open | closed | filled),
+`id`, `org_id`, `posted_by`, `title`, `job_type` (canvas_ugc | single_ugc | review_unboxing), `brief` (`title`·`brief` 는 대표 글: 트리거가 영어 버전, 없으면 한국어 버전으로 채움, 2026-12-15), `title_en` · `brief_en` · `title_ko` · `brief_ko` (언어별 글, 하나 이상), `en_source` · `ko_source` (brand | admin, 그 언어를 쓴 쪽), `en_updated_at` · `ko_updated_at`, `content_lang` (ko | en, 대표 글의 언어), `template_steps jsonb`, `reference_video_urls text[]`, `attachment_paths text[]`, `status` enum(draft | open | closed | filled),
 `headcount`, `pay_type` (per_video | fixed), `pay_amount` (최소 단위 정수), `currency`, `pay_usd_equiv` (정렬·금액 필터용 USD cent 환산값, 게시·수정 때 `currency_rates` 로 계산),
 `face_requirement` enum(required | not_allowed | any), `languages text[]`, `countries text[]`, `platforms platform[]`, `other_platforms text[]` (기타 플랫폼 직접 입력, ≤3개·각 30자),
 `video_length_sec` (최대 길이 1~90), `video_count`, `is_rolling bool` (상시모집), `deadline` (상시모집이면 null, check: `is_rolling or deadline is not null`), `product_shipping bool`,
@@ -422,10 +422,9 @@ conversations (org ↔ creator 하나, ADR-0015) 1─N messages, conversation_re
 ## 8. 채팅 (Realtime)
 
 - 채팅방은 **브랜드(org) ↔ 크리에이터 단위로 하나** ([ADR-0015](../adr/0015-chat-room-per-brand-creator.md)). 같은 브랜드의 여러 공고 이야기가 한 방에 이어지고, 시스템·제안·브랜드 의견 메시지에 `job_id` 를 붙인다.
-- 대화방은 회사가 직접 건 채팅(수락된 채팅 요청)일 때만 서버(DB 함수)에서 열린다 → 그 외 연락 불가를 DB 로 강제 (ADR-0020). 지원·제안은 방을 열지 않는다. 이미 방이 있으면 이어서 쓴다.
-  1. 크리에이터가 그 브랜드 공고에 **지원**할 때 → `active` (거절·만료된 방이면 다시 `active`)
-  2. 회사가 공고로 **제안**할 때 → `active`
-  3. 인증된 회사·매니저가 **프로필에서 채팅 걸기** (방이 없거나 거절·만료일 때만) → `pending`, 회사의 첫 메시지 1개만 보임. 크리에이터가 수락해야 `active`, 거절하면 `declined`, **14일** 무응답이면 `expired` (수락 필요·14일 만료 2026-12-05 확정)
+- 대화방은 회사가 직접 건 채팅일 때만 서버(DB 함수)에서 열린다 → 그 외 연락 불가를 DB 로 강제 (ADR-0020). 지원·제안은 방을 열지 않고, 이미 열린 방이 있을 때만 지원·제안 카드를 넣는다. 이미 방이 있으면 이어서 쓴다.
+  1. 회사가 공고에서 **선정한 크리에이터**에게 14 크리에이터 관리에서 첫 메시지를 보낼 때 → 수락 없이 `active` (미인증 브랜드도, `start_chat_with_selected`)
+  2. 인증된 회사·매니저가 **프로필에서 채팅 걸기** (방이 없거나 거절·만료일 때만) → `pending`, 회사의 첫 메시지 1개만 보임. 크리에이터가 수락해야 `active`, 거절하면 `declined`, **14일** 무응답이면 `expired` (수락 필요·14일 만료 2026-12-05 확정)
 - `pending` 상태에서는 회사가 추가 메시지를 보낼 수 없다 (`send_message` 에서 확인).
 - 차단은 방 단위(`blocked_by`). 차단된 방에는 메시지·제안·채팅 요청을 보낼 수 없다.
 - 채팅 메시지의 연락처(전화번호·메신저 아이디 등)는 **자동으로 가리지 않는다** (2026-12-04 수현 결정). 프로필·지원서에는 연락처 필드 자체를 두지 않는다.

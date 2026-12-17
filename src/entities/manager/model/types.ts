@@ -29,6 +29,8 @@ export interface ManagerProfile {
   id: string;
   name: string;
   agencyName: string | null;
+  /** 프로필 사진 주소 (없으면 이름 첫 글자) */
+  avatarUrl?: string | null;
   type: ManagerType;
   /** 활동 국가 */
   countries: string[];

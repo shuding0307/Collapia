@@ -6,3 +6,10 @@ export {
   getMyCreatorSummary,
   getMyPortfolioItems,
 } from './api/creatorProfile.server';
+export {
+  getCreatorContact,
+  getCreatorIdByHandle,
+  listCreatorReviews,
+  type CreatorContact,
+} from './api/creatorContact.server';
+export { countCreatorsFor, searchCreatorsFor } from './api/creatorSearch.server';

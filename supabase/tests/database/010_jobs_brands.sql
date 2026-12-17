@@ -49,7 +49,7 @@ select throws_ok($$ insert into public.portfolio_items (creator_id, external_url
 -- 연결 요청 중(requested) 매니저는 그 브랜드로 공고 작성 불가
 select tests.authenticate_as('manager_req');
 select throws_ok(
-  $$ insert into public.jobs (org_id, posted_by, title) values (tests.uid('org_u'), tests.uid('manager_req'), 'Sneaky') $$,
+  $$ insert into public.jobs (org_id, posted_by, title_en) values (tests.uid('org_u'), tests.uid('manager_req'), 'Sneaky') $$,
   '42501', null, '연결 요청 중 매니저가 그 브랜드로 공고 작성 → 실패'
 );
 select is_empty($$ select 1 from public.jobs where status = 'draft' $$, '연결 요청 중 매니저는 그 브랜드 초안을 볼 수 없다');
@@ -59,7 +59,7 @@ select tests.authenticate_as('owner_u');
 select lives_ok($$ select public.accept_member(tests.uid('org_u'), tests.uid('manager_req')) $$, 'owner 가 연결 요청 수락');
 select tests.authenticate_as('manager_req');
 select lives_ok(
-  $$ insert into public.jobs (org_id, posted_by, title) values (tests.uid('org_u'), tests.uid('manager_req'), 'Now allowed') $$,
+  $$ insert into public.jobs (org_id, posted_by, title_en) values (tests.uid('org_u'), tests.uid('manager_req'), 'Now allowed') $$,
   '수락된 매니저는 공고 작성 가능'
 );
 

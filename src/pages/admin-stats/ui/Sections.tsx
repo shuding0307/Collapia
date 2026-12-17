@@ -207,7 +207,7 @@ export async function TrendCharts({ stats }: { stats: AdminStats }) {
 export async function BreakdownCards({ stats }: { stats: AdminStats }) {
   const [t, tIndustry, locale] = await Promise.all([
     getTranslations('adminStats.breakdown'),
-    getTranslations('onboarding.industries'),
+    getTranslations('job.type'),
     getLocale(),
   ]);
   const regionNames = new Intl.DisplayNames(locale, { type: 'region' });
@@ -300,8 +300,7 @@ export async function OperationsCards({ stats }: { stats: AdminStats }) {
 }
 
 export async function TopJobsCard({ stats }: { stats: AdminStats }) {
-  const [t, locale] = await Promise.all([getTranslations('adminStats.topJobs'), getLocale()]);
-  const nf = new Intl.NumberFormat(locale);
+  const t = await getTranslations('adminStats.topJobs');
   return (
     <Card as="section" aria-labelledby="stats-top" className="flex flex-col gap-4">
       <SectionHeading title={<span id="stats-top">{t('title')}</span>} />
@@ -311,9 +310,7 @@ export async function TopJobsCard({ stats }: { stats: AdminStats }) {
             <tr className="border-b border-neutral-200">
               <th className="py-2 pr-4 font-normal">{t('job')}</th>
               <th className="py-2 pr-4 font-normal">{t('brand')}</th>
-              <th className="py-2 pr-4 text-right font-normal">{t('views')}</th>
               <th className="py-2 pr-4 text-right font-normal">{t('applications')}</th>
-              <th className="py-2 pr-4 text-right font-normal">{t('conversion')}</th>
               <th className="py-2 text-right font-normal">{t('selections')}</th>
             </tr>
           </thead>
@@ -330,13 +327,7 @@ export async function TopJobsCard({ stats }: { stats: AdminStats }) {
                 </td>
                 <td className="py-3 pr-4 text-neutral-900">{job.brandName}</td>
                 <td className="py-3 pr-4 text-right text-neutral-900 tabular-nums">
-                  {nf.format(job.views)}
-                </td>
-                <td className="py-3 pr-4 text-right text-neutral-900 tabular-nums">
                   {job.applications}
-                </td>
-                <td className="py-3 pr-4 text-right text-neutral-900 tabular-nums">
-                  {percent(job.views > 0 ? job.applications / job.views : 0, locale, 1)}
                 </td>
                 <td className="py-3 text-right text-neutral-900 tabular-nums">{job.selections}</td>
               </tr>

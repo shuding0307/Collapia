@@ -9,6 +9,7 @@ import {
   FEEDBACK_SCREENSHOTS_MAX,
   type FeedbackKind,
 } from '@/entities/feedback';
+import { uploadFeedbackShot } from '@/shared/api/uploads/feedbackShot.client';
 import { Button, Chip, Dialog, Field, FieldGroup, Notice, Textarea } from '@/shared/ui';
 
 import { sendFeedback } from '../api/sendFeedback.action';
@@ -46,10 +47,24 @@ function FeedbackForm({ onClose }: { onClose: () => void }) {
 
   function submit() {
     startTransition(async () => {
+      // 스크린샷은 먼저 운영팀만 보는 비공개 버킷에 올린다. 미리보기 역할은 올리지 않는다.
+      const screenshots: string[] = [];
+      if (files.length <= FEEDBACK_SCREENSHOTS_MAX) {
+        for (const file of files) {
+          const uploaded = await uploadFeedbackShot(file);
+          if ('error' in uploaded) {
+            setErrors({ screenshots: t(`uploadErrors.${uploaded.error}`) });
+            setMessage('');
+            return;
+          }
+          if ('path' in uploaded) screenshots.push(uploaded.path);
+        }
+      }
       const result = await sendFeedback({
         kind,
         body,
-        screenshots: files.map((file) => file.name),
+        screenshots:
+          files.length > FEEDBACK_SCREENSHOTS_MAX ? files.map((file) => file.name) : screenshots,
         ...context,
       });
       if (result.ok) setIsDone(true);

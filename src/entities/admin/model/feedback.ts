@@ -29,6 +29,8 @@ export interface AdminFeedback {
   body: string;
   /** 스크린샷 파일 이름 (최대 3장, 운영팀만 볼 수 있다) */
   screenshots: string[];
+  /** 스크린샷 서명 URL (실제 의견만, 5분). 목업이거나 만들지 못하면 없음 */
+  screenshotUrls?: (string | null)[];
   /** 팀끼리만 보는 메모 */
   internalNote: string;
   replies: FeedbackReply[];

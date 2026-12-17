@@ -6,14 +6,24 @@ import { Button, Chip, Field, FieldGroup, Input, Select, Textarea } from '@/shar
 
 import { JOB_LIMITS } from '../model/draft';
 
+import { ContentLangTabs } from './ContentLangTabs';
 import { FormSection } from './FormSection';
-import type { SectionProps } from './section-types';
+import type { ContentLangProps, SectionProps } from './section-types';
 
-const USAGE_RIGHTS = ['organic', 'ads_30d', 'ads_90d', 'unlimited'] as const;
+// custom = 직접 입력 (2026-12-15)
+const USAGE_RIGHTS = ['organic', 'ads_30d', 'ads_90d', 'unlimited', 'custom'] as const;
 
 // 4. 제작 · 권리: 제품 배송, 샘플 영상 필수, 사용 권한, 브리프, 레퍼런스 영상 링크, 첨부 파일.
-export function ProductionSection({ draft, errors, onChange }: SectionProps) {
+export function ProductionSection({
+  draft,
+  errors,
+  onChange,
+  contentLang,
+  onContentLangChange,
+}: SectionProps & ContentLangProps) {
   const t = useTranslations('jobCreate.production');
+  const isKo = contentLang === 'ko';
+  const brief = isKo ? draft.briefKo : draft.brief;
 
   return (
     <FormSection id="job-production" number={4} title={t('title')}>
@@ -36,58 +46,98 @@ export function ProductionSection({ draft, errors, onChange }: SectionProps) {
             />
           </div>
         </FieldGroup>
-        <FieldGroup legend={t('sample')}>
+        <FieldGroup
+          legend={
+            <>
+              {t('sample')} <span className="text-danger">*</span>
+            </>
+          }
+        >
           <div className="flex flex-wrap gap-2">
             <Chip
               type="radio"
               name="job-sample"
               label={t('sampleYes')}
-              checked={draft.sampleRequired}
+              checked={draft.sampleRequired === true}
               onChange={() => onChange({ sampleRequired: true })}
             />
             <Chip
               type="radio"
               name="job-sample"
               label={t('sampleNo')}
-              checked={!draft.sampleRequired}
+              checked={draft.sampleRequired === false}
               onChange={() => onChange({ sampleRequired: false })}
             />
           </div>
+          {errors.sampleRequired && (
+            <p role="alert" className="text-xs text-danger">
+              {errors.sampleRequired}
+            </p>
+          )}
         </FieldGroup>
       </div>
 
-      <Field label={t('usageRights')} htmlFor="job-usage">
-        <Select
-          id="job-usage"
-          value={draft.usageRights}
-          onChange={(event) =>
-            onChange({ usageRights: event.target.value as (typeof USAGE_RIGHTS)[number] })
-          }
-        >
-          {USAGE_RIGHTS.map((value) => (
-            <option key={value} value={value}>
-              {t(`usageOptions.${value}`)}
-            </option>
-          ))}
-        </Select>
-      </Field>
+      <div className="flex flex-col gap-2">
+        <Field label={t('usageRights')} htmlFor="job-usage">
+          <Select
+            id="job-usage"
+            value={draft.usageRights}
+            onChange={(event) =>
+              onChange({ usageRights: event.target.value as (typeof USAGE_RIGHTS)[number] })
+            }
+          >
+            {USAGE_RIGHTS.map((value) => (
+              <option key={value} value={value}>
+                {t(`usageOptions.${value}`)}
+              </option>
+            ))}
+          </Select>
+        </Field>
+        {draft.usageRights === 'custom' && (
+          <Field
+            label={t('usageCustom')}
+            htmlFor="job-usage-text"
+            error={errors.usageRightsText}
+            isRequired
+          >
+            <Input
+              id="job-usage-text"
+              value={draft.usageRightsText}
+              maxLength={JOB_LIMITS.usageRightsText}
+              placeholder={t('usageCustomPlaceholder')}
+              onChange={(event) => onChange({ usageRightsText: event.target.value })}
+            />
+          </Field>
+        )}
+      </div>
 
-      <Field
-        label={t('brief')}
-        htmlFor="job-brief"
-        error={errors.brief}
-        hint={t('briefCount', { count: draft.brief.length, max: JOB_LIMITS.brief })}
-        isRequired
-      >
-        <Textarea
-          id="job-brief"
-          rows={8}
-          value={draft.brief}
-          maxLength={JOB_LIMITS.brief}
-          placeholder={t('briefPlaceholder')}
-          onChange={(event) => onChange({ brief: event.target.value })}
+      <div className="flex flex-col gap-3">
+        <ContentLangTabs
+          value={contentLang}
+          onChange={onContentLangChange}
+          draft={draft}
+          errors={errors}
         />
-      </Field>
+        <Field
+          key={contentLang}
+          label={isKo ? t('briefKo') : t('brief')}
+          htmlFor="job-brief"
+          error={isKo ? errors.briefKo : errors.brief}
+          hint={t('briefCount', { count: brief.length, max: JOB_LIMITS.brief })}
+        >
+          <Textarea
+            id="job-brief"
+            lang={contentLang}
+            rows={8}
+            value={brief}
+            maxLength={JOB_LIMITS.brief}
+            placeholder={isKo ? t('briefPlaceholderKo') : t('briefPlaceholder')}
+            onChange={(event) =>
+              onChange(isKo ? { briefKo: event.target.value } : { brief: event.target.value })
+            }
+          />
+        </Field>
+      </div>
 
       <FieldGroup
         legend={t('references')}

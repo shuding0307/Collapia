@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import { Suspense } from 'react';
 
 import { ManagerProfilePage, ManagerProfileSkeleton } from '@/pages/manager-profile';
-import { getManagerById, listMockManagerIds } from '@/entities/manager';
+import { listMockManagerIds } from '@/entities/manager';
+import { getManagerProfile } from '@/entities/manager/server';
 
 interface Props {
   params: Promise<{ locale: string; id: string }>;
@@ -14,7 +15,7 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const manager = await getManagerById((await params).id);
+  const manager = await getManagerProfile((await params).id);
   return { title: manager?.name, robots: { index: false } };
 }
 

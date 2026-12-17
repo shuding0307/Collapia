@@ -2,7 +2,6 @@ export type { BrandSearchPage } from './api/searchBrands.query';
 export { hasVerifiedOrgWithDomain } from './api/findVerifiedOrgByDomain.query';
 export { isVerifiedOrgName } from './api/findVerifiedOrgByName.query';
 export { listMockOrgIds, listMockOrgSlugs } from './api/listMockOrgKeys';
-export { listOrgReviews } from './api/listOrgReviews.query';
 export {
   REREQUEST_WAIT_DAYS,
   type BrandLinks,

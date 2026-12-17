@@ -1,9 +1,7 @@
-import { CHAT_MOCK_NOW } from '../model/types';
-
-// 목록용 시간: 오늘이면 시:분, 어제는 "어제", 그 전은 월/일. 날짜는 "YYYY-MM-DDTHH:mm".
-export function formatListTime(at: string, locale: string, yesterdayLabel: string) {
+// 목록용 시간: 오늘이면 시:분, 어제는 "어제", 그 전은 월/일. 날짜·now 는 "YYYY-MM-DDTHH:mm".
+export function formatListTime(at: string, locale: string, yesterdayLabel: string, now: string) {
   const day = at.slice(0, 10);
-  const today = CHAT_MOCK_NOW.slice(0, 10);
+  const today = now.slice(0, 10);
   if (day === today) return at.slice(11, 16);
   const yesterday = new Date(Date.parse(`${today}T00:00:00Z`) - 86_400_000)
     .toISOString()

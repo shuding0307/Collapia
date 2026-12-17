@@ -28,14 +28,17 @@ interface Props {
   jobs: JobOption[];
   /** 브랜드마다 이 크리에이터와의 채팅 관계 (방은 브랜드 ↔ 크리에이터 단위) */
   initialStates: Record<string, CreatorContactState>;
+  /** 열린 방이 있는 브랜드의 방 id ("채팅 열기"가 그 방으로 간다) */
+  initialRooms: Record<string, string>;
 }
 
 // 06-1 채팅 걸기: 관련 공고(선택) + 첫 메시지 1개. 크리에이터가 수락하면 채팅방이 열리고, 14일 동안 답이 없으면 닫힌다.
-export function ChatRequestForm({ handle, brands, jobs, initialStates }: Props) {
+export function ChatRequestForm({ handle, brands, jobs, initialStates, initialRooms }: Props) {
   const t = useTranslations('creatorPublic.chat');
   const firstVerified = brands.find((brand) => brand.isVerified);
   const [orgId, setOrgId] = useState(firstVerified?.id ?? '');
   const [states, setStates] = useState(initialStates);
+  const [rooms, setRooms] = useState(initialRooms);
   const state = states[orgId] ?? 'none';
   const brandJobs = jobs.filter((job) => job.orgId === orgId);
   const [jobId, setJobId] = useState('');
@@ -50,6 +53,8 @@ export function ChatRequestForm({ handle, brands, jobs, initialStates }: Props) 
       const result = await sendChatRequest(handle, orgId, jobId || null, message);
       if (result.ok) {
         setStates((current) => ({ ...current, [orgId]: result.data.state }));
+        const roomId = result.data.conversationId;
+        if (roomId) setRooms((current) => ({ ...current, [orgId]: roomId }));
         setError('');
         setNotice('');
       } else {
@@ -92,7 +97,7 @@ export function ChatRequestForm({ handle, brands, jobs, initialStates }: Props) 
         <>
           <p className="text-sm text-neutral-600">{t('roomBody')}</p>
           <Link
-            href="/messages"
+            href={rooms[orgId] ? `/messages/${rooms[orgId]}` : '/messages'}
             className={buttonStyles({ variant: 'primary', isFullWidth: true })}
           >
             {t('openRoom')}

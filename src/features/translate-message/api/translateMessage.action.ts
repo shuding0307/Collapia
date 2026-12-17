@@ -2,7 +2,8 @@
 
 import { getTranslations } from 'next-intl/server';
 
-import { chatViewerFrom, getConversation, getMockTranslation } from '@/entities/chat';
+import { chatViewerFrom, getMockTranslation } from '@/entities/chat';
+import { getConversation } from '@/entities/chat/server';
 import { getViewer } from '@/entities/viewer';
 import { fail, ok, type ActionResult } from '@/shared/lib';
 

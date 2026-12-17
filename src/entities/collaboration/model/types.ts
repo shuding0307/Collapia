@@ -17,6 +17,8 @@ export interface CollaborationStep {
   submission: {
     link: string | null;
     photoCount: number;
+    /** 인증 사진 서명 URL (실제 협업만, 10분). 목업이거나 만들지 못한 사진은 없음 */
+    photoUrls?: (string | null)[];
     note: string | null;
     /** "YYYY-MM-DD" */
     submittedOn: string;
@@ -39,10 +41,15 @@ export interface AgreementTerms {
   /** 통화별 최소 단위 (USD·EUR = cent, KRW = 원) */
   payAmount: number;
   currency: 'USD' | 'KRW' | 'EUR';
-  videoCount: number;
+  /** 1인당 영상 수. 공고에 글자로만 적었으면 null 이고 videoCountText 에 있다 (2026-12-15) */
+  videoCount: number | null;
+  /** 공고에 글자로 적은 영상 수 (예: "3~5개") */
+  videoCountText?: string | null;
   maxLengthSec: number;
   platforms: ('tiktok' | 'instagram' | 'youtube')[];
-  usageRights: 'organic' | 'ads_30d' | 'ads_90d' | 'unlimited';
+  usageRights: 'organic' | 'ads_30d' | 'ads_90d' | 'unlimited' | 'custom';
+  /** 사용 권한을 직접 입력했을 때의 글 (usageRights = custom) */
+  usageRightsText?: string | null;
   productShipping: boolean;
   /** 회사가 적은 추가 조건 (최대 2,000자) */
   additional: string | null;
@@ -126,6 +133,8 @@ export interface Collaboration {
   conversationId: string | null;
   /** 후기를 이미 썼는지 */
   reviewed: boolean;
+  /** 후기 기간(활동 중이거나 종료 후 14일 안)이 열려 있는지. 실제 협업은 읽을 때 정하고, 목업은 비워 두고 목업 기준일로 계산한다 */
+  reviewWindowOpen?: boolean;
 }
 
 export const COLLABORATION_TABS = [

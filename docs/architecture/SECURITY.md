@@ -33,7 +33,7 @@
 - **카카오 계정 연결**: 같은 이메일의 기존 계정과 자동 병합하지 않는다 (이메일 인증된 경우에만 연결 확인 후 병합). 카카오 Client Secret 은 Supabase 대시보드에만 저장.
 - **이메일 인증 필수**: 인증 전에는 공고 작성·지원·채팅 불가 (RLS 에서 `auth.jwt()->>'email_verified'` 확인 또는 profiles 플래그).
 - **비밀번호 정책**: 최소 10자, Supabase 의 유출 비밀번호 차단(HaveIBeenPwned) 옵션 켜기 (요금제 지원 여부 확인).
-- **관리자·회사 owner 는 MFA(TOTP) 필수**. 관리자 페이지는 `aal2`(MFA 완료 세션)일 때만 접근.
+- **관리자·회사 owner 는 MFA(TOTP) 필수**. 관리자 페이지는 `aal2`(MFA 완료 세션)일 때만 접근. 구현(2026-12-10): 관리자는 DB 의 `private.is_admin()` 이 aal2 를 요구해서 모든 관리자 정책·RPC 가 막히고, 화면은 `requireMfa` 가 `/login/mfa`(등록 후) 또는 `/me/security`(등록 전)로 보낸다. 회사 owner 는 브랜드 설정·담당 매니저 관리·인증 신청 화면에서만 앱이 요구한다.
 - **세션**: `@supabase/ssr` 쿠키 방식 (HttpOnly, Secure, SameSite=Lax). 액세스 토큰 짧게(기본 1시간), 리프레시 토큰 회전 + 재사용 탐지 켜기.
 - 서버에서 사용자 확인은 **`supabase.auth.getUser()`** (서버가 토큰 검증) 사용. 쿠키만 읽는 `getSession()` 결과를 권한 판단에 쓰지 않는다.
 - **계정 열거 (2026-12-06 수현 결정으로 변경)**: 로그인·비밀번호 찾기에서 가입되지 않은 이메일인지, 비밀번호가 틀렸는지를 따로 알려 준다. 가입 여부를 알아낼 수 있으므로 IP 한도(분당 5회), 가입·비밀번호 찾기의 Turnstile, 반복 실패 시 잠깐 잠금(검토)으로 막는다.
@@ -116,7 +116,7 @@ MVP 는 영상을 업로드받지 않는다 (ADR-0011). 영상은 SNS·구글 �
   - 지원: 사용자당 시간당 20건
   - 메시지: 사용자당 분당 30건
   - 업로드: 사용자당 시간당 20건
-- **봇 차단**: 가입·비밀번호 찾기에 Cloudflare Turnstile (Supabase Auth CAPTCHA 연동).
+- **봇 차단**: 가입·비밀번호 찾기에 Cloudflare Turnstile (Supabase Auth CAPTCHA 연동). 구현(2026-12-10): 가입·로그인·비밀번호 찾기·인증 메일 다시 보내기에 위젯을 넣고 토큰을 `captchaToken` 으로 Supabase 에 넘긴다. Supabase CAPTCHA 는 로그인도 함께 막아서 로그인에도 위젯이 있다. `NEXT_PUBLIC_TURNSTILE_SITE_KEY` 가 있을 때만 켜지고 CSP 에 Cloudflare 가 열린다.
 - **회사 인증**: 인증은 선택(ADR-0009). 미인증도 게시할 수 있지만 동시 게시 수 제한·"미인증 브랜드" 표시 ([policy/brand-verification](../policy/brand-verification.md)). 무료 메일 도메인(gmail 등)은 도메인 인증 불가. 사업자등록증은 국세청 사업자 상태 조회로 휴·폐업 확인.
 - **사칭 방지**: 유명 브랜드명 사용 org 는 수동 검토 우선, 인증 배지 없는 공고에 안내 문구.
 - **크리에이터 보호**: "외부 결제·외부 연락 요구"를 신고 사유로 제공, 공고에 보수 금액 필수.

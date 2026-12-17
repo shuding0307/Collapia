@@ -28,7 +28,7 @@ export async function CreatorConditionsSection() {
     [tRow('headcount'), tRow('headcountValue', { count: job.headcount })],
     [tRow('platform'), job.platforms.map((p) => tJob(`platform.${p}`)).join(', ')],
     [tRow('length'), tJob('videoLength', { seconds: job.videoLengthSec })],
-    [tRow('face'), tJob(`face.${job.faceRequirement}`)],
+    [tRow('face'), tJob(`face.${job.faceRequirement ?? 'any'}`)],
   ];
 
   return (

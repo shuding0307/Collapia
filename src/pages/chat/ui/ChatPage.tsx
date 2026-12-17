@@ -2,15 +2,18 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 
 import {
+  CHAT_MOCK_NOW,
   CHAT_TABS,
   chatViewerFrom,
-  getConversation,
-  listConversations,
+  toSeoulMinute,
   type ChatTab,
 } from '@/entities/chat';
+import { getConversation, listConversations } from '@/entities/chat/server';
 import { getBrandIdentity } from '@/entities/collaboration/server';
 import { getViewer } from '@/entities/viewer';
+import { ConversationListRefresher } from '@/features/receive-messages';
 import { redirect, type Locale } from '@/shared/i18n';
+import { isUuid, loginHref } from '@/shared/lib';
 import { PageContainer } from '@/shared/ui';
 import { ChatRoom } from '@/widgets/chat-room';
 
@@ -34,7 +37,7 @@ export async function ChatPage({ params, searchParams }: Props) {
   const typedLocale = locale as Locale;
 
   const viewer = await getViewer();
-  if (!viewer) redirect({ href: '/login', locale: typedLocale });
+  if (!viewer) redirect({ href: loginHref('/messages'), locale: typedLocale });
   const context = viewer ? chatViewerFrom(viewer) : null;
   if (!context) redirect({ href: '/', locale: typedLocale });
   if (!context) return null;
@@ -45,6 +48,8 @@ export async function ChatPage({ params, searchParams }: Props) {
     id ? getConversation(id, context) : null,
   ]);
   if (id && !active) notFound();
+  // 실제 계정은 서울 지금, 미리보기 역할은 목업 기준 시각. 쿠키를 읽은 뒤라 요청 시점에 정해진다.
+  const now = isUuid(context.viewerId) ? toSeoulMinute() : CHAT_MOCK_NOW;
   const hasIdentity = active ? (await getBrandIdentity(active.brand.slug)) !== null : false;
 
   const requestExpiry: Record<string, string> = {};
@@ -61,6 +66,7 @@ export async function ChatPage({ params, searchParams }: Props) {
 
   return (
     <PageContainer className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-[20rem_minmax(0,1fr)]">
+      <ConversationListRefresher enabled={isUuid(context.viewerId)} />
       <div className={id ? 'hidden md:block' : undefined}>
         <ConversationList
           conversations={conversations}
@@ -68,6 +74,7 @@ export async function ChatPage({ params, searchParams }: Props) {
           tab={parseTab(query.tab)}
           activeId={id ?? null}
           requestExpiry={requestExpiry}
+          now={now}
         />
       </div>
       {active ? (
@@ -76,6 +83,7 @@ export async function ChatPage({ params, searchParams }: Props) {
           conversation={active}
           viewerSide={context.side}
           brandHasIdentity={hasIdentity}
+          now={now}
         />
       ) : (
         <div className="hidden items-center justify-center rounded-card border border-dashed border-neutral-300 p-10 text-sm text-neutral-500 md:flex">

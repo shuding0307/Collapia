@@ -1,6 +1,6 @@
 -- 채팅 요청 · 메시지 · 차단 · 제안 · 프로필 열람 범위
 begin;
-select plan(22);
+select plan(25);
 select tests.create_fixtures();
 
 -- 프로필 채팅 요청은 인증 브랜드만
@@ -29,6 +29,11 @@ select is_empty($$ select 1 from public.messages $$, '다른 크리에이터는 
 select tests.authenticate_as('creator_b');
 select is((select count(*)::int from public.messages where conversation_id = (select id from conv)), 1, '크리에이터는 첫 메시지를 본다');
 select lives_ok($$ select public.respond_to_chat_request((select id from conv), true) $$, '크리에이터 수락');
+select tests.as_postgres();
+select is((select link from public.notifications where user_id = tests.uid('creator_b') and type = 'chat_request.received'),
+  '/messages/' || (select id from conv), '받은 채팅 요청 알림은 채팅 경로로');
+select is((select link from public.notifications where user_id = tests.uid('owner_v') and type = 'chat_request.accepted'),
+  '/messages/' || (select id from conv), '수락 알림도 채팅 경로로');
 select tests.authenticate_as('owner_v');
 select lives_ok($$ select public.send_message((select id from conv), 'Thanks!') $$, '수락 뒤 회사 메시지 가능');
 select is((public.send_chat_request(tests.uid('org_v'), tests.uid('creator_b'), 'Again') ->> 'existing'), 'true',
@@ -54,6 +59,7 @@ select is_empty($$ select 1 from public.social_accounts where creator_id = tests
 select tests.authenticate_as('owner_x');
 select is_empty($$ select 1 from public.portfolio_items where creator_id = tests.uid('creator_a') $$, '미인증 브랜드는 포트폴리오를 볼 수 없다');
 select tests.authenticate_as('owner_v');
+select lives_ok($$ select public.open_creator_profile('creator_a') $$, '프로필을 열면 (열람 한도에 센다)');
 select is((select count(*)::int from public.portfolio_items where creator_id = tests.uid('creator_a')), 1,
   '인증 브랜드는 공개 포트폴리오만 본다 (비공개 제외)');
 

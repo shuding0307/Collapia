@@ -3,12 +3,20 @@
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
-import { STATS_EARLIEST, STATS_LATEST, type StatsQuery } from '@/entities/admin';
+import type { StatsQuery } from '@/entities/admin';
 import { useRouter } from '@/shared/i18n';
 import { Button, Field, Input } from '@/shared/ui';
 
 // 기간 직접 선택: 시작일 · 끝일을 고르면 주소 쿼리가 바뀐다 (최대 90일 전까지).
-export function CustomRangeForm({ query }: { query: StatsQuery }) {
+export function CustomRangeForm({
+  query,
+  earliest,
+  latest,
+}: {
+  query: StatsQuery;
+  earliest: string;
+  latest: string;
+}) {
   const t = useTranslations('adminStats.range');
   const router = useRouter();
   const [from, setFrom] = useState(query.from);
@@ -28,8 +36,8 @@ export function CustomRangeForm({ query }: { query: StatsQuery }) {
           id="stats-from"
           type="date"
           value={from}
-          min={STATS_EARLIEST}
-          max={STATS_LATEST}
+          min={earliest}
+          max={latest}
           onChange={(event) => setFrom(event.target.value)}
         />
       </Field>
@@ -38,8 +46,8 @@ export function CustomRangeForm({ query }: { query: StatsQuery }) {
           id="stats-to"
           type="date"
           value={to}
-          min={STATS_EARLIEST}
-          max={STATS_LATEST}
+          min={earliest}
+          max={latest}
           onChange={(event) => setTo(event.target.value)}
         />
       </Field>

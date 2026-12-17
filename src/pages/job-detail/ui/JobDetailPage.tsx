@@ -3,11 +3,12 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 
 import { JobActionBar, JobActionCard } from '@/widgets/job-action-panel';
+import { JobViewRecorder } from '@/features/record-job-view';
 import { JobTranslationProvider } from '@/features/translate-job-content';
 import { JobSummaryList } from '@/entities/job';
-import { getJobById } from '@/entities/job/server';
+import { getJobById, isJobHidden } from '@/entities/job/server';
 import { Link, type Locale } from '@/shared/i18n';
-import { Notice, PageContainer } from '@/shared/ui';
+import { EmptyState, Notice, PageContainer } from '@/shared/ui';
 
 import { JobBriefCard } from './JobBriefCard';
 import { JobHeader } from './JobHeader';
@@ -22,17 +23,41 @@ export async function JobDetailPage({ params }: Props) {
   const { locale, id } = await params;
   setRequestLocale(locale as Locale);
   const [job, t] = await Promise.all([getJobById(id), getTranslations('jobDetail')]);
-  if (!job) notFound();
+  // 숨긴 공고는 보는 사람 대부분에게 행이 안 보인다. 없는 공고(404)와 나눠서 안내한다
+  const isHiddenForViewer = !job && (await isJobHidden(id));
+  if (!job && !isHiddenForViewer) notFound();
+
+  const back = (
+    <Link
+      href="/jobs"
+      className="inline-flex items-center gap-1.5 self-start text-sm text-neutral-600 underline-offset-2 hover:text-neutral-900 hover:underline"
+    >
+      <ArrowLeft aria-hidden size={16} strokeWidth={1.5} />
+      {t('back')}
+    </Link>
+  );
+
+  if (!job) {
+    return (
+      <PageContainer className="flex flex-col gap-4">
+        {back}
+        <EmptyState title={t('hidden.title')} description={t('hidden.description')} />
+      </PageContainer>
+    );
+  }
 
   return (
     <PageContainer className="flex flex-col gap-4">
-      <Link
-        href="/jobs"
-        className="inline-flex items-center gap-1.5 self-start text-sm text-neutral-600 underline-offset-2 hover:text-neutral-900 hover:underline"
-      >
-        <ArrowLeft aria-hidden size={16} strokeWidth={1.5} />
-        {t('back')}
-      </Link>
+      {back}
+      {job.isHidden && <Notice tone="warning">{t('hidden.notice')}</Notice>}
+      {job.moderation && (
+        <Notice tone="warning">
+          {job.moderation.message
+            ? t(`moderation.${job.moderation.kind}`, { message: job.moderation.message })
+            : null}
+          {job.moderation.kind === 'editRequested' && <> {t('moderation.guide')}</>}
+        </Notice>
+      )}
 
       <JobTranslationProvider>
         <div className="grid items-start gap-4 md:gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
@@ -48,6 +73,7 @@ export async function JobDetailPage({ params }: Props) {
       </JobTranslationProvider>
 
       <JobActionBar job={job} />
+      <JobViewRecorder jobId={job.id} />
     </PageContainer>
   );
 }

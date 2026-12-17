@@ -3,16 +3,18 @@ import 'server-only';
 import { getTranslations } from 'next-intl/server';
 
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
+import { signWarmupProofUrls } from '@/shared/api/uploads/warmupProof.server';
 
-import type {
-  Agreement,
-  AgreementChange,
-  AgreementTerms,
-  BrandIdentity,
-  Collaboration,
-  CollaborationStep,
-  StepStatus,
-  Submittable,
+import {
+  REVIEW_WINDOW_DAYS,
+  type Agreement,
+  type AgreementChange,
+  type AgreementTerms,
+  type BrandIdentity,
+  type Collaboration,
+  type CollaborationStep,
+  type StepStatus,
+  type Submittable,
 } from '../model/types';
 import { toSeoulDay, toSeoulMinute } from '../lib/seoulDay';
 
@@ -25,10 +27,12 @@ type TermsJson = {
   pay_type: AgreementTerms['payType'];
   pay_amount: number;
   currency: AgreementTerms['currency'];
-  video_count: number;
+  video_count: number | null;
+  video_count_text?: string | null;
   max_length_sec: number;
   platforms: AgreementTerms['platforms'];
   usage_rights: AgreementTerms['usageRights'];
+  usage_rights_text?: string | null;
   product_shipping: boolean;
   additional: string | null;
 };
@@ -65,9 +69,11 @@ function toTerms(json: unknown): AgreementTerms {
     payAmount: terms.pay_amount,
     currency: terms.currency,
     videoCount: terms.video_count,
+    videoCountText: terms.video_count_text ?? null,
     maxLengthSec: terms.max_length_sec,
     platforms: terms.platforms,
     usageRights: terms.usage_rights,
+    usageRightsText: terms.usage_rights_text ?? null,
     productShipping: terms.product_shipping,
     additional: terms.additional,
   };
@@ -209,6 +215,11 @@ async function readCollaborations(filter: CollaborationFilter): Promise<Collabor
   const agreementRows = (agreements.data ?? []) as unknown as AgreementRow[];
   const now = Date.now();
   const reviewed = new Set((reviews.data ?? []).map((review) => review.collaboration_id));
+  // 인증 사진은 비공개라 볼 때 서명 URL(10분)을 한 번에 만든다
+  const photoPaths = (steps.data ?? []).flatMap((step) => step.photo_paths);
+  const photoUrls = new Map(
+    (await signWarmupProofUrls(photoPaths)).map((url, index) => [photoPaths[index], url]),
+  );
 
   return rows.flatMap((row): Collaboration[] => {
     const job = row.jobs as unknown as {
@@ -262,6 +273,7 @@ async function readCollaborations(filter: CollaborationFilter): Promise<Collabor
           ? {
               link: step.account_url,
               photoCount: step.photo_paths.length,
+              photoUrls: step.photo_paths.map((path) => photoUrls.get(path) ?? null),
               note: step.note,
               submittedOn: toSeoulDay(step.submitted_at),
             }
@@ -320,6 +332,12 @@ async function readCollaborations(filter: CollaborationFilter): Promise<Collabor
               conversation.org_id === row.org_id && conversation.creator_id === row.creator_id,
           )?.id ?? null,
         reviewed: reviewed.has(row.id),
+        // submit_review 와 같은 규칙: 활동 중이거나 종료 후 14일 안
+        reviewWindowOpen:
+          row.stage === 'active' ||
+          (row.stage === 'ended' &&
+            !!row.ended_at &&
+            Date.parse(row.ended_at) > now - REVIEW_WINDOW_DAYS * 86_400_000),
       },
     ];
   });

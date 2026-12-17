@@ -1,8 +1,9 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { getAuthUser, getViewer } from '@/entities/viewer';
-import { LoginForm, safeNextPath } from '@/features/log-in';
+import { LoginForm } from '@/features/log-in';
 import { Link, redirect, type Locale } from '@/shared/i18n';
+import { safeNextPath } from '@/shared/lib';
 import { Notice, PageContainer } from '@/shared/ui';
 
 interface Props {
@@ -14,13 +15,13 @@ interface Props {
 export async function LoginPage({ params, searchParams }: Props) {
   const [{ locale }, query] = await Promise.all([params, searchParams]);
   setRequestLocale(locale as Locale);
-  // 이미 로그인했으면 로그인 화면을 보여주지 않는다: 온보딩 전이면 온보딩으로, 아니면 홈으로.
-  if ((await getAuthUser()) !== null) {
-    redirect({ href: (await getViewer()) ? '/' : '/onboarding', locale: locale as Locale });
-  }
-  const t = await getTranslations('login.page');
   const rawNext = query.next;
   const next = safeNextPath(typeof rawNext === 'string' ? rawNext : undefined);
+  // 이미 로그인했으면 로그인 화면을 보여주지 않는다: 온보딩 전이면 온보딩으로, 아니면 가려던 곳(없으면 홈)으로.
+  if ((await getAuthUser()) !== null) {
+    redirect({ href: (await getViewer()) ? next : '/onboarding', locale: locale as Locale });
+  }
+  const t = await getTranslations('login.page');
 
   return (
     <PageContainer size="narrow" className="flex flex-col gap-6 py-10">

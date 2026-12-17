@@ -9,7 +9,9 @@
     "previous": "Previous",
     "next": "Next",
     "required": "Required",
-    "optional": "Optional"
+    "optional": "Optional",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
   },
   "nav": {
     "label": "Main menu",
@@ -397,7 +399,8 @@
       "brandNameTaken": "This matches an already verified brand. Please use a different name.",
       "tooMany": "You can pick up to {max}.",
       "termsAckRequired": "Please agree to follow the collaboration terms.",
-      "consentMissing": "We couldn't find the consents from sign-up. Please log out and sign up again."
+      "consentMissing": "We couldn't find the consents from sign-up. Please log out and sign up again.",
+      "roleClosed": "Only companies can sign up for now. Creators and managers can pre-register."
     }
   },
   "verify": {
@@ -481,7 +484,13 @@
       "invalidCode": "Enter the 6-digit code.",
       "fileType": "Only PDF or images (PNG, JPG, WebP) are allowed.",
       "fileTooLarge": "Files can be up to {mb}MB.",
-      "tooManyFiles": "Up to {max} files."
+      "tooManyFiles": "Up to {max} files.",
+      "domainSoon": "Email verification is coming soon. Please apply with a business registration or other proof.",
+      "notMyBrand": "Enter the name of a brand you're connected to.",
+      "inviteUseLink": "Accept invites from verified brands in My brands. To apply, choose a business registration or other proof.",
+      "uploadAgain": "Please upload the proof files again.",
+      "alreadyPending": "You already have a request under review. We'll let you know the result.",
+      "alreadyVerified": "This brand is already verified."
     }
   },
   "orgManagers": {
@@ -638,6 +647,10 @@
     }
   },
   "creatorSearch": {
+    "limit": {
+      "title": "You've reached today's search limit",
+      "description": "You can view up to 50 pages of creator search results per day. Please come back tomorrow, or contact us if you need more."
+    },
     "title": "Find creators",
     "intro": "Only verified companies and managers can see this. You can request a chat or propose a job from a profile.",
     "results": "Creators",
@@ -707,6 +720,7 @@
     },
     "privacyNote": "Email, phone number and external messenger IDs are not shown to companies. Private samples attached to applications don't appear here either.",
     "report": "Report",
+    "limited": "You have reached today's limit for creator profiles. You can view up to 100 profiles a day and 20 a minute. Please try again in a moment or tomorrow. Contact us if you need more for work.",
     "locked": {
       "guest": "The full profile is only visible to verified companies and managers. Without logging in you can see the basic info only.",
       "other": "The full profile is only visible to verified companies and managers. You can see the basic info for now.",
@@ -760,6 +774,7 @@
       "sent": "Offered \"{title}\".",
       "errors": {
         "jobRequired": "Choose a job to offer.",
+        "duplicate": "You already offered this job, or the creator already applied to it.",
         "tooLong": "Up to {max} characters."
       }
     }
@@ -784,7 +799,8 @@
       "request": "Chat request",
       "requestDays": "Request · closes in {days} days",
       "openJobs": "{count} open jobs",
-      "unread": "{count} unread messages"
+      "unread": "{count} unread messages",
+      "files": "{count, plural, one {# file} other {# files}}"
     },
     "message": {
       "statusChanged": "Status changed",
@@ -887,7 +903,9 @@
       "tooLong": "Up to {max} characters.",
       "tooManyFiles": "Up to {max} files.",
       "fileType": "Only images (PNG, JPG, WebP) and PDFs.",
-      "fileTooLarge": "Files can be up to {mb}MB."
+      "fileTooLarge": "Files can be up to {mb}MB.",
+      "fileUploadFailed": "Couldn't upload the file. Please try again in a moment.",
+      "fileInvalid": "We couldn't read that file. Try a different one."
     }
   },
   "applicants": {
@@ -1095,7 +1113,7 @@
       "startBody": "The creator is notified and the official activity begins. Who did it is recorded.",
       "end": "End collaboration",
       "endTitle": "End this collaboration?",
-      "endBody": "An ended collaboration can't be reopened; start a new job to work together again. Reviews can be written for 14 days after it ends.",
+      "endBody": "An ended collaboration can't be reopened; start a new job to work together again.",
       "close": "Close",
       "agreement": "Agreement"
     },
@@ -1119,6 +1137,7 @@
       "submittedOn": "Submitted {date}",
       "photos": "{count} photos",
       "photo": "Photo",
+      "photoAlt": "Proof photo {index}",
       "revisionReason": "Changes requested: {reason}",
       "reviewed": "Review submitted",
       "agreement": {
@@ -1286,7 +1305,7 @@
       "accountNotYet": "Account not yet",
       "detail": "Details",
       "chat": "Chat",
-      "note": "Grouped by brand and visible only to you. Ended collaborations keep \"Write review\" for 14 days. Agreements, account registration, warm-up submissions and change requests are collected at the top."
+      "note": "Grouped by brand and visible only to you. Agreements, account registration, warm-up submissions and change requests are collected at the top."
     },
     "detail": {
       "back": "My collaborations",
@@ -1315,14 +1334,14 @@
       "companyNote": "Company note:",
       "requires": "Submission",
       "revisionTitle": "Changes requested",
-      "singleNote": "Single collaborations have no steps. Use chat and reviews while active; it ends when the company ends it.",
+      "singleNote": "Single collaborations have no steps. Talk in chat while active; it ends when the company ends it.",
       "guide": {
         "title": "How it works",
         "agreement": "Read the collaboration terms and agree to start. If you don't respond within 7 days, the collaboration ends.",
         "warmup": "Once every step is in, it shows \"waiting for review\"; when the company starts the activity, it becomes official.",
         "review": "The company is reviewing. If changes are requested, read the reason and resubmit.",
-        "active": "The collaboration is active. Ask questions in chat and leave a review when you're done.",
-        "ended": "The collaboration has ended. You can write a review for 14 days."
+        "active": "The collaboration is active. Ask questions in chat.",
+        "ended": "The collaboration has ended."
       },
       "openChat": "Open chat",
       "chatWaiting": "Chat opens after the company starts a conversation.",
@@ -1357,6 +1376,8 @@
       "submitting": "Submitting…",
       "errors": {
         "agreementFirst": "Agree to the terms first.",
+        "photoUploadFailed": "Couldn't upload the photo. Please try again in a moment.",
+        "photoInvalid": "We couldn't read that image. Try a different photo.",
         "linkRequired": "Enter the account link.",
         "linkInvalid": "Enter an https link from TikTok, Instagram or YouTube.",
         "photoRequired": "Add a verification photo.",
@@ -1397,7 +1418,14 @@
       "deadline": "Closes {date}",
       "rolling": "Rolling",
       "view": "View job",
-      "continue": "Continue editing"
+      "continue": "Continue editing",
+      "moderation": {
+        "hidden": "The team hid this job",
+        "editRequested": "The team asked for changes",
+        "reason": "Reason: {message}",
+        "noReason": "Check your notifications for details.",
+        "guide": "Published jobs cannot be edited. Close this job and post a corrected one."
+      }
     }
   },
   "errors": {
@@ -1414,6 +1442,7 @@
     "JOB_CLOSED": "This job is closed.",
     "CONSENT_REQUIRED": "Your consent is required.",
     "RATE_LIMITED": "Too many requests. Please try again shortly.",
+    "CAPTCHA_FAILED": "We could not confirm you are human. Please verify again and retry.",
     "TRANSLATION_UNAVAILABLE": "Translation isn't available right now. Please use your browser's translate feature.",
     "INTERNAL": "Something went wrong. Please try again shortly."
   },
@@ -1454,7 +1483,8 @@
       "organic": "Organic only",
       "ads_30d": "Ads for 30 days",
       "ads_90d": "Ads for 90 days",
-      "unlimited": "No time limit"
+      "unlimited": "No time limit",
+      "custom": "Custom"
     },
     "sampleRequiredLong": "Sample video required",
     "applicants": "{count} applied"
@@ -1488,9 +1518,6 @@
       "viewResults": "{count, plural, one {Show # job} other {Show # jobs}}",
       "viewResultsPlain": "Show jobs",
       "all": "All",
-      "min": "Min",
-      "max": "Max",
-      "payHint": "Based on the US dollar equivalent",
       "sections": {
         "type": "Job type",
         "platform": "Platform",
@@ -1503,10 +1530,7 @@
       "shipping": "Product shipped",
       "sampleOptional": "Apply without a sample video",
       "verifiedOnly": "Verified brands only",
-      "rollingOnly": "Open-ended jobs only",
-      "payRangeBoth": "${min}–${max}",
-      "payRangeMin": "From ${min}",
-      "payRangeMax": "Up to ${max}"
+      "rollingOnly": "Open-ended jobs only"
     },
     "empty": {
       "title": "No jobs match these filters",
@@ -1587,7 +1611,9 @@
       "feedback": "Feedback"
     },
     "methods": {
-      "businessLicense": "Business license"
+      "domainEmail": "Domain email",
+      "businessLicense": "Business license",
+      "other": "Other proof"
     },
     "flow": {
       "title": {
@@ -1671,7 +1697,8 @@
       "attachments": "Attachments",
       "noAttachments": "No attachments",
       "previewLabel": "Preview of {name}",
-      "image": "Image"
+      "image": "Image",
+      "openFile": "Open {name}"
     },
     "review": {
       "checklist": {
@@ -1803,8 +1830,35 @@
       "errors": {
         "messageRequired": "Please write the reason the poster will see.",
         "messageTooLong": "Up to {max} characters.",
-        "closed": "That action isn't available in the current state. Please refresh."
+        "closed": "That action isn't available in the current state. Please refresh.",
+        "hasCollaboration": "A job with started collaborations cannot be deleted. Hide it instead."
       }
+    },
+    "translation": {
+      "title": "Job post languages",
+      "langs": {
+        "en": "English",
+        "ko": "Korean"
+      },
+      "sourceBrand": "Written by the company",
+      "sourceAdmin": "Translated by our team",
+      "none": "No version in this language. Visitors in this language see the other version.",
+      "draft": "This is a draft. You can add a translation after it's published.",
+      "brandVersion": "Our team can't edit the version the company wrote.",
+      "original": "Original",
+      "titleField": "Title",
+      "briefField": "Brief",
+      "count": "{count}/{max}",
+      "add": "Add translation",
+      "edit": "Edit translation",
+      "save": "Save",
+      "cancel": "Cancel",
+      "remove": "Remove translation",
+      "removeConfirm": "Remove this translation? Visitors in this language will see the other version.",
+      "saved": "Translation saved.",
+      "removed": "Translation removed.",
+      "pair": "Add both a title and a brief.",
+      "tooLong": "Keep it to {max} characters or fewer."
     }
   },
   "adminUsers": {
@@ -1967,6 +2021,7 @@
       "user": "Member",
       "job": "Job",
       "message": "Chat",
+      "conversation": "Chat room",
       "brand": "Brand",
       "review": "Review",
       "application": "Application",
@@ -2145,7 +2200,7 @@
       }
     },
     "breakdown": {
-      "categories": "Jobs by category",
+      "categories": "Jobs by type",
       "platforms": "Jobs by platform",
       "countries": "Creators by country",
       "otherCountries": "Other",
@@ -2174,9 +2229,7 @@
       "title": "Top performing jobs",
       "job": "Job",
       "brand": "Brand",
-      "views": "Views",
       "applications": "Applications",
-      "conversion": "Conversion",
       "selections": "Selected"
     },
     "note": "Every figure follows the selected period and nothing identifies an individual."
@@ -2397,6 +2450,16 @@
     }
   },
   "jobDetail": {
+    "moderation": {
+      "hidden": "Reason: {message}",
+      "editRequested": "The team asked for changes. Reason: {message}",
+      "guide": "Published jobs cannot be edited. Close this job and post a corrected one."
+    },
+    "hidden": {
+      "title": "This job was hidden by the team",
+      "description": "The job was hidden because it did not follow our policies. Browse other jobs instead.",
+      "notice": "The team hid this job. Only brand members and creators who applied can see it."
+    },
     "back": "Back to jobs",
     "managerLabel": "Manager",
     "brief": "Brief",
@@ -2435,7 +2498,6 @@
       "reapply": "Apply again",
       "cannotReapply": "You can’t apply again",
       "closed": "This job is closed",
-      "edit": "Edit",
       "close": "Close",
       "viewApplicants": "Manage applicants",
       "adminOpen": "Open in job management"
@@ -2464,7 +2526,8 @@
       "shippingShort": "Shipping",
       "yes": "Yes",
       "no": "No",
-      "usageRights": "Usage rights"
+      "usageRights": "Usage rights",
+      "videoSpecText": "Up to {seconds}s · {videos} per creator"
     },
     "partyNotice": "COLLAPIA connects brands and creators and is not a party to collaboration agreements. When you are selected, both sides must accept the collaboration terms before the collaboration starts."
   },
@@ -2838,42 +2901,40 @@
       "brand": "Brand",
       "brandPlaceholder": "Choose a brand",
       "verified": "✓ Verified",
-      "jobTitle": "Job title",
-      "jobTitlePlaceholder": "e.g. App review canvas UGC · 30 videos",
+      "jobTitle": "Job title (English)",
+      "jobTitlePlaceholder": "e.g. App review Canvas UGC · 30 videos",
       "displayedAs": "Shown as:",
       "jobType": "Job type",
       "jobTypes": {
         "canvas_ugc": "Canvas UGC (dedicated account)",
         "single_ugc": "Single UGC",
         "review_unboxing": "Review · unboxing"
-      }
+      },
+      "jobTitleKo": "Job title (Korean)",
+      "jobTitlePlaceholderKo": "예: 앱 리뷰 캔버스 UGC · 영상 30개"
     },
     "recruit": {
       "title": "Recruiting and pay",
       "headcount": "Creators wanted",
       "payType": "Pay type",
       "amount": "Amount",
-      "amountHint": "In the currency’s main unit (20 = $20).",
       "currency": "Currency",
       "videosPerCreator": "Videos per creator",
       "videoLength": "Video length (seconds)",
-      "videoLengthHint": "The buttons fill in the box. Up to {max} seconds.",
       "seconds": "{seconds}s",
       "deadline": "Application deadline",
       "rolling": "Open-ended (no deadline)",
-      "rollingHint": "The date box is disabled and the job stays open until you close it.",
       "rollingRulesLabel": "Open-ended rules",
       "rollingRulesTitle": "Expiry of open-ended applications",
-      "rollingRules": "If an application has no status change for 90 days, it becomes “expired” and the creator is notified. The sample video of an expired application is deleted 30 days later."
+      "rollingRules": "If an application has no status change for 90 days, it becomes “expired” and the creator is notified. The sample video of an expired application is deleted 30 days later.",
+      "videosPerCreatorPlaceholder": "e.g. 3, 3–5"
     },
     "conditions": {
       "title": "Creator requirements",
       "platforms": "Platforms (choose any)",
-      "platformsHint": "You need at least one platform or other platform to publish.",
       "otherPlatforms": "Other platforms",
-      "otherPlatformsHint": "Type platforms that aren’t listed. Up to {max}.",
       "otherPlatformItem": "Other platform {n}",
-      "addOtherPlatform": "+ Add other platform",
+      "addOtherPlatform": "+ Other",
       "removeOtherPlatform": "Remove other platform {n}",
       "remove": "Remove",
       "face": "Face on camera",
@@ -2884,7 +2945,8 @@
       },
       "languages": "Languages (choose any)",
       "countries": "Countries (choose any)",
-      "anyCountry": "Any"
+      "anyCountry": "Any",
+      "otherPlatformPlaceholder": "Platform name"
     },
     "production": {
       "title": "Production and rights",
@@ -2899,11 +2961,12 @@
         "organic": "Organic posts only",
         "ads_30d": "Ads for 30 days",
         "ads_90d": "Ads for 90 days",
-        "unlimited": "No time limit"
+        "unlimited": "No time limit",
+        "custom": "Custom"
       },
-      "brief": "Brief",
+      "brief": "Brief (English)",
       "briefCount": "{count}/{max}",
-      "briefPlaceholder": "Product description, must-haves, don’ts and reference links",
+      "briefPlaceholder": "Product, must-include points, don'ts, reference links",
       "references": "Reference video links",
       "referencesHint": "TikTok, Instagram or YouTube links, or Google Drive links. Up to {max}.",
       "referenceItem": "Reference video link {n}",
@@ -2913,7 +2976,11 @@
       "attachments": "Brief files",
       "attachmentsHint": "PDFs or images, up to {max}.",
       "addAttachment": "Add files",
-      "removeAttachment": "Remove {name}"
+      "removeAttachment": "Remove {name}",
+      "briefKo": "Brief (Korean)",
+      "briefPlaceholderKo": "제품 설명, 꼭 넣을 내용, 금지 사항, 참고 링크",
+      "usageCustom": "Usage rights details",
+      "usageCustomPlaceholder": "e.g. Ads for 60 days, reposting on brand channels"
     },
     "questions": {
       "title": "Application questions",
@@ -2934,7 +3001,6 @@
           "galaxy": "Galaxy"
         }
       },
-      "intro": "Questions creators answer when they apply. You don’t need to ask what their profile or portfolio already shows (country, language, face on camera). Required answers and auto-reject rules are never shown to creators.",
       "canvasAuto": "Can you run a dedicated account for this app? (added automatically for canvas UGC)",
       "autoAdded": "Added automatically",
       "questionLabel": "Question {n}",
@@ -2963,8 +3029,6 @@
     "warmup": {
       "title": "Dedicated account and warm-up after selection",
       "aside": "(canvas UGC only · up to {max})",
-      "autoAccount": "Registering an activity account is added automatically for each platform of the job and can’t be removed.",
-      "optional": "You can leave warm-up steps empty. Registering an activity account and your approval to start stay as they are.",
       "loadTemplate": "Load brand default template",
       "stepTitle": "Step {n} title",
       "platform": "Platform",
@@ -2980,19 +3044,28 @@
       "remove": "Remove",
       "add": "+ Add step",
       "templateText": {
-        "profile": {
-          "title": "Set up the profile",
-          "description": "Match the profile photo and bio to the app."
+        "dailyUse": {
+          "title": "Daily usage",
+          "description": "Use the app for at least 30 minutes a day. Verify with a screen-time screenshot."
         },
-        "watch": {
-          "title": "Watch for the first 3 days",
-          "description": "Browse related videos for 3 days and like or save them."
+        "like": {
+          "title": "Likes",
+          "description": "Like at least 20 videos related to the niche."
         },
-        "first": {
-          "title": "Upload the first video",
-          "description": "Post your first video following the guide, then share the link and your thoughts."
+        "follow": {
+          "title": "Follows",
+          "description": "Follow at least 10 accounts related to the niche."
+        },
+        "repost": {
+          "title": "Reposts",
+          "description": "Repost at least 5 videos related to the niche."
         }
-      }
+      },
+      "infoLabel": "About active accounts and warm-up",
+      "infoTitle": "Active account · warm-up after selection",
+      "infoAccount": "Active account: selected creators post the link of the account they'll use for this job on each platform ({platforms}). This step is added automatically and can't be removed.",
+      "infoAccountNoPlatform": "Active account: selected creators post the link of the account they'll use for this job on each of the job's platforms. This step is added automatically and can't be removed.",
+      "infoWarmup": "Warm-up: activities you ask creators to do to grow that account before posting (e.g. daily use, likes, follows). It's optional, so add steps only if you need them."
     },
     "preview": {
       "label": "Preview card",
@@ -3000,21 +3073,25 @@
       "brandPlaceholder": "Brand"
     },
     "footer": {
-      "note": "You can publish right away, verified or not. Unverified brands are marked “Unverified brand”.",
+      "note": "Unverified brands can publish right away and are marked “Unverified brand”.",
       "unverified": "If you choose an unverified brand ({name}), it is marked “Unverified brand”",
       "postCount": "{count}/{limit} open",
-      "applyVerification": "Apply for verification"
+      "applyVerification": "Apply for verification",
+      "stepOne": "Pressing Next saves what you've written as a draft."
     },
     "actions": {
       "saveDraft": "Save draft",
       "publish": "Publish job",
-      "saving": "Working"
+      "saving": "Working",
+      "next": "Next",
+      "back": "Back"
     },
     "status": {
       "draftSaved": "Draft saved.",
       "publishedTitle": "Your job is live",
       "publishedBody": "We’ll let you know when creators apply.",
-      "viewMyJobs": "View my jobs"
+      "viewMyJobs": "View my jobs",
+      "stepOneMissing": "Some fields still need filling in. Check the messages in red."
     },
     "errors": {
       "required": "This field is required.",
@@ -3028,10 +3105,25 @@
       "notAllowedDomain": "Only TikTok, Instagram, YouTube and Google Drive links are accepted.",
       "unknownOption": "That value isn’t available.",
       "orgPostLimit": "An unverified brand can have {limit} jobs open at a time. Close an existing job or apply for verification.",
-      "termsAckRequired": "To publish, please accept responsibility for the collaboration agreement."
+      "termsAckRequired": "To publish, please accept responsibility for the collaboration agreement.",
+      "needOneLang": "Add a title and brief in English or Korean.",
+      "langPair": "To use this language, add both a title and a brief."
     },
     "termsNotice": {
       "label": "Collaboration agreement notice"
+    },
+    "contentLang": {
+      "label": "Job post language",
+      "en": "English",
+      "ko": "Korean",
+      "filled": "· added",
+      "hasError": "· check",
+      "hint": "Write in English or Korean. If you write both, visitors see the one in their language."
+    },
+    "steps": {
+      "label": "Job posting steps",
+      "content": "Job details",
+      "application": "Application · publish"
     }
   },
   "manager": {
@@ -3170,7 +3262,14 @@
       "kindRequired": "Please choose a type.",
       "bodyRequired": "Please write your message.",
       "bodyTooLong": "Up to {max} characters.",
-      "tooManyScreenshots": "You can attach up to {max} screenshots."
+      "tooManyScreenshots": "You can attach up to {max} screenshots.",
+      "screenshotInvalid": "Please upload the screenshots again."
+    },
+    "uploadErrors": {
+      "INVALID_TYPE": "Only PNG, JPG or WebP images.",
+      "TOO_LARGE": "Each screenshot can be up to 5MB.",
+      "INVALID_IMAGE": "We couldn't read that image. Try a different file.",
+      "FAILED": "Couldn't upload the screenshot. Please try again in a moment."
     }
   },
   "myFeedback": {
@@ -3225,6 +3324,20 @@
     "identity": {
       "title": "Brand details",
       "description": "Required to select a creator. Creators see these details before agreeing to the terms. Enter them here once and you won't be asked when selecting. Any brand member can fill them in."
+    },
+    "warmup": {
+      "title": "Default warm-up template",
+      "description": "Warm-up steps you can pull in with \"Load brand template\" when posting a canvas UGC job. You can edit them per job; jobs already posted and ongoing collaborations don't change.",
+      "usingDefault": "You haven't saved a template yet, so these are the 4 default steps. Adjust the targets and save.",
+      "readOnly": "Only owners and admins can edit the default warm-up template.",
+      "save": "Save template",
+      "saving": "Saving...",
+      "saved": "Saved",
+      "errors": {
+        "required": "Enter a step title.",
+        "tooLong": "Up to {max} characters.",
+        "tooMany": "Up to {max} steps."
+      }
     }
   },
   "notificationSettings": {
@@ -3305,6 +3418,7 @@
     "subtitle": "Updates on collaborations, applications and chats in one place.",
     "markAllRead": "Mark all as read",
     "viewAll": "View all notifications",
+    "loading": "Loading…",
     "empty": "No new notifications",
     "emptyDescription": "News such as application results and chat requests will show up here.",
     "tabs": {
@@ -3320,14 +3434,43 @@
       "applicationStatusChanged": "The status of your application to \"{job}\" changed.",
       "applicationRejected": "Your application result for \"{job}\" is in.",
       "applicationReceived": "A new application came in for \"{job}\".",
-      "offerReceived": "{name} sent you a collaboration offer.",
+      "offerReceived": "{brand} sent you a collaboration offer.",
       "chatRequestReceived": "{brand} requested a chat.",
       "agreementChangeProposed": "A change to the collaboration terms was proposed. Please respond within 3 days.",
       "warmupRevisionRequested": "{brand} asked for a warm-up revision.",
       "verificationApproved": "{brand} was verified.",
       "orgInviteReceived": "{brand} invited you to join their team.",
       "feedbackReplied": "The team replied to the feedback you sent.",
-      "jobDeadlineSoon": "\"{job}\" closes in one day."
+      "jobDeadlineSoon": "\"{job}\" closes in one day.",
+      "agreementRequested": "{brand} selected you for \"{job}\". Please review the collaboration terms within 7 days.",
+      "agreementAccepted": "{name} agreed to the collaboration terms.",
+      "agreementDeclined": "{name} didn't agree to the collaboration terms.",
+      "agreementExpired": "The \"{job}\" collaboration ended because the terms weren't agreed within 7 days.",
+      "agreementChangeAccepted": "The other side agreed to the change in terms.",
+      "agreementChangeDeclined": "The other side didn't agree to the change in terms.",
+      "chatStarted": "{brand} started a chat with you.",
+      "chatRequestAccepted": "{name} accepted your chat request.",
+      "collaborationActivated": "Your collaboration with {brand} is now active.",
+      "jobClosed": "\"{job}\", which you applied to, has closed.",
+      "applicationExpired": "Your application to \"{job}\" expired without a response.",
+      "applicationSamplePurged": "We deleted the sample link record for your application to \"{job}\". You can now delete that file from your drive.",
+      "jobEditRequested": "The team asked for changes to \"{job}\". Published jobs cannot be edited, so please close it and post a corrected one. Reason: {note}",
+      "jobHidden": "The team hid \"{job}\". Reason: {note}",
+      "jobDeleted": "The team deleted \"{job}\". Reason: {note}",
+      "jobTakenDown": "\"{job}\", which you applied to, was taken down.",
+      "jobHeadcountFilled": "\"{job}\" has filled all its spots. Close the job?",
+      "memberAccepted": "You joined the {brand} team.",
+      "offerDeclined": "Your offer for \"{job}\" was declined.",
+      "reviewRequested": "How did the collaboration go? Leave a review within 14 days.",
+      "reviewPublished": "A new review was published.",
+      "warmupSubmitted": "{name} submitted their warm-up.",
+      "generic": "You have a new notification.",
+      "verificationRejected": "Your verification request for {brand} was declined. Check the reason and apply again.",
+      "verificationNeedsInfo": "Your verification request for {brand} needs more information.",
+      "verificationRevoked": "The verification badge for {brand} was removed. Please check the reason.",
+      "reportResolved": "We handled your report. {note}",
+      "accountWarned": "You received a warning for breaking our policies. More warnings can lead to a suspension. {note}",
+      "accountSuspended": "Your account was suspended for breaking our policies. {note}"
     }
   },
   "closeJob": {
@@ -3484,5 +3627,84 @@
       },
       "privacyItems": "Company name, contact name, work email, website, recruiting plans (creator types, headcount, campaigns, methods)"
     }
+  },
+  "mfa": {
+    "setup": {
+      "title": "Set up two-step verification",
+      "subtitle": "Admins and brand owners confirm sign-in with a 6-digit code from an authenticator app, not just a password. This keeps admin tools and brand settings safe even if a password leaks.",
+      "start": "Start setup",
+      "starting": "Preparing…",
+      "step1": "Install an authenticator app on your phone (Google Authenticator, Microsoft Authenticator, etc.).",
+      "step2": "Scan the QR code in the app. If you cannot scan it, enter the key below by hand.",
+      "step3": "Enter the 6-digit code shown in the app and press Confirm.",
+      "qrAlt": "QR code to add to your authenticator app",
+      "manualKey": "Key to enter if you cannot scan the QR code",
+      "confirm": "Confirm and finish",
+      "confirming": "Confirming…",
+      "enrolled": "Two-step verification is already set up. You enter a 6-digit code from your authenticator app when you sign in.",
+      "continue": "Continue"
+    },
+    "challenge": {
+      "title": "Two-step verification",
+      "subtitle": "Enter the 6-digit code from your authenticator app.",
+      "submit": "Confirm",
+      "submitting": "Confirming…"
+    },
+    "code": {
+      "label": "6-digit code",
+      "hint": "The code changes every 30 seconds."
+    },
+    "errors": {
+      "enrollFailed": "Could not start setup. Please try again in a moment.",
+      "codeFormat": "Enter the 6-digit code.",
+      "codeWrong": "That code is not right. Enter the code currently shown in the app.",
+      "noFactor": "No authenticator app is set up. Set up two-step verification first."
+    }
+  },
+  "captcha": {
+    "required": "Please confirm you are human first."
+  },
+  "email": {
+    "footer": {
+      "sentBy": "This email was sent by COLLAPIA.",
+      "settings": "Notification settings",
+      "settingsHint": "If you do not want these emails, you can turn them off in your notification settings.",
+      "ignore": "If this was not you, you can ignore this email."
+    },
+    "chatRequest": {
+      "subject": "{brand} sent you a chat request",
+      "title": "You have a chat request",
+      "body": "{brand} asked to chat with you on COLLAPIA. If you accept, a chat room opens. If you do not reply, the request closes automatically after 14 days.",
+      "button": "View chat request"
+    },
+    "feedback": {
+      "subject": "{brand} sent feedback on your application",
+      "title": "You received feedback on your application",
+      "body": "{brand} sent feedback on your application to \"{job}\". Take a look and send a new sample if you like.",
+      "button": "View feedback"
+    },
+    "passwordChanged": {
+      "subject": "Your password was changed",
+      "title": "Your password was changed",
+      "body": "Your account password was just changed and you were signed out of all devices. If this was not you, reset your password right away.",
+      "button": "Reset password"
+    }
+  },
+  "editManagerProfile": {
+    "pageTitle": "Edit my profile",
+    "viewProfile": "View my profile",
+    "title": "Basic info",
+    "description": "This is the manager or agency profile that brands and creators see.",
+    "displayName": "Name",
+    "agencyName": "Agency",
+    "agencyHint": "Leave empty if you work on your own.",
+    "type": "Type",
+    "types": {
+      "individual": "Individual manager",
+      "agency": "Agency"
+    },
+    "countries": "Countries you work in",
+    "languages": "Languages",
+    "specialties": "Specialties"
   }
 }

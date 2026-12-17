@@ -121,7 +121,7 @@ DB 함수(④)는 오류를 낼 때 `message` 에 위 코드를 담는다 (예: 
 | `/me/brands` | 05-2 브랜드 연결 · 초대 받기 | 매니저 | SSR | `listMyOrgInvites`, `listMyConnectionRequests`, `searchBrands` |
 | `/me/brands/new` | 05-2 새 브랜드 등록 | 매니저 | SSR | `createOrganization` |
 | `/studio/jobs` | 내/브랜드 공고 목록 | 🏢 | SSR | `listMyJobs` |
-| `/studio/jobs/new` · `/studio/jobs/[id]/edit` | 07 공고 등록·수정 | 🏢 | SSR | `listMyOrgsForPosting`, `getJobForEdit` |
+| `/studio/jobs/new` | 07 공고 등록 (`?draft={id}` 면 임시저장 이어서 작성) | 🏢 | SSR | `listMyOrgsForPosting`, `loadJobDraft` |
 | `/studio/jobs/[id]/applicants` | 13 지원자 관리 | 🏢 | SSR | `listApplicants`, `getJobStats` |
 | `/studio/brands/[orgId]/managers` | 05-1 담당 매니저 관리 (초대·연결 요청·담당 매니저) | 👑 | SSR | `listOrgMembers`, `listOrgInvites` |
 | `/studio/brands/[orgId]/settings` | 브랜드 정보·기본 웜업 템플릿 | 👑 | SSR | `getOrganization`, `listOrgMembers`, `getWarmupTemplate` |
@@ -159,7 +159,7 @@ DB 함수(④)는 오류를 낼 때 `message` 에 위 코드를 담는다 (예: 
 | ③ | `resendVerificationEmail` | 로그인 + 이메일 미인증 | — | 가입 인증 메일 다시 보내기. 1분에 1번, 하루 5번 (메일 발송량 절약, ADR-0012) |
 | ③ | `requestPasswordReset` / `updatePassword` | 🌐 / 👤 | email / newPassword | 변경 시 다른 세션 로그아웃 |
 | ③ | `deleteAccount` | 👤 | confirmText | 탈퇴: 프로필·영상 삭제 예약 (SECURITY 8장) |
-| ③ | `enrollMfa` / `verifyMfa` | 👤 | factorId, code | 관리자·owner 필수 |
+| ③ | `enrollMfa` / `verifyMfa` | 👤 | factorId, code | 관리자·owner 필수. 구현(2026-12-10): `startMfaEnroll` · `confirmMfaEnroll` · `verifyMfaCode` 서버 액션 (Supabase Auth MFA TOTP), 관리자 RPC 는 `is_admin` 이 aal2 를 요구 |
 | ② | `getViewer` | 👤 | — | 로그인 사용자 + 역할 + 소속 org 목록 + `locale` (모든 로그인 화면 공통) |
 | ③ | `updateLocale` | 🌐 / 👤 | locale(ko\|en) | 비로그인은 쿠키만, 로그인은 `profiles.locale` 에도 저장. 같은 화면의 다른 언어 주소로 이동 |
 
@@ -178,7 +178,7 @@ DB 함수(④)는 오류를 낼 때 `message` 에 위 코드를 담는다 (예: 
 | ③ | `updatePortfolioItem` / `deletePortfolioItem` / `reorderPortfolio` | 🎨 | id, … / id / ids[] | 삭제 시 Storage 파일도 삭제 |
 | ② | `getManagerProfile` | 🌐 | managerId | |
 | ③ | `updateManagerProfile` | 👤(manager) | avatar, name, agencyName, managerType(individual\|agency), countries[], languages[], specialties[] | |
-| ② | `searchCreators` | 🏢✅ | q, countries[], languages[], categories[], faceVisibility, platforms[](tiktok\|instagram\|youtube), rateMin, rateMax, currency, sort(recent\|rate_asc\|rate_desc), page, pageSize(기본 20) → `{ items, page, totalCount, totalPages }` | 크리에이터 찾기 화면 + 13 "먼저 제안하기". **목록 카드 반환 필드는 최소로**: handle, 사진, 활동명, 한 줄 소개, 국가, 언어, 카테고리, 얼굴 노출, 플랫폼만 (조회수·선정 횟수·단가·영상·저장 기능 없음, 카드를 누르면 프로필 페이지로). 인증된 회사·매니저만, 페이지당 20명·하루 조회 상한 (스크래핑 방지). `is_public=false` 크리에이터는 제외 |
+| ② | `searchCreators` | 🏢✅ | q, countries[], languages[], categories[], faceVisibility, platforms[](tiktok\|instagram\|youtube), rateMin, rateMax, currency, sort(recent\|rate_asc\|rate_desc), page, pageSize(기본 20) → `{ items, page, totalCount, totalPages }` | 크리에이터 찾기 화면 + 13 "먼저 제안하기". **목록 카드 반환 필드는 최소로**: handle, 사진, 활동명, 한 줄 소개, 국가, 언어, 카테고리, 얼굴 노출, 플랫폼만 (조회수·선정 횟수·단가·영상·저장 기능 없음, 카드를 누르면 프로필 페이지로). 인증된 회사·매니저만, 페이지당 20명·하루 50페이지 상한 (스크래핑 방지). `is_public=false` 크리에이터는 제외. `search_creators` RPC (2026-12-09), 모바일 필터의 "n명 보기"는 한도에 안 세는 `count_creators`. 보수 필터·정렬은 MVP 에 없음 |
 | ② | `getCreatorForBrand` | 🏢✅ | handle | 브랜드 전용 정보: 비공개 포트폴리오 제외한 전체, 이 브랜드 공고 지원 이력, 기존 대화방 여부. 연락처는 여전히 제외 |
 
 ### 3-3. 브랜드 · 멤버 (03)
@@ -220,17 +220,18 @@ DB 함수(④)는 오류를 낼 때 `message` 에 위 코드를 담는다 (예: 
 | ② | `getJobById` | 🌐 | id | open 은 공개, draft/closed 는 멤버만. 캐시 태그 `job:{id}` |
 | ② | `listMyJobs` | 🏢 | status? | 내가 멤버인 모든 브랜드 공고. 13 지원자 관리의 공고 선택 드롭다운에도 씀 |
 | ② | `listMyOrgsForPosting` | 🏢 | — | 공고 브랜드 선택 목록 (인증 여부 표시) |
-| ③ | `saveJobDraft` | 🏢 | jobId?, orgId, title, jobType(canvas_ugc\|single_ugc\|review_unboxing), headcount, payType(per_video\|fixed), payAmount(정수, 최소단위), currency, videosPerCreator, videoLengthSec(최대 길이, 1~90초 정수), isRolling(상시모집), deadline(isRolling=false 일 때 필수, 오늘 이후), faceRequirement(required\|not_allowed\|any), platforms[](tiktok\|instagram\|youtube), languages[], countries[], productShipping, sampleRequired, usageRights(organic\|ads_30d\|ads_90d\|unlimited), brief, referenceVideoUrls[], attachmentPaths[], questions[](아래 지원서 질문), warmupSteps[]?(캔버스 UGC 일 때만, { title, description, platform?, requireAccountLink, requirePhoto, requireNote }, ≤10, 3-11장) | 인증 전에도 가능. 부분 저장 허용 |
+| ③ | `saveJobDraft` | 🏢 | jobId?, orgId, titleEn?, titleKo? (영어 · 한국어 중 하나 이상, 2026-12-15), jobType(canvas_ugc\|single_ugc\|review_unboxing), headcount, payType(per_video\|fixed), payAmount(정수, 최소단위), currency, videosPerCreator, videoLengthSec(최대 길이, 1~90초 정수), isRolling(상시모집), deadline(isRolling=false 일 때 필수, 오늘 이후), faceRequirement(required\|not_allowed\|any), platforms[](tiktok\|instagram\|youtube), languages[], countries[], productShipping, sampleRequired, usageRights(organic\|ads_30d\|ads_90d\|unlimited), briefEn?, briefKo? (쓴 언어는 제목과 함께. 대표 title · brief 는 DB 트리거가 채움), referenceVideoUrls[], attachmentPaths[], questions[](아래 지원서 질문), warmupSteps[]?(캔버스 UGC 일 때만, { title, description, platform?, requireAccountLink, requirePhoto, requireNote }, ≤10, 3-11장) | 인증 전에도 가능. 부분 저장 허용 |
 | ③ | `publishJob` | 🏢 | jobId | 전체 필드 검증 후 `open`. ④ `publish_job` |
 | ② | `listQuestionPresets` | 🏢 | jobType? | 질문 템플릿 목록 (예: canvas_ugc → "전용 계정 운영 가능?", "하루 업로드 가능 개수") |
 | ③ | `saveJobQuestions` | 🏢 | jobId, questions[]: { id?, kind, label, helpText?, options?[], required, knockout?, sortOrder } (최대 10개) | 공고 등록 화면의 "지원서 질문" 편집. 지원자가 1명이라도 생기면 기존 질문 수정·삭제 불가, 선택 질문 추가만 가능 |
 | ② | `getJobQuestionsForApplicant` | 👤 | jobId | 지원 화면용. **자동 불합격 조건(knockout)은 빼고** 질문만 반환 |
-| ③ | `updateJob` | 🏢 | jobId, 변경 필드 | open 상태에서 보수·조건 변경 시 기존 지원자에게 알림 |
+| ~~③~~ | ~~`updateJob`~~ | | | **없음 (2026-12-09, 수현)**: 게시한 공고는 고칠 수 없다 ([정책](../policy/jobs-and-applications.md#공고)) |
 | ③ | `closeJob` | 🏢 | jobId | `closed`, 남은 지원자에게 안내 |
 | ③ | `deleteJobDraft` | 🏢 | jobId | draft 만 삭제 가능 |
 | ③ | `saveJob` / `unsaveJob` | 🎨 | jobId | 관심 공고 |
 | ② | `listSavedJobs` | 🎨 | cursor | |
 | ④ | `publish_job(job_id)` | | | org 인증 확인(RLS 이중) + status 변경 + published_at |
+| ③ | `setJobTranslation` | 🛡 | jobId, lang(en\|ko), title, brief (둘 다 비우면 번역 삭제) | **A3 운영팀 번역 (2026-12-15)**. 회사가 쓰지 않은 언어만, 게시 중 · 마감 · 숨김 공고만 (임시저장 · 회사가 쓴 버전은 `INVALID_TRANSITION`). 제목 · 브리프 짝이 안 맞으면 `VALIDATION_FAILED`. ④ `set_job_translation`: 관리자 확인, 출처 admin, audit_logs (`job.translation_set` / `_removed`) |
 
 ### 3-6. 지원 · 제안 · 선정 (10, 12, 13)
 
@@ -288,13 +289,14 @@ DB 함수(④)는 오류를 낼 때 `message` 에 위 코드를 담는다 (예: 
 | ② | `listConversations` | 👤 | cursor, orgId?(여러 브랜드를 맡은 매니저용 필터) | 브랜드 ↔ 크리에이터 방 목록 (ADR-0015): 상대, 마지막 메시지(보낸 사람), 진행 중 공고 수, 안 읽은 수 |
 | ② | `getConversation` | 참여자 | id | 오른쪽 패널: 상대 정보, **이 상대와 진행 중인 공고 목록**(지원·제안 상태, `/jobs/[id]` 링크). 공유 파일 모아보기는 없음 (메시지 안 첨부만) |
 | ② | `listMessages` | 참여자 | conversationId, before?, limit | 위로 스크롤 시 이전 메시지. 메시지마다 `job_id` 가 있으면 공고 이름 포함 |
-| ③ | `sendMessage` | 참여자 | conversationId, body(≤2000자), attachmentPaths[]? | ④ `send_message`. 원문 그대로 저장·표시 (연락처 자동 가림 없음, 2026-12-04 결정). `pending` 방에서 회사 추가 메시지, 차단된 방이면 `FORBIDDEN` |
+| ③ | `sendMessage` | 참여자 | conversationId, body(≤2000자), attachments[]?(≤5개, `{path, name, type, size}`: 경로는 서버가 만든 UUID, 원래 파일명은 메타데이터로) | ④ `send_message`. 원문 그대로 저장·표시 (연락처 자동 가림 없음, 2026-12-04 결정). `pending` 방에서 회사 추가 메시지, 차단된 방이면 `FORBIDDEN` |
 | ③ | `markConversationRead` | 참여자 | conversationId | `conversation_reads.last_read_at` 갱신 (사람마다) |
 | ③ | `blockConversation` / `unblockConversation` | 참여자 | conversationId | 방 단위 차단. 크리에이터 또는 브랜드 멤버 누구나, 푼 사람·시각 기록. 해제는 차단한 쪽만 |
 | ③ | `sendChatRequest` | 🏢✅ | creatorId, orgId, message(≤1000자), jobId? | **크리에이터 프로필 페이지에서만** "채팅 걸기" (목록 카드에는 버튼 없음). 크리에이터 수락 필요 (2026-12-05 확정). 그 브랜드와 방이 없거나 거절·만료된 방이면 `pending` 으로 만들고 첫 메시지 1개만 전달. 이미 `active` 방이 있으면 요청 없이 그 방으로 (`CONFLICT` + conversationId 반환), 대기 중 요청이 있으면 `CONFLICT`. 브랜드당 하루 20건 |
+| ③ | `startChatWithSelected` | 🏢 | collaborationId, message(≤2000자) | ④ `start_chat_with_selected`: 14 크리에이터 관리의 "채팅". **선정한 크리에이터**에게 그 브랜드의 회사·매니저가 첫 메시지를 보내면 수락 없이 `active` 방이 열린다 (미인증 브랜드도, ADR-0020 길 2). 대기 중인 프로필 요청 방도 그대로 연다. 이미 열린 방이면 `CONFLICT`, 차단된 방이면 `FORBIDDEN`. 크리에이터에게 `chat.started` |
 | ③ | `respondToChatRequest` | 🎨 | conversationId, accept | 수락 → `active`, 거절 → `declined` (회사에는 "응답하지 않았어요"처럼 부드럽게) |
 | 예약 작업 | 채팅 요청 만료 | | | **14일** 동안 응답 없으면 `expired` 로 닫힘 (pg_cron `expire_chat_requests()`, 매시간, 4-1장) |
-| 대화방 생성 | (직접 생성 API 없음) | | | `apply_to_job`, `sendOffer`, `sendChatRequest` 에서만 열고, 그 브랜드와 크리에이터의 방이 이미 있으면 이어서 씀 |
+| 대화방 생성 | (직접 생성 API 없음) | | | `sendChatRequest`(프로필 요청, 수락 필요)와 `startChatWithSelected`(선정 뒤)에서만 열고 (지원·제안은 방을 열지 않음, ADR-0020), 그 브랜드와 크리에이터의 방이 이미 있으면 이어서 씀 |
 
 ### 3-8. 알림 · 신고
 
@@ -311,7 +313,12 @@ DB 함수(④)는 오류를 낼 때 `message` 에 위 코드를 담는다 (예: 
 | ④ | `notify(type, recipient_ids, payload)` | 내부 | | 모든 알림의 단일 입구. notifications + outbox 를 같은 트랜잭션에 기록 (NOTIFICATIONS 3장) |
 | ③ | `reportContent` | 👤 | targetType(user\|job\|message\|organization\|review), targetId, reason(scam\|external_contact\|external_payment\|inappropriate\|impersonation\|other), detail | 하루 10건 제한 |
 | ② | `adminListReports` | 🛡 | status | 신고된 메시지는 원문 열람 (감사 로그) |
-| ③ | `adminResolveReport` | 🛡 | reportId, action(dismiss\|warn\|suspend\|hide_job\|hide_review), note | |
+| ③ | `adminResolveReport` | 🛡 | reportId, action(dismiss\|warn\|suspend\|hide_job\|hide_review), note, suspendDays?(7\|30, 없으면 기간 없음) | `resolve_report` RPC (2026-12-09). 대상에 맞는 처리만, 처리한 신고는 다시 못 바꿈. 경고 기록·정지·숨김 반영, 신고자 `report.resolved`·대상 `account.warned`/`account.suspended` 알림, 감사 로그. 목록은 service role 로 신고된 부분만 읽음 (`report_subjects`) |
+| ③ | `adminModerateUser` | 🛡 | userId, action(warn\|suspend\|unsuspend\|revoke_verification), note, suspendDays?(7\|30) | `moderate_user` RPC (2026-12-09). 관리자 계정은 처리 안 함. 상태에 맞는 처리만(정지된 회원은 경고·정지 불가, 인증된 브랜드가 없으면 인증 취소 불가). 사유는 회원에게 알림(`account.warned`/`account.suspended`/`verification.revoked`)으로 그대로 감, 감사 로그 `user.*`. 목록은 service role 로 읽음 (`admin_user_facts`) |
+| ③ | `adminRevealUserContact` | 🛡 | userId, reason(1~200자) | `reveal_user_contact` RPC (2026-12-09). 사유 필수, 관리자당 시간당 20회(`RATE_LIMITED`), `contact_reveal_logs` + 감사 로그. MFA(aal2) 세션 필수 (`is_admin` 이 확인, 2026-12-10) |
+| ③ | `adminStats` | 🛡 | from, to (서울 기준 날짜, 최대 1년) | `admin_stats` RPC (2026-12-09). 관리자만, 개수·비율만. 조회수는 아직 안 모아서 공고 성과의 조회·전환은 비어 있음 |
+| ③ | `adminViewReportedSample` | 🛡 | reportId, reason(1~200자) | `view_reported_sample` RPC (2026-12-10). 협업 분쟁 신고의 지원 샘플 링크만, 사유 필수, 관리자당 시간당 20회, 감사 로그 `report.view_sample`. 팀 메모는 안 열림 |
+| ③ | `openCreatorProfile` | 🔑 | handle | `open_creator_profile` RPC (2026-12-10). 인증된 회사·매니저가 관계 없는 크리에이터 프로필 전체를 읽기 전에 부름. 'ok' 면 오늘 열람 기록이 생겨 전체 정보가 읽히고, 'limited' 면 하루 100명·1분 20명 한도 도달. `can_view_full_creator` 가 열람 기록을 확인 |
 | ③ | `adminHideJob` | 🛡 | id, reason | |
 | ② | `adminListJobs` | 🛡 | status?, reported?(신고된 것만), q?, page | A3 공고 관리: 브랜드, 인증 여부, 게시일, 지원자 수, 신고 수 |
 | ② | `adminListUsers` | 🛡 | q?, accountType?, status?(active\|suspended), page | A4 회원 관리: 가입일, 역할, 경고 수, 신고 수. 연락처는 `adminRevealContact` 로만 |
@@ -392,18 +399,19 @@ DB 함수(④)는 오류를 낼 때 `message` 에 위 코드를 담는다 (예: 
 
 ### 4-1. 예약 작업 (Supabase pg_cron, [ADR-0014](../adr/0014-scheduled-jobs-pg-cron.md))
 
-`/api/cron/*` 는 만들지 않는다. DB 만 바꾸는 작업은 pg_cron 이 SQL 함수를 직접 실행하고, 파일 삭제·메일이 필요한 작업은 pg_cron 이 Edge Function 을 부른다.
+`/api/cron/*` 는 만들지 않는다. DB 만 바꾸는 작업은 pg_cron 이 SQL 함수를 직접 실행하고, 파일 삭제·메일이 필요한 작업은 Vercel Cron 이 서버 주소(`/api/cron/*`)를 부른다 (2026-12-13 변경: Edge Function 대신, 배포·비밀값 설정을 Vercel 환경 변수 하나로 모으려고).
 
 | 작업 | 주기 | 실행 | 내용 |
 |---|---|---|---|
-| `close_expired_jobs()` | 매시간 | SQL | 마감일 지난 공고 `closed`. 상시모집(`is_rolling`)은 대상 아님 (브랜드가 직접 마감하거나 선정 인원이 차면 마감 안내). 지원·목록은 이와 별개로 항상 `deadline > now()` 확인 |
-| `expire_chat_requests()` | 매시간 | SQL | 14일 지난 채팅 요청 `expired`, 하루 남은 요청에 `chat_request.expiring` |
-| `expire_agreements()` | 매시간 | SQL | 7일 지난 처음 조건서 → 협업 종료(`agreement_expired`), 3일 지난 변경안 `expired` (3-11장) |
-| `expire_rolling_applications()` | 매일 | SQL | 상시모집 90일 무응답 지원 `expired` + 알림 |
-| `process_reviews()` | 매일 | SQL | 종료 후 14일 지난 협업의 한쪽만 쓴 후기 공개(`review.published`) |
-| `purge_sample_links()` | 매일 | SQL | `application_samples.delete_after` 지난 링크 기록 삭제 + 크리에이터 알림 |
-| `purge-warmup-photos` | 매일 | Edge Function | 협업 종료 90일 지난 웜업 인증 사진 삭제 (3-11장) |
-| `cleanup-files` | 매일 | Edge Function | 90일 지난 증빙, 24시간 넘게 연결 안 된 업로드, 탈퇴 회원 파일 삭제 (Storage API 사용) |
+| `close_expired_jobs()` | 매시간 (등록됨 2026-12-09) | SQL | 마감일 지난 공고 `closed` + 결과 못 받은 지원자에게 `job.closed`. 상시모집(`is_rolling`)은 대상 아님 (브랜드가 직접 마감하거나 선정 인원이 차면 마감 안내). 지원·목록은 이와 별개로 항상 `deadline > now()` 확인 |
+| `expire_chat_requests()` | 매시간 (등록됨) | SQL | 14일 지난 채팅 요청 `expired`. 하루 남은 요청에 `chat_request.expiring` 알림은 아직 없음 |
+| `expire_agreements()` | 매시간 (등록됨) | SQL | 7일 지난 처음 조건서 → 협업 종료(`agreement_expired`), 3일 지난 변경안 `expired` (3-11장) |
+| `expire_rolling_applications()` | 매일 (등록됨) | SQL | 상시모집 90일 무응답 지원 `expired` + 이력 + 샘플 삭제 예정 + `application.expired` 알림 |
+| `lift_expired_suspensions()` | 매시간 (등록됨) | SQL | 기간이 끝난 이용 정지 해제 |
+| `purge_old_logs()` | 매일 (등록됨) | SQL | 7일 지난 크리에이터 찾기 열람 기록(`creator_search_log`) 삭제 |
+| `process_reviews()` | 매일 (후기를 MVP 이후로 미뤄 아직 만들지·등록하지 않음) | SQL | 종료 후 14일 지난 협업의 한쪽만 쓴 후기 공개(`review.published`) |
+| `purge_sample_links()` | 매일 (등록됨 2026-12-13) | SQL | `application_samples.delete_after` 지난 링크 기록 삭제 + 크리에이터 알림(`application.sample_purged`). 공고가 닫히면(직접 마감·마감일·정원 충족) 트리거가 삭제 예정일을 건다 (선정 안 된 지원 30일, 선정된 지원 90일) |
+| `cleanup-files` (웜업 인증 사진 + 증빙 + 연결 안 된 업로드) | 매일 (구현 2026-12-13) | **Next.js 서버 코드** `/api/cron/cleanup-files` (Vercel Cron, `CRON_SECRET`) | 협업 종료 90일 지난 웜업 인증 사진, 결정 90일 지난 인증 증빙, 24시간 넘게 어디에도 연결 안 된 업로드를 Storage API 로 삭제. 대상은 DB 함수(`due_file_cleanups`, `orphan_storage_objects`)가 정하고 파일을 지운 뒤에만 경로 목록을 비움. 탈퇴 회원 파일은 탈퇴 기능이 생기면 |
 | `refresh_admin_daily_stats()` | 매시간 | SQL | 관리자 통계 뷰 갱신 |
 | 알림 outbox 재처리 · 매일 요약 메일 | 1분마다 · 매일 09:00 KST | Edge Function | [NOTIFICATIONS 3장](./NOTIFICATIONS.md) |
 | (광고 메일 시작 후) `consent-reconfirm` | 매일 | Edge Function | 광고 수신 동의 2년 경과자 재확인 메일 (MVP 는 광고 메일이 없어 해당 없음) |
@@ -450,7 +458,7 @@ MVP 는 영상을 업로드받지 않는다 (ADR-0011). 아래 흐름은 이미�
 
 | 변경 | 갱신할 태그 |
 |---|---|
-| publishJob / updateJob / closeJob | `job:{id}`, `jobs:list`, `org:{orgId}` |
+| publishJob / closeJob | `job:{id}`, `jobs:list`, `org:{orgId}` |
 | applyToJob / withdrawApplication | `job:{id}` (지원자 수) |
 | updateCreatorProfile / 포트폴리오 변경 | `creator:{handle}` |
 | updateOrganization / 인증 승인 | `org:{orgId}`, 해당 org 공고 전부 |

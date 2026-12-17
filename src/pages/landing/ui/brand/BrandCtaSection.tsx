@@ -1,6 +1,10 @@
 import { getTranslations } from 'next-intl/server';
 
-import { isPrelaunchMode, PRE_REGISTER_PATHS } from '@/shared/config/prelaunch';
+import {
+  isCompanySignupOpen,
+  isPrelaunchMode,
+  PRE_REGISTER_PATHS,
+} from '@/shared/config/prelaunch';
 import { Link } from '@/shared/i18n';
 import { buttonStyles } from '@/shared/ui';
 
@@ -13,7 +17,7 @@ interface Props {
 
 export async function BrandCtaSection({ isLead = false }: Props) {
   const Heading = isLead ? 'h1' : 'h2';
-  const isPrelaunch = isPrelaunchMode();
+  const isPrelaunch = isPrelaunchMode() && !isCompanySignupOpen();
   const t = await getTranslations('landing.brand.cta');
 
   return (

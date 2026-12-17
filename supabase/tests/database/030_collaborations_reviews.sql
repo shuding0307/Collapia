@@ -1,6 +1,6 @@
 -- 협업 · 웜업 · 인증 사진 · 활동 시작 · 후기
 begin;
-select plan(22);
+select plan(23);
 select tests.create_fixtures();
 
 create temp table app as select tests.apply_canvas_as_creator_a() as id;
@@ -81,6 +81,7 @@ select is(public.submit_review((select id from app), 4::smallint, 'Reliable crea
 select tests.as_anon();
 select is((select count(*)::int from public.reviews), 1, '비로그인은 크리에이터→브랜드 후기만 본다');
 select tests.authenticate_as('owner_v');
+select lives_ok($$ select public.open_creator_profile('creator_a') $$, '프로필을 열면 (열람 한도에 센다)');
 select is((select count(*)::int from public.reviews), 2, '인증 브랜드는 브랜드→크리에이터 후기도 본다');
 select throws_ok($$ select payment_received from public.reviews $$, '42501', null, '정산 여부 응답은 관리자만 (컬럼 권한 없음)');
 

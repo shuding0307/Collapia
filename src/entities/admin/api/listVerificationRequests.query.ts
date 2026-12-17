@@ -1,6 +1,6 @@
 import type { VerificationRequest } from '../model/verification';
 
-// TODO(6단계): brand_verifications 테이블 조회로 바꾼다. 지금은 화면 퍼블리싱용 목업이다.
+// 미리보기 역할용 목업. 실제 관리자 계정은 readVerificationRequests 가 DB 를 읽는다.
 const REQUESTS: VerificationRequest[] = [
   {
     id: 'vr-1',

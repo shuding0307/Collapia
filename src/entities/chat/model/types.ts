@@ -11,6 +11,10 @@ export interface ChatAttachment {
   name: string;
   size: number;
   type: string;
+  /** chat-attachments 저장 경로 (실제 방만) */
+  path?: string;
+  /** 볼 때 만든 서명 URL (10분). 목업이거나 만들지 못하면 없음 */
+  url?: string | null;
 }
 
 interface MessageBase {
@@ -73,9 +77,26 @@ export interface ConversationSummary {
   brand: ParticipantBrand;
   creator: ParticipantCreator;
   /** 마지막 메시지 (보낸 사람 이름 포함). 아직 없으면 null */
-  last: { text: string; senderName: string; at: string } | null;
+  last: {
+    text: string;
+    senderName: string;
+    at: string;
+    /** 첨부 개수 (글 없이 파일만 보냈을 때 "파일 n개"로 보인다) */
+    fileCount?: number;
+  } | null;
   unread: number;
   openJobCount: number;
+}
+
+// 채팅에서 보는 사람 (chatViewerFrom)
+export interface ChatViewerContext {
+  /** 로그인한 사람의 id. uuid 면 DB 를 읽고, 미리보기 역할이면 목업을 쓴다 */
+  viewerId: string;
+  side: ChatSide;
+  /** 크리에이터면 내 프로필 주소 */
+  creatorHandle: string | null;
+  /** 브랜드 쪽이면 내가 속한 브랜드 slug */
+  orgSlugs: string[];
 }
 
 export interface ConversationDetail extends ConversationSummary {

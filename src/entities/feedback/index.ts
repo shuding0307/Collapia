@@ -1,4 +1,3 @@
-export { listMyFeedback } from './api/listMyFeedback.query';
 export {
   FEEDBACK_BODY_MAX,
   FEEDBACK_KINDS,

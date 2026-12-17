@@ -26,9 +26,15 @@ export async function ActionLogCard({ actions }: { actions: AdminActionLog[] }) 
   function text(action: AdminActionLog) {
     switch (action.kind) {
       case 'warn':
-        return t('log.warn', { target: action.target, reason: tReason(action.reason) });
+        return t('log.warn', {
+          target: action.target,
+          reason: action.note ?? (action.reason ? tReason(action.reason) : ''),
+        });
       case 'suspend':
-        return t('log.suspend', { target: action.target, reason: tReason(action.reason) });
+        return t('log.suspend', {
+          target: action.target,
+          reason: action.note ?? (action.reason ? tReason(action.reason) : ''),
+        });
       case 'approveVerification':
         return t('log.approveVerification', {
           target: action.target,

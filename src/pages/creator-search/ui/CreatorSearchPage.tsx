@@ -9,12 +9,13 @@ import {
   CREATORS_PER_PAGE,
   CreatorSearchCardItem,
   parseCreatorFilters,
-  searchCreators,
   serializeCreatorFilters,
 } from '@/entities/creator';
+import { searchCreatorsFor } from '@/entities/creator/server';
 import { getOrganizationBySlug } from '@/entities/org/server';
 import { getViewer } from '@/entities/viewer';
 import { Link, redirect, type Locale } from '@/shared/i18n';
+import { loginHref } from '@/shared/lib';
 import { buttonStyles, Card, EmptyState, PageContainer, Pagination } from '@/shared/ui';
 
 type SearchParams = Record<string, string | string[] | undefined>;
@@ -40,7 +41,7 @@ export async function CreatorSearchPage({ params, searchParams }: Props) {
   const typedLocale = locale as Locale;
 
   const viewer = await getViewer();
-  if (!viewer) redirect({ href: '/login', locale: typedLocale });
+  if (!viewer) redirect({ href: loginHref('/creators'), locale: typedLocale });
   if (viewer?.role !== 'company' && viewer?.role !== 'manager') {
     redirect({ href: '/', locale: typedLocale });
   }
@@ -70,7 +71,7 @@ export async function CreatorSearchPage({ params, searchParams }: Props) {
   }
 
   const filters = parseCreatorFilters(toUrlSearchParams(raw));
-  const { items, total, page, totalPages } = await searchCreators(filters);
+  const { items, total, page, totalPages, limited } = await searchCreatorsFor(viewer.id, filters);
 
   function getPageHref(target: number) {
     const query = serializeCreatorFilters({ ...filters, page: target }).toString();
@@ -94,11 +95,15 @@ export async function CreatorSearchPage({ params, searchParams }: Props) {
           </div>
 
           <section aria-label={t('results')} className="flex flex-col gap-4">
-            <p className="text-sm text-neutral-600 tabular-nums">
-              {t('count', { count: total })} · {t('countHint')}
-            </p>
+            {!limited && (
+              <p className="text-sm text-neutral-600 tabular-nums">
+                {t('count', { count: total })} · {t('countHint')}
+              </p>
+            )}
 
-            {items.length > 0 ? (
+            {limited ? (
+              <EmptyState title={t('limit.title')} description={t('limit.description')} />
+            ) : items.length > 0 ? (
               <ul className="grid gap-3 md:grid-cols-2">
                 {items.map((creator) => (
                   <li key={creator.id}>

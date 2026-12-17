@@ -41,7 +41,9 @@ export async function ManagerJobsSection({ managerId, managerName, jobs }: Props
             >
               <div className="flex min-w-0 flex-col gap-0.5">
                 <Link
-                  href={job.status === 'draft' ? `/studio/jobs/${job.id}/edit` : `/jobs/${job.id}`}
+                  href={
+                    job.status === 'draft' ? `/studio/jobs/new?draft=${job.id}` : `/jobs/${job.id}`
+                  }
                   className="font-semibold text-neutral-900 after:absolute after:inset-0 hover:underline"
                 >
                   {job.title}

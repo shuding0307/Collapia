@@ -5,6 +5,7 @@ import { MY_APPLICATION_TABS, type MyApplicationTab } from '@/entities/applicati
 import { listMyApplications } from '@/entities/application/server';
 import { getViewer } from '@/entities/viewer';
 import { redirect, type Locale } from '@/shared/i18n';
+import { loginHref } from '@/shared/lib';
 import { PageContainer } from '@/shared/ui';
 
 interface Props {
@@ -23,7 +24,7 @@ export async function MyApplicationsPage({ params, searchParams }: Props) {
   setRequestLocale(locale as Locale);
 
   const viewer = await getViewer();
-  if (!viewer) redirect({ href: '/login', locale: locale as Locale });
+  if (!viewer) redirect({ href: loginHref('/me/applications'), locale: locale as Locale });
   if (viewer?.role !== 'creator') redirect({ href: '/', locale: locale as Locale });
 
   const [t, cards] = await Promise.all([

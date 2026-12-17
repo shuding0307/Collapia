@@ -16,6 +16,8 @@ interface Props {
   activeId: string | null;
   /** 요청 대화의 닫히는 날 ("YYYY-MM-DD"), 방 id 별 */
   requestExpiry: Record<string, string>;
+  /** 지금 ("YYYY-MM-DDTHH:mm") */
+  now: string;
 }
 
 export function filterByTab(conversations: ConversationSummary[], tab: ChatTab) {
@@ -36,6 +38,7 @@ export async function ConversationList({
   tab,
   activeId,
   requestExpiry,
+  now,
 }: Props) {
   const t = await getTranslations('chat.list');
   const visible = filterByTab(conversations, tab);
@@ -72,6 +75,7 @@ export async function ConversationList({
                 isActive={conversation.id === activeId}
                 showBrandName={showBrandName}
                 requestExpiresOn={requestExpiry[conversation.id] ?? null}
+                now={now}
               />
             </li>
           ))}

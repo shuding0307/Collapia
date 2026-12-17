@@ -1,9 +1,5 @@
-export {
-  getCreatorContactState,
-  listCreatorReviews,
-  listMockCreatorHandles,
-} from './api/getCreatorByHandle.query';
-export { searchCreators, type CreatorSearchResult } from './api/searchCreators.query';
+export { getCreatorContactState, listMockCreatorHandles } from './api/getCreatorByHandle.query';
+export type { CreatorSearchResult } from './api/searchCreators.query';
 export {
   CREATOR_CATEGORIES,
   PROFILE_COUNTRY_OPTIONS,

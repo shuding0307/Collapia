@@ -24,7 +24,8 @@ export interface JobSummary {
   jobType: JobType;
   platforms: JobPlatform[];
   otherPlatforms: string[];
-  faceRequirement: FaceRequirement;
+  /** 게시된 공고는 항상 있다. 작성 중 미리보기에서만 비어 있을 수 있다 */
+  faceRequirement: FaceRequirement | null;
   languages: string[];
   countries: string[];
   payType: PayType;
@@ -61,9 +62,19 @@ export interface ReferenceVideo {
   url: string;
 }
 
+// 운영팀 처리 안내: 숨김 또는 수정 요청과 그때 적은 사유 (사유 없이 숨긴 경우 message 는 빈 문자열)
+export interface JobModerationNotice {
+  kind: 'hidden' | 'editRequested';
+  message: string;
+}
+
 // 09 공고 상세에 필요한 값. 카드(JobSummary)에 상세 정보를 더한다.
 export interface JobDetail extends JobSummary {
   status: JobStatus;
+  /** 운영팀이 숨긴 공고 (브랜드 멤버·지원자에게만 보인다) */
+  isHidden?: boolean;
+  /** 운영팀이 남긴 처리 사유 (그 브랜드 멤버·관리자만 읽힌다): 숨김 · 수정 요청 */
+  moderation?: JobModerationNotice | null;
   /** 제목·브리프가 쓰인 언어 (화면 언어와 다르면 "번역 보기") */
   contentLang: 'ko' | 'en';
   brief: string;
@@ -71,7 +82,11 @@ export interface JobDetail extends JobSummary {
   translation: { title: string; brief: string; questions: Record<string, string> } | null;
   referenceVideos: ReferenceVideo[];
   usageRights: UsageRights;
+  /** 사용 권한을 직접 입력했을 때의 글 (usageRights = custom, 2026-12-15) */
+  usageRightsText: string | null;
   videosPerCreator: number;
+  /** 1인당 영상 수를 글자로 적었으면 그 글 (예: "3~5개", 2026-12-15) */
+  videosPerCreatorText: string | null;
   /** 마감일 (상시모집은 null) */
   deadline: string | null;
   selectedCount: number;

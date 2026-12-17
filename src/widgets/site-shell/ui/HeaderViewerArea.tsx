@@ -1,11 +1,12 @@
 import { getTranslations } from 'next-intl/server';
 
-import { listNotifications } from '@/entities/notification';
+import { countUnread } from '@/entities/notification/server';
 import type { Viewer } from '@/entities/viewer';
 import { Link } from '@/shared/i18n';
 import { buttonStyles } from '@/shared/ui';
 
 import { NAV_BY_ROLE } from '../config/nav';
+import { HeaderLoginLink } from './HeaderLoginLink';
 import { MainNav } from './MainNav';
 import { NotificationBell } from './NotificationBell';
 import { ProfileMenu } from './ProfileMenu';
@@ -17,8 +18,8 @@ interface Props {
 // 로그인 여부·역할에 따라 바뀌는 헤더 부분 (메뉴 + 오른쪽 계정 영역).
 export async function HeaderViewerArea({ viewer }: Props) {
   const t = await getTranslations('nav');
-  const notifications =
-    viewer && viewer.role !== 'admin' ? await listNotifications(viewer.id) : null;
+  // 페이지마다 안 읽은 수만 센다. 목록은 종을 열 때 읽는다.
+  const unreadCount = viewer && viewer.role !== 'admin' ? await countUnread(viewer.id) : null;
   const items = NAV_BY_ROLE[viewer?.role ?? 'guest'].map((item) => ({
     href: item.href,
     label: t(item.labelKey),
@@ -32,7 +33,9 @@ export async function HeaderViewerArea({ viewer }: Props) {
       <div className="ml-auto flex items-center gap-2">
         {viewer ? (
           <>
-            {notifications && <NotificationBell notifications={notifications} />}
+            {unreadCount !== null && (
+              <NotificationBell unreadCount={unreadCount} viewerId={viewer.id} />
+            )}
             <ProfileMenu
               name={viewer.name}
               avatarUrl={viewer.avatarUrl}
@@ -42,9 +45,7 @@ export async function HeaderViewerArea({ viewer }: Props) {
           </>
         ) : (
           <>
-            <Link href="/login" className={buttonStyles({ variant: 'ghost', size: 'sm' })}>
-              {t('login')}
-            </Link>
+            <HeaderLoginLink>{t('login')}</HeaderLoginLink>
             <Link href="/signup" className={buttonStyles({ variant: 'primary', size: 'sm' })}>
               {t('signup')}
             </Link>

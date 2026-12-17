@@ -1,7 +1,6 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
-import { useState } from 'react';
 
 import {
   FACE_REQUIREMENTS,
@@ -13,7 +12,7 @@ import {
 } from '@/entities/job';
 import { LANGUAGE_CODES } from '@/shared/config/languages';
 import { useLanguageLabel } from '@/shared/i18n';
-import { Checkbox, Chip, FieldGroup, Input, Select } from '@/shared/ui';
+import { Checkbox, Chip, FieldGroup, Select } from '@/shared/ui';
 
 interface Props {
   value: JobFilters;
@@ -24,55 +23,6 @@ interface Props {
 
 function toggle<T>(list: T[], item: T) {
   return list.includes(item) ? list.filter((value) => value !== item) : [...list, item];
-}
-
-// 달러 환산 금액 범위. 입력을 마칠 때(포커스 이동·Enter) 한 번만 적용한다.
-function PayRange({ value, onChange, idPrefix }: Props) {
-  const t = useTranslations('jobList.filter');
-  const [min, setMin] = useState(value.minPay?.toString() ?? '');
-  const [max, setMax] = useState(value.maxPay?.toString() ?? '');
-
-  function commit() {
-    const toNumber = (text: string) => (text.trim() === '' ? null : Math.max(0, Number(text)));
-    const minPay = toNumber(min);
-    const maxPay = toNumber(max);
-    if (minPay === value.minPay && maxPay === value.maxPay) return;
-    onChange({ ...value, minPay, maxPay });
-  }
-
-  return (
-    <div className="flex flex-col gap-1.5">
-      <div className="grid grid-cols-2 gap-2">
-        {(
-          [
-            ['min', min, setMin],
-            ['max', max, setMax],
-          ] as const
-        ).map(([key, text, setText]) => (
-          <Input
-            key={key}
-            id={`${idPrefix}-${key}`}
-            type="number"
-            inputMode="numeric"
-            min={0}
-            value={text}
-            placeholder={t(key)}
-            aria-label={t(key)}
-            className="h-10 tabular-nums"
-            onChange={(event) => setText(event.target.value)}
-            onBlur={commit}
-            onKeyDown={(event) => {
-              if (event.key === 'Enter') {
-                event.preventDefault();
-                commit();
-              }
-            }}
-          />
-        ))}
-      </div>
-      <p className="text-xs text-neutral-500">{t('payHint')}</p>
-    </div>
-  );
 }
 
 // PC 사이드바와 모바일 시트가 같이 쓰는 필터 입력 묶음. 값은 부모가 들고 있다.
@@ -171,12 +121,6 @@ export function JobFilterFields({ value, onChange, idPrefix }: Props) {
             />
           ))}
         </div>
-        <PayRange
-          key={`${value.minPay}-${value.maxPay}`}
-          value={value}
-          onChange={onChange}
-          idPrefix={idPrefix}
-        />
       </FieldGroup>
 
       <FieldGroup legend={t('sections.other')}>
