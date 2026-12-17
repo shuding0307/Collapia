@@ -1,1 +1,1 @@
-export { NewBrandForm } from "./ui/NewBrandForm"
+export { NewBrandForm } from './ui/NewBrandForm';
