@@ -16,7 +16,6 @@ async function launchEntries() {
   const { jobs, brands, creators } = await readSitemapEntries();
   return [
     { path: '/' },
-    { path: '/jobs' },
     { path: '/brands' },
     ...jobs.map((job) => ({ path: `/jobs/${job.id}`, updatedAt: job.updatedAt })),
     ...brands.map((brand) => ({ path: `/brands/${brand.slug}`, updatedAt: brand.updatedAt })),

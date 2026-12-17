@@ -1,4 +1,4 @@
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 
 import {
   JobFilterPanel,
@@ -8,7 +8,9 @@ import {
 } from '@/features/filter-jobs';
 import { JobCard, parseJobFilters, serializeJobFilters } from '@/entities/job';
 import { searchJobs } from '@/entities/job/server';
-import { Link } from '@/shared/i18n';
+import { getViewer } from '@/entities/viewer';
+import { Link, redirect, type Locale } from '@/shared/i18n';
+import { loginHref } from '@/shared/lib';
 import { buttonStyles, EmptyState, Pagination } from '@/shared/ui';
 
 export type JobListSearchParams = Record<string, string | string[] | undefined>;
@@ -25,12 +27,16 @@ function toUrlSearchParams(raw: JobListSearchParams) {
   return params;
 }
 
+// 로그인한 사람만 본다 (수현 결정, 2026-12-17). 비로그인은 로그인 화면으로 보내고, 로그인하면 공고 찾기로 돌아온다.
 export async function JobListResults({ searchParams }: Props) {
-  const [t, tCommon, raw] = await Promise.all([
+  const [t, tCommon, raw, locale, viewer] = await Promise.all([
     getTranslations('jobList'),
     getTranslations('common'),
     searchParams,
+    getLocale(),
+    getViewer(),
   ]);
+  if (!viewer) redirect({ href: loginHref('/jobs'), locale: locale as Locale });
   const filters = parseJobFilters(toUrlSearchParams(raw));
   const { items, total, page, totalPages } = await searchJobs(filters);
 
