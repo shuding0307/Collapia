@@ -4,6 +4,7 @@ import { Suspense } from 'react';
 import { BrandPage, BrandPageSkeleton } from '@/pages/brand-page';
 import { listMockOrgSlugs } from '@/entities/org';
 import { getOrganizationMeta } from '@/entities/org/server';
+import { pageMetadata, snippet } from '@/shared/lib';
 
 interface Props {
   params: Promise<{ locale: string; slug: string }>;
@@ -15,8 +16,15 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const org = await getOrganizationMeta((await params).slug);
-  return org ? { title: org.name, description: org.description } : {};
+  const { slug, locale } = await params;
+  const org = await getOrganizationMeta(slug);
+  if (!org) return {};
+  return pageMetadata({
+    locale,
+    path: `/brands/${slug}`,
+    title: org.name,
+    description: snippet(org.description) || undefined,
+  });
 }
 
 // params 는 Suspense 안의 자식이 읽는다 (Partial Prefetching 의 App Shell 을 링크마다 공유하기 위해).

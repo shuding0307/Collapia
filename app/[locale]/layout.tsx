@@ -4,6 +4,7 @@ import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { AppProviders, GoogleTagManager } from '@/app';
+import { getSiteUrl } from '@/shared/config/site';
 import { routing } from '@/shared/i18n';
 
 import '@/app/styles/globals.css';
@@ -21,7 +22,12 @@ export async function generateMetadata({ params }: Omit<Props, 'children'>): Pro
   const requested = (await params).locale;
   const locale = hasLocale(routing.locales, requested) ? requested : routing.defaultLocale;
   const t = await getTranslations({ locale, namespace: 'metadata' });
-  return { title: t('title'), description: t('description') };
+  return {
+    metadataBase: new URL(getSiteUrl()),
+    applicationName: t('title'),
+    title: t('title'),
+    description: t('description'),
+  };
 }
 
 export default async function LocaleLayout({ children, params }: Props) {
