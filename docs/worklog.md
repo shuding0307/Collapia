@@ -21,6 +21,12 @@
 - **남은 것**: `authority_ack_at` 은 `organizations` 의 테이블 단위 select 권한 때문에 읽기는 공개됨(시각만이라 민감하진 않음). 브랜드 추가(NewBrandForm) 에는 아직 이 동의가 없음. 가입 직후 동의 시각 저장이 실패해도 가입은 진행됨.
 - **추가 (수현)**: 브랜드 추가(NewBrandForm, 매니저)에도 같은 동의 체크(필수). `create_organization` 이 돌려주는 브랜드 id 로 동의 시각을 남김. 위 "브랜드 추가에는 아직 없음" 은 이걸로 해소.
 
+### 브랜드 둘러보기: 목업 제거, 버튼은 준비 중
+
+- **한 것**: `/brands` 목록에 섞여 나오던 목업 브랜드 24곳(`mockBrandDirectory`)을 빼고 DB 브랜드만 보여줌. 브랜드 랜딩의 "브랜드 둘러보기" 버튼은 이동하지 않고 누르면 "준비 중이에요" 문구를 보여줌 (`BrowseBrandsButton`).
+- **정한 것 (수현)**: 브랜드 둘러보기는 일단 준비 중으로 둠.
+- **남은 것**: `/brands` 주소 자체와 헤더 탭은 그대로 열려 있음(주소로 들어가면 DB 브랜드가 보임). `/brands/snacko` 같은 목업 브랜드 상세(`MOCK_ORGS`)와 `searchBrands.query` 의 `compareBrands` · `matchesBrandFilters` 는 아직 남아 있음.
+
 ### 검색·공유 메타데이터 (SEO)
 
 - **한 것**: 사이트 대표 주소(`NEXT_PUBLIC_SITE_URL`, 없으면 Vercel 운영 주소) 를 `metadataBase` 로 두고, 랜딩 · 사전 신청 · 공고 상세 · 브랜드 · 크리에이터 화면에 canonical · 언어별 주소(hreflang, `x-default` = 한국어) · Open Graph · 트위터 카드를 붙임. 공유 이미지는 `app/[locale]/opengraph-image.tsx` 가 한국어 · 영어로 1200x630 PNG(로고 + 소개 문구, Pretendard)를 만들고, 한글 글리프 때문에 폰트를 `assets/fonts/` 에 둠. 공고 상세의 공유 설명은 브리프 앞 140자.

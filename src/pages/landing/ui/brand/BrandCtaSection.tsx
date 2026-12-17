@@ -9,6 +9,7 @@ import { Link } from '@/shared/i18n';
 import { buttonStyles } from '@/shared/ui';
 
 import { LandingSection } from '../LandingSection';
+import { BrowseBrandsButton } from './BrowseBrandsButton';
 
 interface Props {
   /** 사전 신청 모드에서는 맨 위(탭 바로 아래)로 올라가서 페이지 제목(h1)이 된다 */
@@ -56,9 +57,7 @@ export async function BrandCtaSection({ isLead = false }: Props) {
             <Link href="/signup" className={buttonStyles({ variant: 'primary' })}>
               {t('primary')}
             </Link>
-            <Link href="/brands" className={buttonStyles()}>
-              {t('secondary')}
-            </Link>
+            <BrowseBrandsButton label={t('secondary')} comingSoon={t('comingSoon')} />
           </div>
         )}
       </div>
