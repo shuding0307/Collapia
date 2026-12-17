@@ -369,7 +369,8 @@
       "toVerify": "Continue to brand verification",
       "submitting": "Saving…",
       "skipVerify": "Skip verification and start now",
-      "skipHint": "Without verification you can have up to 3 jobs open at once."
+      "skipHint": "Without verification you can have up to 3 jobs open at once.",
+      "representativeAck": "I'm authorized to create and manage this company's brand page"
     },
     "manager": {
       "title": "Manager / agency info",
@@ -405,7 +406,8 @@
       "tooMany": "You can pick up to {max}.",
       "termsAckRequired": "Please agree to follow the collaboration terms.",
       "consentMissing": "We couldn't find the consents from sign-up. Please log out and sign up again.",
-      "roleClosed": "Only companies can sign up for now. Creators and managers can pre-register."
+      "roleClosed": "Only companies can sign up for now. Creators and managers can pre-register.",
+      "representativeAckRequired": "Please confirm you're authorized to create this brand page."
     }
   },
   "verify": {

@@ -18,7 +18,8 @@ export interface Issue {
     | 'invalidUrl'
     | 'unknownOption'
     | 'brandNameTaken'
-    | 'termsAckRequired';
+    | 'termsAckRequired'
+    | 'representativeAckRequired';
   params?: Record<string, number>;
 }
 export type Issues = Record<string, Issue>;
@@ -79,6 +80,7 @@ export function validateCompanyInfo(input: CompanyInfoInput): Issues {
   if (!(INDUSTRY_KEYS as readonly string[]).includes(input.industry))
     issues.industry = { code: 'required' };
   checkCompanyCountry(issues, input.country, input.countryText);
+  if (!input.representativeAck) issues.representativeAck = { code: 'representativeAckRequired' };
   if (!input.termsAck) issues.termsAck = { code: 'termsAckRequired' };
   return issues;
 }

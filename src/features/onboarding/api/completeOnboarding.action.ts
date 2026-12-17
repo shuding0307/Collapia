@@ -4,6 +4,7 @@ import { headers } from 'next/headers';
 import { getLocale, getTranslations } from 'next-intl/server';
 
 import { getAuthUser } from '@/entities/viewer';
+import { createSupabaseAdminClient } from '@/shared/api/supabase/admin';
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
 import { normalizeLanguages } from '@/shared/config/languages';
 import { isOtherCountry } from '@/shared/config/other-country';
@@ -65,11 +66,18 @@ type RpcParams = {
   p_manager_type?: 'individual' | 'agency';
 };
 
-// countryText: 회사가 국가를 직접 적었을 때의 국가명. 가입한 사람의 브랜드가 방금 만들어진 하나뿐이라서 만든 사람(created_by)으로 찾는다.
+// 회사 가입의 추가 저장. 가입한 사람의 브랜드가 방금 만들어진 하나뿐이라서 만든 사람(created_by)으로 찾는다.
+//  · countryText: 국가를 직접 적었을 때의 국가명
+//  · authorityAck: "이 회사를 대표할 권한이 있다" 동의 시각을 남긴다 (사용자에게는 쓰기 권한이 없어서 service role 로)
+interface CompanyExtras {
+  countryText?: string;
+  authorityAck?: boolean;
+}
+
 async function saveOnboarding(
   params: RpcParams,
   nextHref: string,
-  countryText?: string,
+  extras: CompanyExtras = {},
 ): Promise<ActionResult<null>> {
   const [tErrors, t] = await Promise.all([
     getTranslations('errors'),
@@ -111,10 +119,16 @@ async function saveOnboarding(
       return fail('VALIDATION_FAILED', tErrors('VALIDATION_FAILED'));
     return fail('INTERNAL', tErrors('INTERNAL'));
   }
-  if (countryText) {
+  if (extras.countryText) {
     await supabase
       .from('organizations')
-      .update({ country_text: countryText })
+      .update({ country_text: extras.countryText })
+      .eq('created_by', user.id);
+  }
+  if (extras.authorityAck) {
+    await createSupabaseAdminClient()
+      .from('organizations')
+      .update({ authority_ack_at: new Date().toISOString() })
       .eq('created_by', user.id);
   }
   return go(nextHref);
@@ -161,7 +175,10 @@ export async function completeCompanyOnboarding(
       p_org_country: input.country,
     },
     after === 'verify' ? '/me/verify' : '/studio/jobs/new',
-    isOtherCountry(input.country) ? input.countryText.trim() : undefined,
+    {
+      countryText: isOtherCountry(input.country) ? input.countryText.trim() : undefined,
+      authorityAck: input.representativeAck,
+    },
   );
 }
 

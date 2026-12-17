@@ -27,13 +27,14 @@ export function CompanyInfoForm({ defaultCountry }: Props) {
   const [country, setCountry] = useState(defaultCountry);
   const [countryText, setCountryText] = useState('');
   const [termsAck, setTermsAck] = useState(false);
+  const [representativeAck, setRepresentativeAck] = useState(false);
   const tTerms = useTranslations('brandTerms.ack');
   const form = useOnboardingSubmit();
 
   function send(after: CompanyAfter) {
     form.submit(() =>
       completeCompanyOnboarding(
-        { brandName, website, industry, country, countryText, termsAck },
+        { brandName, website, industry, country, countryText, termsAck, representativeAck },
         after,
       ),
     );
@@ -133,6 +134,20 @@ export function CompanyInfoForm({ defaultCountry }: Props) {
         </Field>
       </div>
       <div className="flex flex-col gap-3">
+        <Checkbox
+          label={t('representativeAck')}
+          checked={representativeAck}
+          aria-invalid={form.errors.representativeAck ? true : undefined}
+          onChange={(event) => {
+            setRepresentativeAck(event.target.checked);
+            form.clearError('representativeAck');
+          }}
+        />
+        {form.errors.representativeAck && (
+          <p role="alert" className="text-xs text-danger">
+            {form.errors.representativeAck}
+          </p>
+        )}
         <CollaborationTermsNotice />
         <Checkbox
           label={tTerms('onboarding')}
