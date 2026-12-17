@@ -53,12 +53,7 @@ export function RecruitSection({ draft, errors, onChange }: SectionProps) {
             ))}
           </div>
         </FieldGroup>
-        <Field
-          label={t('amount')}
-          htmlFor="job-pay-amount"
-          error={errors.payAmount}
-          isRequired
-        >
+        <Field label={t('amount')} htmlFor="job-pay-amount" error={errors.payAmount} isRequired>
           <div className="grid grid-cols-[1fr_6rem] gap-2">
             <Input
               id="job-pay-amount"
