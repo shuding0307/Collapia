@@ -31,9 +31,6 @@ export interface JobFilters {
   language: string | null;
   country: string | null;
   payType: PayType | null;
-  /** 달러 환산 금액 (달러 단위) */
-  minPay: number | null;
-  maxPay: number | null;
   hasShipping: boolean;
   sampleOptional: boolean;
   verifiedOnly: boolean;
@@ -50,8 +47,6 @@ export const DEFAULT_JOB_FILTERS: JobFilters = {
   language: null,
   country: null,
   payType: null,
-  minPay: null,
-  maxPay: null,
   hasShipping: false,
   sampleOptional: false,
   verifiedOnly: false,
@@ -75,7 +70,6 @@ function pickNumber(params: URLSearchParams, key: string, schema: z.ZodType<numb
 }
 
 const positiveInt = z.number().int().positive();
-const nonNegativeInt = z.number().int().min(0);
 
 // 주소의 쿼리를 필터로 바꾼다. 알 수 없는 값은 버린다 (외부 입력).
 export function parseJobFilters(params: URLSearchParams): JobFilters {
@@ -88,8 +82,6 @@ export function parseJobFilters(params: URLSearchParams): JobFilters {
     language: pickOne(params, 'lang', LANGUAGE_CODES),
     country: pickOne(params, 'country', JOB_COUNTRY_OPTIONS),
     payType: pickOne(params, 'pay', PAY_TYPES),
-    minPay: pickNumber(params, 'min', nonNegativeInt),
-    maxPay: pickNumber(params, 'max', nonNegativeInt),
     hasShipping: params.get('shipping') === '1',
     sampleOptional: params.get('noSample') === '1',
     verifiedOnly: params.get('verified') === '1',
@@ -109,8 +101,6 @@ export function serializeJobFilters(filters: JobFilters): URLSearchParams {
   if (filters.language) params.set('lang', filters.language);
   if (filters.country) params.set('country', filters.country);
   if (filters.payType) params.set('pay', filters.payType);
-  if (filters.minPay !== null) params.set('min', String(filters.minPay));
-  if (filters.maxPay !== null) params.set('max', String(filters.maxPay));
   if (filters.hasShipping) params.set('shipping', '1');
   if (filters.sampleOptional) params.set('noSample', '1');
   if (filters.verifiedOnly) params.set('verified', '1');
@@ -128,7 +118,6 @@ export function countActiveFilters(filters: JobFilters) {
     filters.language !== null,
     filters.country !== null,
     filters.payType !== null,
-    filters.minPay !== null || filters.maxPay !== null,
     filters.hasShipping,
     filters.sampleOptional,
     filters.verifiedOnly,

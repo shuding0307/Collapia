@@ -27,8 +27,6 @@ export function matchesFilters(job: JobSummary, filters: JobFilters) {
   if (filters.language && !job.languages.includes(filters.language)) return false;
   if (filters.country && !job.countries.includes(filters.country)) return false;
   if (filters.payType && job.payType !== filters.payType) return false;
-  if (filters.minPay !== null && job.payUsdEquiv < filters.minPay * 100) return false;
-  if (filters.maxPay !== null && job.payUsdEquiv > filters.maxPay * 100) return false;
   if (filters.hasShipping && !job.productShipping) return false;
   if (filters.sampleOptional && job.sampleRequired) return false;
   if (filters.verifiedOnly && !job.org.isVerified) return false;

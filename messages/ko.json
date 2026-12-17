@@ -1515,9 +1515,6 @@
       "viewResults": "공고 {count}개 보기",
       "viewResultsPlain": "공고 보기",
       "all": "전체",
-      "min": "최소",
-      "max": "최대",
-      "payHint": "달러($) 환산 금액 기준이에요",
       "sections": {
         "type": "공고 유형",
         "platform": "플랫폼",
@@ -1530,10 +1527,7 @@
       "shipping": "제품 배송 있음",
       "sampleOptional": "샘플 영상 없이 지원 가능",
       "verifiedOnly": "인증된 브랜드만",
-      "rollingOnly": "상시 모집만 보기",
-      "payRangeBoth": "${min}–${max}",
-      "payRangeMin": "${min} 이상",
-      "payRangeMax": "${max} 이하"
+      "rollingOnly": "상시 모집만 보기"
     },
     "empty": {
       "title": "조건에 맞는 공고가 없어요",

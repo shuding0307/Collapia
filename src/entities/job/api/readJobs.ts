@@ -177,8 +177,6 @@ export async function searchOpenJobs(
   if (filters.language) query = query.contains('languages', [filters.language]);
   if (filters.country) query = query.contains('countries', [filters.country]);
   if (filters.payType) query = query.eq('pay_type', filters.payType);
-  if (filters.minPay !== null) query = query.gte('pay_usd_equiv', filters.minPay * 100);
-  if (filters.maxPay !== null) query = query.lte('pay_usd_equiv', filters.maxPay * 100);
   if (filters.hasShipping) query = query.eq('product_shipping', true);
   if (filters.sampleOptional) query = query.eq('sample_required', false);
   if (filters.verifiedOnly) query = query.eq('organizations.verification_status', 'verified');
