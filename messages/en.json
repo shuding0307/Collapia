@@ -3713,5 +3713,16 @@
     "countries": "Countries you work in",
     "languages": "Languages",
     "specialties": "Specialties"
+  },
+  "legal": {
+    "termsTitle": "Terms of service",
+    "privacyTitle": "Privacy policy",
+    "termsDescription": "Terms for using COLLAPIA: the rights and duties of the operator and members, collaboration agreements and content licenses.",
+    "privacyDescription": "What personal information COLLAPIA processes, why, for how long, and your rights.",
+    "version": "Version {version}",
+    "toc": "Contents",
+    "draftTitle": "Draft, not yet in effect",
+    "draftBody": "This document is a draft under review and may change. The effective date and operator details will be added at launch.",
+    "koreanOnly": "This document is available in Korean only. An English translation is in preparation; the Korean version prevails."
   }
 }

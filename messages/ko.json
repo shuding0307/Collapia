@@ -3713,5 +3713,16 @@
     "countries": "활동 국가",
     "languages": "사용 언어",
     "specialties": "전문 분야"
+  },
+  "legal": {
+    "termsTitle": "이용약관",
+    "privacyTitle": "개인정보 처리방침",
+    "termsDescription": "COLLAPIA 서비스 이용 조건, 운영자와 회원의 권리·의무, 협업 계약과 콘텐츠 이용허락에 관한 약관이에요.",
+    "privacyDescription": "COLLAPIA 가 어떤 개인정보를 왜, 얼마나 오래 처리하는지와 이용자의 권리를 안내해요.",
+    "version": "버전 {version}",
+    "toc": "목차",
+    "draftTitle": "시행 전 초안이에요",
+    "draftBody": "이 문서는 검토 중인 초안이라 내용이 바뀔 수 있어요. 시행일과 운영자 정보는 정식 출시 때 채워요.",
+    "koreanOnly": "이 문서는 한국어로만 제공돼요. 영어 번역본은 준비 중이며, 번역본이 나와도 한국어본이 기준이에요."
   }
 }
