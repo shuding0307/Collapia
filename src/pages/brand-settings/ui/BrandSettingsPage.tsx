@@ -44,7 +44,9 @@ export async function BrandSettingsPage({ params }: Props) {
   const membership = viewer?.orgs.find((item) => item.slug === org.slug);
   if (!membership) redirect({ href: `/brands/${org.slug}`, locale: typedLocale });
   if (membership?.role === 'owner') {
-    await requireMfa(viewer, `/studio/brands/${orgId}/settings`, typedLocale);
+    await requireMfa(viewer, `/studio/brands/${orgId}/settings`, typedLocale, {
+      skippable: true,
+    });
   }
   const canEdit = membership?.role === 'owner' || membership?.role === 'admin';
 
@@ -84,6 +86,7 @@ export async function BrandSettingsPage({ params }: Props) {
             website: org.website ?? '',
             industry: org.industryKey ?? guessIndustry(org.industry),
             country: org.country,
+            countryText: org.countryText ?? '',
           }}
         />
       </Card>

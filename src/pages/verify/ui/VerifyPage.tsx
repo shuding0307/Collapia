@@ -23,7 +23,8 @@ export async function VerifyPage({ params }: Props) {
     redirect({ href: '/', locale: typedLocale });
   }
   if (!viewer) return null;
-  if (isBrandOwner(viewer)) await requireMfa(viewer, '/me/verify', typedLocale);
+  if (isBrandOwner(viewer))
+    await requireMfa(viewer, '/me/verify', typedLocale, { skippable: true });
 
   const isCompany = viewer.role === 'company';
   // 내가 연결된 브랜드 (아직 인증되지 않은 것). 신청할 브랜드를 이름으로 찾는다.

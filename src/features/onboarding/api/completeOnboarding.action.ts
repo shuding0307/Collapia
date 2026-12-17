@@ -6,6 +6,7 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { getAuthUser } from '@/entities/viewer';
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
 import { normalizeLanguages } from '@/shared/config/languages';
+import { isOtherCountry } from '@/shared/config/other-country';
 import { isPrelaunchMode } from '@/shared/config/prelaunch';
 import { redirect, type Locale } from '@/shared/i18n';
 import { fail, type ActionResult } from '@/shared/lib';
@@ -64,7 +65,12 @@ type RpcParams = {
   p_manager_type?: 'individual' | 'agency';
 };
 
-async function saveOnboarding(params: RpcParams, nextHref: string): Promise<ActionResult<null>> {
+// countryText: 회사가 국가를 직접 적었을 때의 국가명. 가입한 사람의 브랜드가 방금 만들어진 하나뿐이라서 만든 사람(created_by)으로 찾는다.
+async function saveOnboarding(
+  params: RpcParams,
+  nextHref: string,
+  countryText?: string,
+): Promise<ActionResult<null>> {
   const [tErrors, t] = await Promise.all([
     getTranslations('errors'),
     getTranslations('onboarding.errors'),
@@ -104,6 +110,12 @@ async function saveOnboarding(params: RpcParams, nextHref: string): Promise<Acti
     if (error.message === 'VALIDATION_FAILED')
       return fail('VALIDATION_FAILED', tErrors('VALIDATION_FAILED'));
     return fail('INTERNAL', tErrors('INTERNAL'));
+  }
+  if (countryText) {
+    await supabase
+      .from('organizations')
+      .update({ country_text: countryText })
+      .eq('created_by', user.id);
   }
   return go(nextHref);
 }
@@ -149,6 +161,7 @@ export async function completeCompanyOnboarding(
       p_org_country: input.country,
     },
     after === 'verify' ? '/me/verify' : '/studio/jobs/new',
+    isOtherCountry(input.country) ? input.countryText.trim() : undefined,
   );
 }
 

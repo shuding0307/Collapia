@@ -1,7 +1,9 @@
 'use server';
 
+import { cookies } from 'next/headers';
 import { getLocale, getTranslations } from 'next-intl/server';
 
+import { getViewer, MFA_SKIP_COOKIE, MFA_SKIP_DAYS } from '@/entities/viewer';
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
 import { redirect, type Locale } from '@/shared/i18n';
 import { fail, ok, safeNextPath, type ActionResult } from '@/shared/lib';
@@ -89,5 +91,21 @@ export async function verifyMfaCode(
   if (error)
     return fail('VALIDATION_FAILED', tErrors('VALIDATION_FAILED'), { code: t('codeWrong') });
   redirect({ href: safeNextPath(next), locale: locale as Locale });
+  return ok(null);
+}
+
+// 2단계 인증 등록을 나중에 하기 (회사 대표만). 관리자는 DB 가 인증을 요구해서 미룰 수 없다.
+export async function skipMfaSetup(): Promise<ActionResult<null>> {
+  const tErrors = await getTranslations('errors');
+  const viewer = await getViewer();
+  if (!viewer) return fail('UNAUTHENTICATED', tErrors('UNAUTHENTICATED'));
+  if (viewer.role === 'admin') return fail('FORBIDDEN', tErrors('FORBIDDEN'));
+  (await cookies()).set(MFA_SKIP_COOKIE, '1', {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production',
+    path: '/',
+    maxAge: MFA_SKIP_DAYS * 24 * 60 * 60,
+  });
   return ok(null);
 }

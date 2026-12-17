@@ -6,16 +6,23 @@ import { useState, useTransition } from 'react';
 import { useRouter } from '@/shared/i18n';
 import { Button, Notice } from '@/shared/ui';
 
-import { confirmMfaEnroll, startMfaEnroll, type MfaEnrollment } from '../api/mfa.action';
+import {
+  confirmMfaEnroll,
+  skipMfaSetup,
+  startMfaEnroll,
+  type MfaEnrollment,
+} from '../api/mfa.action';
 import { MfaCodeField } from './MfaCodeField';
 
 interface Props {
   /** 등록을 마치면 이동할 곳 */
   next: string;
+  /** 회사 대표는 나중에 할 수 있다. 관리자는 필수라 false */
+  canSkip?: boolean;
 }
 
 // 인증 앱 등록: ① 시작 → QR 코드(또는 직접 입력 키) ② 앱에 뜬 6자리 숫자로 확인.
-export function MfaEnrollForm({ next }: Props) {
+export function MfaEnrollForm({ next, canSkip = false }: Props) {
   const t = useTranslations('mfa.setup');
   const router = useRouter();
   const [enrollment, setEnrollment] = useState<MfaEnrollment | null>(null);
@@ -35,6 +42,27 @@ export function MfaEnrollForm({ next }: Props) {
       }
     });
   }
+
+  function skip() {
+    startTransition(async () => {
+      const result = await skipMfaSetup();
+      if (result.ok) {
+        router.replace(next);
+        router.refresh();
+      } else {
+        setMessage(result.message);
+      }
+    });
+  }
+
+  const skipButton = canSkip && (
+    <div className="flex flex-col gap-1">
+      <Button disabled={isPending} onClick={skip}>
+        {t('skip')}
+      </Button>
+      <p className="text-xs text-neutral-500">{t('skipHint')}</p>
+    </div>
+  );
 
   function confirm(event: React.FormEvent) {
     event.preventDefault();
@@ -57,6 +85,7 @@ export function MfaEnrollForm({ next }: Props) {
         <Button variant="primary" disabled={isPending} onClick={start}>
           {isPending ? t('starting') : t('start')}
         </Button>
+        {skipButton}
       </div>
     );
   }
@@ -98,6 +127,7 @@ export function MfaEnrollForm({ next }: Props) {
       <Button type="submit" variant="primary" disabled={isPending}>
         {isPending ? t('confirming') : t('confirm')}
       </Button>
+      {skipButton}
     </form>
   );
 }

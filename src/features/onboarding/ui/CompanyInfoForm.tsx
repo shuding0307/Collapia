@@ -5,7 +5,7 @@ import { useState } from 'react';
 
 import { PROFILE_COUNTRY_OPTIONS } from '@/entities/creator';
 import { CollaborationTermsNotice, INDUSTRY_KEYS } from '@/entities/org';
-import { Button, Checkbox, Field, Input, Notice, Select } from '@/shared/ui';
+import { Button, Checkbox, CountrySelect, Field, Input, Notice, Select } from '@/shared/ui';
 
 import { completeCompanyOnboarding } from '../api/completeOnboarding.action';
 import { ONBOARDING_LIMITS, type CompanyAfter } from '../model/types';
@@ -25,13 +25,17 @@ export function CompanyInfoForm({ defaultCountry }: Props) {
   const [website, setWebsite] = useState('');
   const [industry, setIndustry] = useState('');
   const [country, setCountry] = useState(defaultCountry);
+  const [countryText, setCountryText] = useState('');
   const [termsAck, setTermsAck] = useState(false);
   const tTerms = useTranslations('brandTerms.ack');
   const form = useOnboardingSubmit();
 
   function send(after: CompanyAfter) {
     form.submit(() =>
-      completeCompanyOnboarding({ brandName, website, industry, country, termsAck }, after),
+      completeCompanyOnboarding(
+        { brandName, website, industry, country, countryText, termsAck },
+        after,
+      ),
     );
   }
 
@@ -112,17 +116,20 @@ export function CompanyInfoForm({ defaultCountry }: Props) {
           error={form.errors.country}
           isRequired
         >
-          <Select
+          <CountrySelect
             id="company-country"
-            value={country}
-            onChange={(event) => setCountry(event.target.value)}
-          >
-            {PROFILE_COUNTRY_OPTIONS.map((code) => (
-              <option key={code} value={code}>
-                {regionNames.of(code)}
-              </option>
-            ))}
-          </Select>
+            country={country}
+            countryText={countryText}
+            options={PROFILE_COUNTRY_OPTIONS.map((code) => ({
+              value: code,
+              label: regionNames.of(code) ?? code,
+            }))}
+            onChange={(next) => {
+              setCountry(next.country);
+              setCountryText(next.countryText);
+              form.clearError('country');
+            }}
+          />
         </Field>
       </div>
       <div className="flex flex-col gap-3">
