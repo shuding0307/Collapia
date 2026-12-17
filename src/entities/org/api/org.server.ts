@@ -8,13 +8,12 @@ import type { OrgProfile } from '../model/types';
 
 import { getMockBrandLinks, searchMockBrandsByName } from './brandLinks.query';
 import { listMockOrgConnections } from './listOrgConnections.query';
-import { MOCK_BRAND_DIRECTORY } from './mockBrandDirectory';
 import { MOCK_ORGS } from './mockOrgs';
 import { listOrgReviews as listMockOrgReviews } from './listOrgReviews.query';
 import { searchBrandCards, withReviewStats } from './readBrandCards';
 import { readOrgReviews } from './readOrgReviews';
 import { readBrandsByName, readMyBrandLinks, readOrgConnections } from './readConnections';
-import { compareBrands, matchesBrandFilters, type BrandSearchPage } from './searchBrands.query';
+import type { BrandSearchPage } from './searchBrands.query';
 import { BRANDS_PER_PAGE, type BrandFilters } from '../model/brandDirectory';
 import {
   readOrganizationById,
@@ -40,21 +39,18 @@ export async function getOrganizationMeta(slug: string) {
   return readOrganizationMeta(slug);
 }
 
-// 브랜드 둘러보기: DB 브랜드는 쿼리로 거르고, 목업 브랜드는 같은 필터로 걸러 함께 정렬한다.
-// 목업과 섞어 정렬하므로 요청한 페이지 끝까지의 DB 브랜드를 읽는다. 2쪽부터는 개수를 먼저 세서 없는 페이지면 마지막 페이지를 보여준다.
+// 브랜드 둘러보기: DB 브랜드를 쿼리로 거르고 정렬해 한 페이지씩 보여 준다.
+// 2쪽부터는 개수를 먼저 세서 없는 페이지면 마지막 페이지를 보여준다.
 export async function searchBrandDirectory(filters: BrandFilters): Promise<BrandSearchPage> {
-  const mocks = MOCK_BRAND_DIRECTORY.filter((brand) => matchesBrandFilters(brand, filters));
   let page = filters.page;
   if (page > 1) {
     const { total } = await searchBrandCards(filters, 0);
-    page = Math.min(page, Math.max(1, Math.ceil((total + mocks.length) / BRANDS_PER_PAGE)));
+    page = Math.min(page, Math.max(1, Math.ceil(total / BRANDS_PER_PAGE)));
   }
-  const real = await searchBrandCards(filters, page * BRANDS_PER_PAGE);
-  const total = real.total + mocks.length;
+  const { brands, total } = await searchBrandCards(filters, page * BRANDS_PER_PAGE);
   const start = (page - 1) * BRANDS_PER_PAGE;
-  const merged = [...mocks, ...real.brands].sort(compareBrands(filters.sort));
   return {
-    items: await withReviewStats(merged.slice(start, start + BRANDS_PER_PAGE)),
+    items: await withReviewStats(brands.slice(start, start + BRANDS_PER_PAGE)),
     total,
     page,
     totalPages: Math.max(1, Math.ceil(total / BRANDS_PER_PAGE)),

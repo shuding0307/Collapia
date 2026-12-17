@@ -235,6 +235,7 @@
         "description": "Create a brand page and recruit creators on your terms. You can post a job right after signing up.",
         "primary": "Sign up as a brand",
         "secondary": "Browse brands",
+        "comingSoon": "Browsing brands is coming soon.",
         "preRegister": "Pre-register",
         "prelaunchDescription": "Register as a brand partner now and start recruiting creators as soon as we launch."
       }
