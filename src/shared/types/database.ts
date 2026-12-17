@@ -2068,6 +2068,7 @@ export type Database = {
       };
       organizations: {
         Row: {
+          authority_ack_at: string | null;
           country: string | null;
           country_text: string | null;
           cover_path: string | null;
@@ -2090,6 +2091,7 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          authority_ack_at?: string | null;
           country?: string | null;
           country_text?: string | null;
           cover_path?: string | null;
@@ -2111,6 +2113,7 @@ export type Database = {
           website?: string | null;
         };
         Update: {
+          authority_ack_at?: string | null;
           country?: string | null;
           country_text?: string | null;
           cover_path?: string | null;
