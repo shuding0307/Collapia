@@ -2069,6 +2069,7 @@ export type Database = {
       organizations: {
         Row: {
           country: string | null;
+          country_text: string | null;
           cover_path: string | null;
           created_at: string;
           created_by: string | null;
@@ -2090,6 +2091,7 @@ export type Database = {
         ComputedFields: never;
         Insert: {
           country?: string | null;
+          country_text?: string | null;
           cover_path?: string | null;
           created_at?: string;
           created_by?: string | null;
@@ -2110,6 +2112,7 @@ export type Database = {
         };
         Update: {
           country?: string | null;
+          country_text?: string | null;
           cover_path?: string | null;
           created_at?: string;
           created_by?: string | null;
