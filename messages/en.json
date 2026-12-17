@@ -9,7 +9,9 @@
     "previous": "Previous",
     "next": "Next",
     "required": "Required",
-    "optional": "Optional"
+    "optional": "Optional",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
   },
   "nav": {
     "label": "Main menu",
