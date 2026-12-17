@@ -12,7 +12,7 @@ interface Props {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }
 
-// 2단계 인증(인증 앱) 등록. 관리자는 필수고, 회사 owner 는 "나중에 하기"로 미룰 수 있다 (SECURITY 2장, 2026-12-17).
+// 2단계 인증(인증 앱) 등록. 관리자와 회사 owner 는 필수라서 관리자·브랜드 관리 화면이 여기로 보낸다 (SECURITY 2장).
 // 이미 등록했으면 상태만 보여준다. params · searchParams · 쿠키를 읽으므로 호출하는 쪽의 <Suspense> 안에서 쓴다.
 export async function MfaSetupPage({ params, searchParams }: Props) {
   const [{ locale }, query] = await Promise.all([params, searchParams]);
@@ -49,7 +49,7 @@ export async function MfaSetupPage({ params, searchParams }: Props) {
           </Link>
         </>
       ) : (
-        <MfaEnrollForm next={next} canSkip={viewer?.role !== 'admin'} />
+        <MfaEnrollForm next={next} />
       )}
     </PageContainer>
   );

@@ -44,9 +44,7 @@ export async function BrandSettingsPage({ params }: Props) {
   const membership = viewer?.orgs.find((item) => item.slug === org.slug);
   if (!membership) redirect({ href: `/brands/${org.slug}`, locale: typedLocale });
   if (membership?.role === 'owner') {
-    await requireMfa(viewer, `/studio/brands/${orgId}/settings`, typedLocale, {
-      skippable: true,
-    });
+    await requireMfa(viewer, `/studio/brands/${orgId}/settings`, typedLocale);
   }
   const canEdit = membership?.role === 'owner' || membership?.role === 'admin';
 

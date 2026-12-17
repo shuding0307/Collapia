@@ -3636,7 +3636,7 @@
   "mfa": {
     "setup": {
       "title": "Set up two-step verification",
-      "subtitle": "Confirm with the 6-digit code from an authenticator app. It keeps admin tools and brand settings safe even if your password leaks. Required for admins; brand owners can do it later.",
+      "subtitle": "Admins and brand owners confirm sign-in with a 6-digit code from an authenticator app, not just a password. This keeps admin tools and brand settings safe even if a password leaks.",
       "start": "Start setup",
       "starting": "Preparing…",
       "step1": "Install an authenticator app on your phone (Google Authenticator, Microsoft Authenticator, etc.).",
@@ -3647,9 +3647,7 @@
       "confirm": "Confirm and finish",
       "confirming": "Confirming…",
       "enrolled": "Two-step verification is already set up. You enter a 6-digit code from your authenticator app when you sign in.",
-      "continue": "Continue",
-      "skip": "Do this later",
-      "skipHint": "You can do this later. We'll remind you again after 7 days when you open screens like brand settings."
+      "continue": "Continue"
     },
     "challenge": {
       "title": "Two-step verification",

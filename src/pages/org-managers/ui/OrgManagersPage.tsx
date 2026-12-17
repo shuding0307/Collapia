@@ -37,9 +37,7 @@ export async function OrgManagersPage({ params, searchParams }: Props) {
     redirect({ href: `/brands/${org.slug}`, locale: typedLocale });
   }
   if (role === 'owner') {
-    await requireMfa(viewer, `/studio/brands/${orgId}/managers`, typedLocale, {
-      skippable: true,
-    });
+    await requireMfa(viewer, `/studio/brands/${orgId}/managers`, typedLocale);
   }
 
   const [t, connections] = await Promise.all([
