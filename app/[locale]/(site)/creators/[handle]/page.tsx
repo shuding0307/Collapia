@@ -4,6 +4,7 @@ import { Suspense } from 'react';
 import { listMockCreatorHandles } from '@/entities/creator';
 import { getCreatorMeta } from '@/entities/creator/server';
 import { CreatorPublicPage, CreatorPublicSkeleton } from '@/pages/creator-public';
+import { pageMetadata, snippet } from '@/shared/lib';
 
 interface Props {
   params: Promise<{ locale: string; handle: string }>;
@@ -15,10 +16,17 @@ export function generateStaticParams() {
 
 // 검색엔진에는 기본 정보만 보이고, 크리에이터가 검색 노출을 끄면 색인하지 않는다 (ADR-0010).
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const profile = await getCreatorMeta((await params).handle);
+  const { handle, locale } = await params;
+  const profile = await getCreatorMeta(handle);
   return {
-    title: profile?.displayName,
-    description: profile?.headline,
+    ...(profile
+      ? pageMetadata({
+          locale,
+          path: `/creators/${handle}`,
+          title: profile.displayName,
+          description: snippet(profile.headline) || undefined,
+        })
+      : {}),
     robots: { index: Boolean(profile?.searchIndexable) },
   };
 }

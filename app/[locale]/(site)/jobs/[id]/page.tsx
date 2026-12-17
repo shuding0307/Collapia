@@ -4,6 +4,7 @@ import { Suspense } from 'react';
 import { JobDetailPage, JobDetailSkeleton } from '@/pages/job-detail';
 import { listMockJobIds } from '@/entities/job';
 import { getJobMeta } from '@/entities/job/server';
+import { pageMetadata, snippet } from '@/shared/lib';
 
 interface Props {
   params: Promise<{ locale: string; id: string }>;
@@ -17,7 +18,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id, locale } = await params;
   const job = await getJobMeta(id, locale);
-  return job ? { title: `${job.title} · ${job.orgName}` } : {};
+  if (!job) return {};
+  return pageMetadata({
+    locale,
+    path: `/jobs/${id}`,
+    title: `${job.title} · ${job.orgName}`,
+    description: snippet(job.brief) || undefined,
+  });
 }
 
 // params 는 Suspense 안의 자식이 읽는다 (Partial Prefetching 의 App Shell 을 링크마다 공유하기 위해).
