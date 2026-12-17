@@ -322,13 +322,14 @@ export async function readJobIsHidden(id: string): Promise<boolean> {
 export async function readJobMeta(id: string, locale: string) {
   const { data } = await createSupabasePublicClient()
     .from('jobs')
-    .select('title, title_en, title_ko, organizations!inner(name)')
+    .select('title, brief, title_en, brief_en, title_ko, brief_ko, organizations!inner(name)')
     .eq('id', id)
     .eq('status', 'open')
     .maybeSingle();
   if (!data) return null;
   const org = data.organizations as unknown as { name: string };
-  return { title: pickJobText(data, locale).title, orgName: org.name };
+  const text = pickJobText(data, locale);
+  return { title: text.title, brief: text.brief, orgName: org.name };
 }
 
 // 내 브랜드들의 게시 중·임시저장 공고 (로그인 세션, 멤버라서 RLS 가 허용).

@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { PreRegisterCreatorPage } from '@/pages/pre-register-creator';
 import type { Locale } from '@/shared/i18n';
+import { pageMetadata } from '@/shared/lib';
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -11,7 +12,11 @@ interface Props {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = (await params).locale as Locale;
   const t = await getTranslations({ locale, namespace: 'preRegister.metadata' });
-  return { title: `${t('creatorTitle')} · COLLAPIA` };
+  return pageMetadata({
+    locale,
+    path: '/pre-register/creator',
+    title: `${t('creatorTitle')} · COLLAPIA`,
+  });
 }
 
 export default async function Page({ params }: Props) {
