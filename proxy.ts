@@ -3,7 +3,7 @@ import createMiddleware from 'next-intl/middleware';
 import { NextResponse, type NextRequest } from 'next/server';
 
 import { publicEnv } from '@/shared/config/env';
-import { isPrelaunchMode, PRELAUNCH_ALLOWED_PATHS } from '@/shared/config/prelaunch';
+import { isPrelaunchMode, isPrelaunchPathAllowed } from '@/shared/config/prelaunch';
 import { routing } from '@/shared/i18n/routing';
 
 const handleI18n = createMiddleware(routing);
@@ -14,7 +14,7 @@ const LOCALE_PREFIX = new RegExp(`^/(${routing.locales.join('|')})(?=/|$)`);
 function prelaunchRedirectPath(pathname: string): string | null {
   const locale = LOCALE_PREFIX.exec(pathname)?.[1];
   const rest = (locale ? pathname.slice(locale.length + 1) : pathname).replace(/\/+$/, '') || '/';
-  if (PRELAUNCH_ALLOWED_PATHS.includes(rest)) return null;
+  if (isPrelaunchPathAllowed(rest)) return null;
   return locale && locale !== routing.defaultLocale ? `/${locale}` : '/';
 }
 
