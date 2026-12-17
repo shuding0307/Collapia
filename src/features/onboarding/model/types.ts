@@ -38,6 +38,15 @@ export interface ManagerInfoInput {
   termsAck: boolean;
 }
 
+/** 기존 브랜드에 합류 (정책: 계정·역할 > 회사 가입) */
+export interface JoinBrandInput {
+  /** 내 이름 */
+  name: string;
+  /** 합류할 브랜드 id */
+  orgId: string;
+  termsAck: boolean;
+}
+
 export type CompanyAfter = 'verify' | 'start';
 
 // 입력 한도. 정책에 값이 없는 것(활동명·회사명 등)은 DB check 와 맞춘 임시 값이다 (worklog 참고).

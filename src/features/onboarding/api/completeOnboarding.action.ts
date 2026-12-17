@@ -3,6 +3,8 @@
 import { headers } from 'next/headers';
 import { getLocale, getTranslations } from 'next-intl/server';
 
+import type { BrandSearchResult } from '@/entities/org';
+import { searchBrandsByName } from '@/entities/org/server';
 import { getAuthUser } from '@/entities/viewer';
 import { createSupabaseAdminClient } from '@/shared/api/supabase/admin';
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
@@ -10,17 +12,19 @@ import { normalizeLanguages } from '@/shared/config/languages';
 import { isOtherCountry } from '@/shared/config/other-country';
 import { isPrelaunchMode } from '@/shared/config/prelaunch';
 import { redirect, type Locale } from '@/shared/i18n';
-import { fail, type ActionResult } from '@/shared/lib';
+import { fail, ok, type ActionResult } from '@/shared/lib';
 
 import type {
   CompanyAfter,
   CompanyInfoInput,
   CreatorInfoInput,
+  JoinBrandInput,
   ManagerInfoInput,
 } from '../model/types';
 import {
   validateCompanyInfo,
   validateCreatorInfo,
+  validateJoinBrand,
   validateManagerInfo,
   type Issues,
 } from '../model/validate';
@@ -64,6 +68,7 @@ type RpcParams = {
   p_org_country?: string;
   p_agency_name?: string;
   p_manager_type?: 'individual' | 'agency';
+  p_org_join_id?: string;
 };
 
 // 회사 가입의 추가 저장. 가입한 사람의 브랜드가 방금 만들어진 하나뿐이라서 만든 사람(created_by)으로 찾는다.
@@ -180,6 +185,35 @@ export async function completeCompanyOnboarding(
       authorityAck: input.representativeAck,
     },
   );
+}
+
+// 회사 (기존 브랜드에 합류): 브랜드와 owner 는 만들지 않고 합류 요청만 남긴다. 그 브랜드의 owner · admin 이 수락하면 사원이 된다.
+// 대표 권한 동의 · 2단계 인증은 새 브랜드를 만든 사람(owner)만 받는다. 다음은 승인 대기 안내.
+export async function completeCompanyJoinOnboarding(
+  input: JoinBrandInput,
+): Promise<ActionResult<null>> {
+  const issues = validateJoinBrand(input);
+  if (Object.keys(issues).length > 0) return failure(issues);
+  const country = (await getLocale()) === 'ko' ? 'KR' : 'US';
+  return saveOnboarding(
+    {
+      p_account_type: 'company',
+      p_display_name: input.name.trim(),
+      p_country: country,
+      p_languages: [],
+      p_org_join_id: input.orgId,
+    },
+    '/me/brand-pending',
+  );
+}
+
+// 합류할 브랜드를 이름으로 찾는다 (로그인한 사람만, 온보딩 중이라 아직 viewer 가 없어서 인증 사용자로 확인한다).
+export async function searchBrandsToJoin(
+  query: string,
+): Promise<ActionResult<BrandSearchResult[]>> {
+  const tErrors = await getTranslations('errors');
+  if (!(await getAuthUser())) return fail('UNAUTHENTICATED', tErrors('UNAUTHENTICATED'));
+  return ok(await searchBrandsByName(query.trim().slice(0, 80), []));
 }
 
 // 매니저: 인증 단계 없이 시작하고, 다음은 대행 브랜드 연결(05-2). 매니저 폼에는 국가를 묻지 않아 화면 언어로 정한다.
