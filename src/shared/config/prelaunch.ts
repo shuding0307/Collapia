@@ -42,6 +42,9 @@ const COMPANY_OPEN_PREFIXES = [
   '/notifications',
   '/admin',
   '/brands',
+  // 가입 동의에서 약관 · 처리방침으로 연결된다
+  '/terms',
+  '/privacy',
 ] as const;
 
 /** 사전 신청 모드에서 이 화면(언어 접두사 뺀 주소)을 열어 두는지 */
