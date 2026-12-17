@@ -11,7 +11,12 @@
     "required": "Required",
     "optional": "Optional",
     "showPassword": "Show password",
-    "hidePassword": "Hide password"
+    "hidePassword": "Hide password",
+    "country": {
+      "other": "Other (type it in)",
+      "textLabel": "Country name",
+      "textPlaceholder": "Type your country name"
+    }
   },
   "nav": {
     "label": "Main menu",
@@ -364,7 +369,8 @@
       "toVerify": "Continue to brand verification",
       "submitting": "Saving…",
       "skipVerify": "Skip verification and start now",
-      "skipHint": "Without verification you can have up to 3 jobs open at once."
+      "skipHint": "Without verification you can have up to 3 jobs open at once.",
+      "representativeAck": "I'm authorized to create and manage this company's brand page"
     },
     "manager": {
       "title": "Manager / agency info",
@@ -400,7 +406,8 @@
       "tooMany": "You can pick up to {max}.",
       "termsAckRequired": "Please agree to follow the collaboration terms.",
       "consentMissing": "We couldn't find the consents from sign-up. Please log out and sign up again.",
-      "roleClosed": "Only companies can sign up for now. Creators and managers can pre-register."
+      "roleClosed": "Only companies can sign up for now. Creators and managers can pre-register.",
+      "representativeAckRequired": "Please confirm you're authorized to create this brand page."
     }
   },
   "verify": {
@@ -631,6 +638,7 @@
     "industryPlaceholder": "Choose an industry",
     "country": "Country",
     "cancel": "Cancel",
+    "representativeAck": "I'm authorized to create and manage this company's brand page",
     "submit": "Create brand page",
     "submitting": "Creating…",
     "created": {
@@ -643,7 +651,8 @@
       "required": "This field is required.",
       "tooLong": "Up to {max} characters.",
       "invalidUrl": "Enter an address that starts with https.",
-      "brandNameTaken": "This matches an already verified brand. Search for it and send a connection request instead."
+      "brandNameTaken": "This matches an already verified brand. Search for it and send a connection request instead.",
+      "representativeAckRequired": "Please confirm you're authorized to create this brand page."
     }
   },
   "creatorSearch": {
@@ -3706,5 +3715,16 @@
     "countries": "Countries you work in",
     "languages": "Languages",
     "specialties": "Specialties"
+  },
+  "legal": {
+    "termsTitle": "Terms of service",
+    "privacyTitle": "Privacy policy",
+    "termsDescription": "Terms for using COLLAPIA: the rights and duties of the operator and members, collaboration agreements and content licenses.",
+    "privacyDescription": "What personal information COLLAPIA processes, why, for how long, and your rights.",
+    "version": "Version {version}",
+    "toc": "Contents",
+    "draftTitle": "Draft, not yet in effect",
+    "draftBody": "This document is a draft under review and may change. The effective date and operator details will be added at launch.",
+    "koreanOnly": "This document is available in Korean only. An English translation is in preparation; the Korean version prevails."
   }
 }

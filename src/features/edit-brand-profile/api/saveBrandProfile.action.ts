@@ -6,6 +6,7 @@ import { isVerifiedOrgName } from '@/entities/org';
 import { getOrganizationById } from '@/entities/org/server';
 import { getViewer } from '@/entities/viewer';
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
+import { isOtherCountry } from '@/shared/config/other-country';
 import { fail, isUuid, ok, type ActionResult } from '@/shared/lib';
 
 import { validateBrandProfile, type BrandProfileInput } from '../model/validate';
@@ -56,6 +57,7 @@ export async function saveBrandProfile(
       website: input.website.trim() || null,
       industry: input.industry || null,
       country: input.country || null,
+      country_text: isOtherCountry(input.country) ? input.countryText.trim() : null,
     })
     .eq('id', org.id)
     .select('id');

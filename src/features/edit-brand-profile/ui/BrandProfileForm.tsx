@@ -5,7 +5,7 @@ import { useState, useTransition } from 'react';
 
 import { PROFILE_COUNTRY_OPTIONS } from '@/entities/creator';
 import { INDUSTRY_KEYS } from '@/entities/org';
-import { Button, Field, Input, Notice, Select, Textarea } from '@/shared/ui';
+import { Button, CountrySelect, Field, Input, Notice, Select, Textarea } from '@/shared/ui';
 
 import { saveBrandProfile } from '../api/saveBrandProfile.action';
 import { BRAND_PROFILE_LIMITS, type BrandProfileInput } from '../model/validate';
@@ -121,18 +121,20 @@ export function BrandProfileForm({ orgId, initial, canEdit, isNameLocked }: Prop
           </Select>
         </Field>
         <Field label={t('country')} htmlFor="brand-country" error={errors.country} isRequired>
-          <Select
+          <CountrySelect
             id="brand-country"
-            value={values.country}
+            country={values.country}
+            countryText={values.countryText}
             disabled={!canEdit}
-            onChange={(event) => change('country', event.target.value)}
-          >
-            {PROFILE_COUNTRY_OPTIONS.map((code) => (
-              <option key={code} value={code}>
-                {regionNames.of(code)}
-              </option>
-            ))}
-          </Select>
+            options={PROFILE_COUNTRY_OPTIONS.map((code) => ({
+              value: code,
+              label: regionNames.of(code) ?? code,
+            }))}
+            onChange={(next) => {
+              change('country', next.country);
+              change('countryText', next.countryText);
+            }}
+          />
         </Field>
       </div>
       {canEdit && (

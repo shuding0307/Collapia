@@ -8,6 +8,8 @@ export interface BrandCard {
   name: string;
   industry: string;
   country: string;
+  /** 직접 적은 국가명 (country 가 ZZ 일 때) */
+  countryText?: string | null;
   openJobCount: number;
   reviewCount: number;
   /** 후기가 3개 이상일 때만 값이 있다 */

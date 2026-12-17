@@ -31,7 +31,7 @@ export async function searchBrandCards(
   let query = createSupabasePublicClient()
     .from('organizations')
     .select(
-      'id, slug, name, industry, country, verification_status, open_job_count, latest_job_at',
+      'id, slug, name, industry, country, country_text, verification_status, open_job_count, latest_job_at',
       {
         count: 'exact',
         head: limit === 0,
@@ -64,6 +64,7 @@ export async function searchBrandCards(
       name: org.name,
       industry: toIndustryKey(org.industry),
       country: org.country ?? 'KR',
+      countryText: org.country_text,
       openJobCount: org.open_job_count,
       reviewCount: 0,
       average: null,

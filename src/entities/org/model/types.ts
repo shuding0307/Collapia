@@ -17,6 +17,8 @@ export interface OrgProfile {
   /** 업종을 키로 저장한 브랜드(DB)의 키. 목업은 없다. */
   industryKey?: string;
   country: string;
+  /** 직접 적은 국가명 (country 가 ZZ 일 때) */
+  countryText?: string | null;
   website: string | null;
   description: string;
   stats: {
