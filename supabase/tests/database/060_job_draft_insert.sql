@@ -6,7 +6,7 @@ select tests.create_fixtures();
 select tests.authenticate_as('owner_u');
 select lives_ok(
   $$ with created as (
-       insert into public.jobs (org_id, posted_by, title) values (tests.uid('org_u'), tests.uid('owner_u'), 'First draft')
+       insert into public.jobs (org_id, posted_by, title_en) values (tests.uid('org_u'), tests.uid('owner_u'), 'First draft')
        returning id
      ) select id from created $$,
   '브랜드 멤버가 임시저장을 만들고 id 를 바로 돌려받는다 (insert ... returning)'

@@ -21,11 +21,15 @@ export function AgreementTermsDiff({ before, after }: Props) {
       case 'pay':
         return `${tJob(`payType.${terms.payType}`)} ${formatMoney(terms.payAmount, terms.currency, locale)}`;
       case 'videos':
-        return t('videosValue', { count: terms.videoCount });
+        return terms.videoCount !== null
+          ? t('videosValue', { count: terms.videoCount })
+          : (terms.videoCountText ?? '');
       case 'length':
         return tJob('videoLength', { seconds: terms.maxLengthSec });
       case 'usage':
-        return tJob(`usageRights.${terms.usageRights}`);
+        return terms.usageRights === 'custom'
+          ? (terms.usageRightsText ?? '')
+          : tJob(`usageRights.${terms.usageRights}`);
       case 'shipping':
         return terms.productShipping ? t('shippingYes') : t('shippingNo');
       case 'additional':

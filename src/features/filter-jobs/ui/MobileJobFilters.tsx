@@ -80,18 +80,6 @@ function useActiveChips(filters: JobFilters): ActiveChip[] {
       next: { ...filters, payType: null },
     });
   }
-  if (filters.minPay !== null || filters.maxPay !== null) {
-    chips.push({
-      key: 'payRange',
-      label:
-        filters.minPay !== null && filters.maxPay !== null
-          ? t('payRangeBoth', { min: filters.minPay, max: filters.maxPay })
-          : filters.minPay !== null
-            ? t('payRangeMin', { min: filters.minPay })
-            : t('payRangeMax', { max: filters.maxPay ?? 0 }),
-      next: { ...filters, minPay: null, maxPay: null },
-    });
-  }
   const flags = [
     ['hasShipping', t('shipping')],
     ['sampleOptional', t('sampleOptional')],

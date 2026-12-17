@@ -15,6 +15,7 @@ export { Field } from './Field';
 export { FieldGroup } from './FieldGroup';
 export { InfoDisclosure } from './InfoDisclosure';
 export { Input } from './Input';
+export { PasswordInput } from './PasswordInput';
 export { LinkTabs, type LinkTabItem } from './LinkTabs';
 export { Notice } from './Notice';
 export { PageContainer } from './PageContainer';

@@ -258,7 +258,7 @@ conversations (org ↔ creator 하나, ADR-0015) 1─N messages, conversation_re
 `id`, `org_id`, `method` enum(domain_email | business_registration | brand_invite | other_proof), `evidence_path`, `email_domain`, `status` (pending | approved | rejected), `approved_via` (admin | domain_auto), `post_reviewed_at` (자동 승인 사후 확인 시각), `reviewed_by`, `review_note`
 
 **jobs** — 공고
-`id`, `org_id`, `posted_by`, `title`, `job_type` (canvas_ugc | single_ugc | review_unboxing), `brief`, `content_lang` (ko | en, 제목·브리프 원문 언어, 저장 때 한글 포함 여부로 판단), `template_steps jsonb`, `reference_video_urls text[]`, `attachment_paths text[]`, `status` enum(draft | open | closed | filled),
+`id`, `org_id`, `posted_by`, `title`, `job_type` (canvas_ugc | single_ugc | review_unboxing), `brief` (`title`·`brief` 는 대표 글: 트리거가 영어 버전, 없으면 한국어 버전으로 채움, 2026-12-15), `title_en` · `brief_en` · `title_ko` · `brief_ko` (언어별 글, 하나 이상), `en_source` · `ko_source` (brand | admin, 그 언어를 쓴 쪽), `en_updated_at` · `ko_updated_at`, `content_lang` (ko | en, 대표 글의 언어), `template_steps jsonb`, `reference_video_urls text[]`, `attachment_paths text[]`, `status` enum(draft | open | closed | filled),
 `headcount`, `pay_type` (per_video | fixed), `pay_amount` (최소 단위 정수), `currency`, `pay_usd_equiv` (정렬·금액 필터용 USD cent 환산값, 게시·수정 때 `currency_rates` 로 계산),
 `face_requirement` enum(required | not_allowed | any), `languages text[]`, `countries text[]`, `platforms platform[]`, `other_platforms text[]` (기타 플랫폼 직접 입력, ≤3개·각 30자),
 `video_length_sec` (최대 길이 1~90), `video_count`, `is_rolling bool` (상시모집), `deadline` (상시모집이면 null, check: `is_rolling or deadline is not null`), `product_shipping bool`,

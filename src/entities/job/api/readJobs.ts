@@ -1,11 +1,14 @@
 import 'server-only';
 
 import { connection } from 'next/server';
+import { getLocale } from 'next-intl/server';
 
 import { createSupabaseAdminClient } from '@/shared/api/supabase/admin';
 import { createSupabasePublicClient } from '@/shared/api/supabase/public';
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
 import { getAvatarUrl } from '@/shared/api/uploads/avatar';
+
+import { pickJobText } from '../lib/localizedJobText';
 
 import type { StudioJobRow } from './listStudioJobs.query';
 import type { JobFilters } from '../model/filters';
@@ -22,17 +25,19 @@ import type {
 
 const DAY = 24 * 60 * 60 * 1000;
 
-const SUMMARY_SELECT = `id, title, job_type, platforms, other_platforms, face_requirement, languages, countries,
+const SUMMARY_SELECT = `id, title, title_en, title_ko, job_type, platforms, other_platforms, face_requirement, languages, countries,
   pay_type, pay_amount, currency, pay_usd_equiv, headcount, video_length_sec, is_rolling, deadline,
   product_shipping, sample_required, published_at, created_at, applicant_count, selected_count,
   organizations!inner(id, slug, name, logo_path, verification_status),
   profiles!jobs_posted_by_fkey(id, display_name, account_type)`;
 
-const DETAIL_SELECT = `${SUMMARY_SELECT}, status, brief, content_lang, reference_video_urls, usage_rights, video_count, hidden_at`;
+const DETAIL_SELECT = `${SUMMARY_SELECT}, status, brief, brief_en, brief_ko, content_lang, reference_video_urls, usage_rights, usage_rights_detail, video_count, video_count_text, hidden_at`;
 
 type SummaryRow = {
   id: string;
   title: string | null;
+  title_en: string | null;
+  title_ko: string | null;
   job_type: JobSummary['jobType'] | null;
   platforms: JobPlatform[];
   other_platforms: string[];
@@ -69,12 +74,13 @@ function daysLeft(deadline: string | null) {
 }
 
 // 지원 수(취소·만료 제외)·선정 수는 applications 트리거가 고치는 jobs 컬럼이다. 지원서를 볼 수 없는 사람에게도 숫자만 보인다.
-function toSummary(row: SummaryRow): JobSummary {
+// 제목은 보는 사람 화면 언어의 버전 (없으면 다른 언어, pickJobText)
+function toSummary(row: SummaryRow, locale: string): JobSummary {
   const org = row.organizations;
   const poster = row.profiles;
   return {
     id: row.id,
-    title: row.title ?? '',
+    title: pickJobText(row, locale).title,
     org: {
       id: org.id,
       slug: org.slug,
@@ -107,6 +113,7 @@ function toSummary(row: SummaryRow): JobSummary {
 // 한 브랜드의 게시 중 공고 (익명으로 읽는다. 관리자가 숨긴 공고는 RLS 가 걸러 준다).
 export async function readOpenJobs(options: { orgId: string }): Promise<JobSummary[]> {
   await connection();
+  const locale = await getLocale();
   const { data } = await createSupabasePublicClient()
     .from('jobs')
     .select(SUMMARY_SELECT)
@@ -114,7 +121,7 @@ export async function readOpenJobs(options: { orgId: string }): Promise<JobSumma
     .eq('org_id', options.orgId)
     .order('published_at', { ascending: false })
     .limit(500);
-  return ((data ?? []) as unknown as SummaryRow[]).map(toSummary);
+  return ((data ?? []) as unknown as SummaryRow[]).map((row) => toSummary(row, locale));
 }
 
 // LIKE 의 와일드카드(% _)와 이스케이프 문자를 글자 그대로 찾게 한다.
@@ -127,7 +134,7 @@ function quoteForOr(value: string) {
   return `"${value.replace(/[\\"]/g, (char) => `\\${char}`)}"`;
 }
 
-// 검색어는 공고 제목·브랜드 이름·담당 매니저 이름에서 찾는다. 익명은 RPC 를 못 쓰므로 브랜드·매니저 id 를 먼저 찾아 or 조건에 넣는다 (각 100개까지).
+// 검색어는 공고 제목(영어·한국어 버전)·브랜드 이름·담당 매니저 이름에서 찾는다. 익명은 RPC 를 못 쓰므로 브랜드·매니저 id 를 먼저 찾아 or 조건에 넣는다 (각 100개까지).
 async function keywordCondition(keyword: string) {
   const pattern = likePattern(keyword);
   const supabase = createSupabasePublicClient();
@@ -141,7 +148,8 @@ async function keywordCondition(keyword: string) {
       .limit(100),
   ]);
   return [
-    `title.ilike.${quoteForOr(pattern)}`,
+    `title_en.ilike.${quoteForOr(pattern)}`,
+    `title_ko.ilike.${quoteForOr(pattern)}`,
     ...(orgs?.length ? [`org_id.in.(${orgs.map((org) => org.id).join(',')})`] : []),
     ...(managers?.length ? [`posted_by.in.(${managers.map((item) => item.id).join(',')})`] : []),
   ].join(',');
@@ -154,6 +162,7 @@ export async function searchOpenJobs(
   limit: number,
 ): Promise<{ jobs: JobSummary[]; total: number }> {
   await connection();
+  const locale = await getLocale();
   const keyword = filters.q.trim();
   const condition = keyword ? await keywordCondition(keyword) : null;
 
@@ -168,8 +177,6 @@ export async function searchOpenJobs(
   if (filters.language) query = query.contains('languages', [filters.language]);
   if (filters.country) query = query.contains('countries', [filters.country]);
   if (filters.payType) query = query.eq('pay_type', filters.payType);
-  if (filters.minPay !== null) query = query.gte('pay_usd_equiv', filters.minPay * 100);
-  if (filters.maxPay !== null) query = query.lte('pay_usd_equiv', filters.maxPay * 100);
   if (filters.hasShipping) query = query.eq('product_shipping', true);
   if (filters.sampleOptional) query = query.eq('sample_required', false);
   if (filters.verifiedOnly) query = query.eq('organizations.verification_status', 'verified');
@@ -184,7 +191,7 @@ export async function searchOpenJobs(
 
   const { data, count } = await (limit > 0 ? query.range(0, limit - 1) : query);
   const rows = (data ?? []) as unknown as SummaryRow[];
-  return { jobs: rows.map(toSummary), total: count ?? 0 };
+  return { jobs: rows.map((row) => toSummary(row, locale)), total: count ?? 0 };
 }
 
 const REFERENCE_HOSTS: [JobPlatform, string[]][] = [
@@ -241,15 +248,22 @@ function toModerationNotice(
 // 공고 한 건 (로그인 세션으로 읽는다: 게시 중이면 누구나, 임시저장·마감은 그 브랜드 멤버 등 RLS 가 정한다).
 export async function readJobById(id: string): Promise<JobDetail | null> {
   const supabase = await createSupabaseServerClient();
-  const { data } = await supabase.from('jobs').select(DETAIL_SELECT).eq('id', id).maybeSingle();
+  const [{ data }, locale] = await Promise.all([
+    supabase.from('jobs').select(DETAIL_SELECT).eq('id', id).maybeSingle(),
+    getLocale(),
+  ]);
   if (!data) return null;
   const row = data as unknown as SummaryRow & {
     status: JobDetail['status'];
     brief: string | null;
+    brief_en: string | null;
+    brief_ko: string | null;
     content_lang: 'ko' | 'en' | null;
     reference_video_urls: string[];
     usage_rights: JobDetail['usageRights'] | null;
     video_count: number | null;
+    video_count_text: string | null;
+    usage_rights_detail: { text?: string } | null;
     hidden_at: string | null;
   };
 
@@ -267,8 +281,10 @@ export async function readJobById(id: string): Promise<JobDetail | null> {
       .maybeSingle(),
   ]);
 
+  // 화면 언어의 버전, 없으면 다른 언어 버전
+  const text = pickJobText(row, locale);
   return {
-    ...toSummary(row),
+    ...toSummary(row, locale),
     status: row.status,
     isHidden: row.hidden_at !== null,
     moderation: toModerationNotice(
@@ -276,12 +292,14 @@ export async function readJobById(id: string): Promise<JobDetail | null> {
       row.status === 'open',
       moderation ?? undefined,
     ),
-    contentLang: row.content_lang ?? 'ko',
-    brief: row.brief ?? '',
+    contentLang: text.lang,
+    brief: text.brief,
     translation: null,
     referenceVideos: toReferenceVideos(row.reference_video_urls),
     usageRights: row.usage_rights ?? 'organic',
-    videosPerCreator: row.video_count ?? 1,
+    usageRightsText: row.usage_rights_detail?.text ?? null,
+    videosPerCreator: row.video_count ?? 0,
+    videosPerCreatorText: row.video_count_text,
     deadline: row.deadline,
     selectedCount: row.selected_count,
     managerId: row.profiles?.account_type === 'manager' ? row.profiles.id : null,
@@ -301,22 +319,23 @@ export async function readJobIsHidden(id: string): Promise<boolean> {
 }
 
 // 검색엔진용 기본 정보. 쿠키를 읽지 않아서 generateMetadata 에서 쓸 수 있다 (게시 중인 공고만).
-export async function readJobMeta(id: string) {
+export async function readJobMeta(id: string, locale: string) {
   const { data } = await createSupabasePublicClient()
     .from('jobs')
-    .select('title, organizations!inner(name)')
+    .select('title, title_en, title_ko, organizations!inner(name)')
     .eq('id', id)
     .eq('status', 'open')
     .maybeSingle();
   if (!data) return null;
   const org = data.organizations as unknown as { name: string };
-  return { title: data.title ?? '', orgName: org.name };
+  return { title: pickJobText(data, locale).title, orgName: org.name };
 }
 
 // 내 브랜드들의 게시 중·임시저장 공고 (로그인 세션, 멤버라서 RLS 가 허용).
 export async function readStudioJobs(orgIds: string[]): Promise<StudioJobRow[]> {
   if (orgIds.length === 0) return [];
   const supabase = await createSupabaseServerClient();
+  const locale = await getLocale();
   const { data } = await supabase
     .from('jobs')
     .select(SUMMARY_SELECT + ', status, hidden_at')
@@ -337,7 +356,7 @@ export async function readStudioJobs(orgIds: string[]): Promise<StudioJobRow[]> 
   const moderationOf = new Map((moderation ?? []).map((item) => [item.job_id, item]));
   return rows.map((row) => ({
     id: row.id,
-    title: row.title ?? '',
+    title: pickJobText(row, locale).title,
     orgId: row.organizations.id,
     orgName: row.organizations.name,
     managerName:

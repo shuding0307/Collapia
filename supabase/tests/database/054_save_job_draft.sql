@@ -4,7 +4,7 @@ select plan(8);
 select tests.create_fixtures();
 
 create temp table base as select jsonb_build_object(
-  'title', 'Draft job', 'job_type', 'canvas_ugc', 'pay_type', 'fixed', 'pay_amount', 100000, 'currency', 'KRW',
+  'title_en', 'Draft job', 'job_type', 'canvas_ugc', 'pay_type', 'fixed', 'pay_amount', 100000, 'currency', 'KRW',
   'platforms', '{tiktok}', 'headcount', 2, 'is_rolling', true
 ) as job;
 grant select on base to authenticated;
@@ -20,7 +20,7 @@ select is((select status::text || '/' || title || '/' || posted_by::text from pu
 select is((select count(*)::int from public.job_questions where job_id = (select id from draft)), 2, '질문 2개');
 select is((select count(*)::int from public.job_warmup_steps where job_id = (select id from draft)), 1, '웜업 단계 1개');
 
-select lives_ok($$ select public.save_job_draft(tests.uid('org_v'), (select job from base) || '{"title": "Renamed"}',
+select lives_ok($$ select public.save_job_draft(tests.uid('org_v'), (select job from base) || '{"title_en": "Renamed"}',
   '[{"sort_order": 0, "kind": "number", "label": "Daily uploads"}]', '[]', (select id from draft)) $$,
   '다시 저장');
 select is((select title || '/' || (select count(*) from public.job_questions where job_id = (select id from draft))

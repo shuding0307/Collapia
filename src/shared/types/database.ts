@@ -1420,18 +1420,24 @@ export type Database = {
           attachment_paths: string[];
           auto_reject_on_knockout: boolean;
           brief: string | null;
+          brief_en: string | null;
+          brief_ko: string | null;
           closed_at: string | null;
           content_lang: Database['public']['Enums']['locale_code'] | null;
           countries: string[];
           created_at: string;
           currency: Database['public']['Enums']['currency_code'] | null;
           deadline: string | null;
-          face_requirement: Database['public']['Enums']['face_requirement'];
+          en_source: string | null;
+          en_updated_at: string | null;
+          face_requirement: Database['public']['Enums']['face_requirement'] | null;
           headcount: number | null;
           hidden_at: string | null;
           id: string;
           is_rolling: boolean;
           job_type: Database['public']['Enums']['job_type'] | null;
+          ko_source: string | null;
+          ko_updated_at: string | null;
           languages: string[];
           org_id: string;
           other_platforms: string[];
@@ -1443,14 +1449,17 @@ export type Database = {
           product_shipping: boolean;
           published_at: string | null;
           reference_video_urls: string[];
-          sample_required: boolean;
+          sample_required: boolean | null;
           selected_count: number;
           status: Database['public']['Enums']['job_status'];
           title: string | null;
+          title_en: string | null;
+          title_ko: string | null;
           updated_at: string;
           usage_rights: Database['public']['Enums']['usage_rights'] | null;
           usage_rights_detail: Json | null;
           video_count: number | null;
+          video_count_text: string | null;
           video_length_sec: number | null;
         };
         ComputedFields: never;
@@ -1459,18 +1468,24 @@ export type Database = {
           attachment_paths?: string[];
           auto_reject_on_knockout?: boolean;
           brief?: string | null;
+          brief_en?: string | null;
+          brief_ko?: string | null;
           closed_at?: string | null;
           content_lang?: Database['public']['Enums']['locale_code'] | null;
           countries?: string[];
           created_at?: string;
           currency?: Database['public']['Enums']['currency_code'] | null;
           deadline?: string | null;
-          face_requirement?: Database['public']['Enums']['face_requirement'];
+          en_source?: string | null;
+          en_updated_at?: string | null;
+          face_requirement?: Database['public']['Enums']['face_requirement'] | null;
           headcount?: number | null;
           hidden_at?: string | null;
           id?: string;
           is_rolling?: boolean;
           job_type?: Database['public']['Enums']['job_type'] | null;
+          ko_source?: string | null;
+          ko_updated_at?: string | null;
           languages?: string[];
           org_id: string;
           other_platforms?: string[];
@@ -1482,14 +1497,17 @@ export type Database = {
           product_shipping?: boolean;
           published_at?: string | null;
           reference_video_urls?: string[];
-          sample_required?: boolean;
+          sample_required?: boolean | null;
           selected_count?: number;
           status?: Database['public']['Enums']['job_status'];
           title?: string | null;
+          title_en?: string | null;
+          title_ko?: string | null;
           updated_at?: string;
           usage_rights?: Database['public']['Enums']['usage_rights'] | null;
           usage_rights_detail?: Json | null;
           video_count?: number | null;
+          video_count_text?: string | null;
           video_length_sec?: number | null;
         };
         Update: {
@@ -1497,18 +1515,24 @@ export type Database = {
           attachment_paths?: string[];
           auto_reject_on_knockout?: boolean;
           brief?: string | null;
+          brief_en?: string | null;
+          brief_ko?: string | null;
           closed_at?: string | null;
           content_lang?: Database['public']['Enums']['locale_code'] | null;
           countries?: string[];
           created_at?: string;
           currency?: Database['public']['Enums']['currency_code'] | null;
           deadline?: string | null;
-          face_requirement?: Database['public']['Enums']['face_requirement'];
+          en_source?: string | null;
+          en_updated_at?: string | null;
+          face_requirement?: Database['public']['Enums']['face_requirement'] | null;
           headcount?: number | null;
           hidden_at?: string | null;
           id?: string;
           is_rolling?: boolean;
           job_type?: Database['public']['Enums']['job_type'] | null;
+          ko_source?: string | null;
+          ko_updated_at?: string | null;
           languages?: string[];
           org_id?: string;
           other_platforms?: string[];
@@ -1520,14 +1544,17 @@ export type Database = {
           product_shipping?: boolean;
           published_at?: string | null;
           reference_video_urls?: string[];
-          sample_required?: boolean;
+          sample_required?: boolean | null;
           selected_count?: number;
           status?: Database['public']['Enums']['job_status'];
           title?: string | null;
+          title_en?: string | null;
+          title_ko?: string | null;
           updated_at?: string;
           usage_rights?: Database['public']['Enums']['usage_rights'] | null;
           usage_rights_detail?: Json | null;
           video_count?: number | null;
+          video_count_text?: string | null;
           video_length_sec?: number | null;
         };
         Relationships: [
@@ -3187,6 +3214,15 @@ export type Database = {
         Args: { p_creator_id: string; p_job_id: string; p_message?: string };
         Returns: string;
       };
+      set_job_translation: {
+        Args: {
+          p_brief: string;
+          p_job_id: string;
+          p_lang: Database['public']['Enums']['locale_code'];
+          p_title: string;
+        };
+        Returns: undefined;
+      };
       start_chat_with_selected: {
         Args: { p_collaboration_id: string; p_message: string };
         Returns: string;
@@ -3326,7 +3362,7 @@ export type Database = {
       review_direction: 'creator_to_brand' | 'brand_to_creator';
       review_status: 'submitted' | 'published' | 'hidden';
       translation_source: 'message' | 'job';
-      usage_rights: 'organic' | 'ads_30d' | 'ads_90d' | 'unlimited';
+      usage_rights: 'organic' | 'ads_30d' | 'ads_90d' | 'unlimited' | 'custom';
       verification_approved_via: 'admin' | 'domain_auto';
       verification_method:
         'domain_email' | 'business_registration' | 'brand_invite' | 'other_proof';
@@ -3529,7 +3565,7 @@ export const Constants = {
       review_direction: ['creator_to_brand', 'brand_to_creator'],
       review_status: ['submitted', 'published', 'hidden'],
       translation_source: ['message', 'job'],
-      usage_rights: ['organic', 'ads_30d', 'ads_90d', 'unlimited'],
+      usage_rights: ['organic', 'ads_30d', 'ads_90d', 'unlimited', 'custom'],
       verification_approved_via: ['admin', 'domain_auto'],
       verification_method: ['domain_email', 'business_registration', 'brand_invite', 'other_proof'],
       verification_request_status: ['pending', 'approved', 'rejected', 'needs_info', 'revoked'],

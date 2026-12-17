@@ -53,13 +53,7 @@ export function RecruitSection({ draft, errors, onChange }: SectionProps) {
             ))}
           </div>
         </FieldGroup>
-        <Field
-          label={t('amount')}
-          htmlFor="job-pay-amount"
-          error={errors.payAmount}
-          hint={t('amountHint')}
-          isRequired
-        >
+        <Field label={t('amount')} htmlFor="job-pay-amount" error={errors.payAmount} isRequired>
           <div className="grid grid-cols-[1fr_6rem] gap-2">
             <Input
               id="job-pay-amount"
@@ -92,12 +86,9 @@ export function RecruitSection({ draft, errors, onChange }: SectionProps) {
         >
           <Input
             id="job-videos"
-            type="number"
-            inputMode="numeric"
-            min={1}
-            max={JOB_LIMITS.videosMax}
             value={draft.videosPerCreator}
-            className="tabular-nums"
+            maxLength={JOB_LIMITS.videosText}
+            placeholder={t('videosPerCreatorPlaceholder')}
             onChange={(event) => onChange({ videosPerCreator: event.target.value })}
           />
         </Field>
@@ -105,7 +96,6 @@ export function RecruitSection({ draft, errors, onChange }: SectionProps) {
           label={t('videoLength')}
           htmlFor="job-video-length"
           error={errors.videoLengthSec}
-          hint={t('videoLengthHint', { max: JOB_LIMITS.videoLengthMax })}
           isRequired
         >
           <div className="flex flex-col gap-2">
@@ -155,11 +145,14 @@ export function RecruitSection({ draft, errors, onChange }: SectionProps) {
           </Field>
           <Checkbox
             label={t('rolling')}
-            description={t('rollingHint')}
             checked={draft.isRolling}
             onChange={() => onChange({ isRolling: !draft.isRolling })}
           />
-          <InfoDisclosure label={t('rollingRulesLabel')} title={t('rollingRulesTitle')}>
+          <InfoDisclosure
+            trigger="hover"
+            label={t('rollingRulesLabel')}
+            title={t('rollingRulesTitle')}
+          >
             {t('rollingRules')}
           </InfoDisclosure>
         </div>

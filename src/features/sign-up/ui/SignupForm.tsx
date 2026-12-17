@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useState, useTransition } from 'react';
 
 import { PASSWORD_MIN_LENGTH } from '@/shared/lib';
-import { Button, Field, Input, Notice, useTurnstile } from '@/shared/ui';
+import { Button, Field, Input, Notice, PasswordInput, useTurnstile } from '@/shared/ui';
 
 import { signUpWithEmail } from '../api/signUp.action';
 import { type SignupConsents } from '../model/validate';
@@ -94,9 +94,8 @@ export function SignupForm() {
         />
       </Field>
       <Field label={t('password')} htmlFor="signup-password" error={errors.password}>
-        <Input
+        <PasswordInput
           id="signup-password"
-          type="password"
           autoComplete="new-password"
           value={password}
           placeholder={t('passwordPlaceholder', { min: PASSWORD_MIN_LENGTH })}
@@ -111,9 +110,8 @@ export function SignupForm() {
         htmlFor="signup-password-confirm"
         error={errors.passwordConfirm}
       >
-        <Input
+        <PasswordInput
           id="signup-password-confirm"
-          type="password"
           autoComplete="new-password"
           value={passwordConfirm}
           onChange={(event) => {

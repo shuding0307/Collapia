@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { useState, useTransition } from 'react';
 
-import { Button, Field, Input, Notice, useTurnstile } from '@/shared/ui';
+import { Button, Field, Input, Notice, PasswordInput, useTurnstile } from '@/shared/ui';
 
 import { logInWithEmail } from '../api/logIn.action';
 
@@ -69,9 +69,8 @@ export function LoginForm({ next }: Props) {
         />
       </Field>
       <Field label={t('password')} htmlFor="login-password" error={errors.password}>
-        <Input
+        <PasswordInput
           id="login-password"
-          type="password"
           autoComplete="current-password"
           value={password}
           onChange={(event) => {

@@ -24,7 +24,8 @@ export interface JobSummary {
   jobType: JobType;
   platforms: JobPlatform[];
   otherPlatforms: string[];
-  faceRequirement: FaceRequirement;
+  /** 게시된 공고는 항상 있다. 작성 중 미리보기에서만 비어 있을 수 있다 */
+  faceRequirement: FaceRequirement | null;
   languages: string[];
   countries: string[];
   payType: PayType;
@@ -81,7 +82,11 @@ export interface JobDetail extends JobSummary {
   translation: { title: string; brief: string; questions: Record<string, string> } | null;
   referenceVideos: ReferenceVideo[];
   usageRights: UsageRights;
+  /** 사용 권한을 직접 입력했을 때의 글 (usageRights = custom, 2026-12-15) */
+  usageRightsText: string | null;
   videosPerCreator: number;
+  /** 1인당 영상 수를 글자로 적었으면 그 글 (예: "3~5개", 2026-12-15) */
+  videosPerCreatorText: string | null;
   /** 마감일 (상시모집은 null) */
   deadline: string | null;
   selectedCount: number;

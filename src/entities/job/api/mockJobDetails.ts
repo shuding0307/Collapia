@@ -133,6 +133,8 @@ export function toMockJobDetail(job: JobSummary): JobDetail {
     ...job,
     status: extra?.status ?? 'open',
     contentLang: 'ko',
+    usageRightsText: null,
+    videosPerCreatorText: null,
     brief: extra?.brief ?? buildDefaultBrief(job),
     translation: extra?.translation
       ? { ...extra.translation, questions: QUESTION_TRANSLATIONS }

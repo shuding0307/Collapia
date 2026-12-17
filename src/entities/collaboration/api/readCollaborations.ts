@@ -27,10 +27,12 @@ type TermsJson = {
   pay_type: AgreementTerms['payType'];
   pay_amount: number;
   currency: AgreementTerms['currency'];
-  video_count: number;
+  video_count: number | null;
+  video_count_text?: string | null;
   max_length_sec: number;
   platforms: AgreementTerms['platforms'];
   usage_rights: AgreementTerms['usageRights'];
+  usage_rights_text?: string | null;
   product_shipping: boolean;
   additional: string | null;
 };
@@ -67,9 +69,11 @@ function toTerms(json: unknown): AgreementTerms {
     payAmount: terms.pay_amount,
     currency: terms.currency,
     videoCount: terms.video_count,
+    videoCountText: terms.video_count_text ?? null,
     maxLengthSec: terms.max_length_sec,
     platforms: terms.platforms,
     usageRights: terms.usage_rights,
+    usageRightsText: terms.usage_rights_text ?? null,
     productShipping: terms.product_shipping,
     additional: terms.additional,
   };

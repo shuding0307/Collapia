@@ -220,7 +220,7 @@ DB 함수(④)는 오류를 낼 때 `message` 에 위 코드를 담는다 (예: 
 | ② | `getJobById` | 🌐 | id | open 은 공개, draft/closed 는 멤버만. 캐시 태그 `job:{id}` |
 | ② | `listMyJobs` | 🏢 | status? | 내가 멤버인 모든 브랜드 공고. 13 지원자 관리의 공고 선택 드롭다운에도 씀 |
 | ② | `listMyOrgsForPosting` | 🏢 | — | 공고 브랜드 선택 목록 (인증 여부 표시) |
-| ③ | `saveJobDraft` | 🏢 | jobId?, orgId, title, jobType(canvas_ugc\|single_ugc\|review_unboxing), headcount, payType(per_video\|fixed), payAmount(정수, 최소단위), currency, videosPerCreator, videoLengthSec(최대 길이, 1~90초 정수), isRolling(상시모집), deadline(isRolling=false 일 때 필수, 오늘 이후), faceRequirement(required\|not_allowed\|any), platforms[](tiktok\|instagram\|youtube), languages[], countries[], productShipping, sampleRequired, usageRights(organic\|ads_30d\|ads_90d\|unlimited), brief, referenceVideoUrls[], attachmentPaths[], questions[](아래 지원서 질문), warmupSteps[]?(캔버스 UGC 일 때만, { title, description, platform?, requireAccountLink, requirePhoto, requireNote }, ≤10, 3-11장) | 인증 전에도 가능. 부분 저장 허용 |
+| ③ | `saveJobDraft` | 🏢 | jobId?, orgId, titleEn?, titleKo? (영어 · 한국어 중 하나 이상, 2026-12-15), jobType(canvas_ugc\|single_ugc\|review_unboxing), headcount, payType(per_video\|fixed), payAmount(정수, 최소단위), currency, videosPerCreator, videoLengthSec(최대 길이, 1~90초 정수), isRolling(상시모집), deadline(isRolling=false 일 때 필수, 오늘 이후), faceRequirement(required\|not_allowed\|any), platforms[](tiktok\|instagram\|youtube), languages[], countries[], productShipping, sampleRequired, usageRights(organic\|ads_30d\|ads_90d\|unlimited), briefEn?, briefKo? (쓴 언어는 제목과 함께. 대표 title · brief 는 DB 트리거가 채움), referenceVideoUrls[], attachmentPaths[], questions[](아래 지원서 질문), warmupSteps[]?(캔버스 UGC 일 때만, { title, description, platform?, requireAccountLink, requirePhoto, requireNote }, ≤10, 3-11장) | 인증 전에도 가능. 부분 저장 허용 |
 | ③ | `publishJob` | 🏢 | jobId | 전체 필드 검증 후 `open`. ④ `publish_job` |
 | ② | `listQuestionPresets` | 🏢 | jobType? | 질문 템플릿 목록 (예: canvas_ugc → "전용 계정 운영 가능?", "하루 업로드 가능 개수") |
 | ③ | `saveJobQuestions` | 🏢 | jobId, questions[]: { id?, kind, label, helpText?, options?[], required, knockout?, sortOrder } (최대 10개) | 공고 등록 화면의 "지원서 질문" 편집. 지원자가 1명이라도 생기면 기존 질문 수정·삭제 불가, 선택 질문 추가만 가능 |
@@ -231,6 +231,7 @@ DB 함수(④)는 오류를 낼 때 `message` 에 위 코드를 담는다 (예: 
 | ③ | `saveJob` / `unsaveJob` | 🎨 | jobId | 관심 공고 |
 | ② | `listSavedJobs` | 🎨 | cursor | |
 | ④ | `publish_job(job_id)` | | | org 인증 확인(RLS 이중) + status 변경 + published_at |
+| ③ | `setJobTranslation` | 🛡 | jobId, lang(en\|ko), title, brief (둘 다 비우면 번역 삭제) | **A3 운영팀 번역 (2026-12-15)**. 회사가 쓰지 않은 언어만, 게시 중 · 마감 · 숨김 공고만 (임시저장 · 회사가 쓴 버전은 `INVALID_TRANSITION`). 제목 · 브리프 짝이 안 맞으면 `VALIDATION_FAILED`. ④ `set_job_translation`: 관리자 확인, 출처 admin, audit_logs (`job.translation_set` / `_removed`) |
 
 ### 3-6. 지원 · 제안 · 선정 (10, 12, 13)
 

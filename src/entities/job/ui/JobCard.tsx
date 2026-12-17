@@ -32,7 +32,7 @@ export function JobCard({ job, isCompact = false }: Props) {
     t(`type.${job.jobType}`),
     ...job.platforms.map((platform) => t(`platform.${platform}`)),
     ...job.otherPlatforms,
-    t(`face.${job.faceRequirement}`),
+    ...(job.faceRequirement ? [t(`face.${job.faceRequirement}`)] : []),
     ...job.languages.map(languageLabel),
     t('videoLength', { seconds: job.videoLengthSec }),
     ...(job.sampleRequired ? [t('sampleRequired')] : []),

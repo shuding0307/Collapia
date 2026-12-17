@@ -27,9 +27,12 @@ function useConditionValues(job: JobDetail) {
     platform: [...job.platforms.map((p) => tJob(`platform.${p}`)), ...job.otherPlatforms].join(
       ', ',
     ),
-    video: t('videoSpec', { seconds: job.videoLengthSec, count: job.videosPerCreator }),
-    videosPerCreator: t('videosPerCreatorValue', { count: job.videosPerCreator }),
-    face: t(`faceValue.${job.faceRequirement}`),
+    video: job.videosPerCreatorText
+      ? t('videoSpecText', { seconds: job.videoLengthSec, videos: job.videosPerCreatorText })
+      : t('videoSpec', { seconds: job.videoLengthSec, count: job.videosPerCreator }),
+    videosPerCreator:
+      job.videosPerCreatorText || t('videosPerCreatorValue', { count: job.videosPerCreator }),
+    face: t(`faceValue.${job.faceRequirement ?? 'any'}`),
     languageCountry: formatLanguageAndCountry(
       job.languages,
       job.countries,
@@ -38,7 +41,10 @@ function useConditionValues(job: JobDetail) {
       (language, country) => t('languageCountry', { language, country }),
     ),
     shipping: job.productShipping ? t('yes') : t('no'),
-    usageRights: tJob(`usageRights.${job.usageRights}`),
+    usageRights:
+      job.usageRights === 'custom'
+        ? (job.usageRightsText ?? '')
+        : tJob(`usageRights.${job.usageRights}`),
   };
 }
 

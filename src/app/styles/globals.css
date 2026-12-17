@@ -42,3 +42,25 @@ body {
   color: var(--color-neutral-900);
   font-family: var(--font-sans);
 }
+
+/* 누를 수 있는 것은 모두 손가락 커서 (2026-12-15, 수현). Tailwind 4 는 버튼 커서를 기본(default)으로 둔다. */
+@layer base {
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  a[href],
+  summary,
+  select:not(:disabled),
+  label:has(input:not(:disabled)),
+  input[type='checkbox']:not(:disabled),
+  input[type='radio']:not(:disabled),
+  input[type='file']:not(:disabled),
+  input[type='date']:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled {
+    cursor: not-allowed;
+  }
+}

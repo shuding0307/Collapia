@@ -48,7 +48,7 @@ export async function loadJobDraft(jobId: string): Promise<JobDraft | null> {
   const { data: job } = await supabase
     .from('jobs')
     .select(
-      'org_id, status, title, job_type, brief, reference_video_urls, headcount, pay_type, pay_amount, currency, face_requirement, languages, countries, platforms, other_platforms, video_length_sec, video_count, is_rolling, deadline, product_shipping, usage_rights, sample_required',
+      'org_id, status, title_en, title_ko, job_type, brief_en, brief_ko, reference_video_urls, headcount, pay_type, pay_amount, currency, face_requirement, languages, countries, platforms, other_platforms, video_length_sec, video_count, is_rolling, deadline, product_shipping, usage_rights, usage_rights_detail, video_count_text, sample_required',
     )
     .eq('id', jobId)
     .maybeSingle();
@@ -63,13 +63,15 @@ export async function loadJobDraft(jobId: string): Promise<JobDraft | null> {
   return {
     ...EMPTY_JOB_DRAFT,
     orgId: job.org_id,
-    title: job.title ?? '',
+    title: job.title_en ?? '',
+    titleKo: job.title_ko ?? '',
     jobType: job.job_type ?? EMPTY_JOB_DRAFT.jobType,
     headcount: job.headcount === null ? '' : String(job.headcount),
     payType: job.pay_type ?? EMPTY_JOB_DRAFT.payType,
     payAmount: job.pay_amount === null ? '' : String(toMajorUnits(job.pay_amount, currency)),
     currency,
-    videosPerCreator: job.video_count === null ? '' : String(job.video_count),
+    videosPerCreator:
+      job.video_count_text ?? (job.video_count === null ? '' : String(job.video_count)),
     videoLengthSec: job.video_length_sec === null ? '' : String(job.video_length_sec),
     isRolling: job.is_rolling,
     deadline: job.deadline ? toKstDate(job.deadline) : '',
@@ -84,7 +86,9 @@ export async function loadJobDraft(jobId: string): Promise<JobDraft | null> {
     productShipping: job.product_shipping,
     sampleRequired: job.sample_required,
     usageRights: job.usage_rights ?? EMPTY_JOB_DRAFT.usageRights,
-    brief: job.brief ?? '',
+    usageRightsText: (job.usage_rights_detail as { text?: string } | null)?.text ?? '',
+    brief: job.brief_en ?? '',
+    briefKo: job.brief_ko ?? '',
     referenceUrls: job.reference_video_urls,
     questions: (questions.data ?? []).filter((row) => row.preset_key === null).map(toQuestionDraft),
     warmupSteps: (steps.data ?? []).map((step) => ({

@@ -14,7 +14,7 @@ function toggle<T>(list: T[], item: T) {
   return list.includes(item) ? list.filter((value) => value !== item) : [...list, item];
 }
 
-// 3. 크리에이터 조건: 플랫폼(여러 개) + 기타 플랫폼 직접 입력(최대 3개), 얼굴 노출, 언어(여러 개), 국가(여러 개, 비우면 무관).
+// 3. 크리에이터 조건: 플랫폼(여러 개) + 옆의 "+ 기타" 로 직접 입력(최대 3개, 추가하면 필수), 얼굴 노출, 언어(여러 개), 국가(여러 개, 비우면 무관).
 export function ConditionsSection({ draft, errors, onChange }: SectionProps) {
   const t = useTranslations('jobCreate.conditions');
   const tJob = useTranslations('job');
@@ -23,8 +23,9 @@ export function ConditionsSection({ draft, errors, onChange }: SectionProps) {
 
   return (
     <FormSection id="job-conditions" number={3} title={t('title')}>
-      <FieldGroup legend={t('platforms')} hint={t('platformsHint')}>
-        <div className="flex flex-wrap gap-2">
+      {/* 플랫폼 칩 옆에 "+ 기타" 버튼. 누르면 칸이 생기고, 생긴 칸은 비워 두면 게시할 수 없다 (2026-12-15) */}
+      <FieldGroup legend={t('platforms')}>
+        <div className="flex flex-wrap items-center gap-2">
           {JOB_PLATFORMS.map((platform) => (
             <Chip
               key={platform}
@@ -33,26 +34,16 @@ export function ConditionsSection({ draft, errors, onChange }: SectionProps) {
               onChange={() => onChange({ platforms: toggle(draft.platforms, platform) })}
             />
           ))}
-        </div>
-        {errors.platforms && (
-          <p role="alert" className="text-xs text-danger">
-            {errors.platforms}
-          </p>
-        )}
-      </FieldGroup>
-
-      <FieldGroup
-        legend={t('otherPlatforms')}
-        hint={t('otherPlatformsHint', { max: JOB_LIMITS.otherPlatformsMax })}
-      >
-        <div className="flex flex-col gap-2">
           {draft.otherPlatforms.map((value, index) => (
-            <div key={index} className="flex items-center gap-2">
+            <div key={index} className="flex items-center gap-1">
               <Input
                 aria-label={t('otherPlatformItem', { n: index + 1 })}
+                aria-invalid={errors[`otherPlatforms.${index}`] ? true : undefined}
                 value={value}
                 maxLength={JOB_LIMITS.otherPlatformLength}
-                className="max-w-xs"
+                placeholder={t('otherPlatformPlaceholder')}
+                className="h-9 w-36"
+                autoFocus={value === '' && index === draft.otherPlatforms.length - 1}
                 onChange={(event) =>
                   onChange({
                     otherPlatforms: draft.otherPlatforms.map((item, i) =>
@@ -76,17 +67,33 @@ export function ConditionsSection({ draft, errors, onChange }: SectionProps) {
           {draft.otherPlatforms.length < JOB_LIMITS.otherPlatformsMax && (
             <Button
               size="sm"
-              className="self-start"
               onClick={() => onChange({ otherPlatforms: [...draft.otherPlatforms, ''] })}
             >
               {t('addOtherPlatform')}
             </Button>
           )}
         </div>
+        {(errors.platforms ||
+          draft.otherPlatforms.some((_, index) => errors[`otherPlatforms.${index}`]) ||
+          errors.otherPlatforms) && (
+          <p role="alert" className="text-xs text-danger">
+            {errors.platforms ??
+              errors.otherPlatforms ??
+              draft.otherPlatforms
+                .map((_, index) => errors[`otherPlatforms.${index}`])
+                .find(Boolean)}
+          </p>
+        )}
       </FieldGroup>
 
       <div className="grid gap-5 md:grid-cols-3">
-        <FieldGroup legend={t('face')}>
+        <FieldGroup
+          legend={
+            <>
+              {t('face')} <span className="text-danger">*</span>
+            </>
+          }
+        >
           <div className="flex flex-wrap gap-2">
             {FACE_REQUIREMENTS.map((value) => (
               <Chip
@@ -99,6 +106,11 @@ export function ConditionsSection({ draft, errors, onChange }: SectionProps) {
               />
             ))}
           </div>
+          {errors.faceRequirement && (
+            <p role="alert" className="text-xs text-danger">
+              {errors.faceRequirement}
+            </p>
+          )}
         </FieldGroup>
 
         <FieldGroup legend={t('languages')}>

@@ -9,7 +9,9 @@
     "previous": "Previous",
     "next": "Next",
     "required": "Required",
-    "optional": "Optional"
+    "optional": "Optional",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
   },
   "nav": {
     "label": "Main menu",
@@ -1481,7 +1483,8 @@
       "organic": "Organic only",
       "ads_30d": "Ads for 30 days",
       "ads_90d": "Ads for 90 days",
-      "unlimited": "No time limit"
+      "unlimited": "No time limit",
+      "custom": "Custom"
     },
     "sampleRequiredLong": "Sample video required",
     "applicants": "{count} applied"
@@ -1515,9 +1518,6 @@
       "viewResults": "{count, plural, one {Show # job} other {Show # jobs}}",
       "viewResultsPlain": "Show jobs",
       "all": "All",
-      "min": "Min",
-      "max": "Max",
-      "payHint": "Based on the US dollar equivalent",
       "sections": {
         "type": "Job type",
         "platform": "Platform",
@@ -1530,10 +1530,7 @@
       "shipping": "Product shipped",
       "sampleOptional": "Apply without a sample video",
       "verifiedOnly": "Verified brands only",
-      "rollingOnly": "Open-ended jobs only",
-      "payRangeBoth": "${min}–${max}",
-      "payRangeMin": "From ${min}",
-      "payRangeMax": "Up to ${max}"
+      "rollingOnly": "Open-ended jobs only"
     },
     "empty": {
       "title": "No jobs match these filters",
@@ -1836,6 +1833,32 @@
         "closed": "That action isn't available in the current state. Please refresh.",
         "hasCollaboration": "A job with started collaborations cannot be deleted. Hide it instead."
       }
+    },
+    "translation": {
+      "title": "Job post languages",
+      "langs": {
+        "en": "English",
+        "ko": "Korean"
+      },
+      "sourceBrand": "Written by the company",
+      "sourceAdmin": "Translated by our team",
+      "none": "No version in this language. Visitors in this language see the other version.",
+      "draft": "This is a draft. You can add a translation after it's published.",
+      "brandVersion": "Our team can't edit the version the company wrote.",
+      "original": "Original",
+      "titleField": "Title",
+      "briefField": "Brief",
+      "count": "{count}/{max}",
+      "add": "Add translation",
+      "edit": "Edit translation",
+      "save": "Save",
+      "cancel": "Cancel",
+      "remove": "Remove translation",
+      "removeConfirm": "Remove this translation? Visitors in this language will see the other version.",
+      "saved": "Translation saved.",
+      "removed": "Translation removed.",
+      "pair": "Add both a title and a brief.",
+      "tooLong": "Keep it to {max} characters or fewer."
     }
   },
   "adminUsers": {
@@ -2503,7 +2526,8 @@
       "shippingShort": "Shipping",
       "yes": "Yes",
       "no": "No",
-      "usageRights": "Usage rights"
+      "usageRights": "Usage rights",
+      "videoSpecText": "Up to {seconds}s · {videos} per creator"
     },
     "partyNotice": "COLLAPIA connects brands and creators and is not a party to collaboration agreements. When you are selected, both sides must accept the collaboration terms before the collaboration starts."
   },
@@ -2877,42 +2901,40 @@
       "brand": "Brand",
       "brandPlaceholder": "Choose a brand",
       "verified": "✓ Verified",
-      "jobTitle": "Job title",
-      "jobTitlePlaceholder": "e.g. App review canvas UGC · 30 videos",
+      "jobTitle": "Job title (English)",
+      "jobTitlePlaceholder": "e.g. App review Canvas UGC · 30 videos",
       "displayedAs": "Shown as:",
       "jobType": "Job type",
       "jobTypes": {
         "canvas_ugc": "Canvas UGC (dedicated account)",
         "single_ugc": "Single UGC",
         "review_unboxing": "Review · unboxing"
-      }
+      },
+      "jobTitleKo": "Job title (Korean)",
+      "jobTitlePlaceholderKo": "예: 앱 리뷰 캔버스 UGC · 영상 30개"
     },
     "recruit": {
       "title": "Recruiting and pay",
       "headcount": "Creators wanted",
       "payType": "Pay type",
       "amount": "Amount",
-      "amountHint": "In the currency’s main unit (20 = $20).",
       "currency": "Currency",
       "videosPerCreator": "Videos per creator",
       "videoLength": "Video length (seconds)",
-      "videoLengthHint": "The buttons fill in the box. Up to {max} seconds.",
       "seconds": "{seconds}s",
       "deadline": "Application deadline",
       "rolling": "Open-ended (no deadline)",
-      "rollingHint": "The date box is disabled and the job stays open until you close it.",
       "rollingRulesLabel": "Open-ended rules",
       "rollingRulesTitle": "Expiry of open-ended applications",
-      "rollingRules": "If an application has no status change for 90 days, it becomes “expired” and the creator is notified. The sample video of an expired application is deleted 30 days later."
+      "rollingRules": "If an application has no status change for 90 days, it becomes “expired” and the creator is notified. The sample video of an expired application is deleted 30 days later.",
+      "videosPerCreatorPlaceholder": "e.g. 3, 3–5"
     },
     "conditions": {
       "title": "Creator requirements",
       "platforms": "Platforms (choose any)",
-      "platformsHint": "You need at least one platform or other platform to publish.",
       "otherPlatforms": "Other platforms",
-      "otherPlatformsHint": "Type platforms that aren’t listed. Up to {max}.",
       "otherPlatformItem": "Other platform {n}",
-      "addOtherPlatform": "+ Add other platform",
+      "addOtherPlatform": "+ Other",
       "removeOtherPlatform": "Remove other platform {n}",
       "remove": "Remove",
       "face": "Face on camera",
@@ -2923,7 +2945,8 @@
       },
       "languages": "Languages (choose any)",
       "countries": "Countries (choose any)",
-      "anyCountry": "Any"
+      "anyCountry": "Any",
+      "otherPlatformPlaceholder": "Platform name"
     },
     "production": {
       "title": "Production and rights",
@@ -2938,11 +2961,12 @@
         "organic": "Organic posts only",
         "ads_30d": "Ads for 30 days",
         "ads_90d": "Ads for 90 days",
-        "unlimited": "No time limit"
+        "unlimited": "No time limit",
+        "custom": "Custom"
       },
-      "brief": "Brief",
+      "brief": "Brief (English)",
       "briefCount": "{count}/{max}",
-      "briefPlaceholder": "Product description, must-haves, don’ts and reference links",
+      "briefPlaceholder": "Product, must-include points, don'ts, reference links",
       "references": "Reference video links",
       "referencesHint": "TikTok, Instagram or YouTube links, or Google Drive links. Up to {max}.",
       "referenceItem": "Reference video link {n}",
@@ -2952,7 +2976,11 @@
       "attachments": "Brief files",
       "attachmentsHint": "PDFs or images, up to {max}.",
       "addAttachment": "Add files",
-      "removeAttachment": "Remove {name}"
+      "removeAttachment": "Remove {name}",
+      "briefKo": "Brief (Korean)",
+      "briefPlaceholderKo": "제품 설명, 꼭 넣을 내용, 금지 사항, 참고 링크",
+      "usageCustom": "Usage rights details",
+      "usageCustomPlaceholder": "e.g. Ads for 60 days, reposting on brand channels"
     },
     "questions": {
       "title": "Application questions",
@@ -2973,7 +3001,6 @@
           "galaxy": "Galaxy"
         }
       },
-      "intro": "Questions creators answer when they apply. You don’t need to ask what their profile or portfolio already shows (country, language, face on camera). Required answers and auto-reject rules are never shown to creators.",
       "canvasAuto": "Can you run a dedicated account for this app? (added automatically for canvas UGC)",
       "autoAdded": "Added automatically",
       "questionLabel": "Question {n}",
@@ -3002,8 +3029,6 @@
     "warmup": {
       "title": "Dedicated account and warm-up after selection",
       "aside": "(canvas UGC only · up to {max})",
-      "autoAccount": "Registering an activity account is added automatically for each platform of the job and can’t be removed.",
-      "optional": "You can leave warm-up steps empty. Registering an activity account and your approval to start stay as they are.",
       "loadTemplate": "Load brand default template",
       "stepTitle": "Step {n} title",
       "platform": "Platform",
@@ -3035,7 +3060,12 @@
           "title": "Reposts",
           "description": "Repost at least 5 videos related to the niche."
         }
-      }
+      },
+      "infoLabel": "About active accounts and warm-up",
+      "infoTitle": "Active account · warm-up after selection",
+      "infoAccount": "Active account: selected creators post the link of the account they'll use for this job on each platform ({platforms}). This step is added automatically and can't be removed.",
+      "infoAccountNoPlatform": "Active account: selected creators post the link of the account they'll use for this job on each of the job's platforms. This step is added automatically and can't be removed.",
+      "infoWarmup": "Warm-up: activities you ask creators to do to grow that account before posting (e.g. daily use, likes, follows). It's optional, so add steps only if you need them."
     },
     "preview": {
       "label": "Preview card",
@@ -3043,21 +3073,25 @@
       "brandPlaceholder": "Brand"
     },
     "footer": {
-      "note": "You can publish right away, verified or not. Unverified brands are marked “Unverified brand”.",
+      "note": "Unverified brands can publish right away and are marked “Unverified brand”.",
       "unverified": "If you choose an unverified brand ({name}), it is marked “Unverified brand”",
       "postCount": "{count}/{limit} open",
-      "applyVerification": "Apply for verification"
+      "applyVerification": "Apply for verification",
+      "stepOne": "Pressing Next saves what you've written as a draft."
     },
     "actions": {
       "saveDraft": "Save draft",
       "publish": "Publish job",
-      "saving": "Working"
+      "saving": "Working",
+      "next": "Next",
+      "back": "Back"
     },
     "status": {
       "draftSaved": "Draft saved.",
       "publishedTitle": "Your job is live",
       "publishedBody": "We’ll let you know when creators apply.",
-      "viewMyJobs": "View my jobs"
+      "viewMyJobs": "View my jobs",
+      "stepOneMissing": "Some fields still need filling in. Check the messages in red."
     },
     "errors": {
       "required": "This field is required.",
@@ -3071,10 +3105,25 @@
       "notAllowedDomain": "Only TikTok, Instagram, YouTube and Google Drive links are accepted.",
       "unknownOption": "That value isn’t available.",
       "orgPostLimit": "An unverified brand can have {limit} jobs open at a time. Close an existing job or apply for verification.",
-      "termsAckRequired": "To publish, please accept responsibility for the collaboration agreement."
+      "termsAckRequired": "To publish, please accept responsibility for the collaboration agreement.",
+      "needOneLang": "Add a title and brief in English or Korean.",
+      "langPair": "To use this language, add both a title and a brief."
     },
     "termsNotice": {
       "label": "Collaboration agreement notice"
+    },
+    "contentLang": {
+      "label": "Job post language",
+      "en": "English",
+      "ko": "Korean",
+      "filled": "· added",
+      "hasError": "· check",
+      "hint": "Write in English or Korean. If you write both, visitors see the one in their language."
+    },
+    "steps": {
+      "label": "Job posting steps",
+      "content": "Job details",
+      "application": "Application · publish"
     }
   },
   "manager": {
