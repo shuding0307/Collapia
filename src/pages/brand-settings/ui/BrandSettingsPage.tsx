@@ -84,6 +84,7 @@ export async function BrandSettingsPage({ params }: Props) {
             website: org.website ?? '',
             industry: org.industryKey ?? guessIndustry(org.industry),
             country: org.country,
+            countryText: org.countryText ?? '',
           }}
         />
       </Card>

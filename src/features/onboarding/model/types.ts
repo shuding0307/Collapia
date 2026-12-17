@@ -22,8 +22,12 @@ export interface CompanyInfoInput {
   website: string;
   industry: string;
   country: string;
+  /** 국가를 목록에서 못 골라 직접 적은 이름 (country 가 OTHER_COUNTRY 일 때) */
+  countryText: string;
   /** "협업 조건을 지킵니다" 동의 (필수) */
   termsAck: boolean;
+  /** "이 회사를 대표해 브랜드 페이지를 만들 권한이 있다" 동의 (필수) */
+  representativeAck: boolean;
 }
 
 export interface ManagerInfoInput {

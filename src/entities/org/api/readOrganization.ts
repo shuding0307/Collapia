@@ -10,7 +10,7 @@ import { INDUSTRY_KEYS } from '../model/industries';
 import type { OrgManager, OrgProfile } from '../model/types';
 
 const ORG_SELECT =
-  'id, slug, name, logo_path, cover_path, verification_status, verified_domain, industry, country, website, description, created_at';
+  'id, slug, name, logo_path, cover_path, verification_status, verified_domain, industry, country, country_text, website, description, created_at';
 
 function isIndustryKey(value: string): value is (typeof INDUSTRY_KEYS)[number] {
   return (INDUSTRY_KEYS as readonly string[]).includes(value);
@@ -62,6 +62,7 @@ async function readOrganization(
     industry: isIndustryKey(industry) ? tIndustry(industry) : industry,
     industryKey: isIndustryKey(industry) ? industry : undefined,
     country: org.country ?? 'KR',
+    countryText: org.country_text,
     website: org.website,
     description: org.description ?? '',
     stats: { totalSelected: 0, avgResponseDays: null, joinedMonth: org.created_at.slice(0, 7) },

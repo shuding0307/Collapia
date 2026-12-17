@@ -6,12 +6,14 @@ export interface NewBrandInput {
   website: string;
   industry: string;
   country: string;
+  /** "이 회사를 대표(대행)해 브랜드 페이지를 만들 권한이 있다" 동의 (필수) */
+  representativeAck: boolean;
 }
 
 export const NEW_BRAND_LIMITS = { name: 80 } as const;
 
 export interface Issue {
-  code: 'required' | 'tooLong' | 'invalidUrl' | 'brandNameTaken';
+  code: 'required' | 'tooLong' | 'invalidUrl' | 'brandNameTaken' | 'representativeAckRequired';
   params?: Record<string, number>;
 }
 export type Issues = Record<string, Issue>;
@@ -38,5 +40,6 @@ export function validateNewBrand(input: NewBrandInput): Issues {
   if (!(PROFILE_COUNTRY_OPTIONS as readonly string[]).includes(input.country)) {
     issues.country = { code: 'required' };
   }
+  if (!input.representativeAck) issues.representativeAck = { code: 'representativeAckRequired' };
   return issues;
 }

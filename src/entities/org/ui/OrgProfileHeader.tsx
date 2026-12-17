@@ -2,6 +2,7 @@ import { useLocale, useTranslations } from 'next-intl';
 
 import { Avatar, Card } from '@/shared/ui';
 
+import { orgCountryLabel } from '../lib/countryLabel';
 import type { OrgProfile } from '../model/types';
 
 import { OrgVerifiedBadge } from './OrgVerifiedBadge';
@@ -33,7 +34,9 @@ export function OrgProfileHeader({ org, openJobCount, actions }: Props) {
     month: 'long',
     timeZone: 'UTC',
   }).format(new Date(`${org.stats.joinedMonth}-01T00:00:00Z`));
-  const meta = [org.industry, regionNames.of(org.country) ?? org.country];
+  const meta = [org.industry, orgCountryLabel(regionNames, org.country, org.countryText)].filter(
+    Boolean,
+  );
 
   return (
     <header className="flex flex-col">

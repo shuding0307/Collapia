@@ -5,6 +5,7 @@ import { REVIEWS_ENABLED } from '@/shared/config/features';
 import { Link } from '@/shared/i18n';
 import { Avatar } from '@/shared/ui';
 
+import { orgCountryLabel } from '../lib/countryLabel';
 import type { BrandCard } from '../model/brandDirectory';
 
 import { OrgVerifiedBadge } from './OrgVerifiedBadge';
@@ -33,7 +34,12 @@ export function BrandCardItem({ brand }: Props) {
         </div>
       </div>
       <p className="text-sm text-neutral-600">
-        {tIndustry(brand.industry as 'beauty')} · {regionNames.of(brand.country) ?? brand.country}
+        {[
+          tIndustry(brand.industry as 'beauty'),
+          orgCountryLabel(regionNames, brand.country, brand.countryText),
+        ]
+          .filter(Boolean)
+          .join(' · ')}
       </p>
       <div className="mt-auto flex items-center justify-between gap-2 text-sm">
         <span className="font-semibold text-neutral-900 tabular-nums">

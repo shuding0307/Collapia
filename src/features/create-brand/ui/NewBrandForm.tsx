@@ -1,5 +1,7 @@
 'use client';
 
+// 새 브랜드 등록: 이름·웹사이트·업종·국가. 만들면 미인증 브랜드로 시작하고 바로 공고를 올릴 수 있다.
+
 import { BadgeCheck } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useState, useTransition } from 'react';
@@ -7,7 +9,7 @@ import { useState, useTransition } from 'react';
 import { PROFILE_COUNTRY_OPTIONS } from '@/entities/creator';
 import { INDUSTRY_KEYS } from '@/entities/org';
 import { Link } from '@/shared/i18n';
-import { Button, buttonStyles, Card, Field, Input, Notice, Select } from '@/shared/ui';
+import { Button, buttonStyles, Card, Checkbox, Field, Input, Notice, Select } from '@/shared/ui';
 
 import { createBrand } from '../api/createBrand.action';
 import { NEW_BRAND_LIMITS } from '../model/validate';
@@ -15,8 +17,6 @@ import { NEW_BRAND_LIMITS } from '../model/validate';
 interface Props {
   defaultCountry: string;
 }
-
-// 새 브랜드 등록: 이름·웹사이트·업종·국가. 만들면 미인증 브랜드로 시작하고 바로 공고를 올릴 수 있다.
 export function NewBrandForm({ defaultCountry }: Props) {
   const t = useTranslations('newBrand');
   const tIndustry = useTranslations('onboarding.industries');
@@ -26,6 +26,7 @@ export function NewBrandForm({ defaultCountry }: Props) {
   const [website, setWebsite] = useState('');
   const [industry, setIndustry] = useState('');
   const [country, setCountry] = useState(defaultCountry);
+  const [representativeAck, setRepresentativeAck] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [message, setMessage] = useState('');
   const [created, setCreated] = useState('');
@@ -42,7 +43,13 @@ export function NewBrandForm({ defaultCountry }: Props) {
   function submit(event: React.FormEvent) {
     event.preventDefault();
     startTransition(async () => {
-      const result = await createBrand({ name, website, industry, country });
+      const result = await createBrand({
+        name,
+        website,
+        industry,
+        country,
+        representativeAck,
+      });
       if (result.ok) setCreated(result.data.name);
       else {
         setErrors(result.fieldErrors ?? {});
@@ -155,6 +162,22 @@ export function NewBrandForm({ defaultCountry }: Props) {
             ))}
           </Select>
         </Field>
+      </div>
+      <div className="flex flex-col gap-2">
+        <Checkbox
+          label={t('representativeAck')}
+          checked={representativeAck}
+          aria-invalid={errors.representativeAck ? true : undefined}
+          onChange={(event) => {
+            setRepresentativeAck(event.target.checked);
+            clearError('representativeAck');
+          }}
+        />
+        {errors.representativeAck && (
+          <p role="alert" className="text-xs text-danger">
+            {errors.representativeAck}
+          </p>
+        )}
       </div>
       <div className="flex flex-col-reverse gap-2 md:flex-row md:justify-end">
         <Link href="/me/brands" className={buttonStyles()}>
