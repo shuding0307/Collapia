@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server';
 
 import { countUnread } from '@/entities/notification/server';
 import type { Viewer } from '@/entities/viewer';
+import { isPrelaunchMode, PRE_REGISTER_PATHS } from '@/shared/config/prelaunch';
 import { Link } from '@/shared/i18n';
 import { buttonStyles } from '@/shared/ui';
 
@@ -21,7 +22,9 @@ export async function HeaderViewerArea({ viewer }: Props) {
   const t = await getTranslations('nav');
   // 페이지마다 안 읽은 수만 센다. 목록은 종을 열 때 읽는다.
   const unreadCount = viewer && viewer.role !== 'admin' ? await countUnread(viewer.id) : null;
-  const items = NAV_BY_ROLE[viewer?.role ?? 'guest'].map((item) => ({
+  // 사전 신청 모드에서는 공고 목록이 닫혀 있어 비로그인 메뉴(공고 찾기)를 비운다
+  const hidesGuestNav = !viewer && isPrelaunchMode();
+  const items = (hidesGuestNav ? [] : NAV_BY_ROLE[viewer?.role ?? 'guest']).map((item) => ({
     href: item.href,
     label: t(item.labelKey),
   }));
@@ -50,6 +53,11 @@ export async function HeaderViewerArea({ viewer }: Props) {
           </>
         ) : (
           <>
+            {isPrelaunchMode() && (
+              <Link href={PRE_REGISTER_PATHS.creator} className={buttonStyles({ size: 'sm' })}>
+                {t('preRegister')}
+              </Link>
+            )}
             <HeaderLoginLink>{t('login')}</HeaderLoginLink>
             <Link href="/signup" className={buttonStyles({ variant: 'primary', size: 'sm' })}>
               {t('signup')}
