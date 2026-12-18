@@ -80,6 +80,7 @@ export async function BrandSettingsPage({ params }: Props) {
           orgId={org.id}
           canEdit={canEdit}
           isNameLocked={org.verification.isVerified}
+          logoUrl={org.logoUrl}
           initial={{
             name: org.name,
             description: org.description,

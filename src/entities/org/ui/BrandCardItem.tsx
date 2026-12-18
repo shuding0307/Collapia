@@ -27,7 +27,7 @@ export function BrandCardItem({ brand }: Props) {
       className="flex h-full flex-col gap-4 rounded-card border border-neutral-200 bg-neutral-0 p-5 transition-colors hover:border-neutral-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
     >
       <div className="flex items-center gap-4">
-        <Avatar name={brand.name} shape="square" size="lg" />
+        <Avatar name={brand.name} src={brand.logoUrl} shape="square" size="lg" />
         <div className="flex min-w-0 flex-col gap-1">
           <span className="truncate text-base font-semibold text-neutral-900">{brand.name}</span>
           {brand.isVerified && <OrgVerifiedBadge domain={null} />}

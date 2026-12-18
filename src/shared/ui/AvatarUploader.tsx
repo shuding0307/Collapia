@@ -15,10 +15,19 @@ interface Props {
   avatarUrl: string | null;
   /** 올린 사진 경로(또는 지우기 null)를 내 프로필에 연결하는 서버 액션 */
   onSave: (path: string | null) => Promise<ActionResult<{ avatarUrl: string | null }>>;
+  /** 파일 올리기 (기본은 내 프로필 사진, 브랜드 로고는 uploadOrgLogo 를 넘긴다) */
+  upload?: typeof uploadAvatar;
+  shape?: 'circle' | 'square';
 }
 
 // 프로필 사진: 고르면 바로 올려서 저장한다 (아래 "기본 정보" 저장 버튼과 따로). 서버가 정사각형 webp 로 다시 만들어 EXIF 를 지운다.
-export function AvatarUploader({ name, avatarUrl, onSave }: Props) {
+export function AvatarUploader({
+  name,
+  avatarUrl,
+  onSave,
+  upload = uploadAvatar,
+  shape = 'circle',
+}: Props) {
   const t = useTranslations('editProfile.basic');
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -29,7 +38,7 @@ export function AvatarUploader({ name, avatarUrl, onSave }: Props) {
   function change(file: File) {
     setMessage(null);
     startTransition(async () => {
-      const uploaded = await uploadAvatar(file);
+      const uploaded = await upload(file);
       if ('error' in uploaded) {
         setMessage({ tone: 'error', text: t(`photoErrors.${uploaded.error}`) });
         return;
@@ -66,7 +75,7 @@ export function AvatarUploader({ name, avatarUrl, onSave }: Props) {
 
   return (
     <div className="flex items-center gap-4">
-      <Avatar name={name} src={url} size="xl" />
+      <Avatar name={name} src={url} size="xl" shape={shape} />
       <div className="flex flex-col gap-1.5">
         <div className="flex flex-wrap items-center gap-2">
           <label

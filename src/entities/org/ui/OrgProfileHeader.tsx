@@ -45,6 +45,7 @@ export function OrgProfileHeader({ org, openJobCount, actions }: Props) {
         <div className="flex flex-wrap items-end gap-x-5 gap-y-4">
           <Avatar
             name={org.name}
+            src={org.logoUrl}
             shape="square"
             size="xl"
             className="-mt-14 border-4 border-neutral-0 md:-mt-16 md:size-24 md:text-3xl"
