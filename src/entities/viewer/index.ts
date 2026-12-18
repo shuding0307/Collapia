@@ -4,6 +4,6 @@ export {
   PREVIEW_ROLE_COOKIE,
   PREVIEW_ROLES,
   type PreviewRole,
-} from './config/preview';
+} from '@/shared/config/preview-role';
 export type { OrgMemberRole, Viewer, ViewerOrg, ViewerRole } from './model/types';
 export { isBrandOwner, requireMfa } from './api/requireMfa';

@@ -3,11 +3,8 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 
 import { listApplicants } from '@/entities/applicant/server';
-import { getJobById, listOrgJobs } from '@/entities/job/server';
-import { getBrandIdentity } from '@/entities/collaboration/server';
-import { getOrganizationBySlug } from '@/entities/org/server';
+import { getJobById } from '@/entities/job/server';
 import { getViewer } from '@/entities/viewer';
-import { ApplicantJobSelect } from '@/features/filter-applicants';
 import { Link, redirect, type Locale } from '@/shared/i18n';
 import { loginHref } from '@/shared/lib';
 import { buttonStyles, PageContainer } from '@/shared/ui';
@@ -38,21 +35,10 @@ export async function ApplicantsPage({ params }: Props) {
     redirect({ href: '/studio/jobs', locale: typedLocale });
   }
 
-  const orgs = await Promise.all(viewer.orgs.map((item) => getOrganizationBySlug(item.slug)));
-  const [t, identity, applicants, jobLists] = await Promise.all([
+  const [t, applicants] = await Promise.all([
     getTranslations('applicants'),
-    getBrandIdentity(job.org.slug),
     listApplicants(job.id, viewer.id),
-    Promise.all(orgs.map((org) => (org ? listOrgJobs(org.id) : []))),
   ]);
-  // 관리자는 브랜드에 속하지 않아서 지금 보는 공고만 고를 수 있다.
-  const jobOptions = isAdmin
-    ? [{ id: job.id, title: job.title, applicantCount: job.applicantCount }]
-    : jobLists.flat().map((item) => ({
-        id: item.id,
-        title: item.title,
-        applicantCount: item.applicantCount,
-      }));
 
   return (
     <PageContainer className="flex flex-col gap-6">
@@ -73,7 +59,6 @@ export async function ApplicantsPage({ params }: Props) {
           <h1 className="text-2xl font-semibold text-neutral-900">{job.title}</h1>
         </div>
         <div className="flex flex-col gap-2 md:flex-row">
-          <ApplicantJobSelect currentJobId={job.id} jobs={jobOptions} />
           {!isAdmin && (
             <Link href="/creators" className={buttonStyles()}>
               {t('suggest')}
@@ -88,7 +73,6 @@ export async function ApplicantsPage({ params }: Props) {
         deadline={job.deadline}
         initialApplicants={applicants}
         readOnly={isAdmin}
-        org={{ slug: job.org.slug, name: job.org.name, hasIdentity: identity !== null }}
       />
     </PageContainer>
   );

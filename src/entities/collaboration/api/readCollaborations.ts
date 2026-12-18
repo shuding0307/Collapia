@@ -260,6 +260,13 @@ async function readCollaborations(filter: CollaborationFilter): Promise<Collabor
       return {
         id: step.id,
         kind: isAccount ? 'account' : 'warmup',
+        platform:
+          isAccount &&
+          (step.platform === 'tiktok' ||
+            step.platform === 'instagram' ||
+            step.platform === 'youtube')
+            ? step.platform
+            : null,
         title:
           isAccount && step.platform
             ? tStep('title', {

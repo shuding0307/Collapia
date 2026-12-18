@@ -1,11 +1,8 @@
 import { getTranslations } from 'next-intl/server';
 
-import {
-  isCompanySignupOpen,
-  isPrelaunchMode,
-  PRE_REGISTER_PATHS,
-} from '@/shared/config/prelaunch';
+import { isCompanySignupOpen, isPrelaunchMode } from '@/shared/config/prelaunch';
 import { Link } from '@/shared/i18n';
+import { RoleTabList } from '../LandingRoleTabs';
 import { buttonStyles, PageContainer } from '@/shared/ui';
 
 interface Props {
@@ -20,9 +17,14 @@ export async function BrandHeroSection({ isLead = true }: Props) {
   return (
     <section
       aria-labelledby="brand-hero-title"
-      className={isLead ? 'pt-8 pb-16 break-keep md:pb-20' : 'py-16 break-keep md:py-24'}
+      className={
+        isLead
+          ? 'mt-6 border-b border-neutral-200 bg-accent-subtle py-14 break-keep md:min-h-[620px]'
+          : 'py-16 break-keep md:py-24'
+      }
     >
       <PageContainer className="flex flex-col gap-6">
+        {isLead && !isPrelaunchMode() && <RoleTabList className="mb-4" />}
         <Heading
           id="brand-hero-title"
           className="max-w-3xl text-3xl leading-tight font-semibold tracking-tight text-neutral-900 md:text-5xl md:leading-tight"
@@ -33,17 +35,8 @@ export async function BrandHeroSection({ isLead = true }: Props) {
         <p className="max-w-xl text-base leading-relaxed text-neutral-600 md:text-lg">
           {t('description')}
         </p>
-        {isPrelaunchMode() && !isCompanySignupOpen() ? (
-          <div className="flex flex-col items-start gap-3">
-            <Link
-              href={PRE_REGISTER_PATHS.brand}
-              className={buttonStyles({ variant: 'primary', size: 'lg' })}
-            >
-              {t('preRegister')}
-            </Link>
-            <p className="text-sm text-neutral-500">{t('prelaunchNote')}</p>
-          </div>
-        ) : (
+        {/* 사전 신청 모드에서 회사 가입이 닫혀 있는 동안은 버튼을 두지 않는다 (기업 사전 신청은 없앴다) */}
+        {(!isPrelaunchMode() || isCompanySignupOpen()) && (
           <Link
             href="/signup"
             className={buttonStyles({ variant: 'primary', className: 'self-start' })}

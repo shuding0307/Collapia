@@ -39,6 +39,7 @@ export async function JobHeader({ job }: Props) {
       <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-3 md:gap-x-5 md:gap-y-1.5">
         <Avatar
           name={job.org.name}
+          src={job.org.logoUrl}
           shape="square"
           size="lg"
           className="row-start-1 md:row-span-2"
@@ -50,12 +51,10 @@ export async function JobHeader({ job }: Props) {
           >
             {job.org.name}
           </Link>
-          {job.org.isVerified ? (
+          {job.org.isVerified && (
             <Badge icon={<BadgeCheck aria-hidden size={12} strokeWidth={1.5} />}>
               {tJob('verified')}
             </Badge>
-          ) : (
-            <Badge className="border-dashed">{tJob('unverified')}</Badge>
           )}
           {job.managerName && job.managerId && (
             <span>

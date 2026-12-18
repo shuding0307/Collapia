@@ -9,6 +9,8 @@ export interface CollaborationStep {
   id: string;
   /** account: 공고 플랫폼마다 자동으로 생기는 활동 계정 등록 (필수, 지울 수 없다) */
   kind: 'account' | 'warmup';
+  /** 활동 계정 등록 단계의 플랫폼 (목업 · 예전 데이터는 없다) */
+  platform?: 'tiktok' | 'instagram' | 'youtube' | null;
   title: string;
   description: string;
   /** 필요한 제출물 (회사가 켠 것만) */
@@ -47,7 +49,7 @@ export interface AgreementTerms {
   videoCountText?: string | null;
   maxLengthSec: number;
   platforms: ('tiktok' | 'instagram' | 'youtube')[];
-  usageRights: 'organic' | 'ads_30d' | 'ads_90d' | 'unlimited' | 'custom';
+  usageRights: 'organic' | 'ads_30d' | 'ads_90d' | 'ads_180d' | 'ads_365d' | 'unlimited' | 'custom';
   /** 사용 권한을 직접 입력했을 때의 글 (usageRights = custom) */
   usageRightsText?: string | null;
   productShipping: boolean;

@@ -77,7 +77,7 @@ export async function readOrgConnections(orgId: string): Promise<OrgConnections>
       .order('created_at'),
     supabase
       .from('org_invites')
-      .select('id, email, created_at, expires_at, status')
+      .select('id, email, created_at, expires_at, status, role_title')
       .eq('org_id', orgId)
       .eq('status', 'pending')
       .order('created_at', { ascending: false }),
@@ -115,6 +115,7 @@ export async function readOrgConnections(orgId: string): Promise<OrgConnections>
     sentOn: day(row.created_at),
     expiresOn: day(row.expires_at),
     status: new Date(row.expires_at).getTime() > now ? 'pending' : 'expired',
+    roleTitle: row.role_title,
   }));
   return { requests, invites: sentInvites, managers };
 }

@@ -15,9 +15,14 @@ import {
 } from '@/entities/collaboration';
 import { toSocialHandle } from '@/entities/creator';
 import { AgreementChangeSection } from '@/features/change-agreement-terms';
+import { AGREEMENT_CHANGE_ENABLED } from '@/shared/config/features';
 import { ReportButton } from '@/features/report-content';
 import { AgreementCard } from '@/features/respond-to-agreement';
-import { StepSubmitForm, type WarmupSubmission } from '@/features/submit-warmup-step';
+import {
+  ActivityAccountsForm,
+  StepSubmitForm,
+  type WarmupSubmission,
+} from '@/features/submit-warmup-step';
 import { WriteReviewButton } from '@/features/write-review';
 import { REVIEWS_ENABLED } from '@/shared/config/features';
 import { Link } from '@/shared/i18n';
@@ -36,6 +41,11 @@ function formatDay(date: string, locale: string) {
   }).format(new Date(`${date}T00:00:00Z`));
 }
 
+// 활동 계정 등록 중 계정 링크만 받는 단계 (공고 플랫폼마다 자동으로 생기는 것)
+function isGroupedAccountStep(step: CollaborationStep) {
+  return step.kind === 'account' && step.requires.length === 1 && step.requires[0] === 'link';
+}
+
 // 15 협업 상세 · 웜업 진행 (크리에이터용): 진행 바, 처음에는 조건 확인(동의 / 거절), 장기는 활동 계정 등록 + 웜업 단계 제출, 오른쪽에 진행 안내·채팅·브랜드 페이지·후기.
 // 제출·동의하면 이 화면의 단계가 바로 바뀐다 (목업: 새로고침하면 처음으로).
 export function CollaborationWorkspace({ initial }: Props) {
@@ -51,6 +61,10 @@ export function CollaborationWorkspace({ initial }: Props) {
   const isPendingAgreement = collaboration.agreement.status === 'pending';
   const isClosedByAgreement =
     collaboration.agreement.status === 'declined' || collaboration.agreement.status === 'expired';
+
+  // 활동 계정 등록 단계(계정 링크만 받는 것)는 한 카드에 플랫폼별 칸으로 모아 낸다 (2026-12-18). 나머지는 단계마다 카드.
+  const accountSteps = collaboration.steps.filter(isGroupedAccountStep);
+  const otherSteps = collaboration.steps.filter((step) => !isGroupedAccountStep(step));
 
   const segments = isLong
     ? (['agreement', 'warmup', 'review', 'active'] as const)
@@ -181,7 +195,7 @@ export function CollaborationWorkspace({ initial }: Props) {
           />
         )}
 
-        {!isPendingAgreement && !isClosedByAgreement && (
+        {AGREEMENT_CHANGE_ENABLED && !isPendingAgreement && !isClosedByAgreement && (
           <AgreementChangeSection
             collaborationId={collaboration.id}
             stage={collaboration.stage}
@@ -215,7 +229,20 @@ export function CollaborationWorkspace({ initial }: Props) {
               </Notice>
             )}
             <ul className="flex flex-col gap-4">
-              {collaboration.steps.map((step) => {
+              {accountSteps.length > 0 && (
+                <li className="flex flex-col gap-3 rounded-card border border-neutral-200 bg-neutral-0 p-5">
+                  <h3 className="text-base font-semibold text-neutral-900">{t('accountsTitle')}</h3>
+                  <p className="text-sm text-neutral-600">{t('accountsHint')}</p>
+                  <ActivityAccountsForm
+                    collaborationId={collaboration.id}
+                    steps={accountSteps}
+                    agreementStatus="accepted"
+                    statusLabel={(status) => tStep(status)}
+                    onSubmitted={handleSubmitted}
+                  />
+                </li>
+              )}
+              {otherSteps.map((step) => {
                 const canSubmit = step.status === 'todo' || step.status === 'revision';
                 return (
                   <li

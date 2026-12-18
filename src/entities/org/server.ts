@@ -6,6 +6,8 @@ export {
   getOrganizationMeta,
   listOrgConnections,
   listOrgReviews,
+  readCanManageOrg,
+  readIsCreatorOfOwnerlessOrg,
   readMyJoinRequests,
   searchBrandDirectory,
   searchBrandsByName,

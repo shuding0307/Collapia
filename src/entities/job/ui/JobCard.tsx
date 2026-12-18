@@ -48,6 +48,7 @@ export function JobCard({ job, isCompact = false }: Props) {
     >
       <Avatar
         name={job.org.name}
+        src={job.org.logoUrl}
         shape="square"
         size="lg"
         className={cn('hidden', !isCompact && 'md:inline-flex')}
@@ -80,9 +81,7 @@ export function JobCard({ job, isCompact = false }: Props) {
             <Badge icon={<BadgeCheck aria-hidden size={12} strokeWidth={1.5} />}>
               {t('verified')}
             </Badge>
-          ) : (
-            <Badge className="border-dashed">{t('unverified')}</Badge>
-          )}
+          ) : null}
         </p>
 
         <ul className="flex flex-wrap gap-1.5">

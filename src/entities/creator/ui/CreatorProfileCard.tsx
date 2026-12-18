@@ -4,7 +4,7 @@ import { useLanguageLabel } from '@/shared/i18n';
 import { formatMoney } from '@/shared/lib';
 import { Avatar, Card, Tag } from '@/shared/ui';
 
-import { toSocialHandle } from '../lib/socialHandle';
+import { toSocialHandle } from '@/shared/lib';
 import type { CreatorProfile } from '../model/types';
 
 interface Props {

@@ -13,6 +13,7 @@ import {
   type CollaborationStep,
   type StepStatus,
 } from '@/entities/collaboration';
+import { CreatorPanelHeader } from '@/entities/creator';
 import {
   EndCollaborationButton,
   StartActivityButton,
@@ -20,13 +21,14 @@ import {
 } from '@/features/manage-collaboration';
 import { TeamNotes } from '@/features/manage-team-notes';
 import { AgreementChangeSection } from '@/features/change-agreement-terms';
+import { AGREEMENT_CHANGE_ENABLED } from '@/shared/config/features';
 import { ReportButton } from '@/features/report-content';
 import { StartChatButton } from '@/features/start-chat-with-creator';
 import { WriteReviewButton } from '@/features/write-review';
 import { REVIEWS_ENABLED } from '@/shared/config/features';
-import { Link, useLanguageLabel } from '@/shared/i18n';
+import { Link } from '@/shared/i18n';
 import { cn } from '@/shared/lib';
-import { Avatar, Badge, Button, buttonStyles, Dialog } from '@/shared/ui';
+import { Badge, Button, buttonStyles, Dialog, PanelSection } from '@/shared/ui';
 
 import { StageBadge } from './StageBadge';
 
@@ -172,10 +174,7 @@ export function CollaborationDetail({
   onAgreementChange,
 }: Props) {
   const t = useTranslations('collabs.detail');
-  const tForm = useTranslations('collabs.form');
   const locale = useLocale();
-  const languageLabel = useLanguageLabel();
-  const regionNames = new Intl.DisplayNames(locale, { type: 'region' });
   const isLong = collaboration.form === 'long';
   const segments = isLong
     ? (['agreement', 'warmup', 'review', 'active'] as const)
@@ -197,26 +196,15 @@ export function CollaborationDetail({
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex items-center gap-3">
-        <Avatar name={creator.name} size="lg" />
-        <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <p className="text-base font-semibold text-neutral-900">{creator.name}</p>
-          <p className="text-sm text-neutral-600">
-            {regionNames.of(creator.country) ?? creator.country} ·{' '}
-            {creator.languages.map((code) => languageLabel(code)).join(', ')} ·{' '}
-            <Link href={`/creators/${creator.handle}`} className="underline underline-offset-2">
-              {t('profile')}
-            </Link>
-          </p>
-        </div>
-        <StageBadge stage={collaboration.stage} />
-      </div>
-
-      <p className="text-sm text-neutral-600">
-        {collaboration.jobTitle} ·{' '}
-        <span className="font-semibold text-neutral-900">{tForm(collaboration.form)}</span> ·{' '}
-        {t('selectedOn', { date: formatDay(collaboration.selectedOn) })}
-      </p>
+      <CreatorPanelHeader
+        creator={creator}
+        meta={
+          <Link href={`/creators/${creator.handle}`} className="underline underline-offset-2">
+            {t('profile')}
+          </Link>
+        }
+        trailing={<StageBadge stage={collaboration.stage} />}
+      />
 
       <ol
         className="grid gap-2"
@@ -271,13 +259,15 @@ export function CollaborationDetail({
         </Button>
       </section>
 
-      <AgreementChangeSection
-        collaborationId={collaboration.id}
-        stage={collaboration.stage}
-        agreement={collaboration.agreement}
-        side="brand"
-        onAgreementChange={onAgreementChange}
-      />
+      {AGREEMENT_CHANGE_ENABLED && (
+        <AgreementChangeSection
+          collaborationId={collaboration.id}
+          stage={collaboration.stage}
+          agreement={collaboration.agreement}
+          side="brand"
+          onAgreementChange={onAgreementChange}
+        />
+      )}
 
       {isLong && !isPendingAgreement && (
         <section className="flex flex-col gap-3">
@@ -348,15 +338,14 @@ export function CollaborationDetail({
         />
       </div>
 
-      <section className="flex flex-col gap-3 border-t border-neutral-200 pt-5">
-        <h3 className="text-sm font-semibold text-neutral-900">{t('notes')}</h3>
+      <PanelSection title={t('notes')}>
         <TeamNotes
           applicationId={collaboration.applicationId}
           notes={collaboration.notes}
           onAdded={onNoteAdded}
           onDeleted={onNoteDeleted}
         />
-      </section>
+      </PanelSection>
     </div>
   );
 }

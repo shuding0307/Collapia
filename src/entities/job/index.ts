@@ -37,7 +37,6 @@ export {
 } from './model/warmup';
 export { formatDeadlineDate } from './lib/jobFacts';
 export { JobCard } from './ui/JobCard';
-export { JobListRow } from './ui/JobListRow';
 export { JobConditionGrid, JobSummaryList } from './ui/JobConditions';
 export { ReferenceVideos } from './ui/ReferenceVideos';
 export { WarmupStepsEditor } from './ui/WarmupStepsEditor';

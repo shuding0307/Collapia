@@ -1,26 +1,22 @@
 import { isPrelaunchMode } from '@/shared/config/prelaunch';
 
-import { CreatorConditionsSection } from './CreatorConditionsSection';
-import { CreatorContentSection } from './CreatorContentSection';
-import { CreatorCtaSection } from './CreatorCtaSection';
+import { CreatorCheckSection } from './CreatorCheckSection';
+import { CreatorClosing } from './CreatorClosing';
 import { CreatorFlowSection } from './CreatorFlowSection';
 import { CreatorHeroSection } from './CreatorHeroSection';
-import { CreatorTrustSection } from './CreatorTrustSection';
-import { CreatorValueSection } from './CreatorValueSection';
+import { CreatorPrelaunchLead } from './CreatorPrelaunchLead';
 
-// 크리에이터 탭: 히어로 → 가치 → 팔로워보다 콘텐츠 → 이용 방법 → 협업 조건 → 안전장치 → CTA.
+// 크리에이터 탭: 히어로 → 네 단계 → 지원 전 확인 → 안전 안내 + CTA (2026-12-18 시안). 섹션 하나가 노트북 한 화면이다.
 export function CreatorLanding() {
-  // 사전 신청 모드에서는 맨 아래 CTA 상자를 맨 위로, 히어로를 맨 아래로 바꿔 둔다 (수현 2026-12-08)
+  // 사전 신청 모드에서는 CTA 를 맨 위로, 히어로를 맨 아래로 바꿔 둔다 (수현 2026-12-08)
   const isPrelaunch = isPrelaunchMode();
   return (
     <>
-      {isPrelaunch ? <CreatorCtaSection isLead /> : <CreatorHeroSection />}
-      <CreatorValueSection />
-      <CreatorContentSection />
+      {isPrelaunch ? <CreatorPrelaunchLead /> : <CreatorHeroSection />}
       <CreatorFlowSection />
-      <CreatorConditionsSection />
-      <CreatorTrustSection />
-      {isPrelaunch ? <CreatorHeroSection isLead={false} /> : <CreatorCtaSection />}
+      <CreatorCheckSection />
+      <CreatorClosing />
+      {isPrelaunch && <CreatorHeroSection isLead={false} />}
     </>
   );
 }

@@ -2,7 +2,7 @@ import { getTranslations } from 'next-intl/server';
 
 import { LandingSection } from '../LandingSection';
 
-const ITEMS = ['consent', 'identity', 'agreement'] as const;
+const ITEMS = ['consent', 'agreement'] as const;
 
 // 협업 조건 안내와 중개자 고지 (policy/collaboration-agreement, 약관 제14·15조).
 export async function BrandRulesSection() {

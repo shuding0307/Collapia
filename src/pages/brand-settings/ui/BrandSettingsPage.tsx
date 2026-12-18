@@ -2,15 +2,13 @@ import { ArrowLeft } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 
-import { getBrandIdentity } from '@/entities/collaboration/server';
 import { getWarmupTemplate } from '@/entities/job/server';
-import { getOrganizationById } from '@/entities/org/server';
+import { getOrganizationById, readIsCreatorOfOwnerlessOrg } from '@/entities/org/server';
 import { getViewer, requireMfa } from '@/entities/viewer';
 import { BrandProfileForm } from '@/features/edit-brand-profile';
 import { WarmupTemplateForm } from '@/features/edit-warmup-template';
-import { BrandIdentitySettings } from '@/features/register-brand-identity';
 import { Link, redirect, type Locale } from '@/shared/i18n';
-import { loginHref } from '@/shared/lib';
+import { isUuid, loginHref } from '@/shared/lib';
 import { Card, PageContainer, SectionHeading } from '@/shared/ui';
 
 interface Props {
@@ -27,8 +25,7 @@ function guessIndustry(text: string) {
   return '';
 }
 
-// 브랜드 설정. 그 브랜드의 멤버만 들어올 수 있고, 기본 정보·기본 웜업 템플릿은 owner · admin 이 고치고 신원정보는 멤버 모두 입력한다.
-// 신원정보는 선정할 때 필요해서 여기서 미리 입력해 두면 선정 때 묻지 않는다 (policy/collaboration-agreement 흐름 1).
+// 브랜드 설정. 그 브랜드의 멤버만 들어올 수 있고, 기본 정보·기본 웜업 템플릿은 owner · admin 이 고친다.
 // params · 쿠키를 읽으므로 호출하는 쪽의 <Suspense> 안에서 쓴다.
 export async function BrandSettingsPage({ params }: Props) {
   const { locale, orgId } = await params;
@@ -46,11 +43,16 @@ export async function BrandSettingsPage({ params }: Props) {
   if (membership?.role === 'owner') {
     await requireMfa(viewer, `/studio/brands/${orgId}/settings`, typedLocale);
   }
-  const canEdit = membership?.role === 'owner' || membership?.role === 'admin';
+  // owner·admin, 또는 owner 가 없는 브랜드를 내가 만든 경우 (매니저가 만든 브랜드)
+  const canEdit =
+    membership?.role === 'owner' ||
+    membership?.role === 'admin' ||
+    (isUuid(org.id) &&
+      isUuid(viewer?.id ?? '') &&
+      (await readIsCreatorOfOwnerlessOrg(org.id, viewer?.id ?? '')));
 
-  const [t, identity, warmupTemplate] = await Promise.all([
+  const [t, warmupTemplate] = await Promise.all([
     getTranslations('brandSettings'),
-    getBrandIdentity(org.slug),
     getWarmupTemplate(org.id),
   ]);
 
@@ -78,6 +80,7 @@ export async function BrandSettingsPage({ params }: Props) {
           orgId={org.id}
           canEdit={canEdit}
           isNameLocked={org.verification.isVerified}
+          logoUrl={org.logoUrl}
           initial={{
             name: org.name,
             description: org.description,
@@ -87,18 +90,6 @@ export async function BrandSettingsPage({ params }: Props) {
             countryText: org.countryText ?? '',
           }}
         />
-      </Card>
-
-      <Card
-        as="section"
-        aria-labelledby="brand-identity-title"
-        className="flex flex-col gap-5 p-5 md:p-6"
-      >
-        <SectionHeading
-          title={<span id="brand-identity-title">{t('identity.title')}</span>}
-          description={t('identity.description')}
-        />
-        <BrandIdentitySettings orgSlug={org.slug} orgName={org.name} initial={identity} />
       </Card>
 
       <Card

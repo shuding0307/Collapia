@@ -1,10 +1,11 @@
 'use client';
 
 import { ExternalLink } from 'lucide-react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { useTransition } from 'react';
 
 import { ApplicationStatusBadge } from '@/entities/application';
+import { CreatorPanelHeader } from '@/entities/creator';
 import {
   isApplicantStatus,
   type Applicant,
@@ -20,9 +21,9 @@ import {
 } from '@/features/change-application-status';
 import { TeamNotes } from '@/features/manage-team-notes';
 import { FeedbackForm } from '@/features/send-application-feedback';
-import { Link, useLanguageLabel } from '@/shared/i18n';
+import { Link } from '@/shared/i18n';
 import { getDriveFileId } from '@/shared/lib';
-import { Avatar, Badge, Button, buttonStyles } from '@/shared/ui';
+import { Badge, Button, buttonStyles, PanelSection } from '@/shared/ui';
 
 import { ApplicantAnswers } from './ApplicantAnswers';
 
@@ -33,22 +34,10 @@ interface Props {
   /** 선정 인원이 다 찼으면 선정을 막는다 */
   isFull: boolean;
   readOnly: boolean;
-  /** 브랜드 신원정보가 등록돼 있는지 · 선정 전 관문 (신원정보가 없으면 입력 창이 먼저 뜬다) */
-  identityRegistered: boolean;
-  requestSelect: (proceed: () => void) => void;
   onStatusChanged: (applicant: Applicant, status: ApplicantStatus, change: StatusChange) => void;
   onFeedbackSent: (applicant: Applicant, feedback: SentFeedback) => void;
   onNoteAdded: (applicant: Applicant, note: TeamNote) => void;
   onNoteDeleted: (applicant: Applicant, noteId: string) => void;
-}
-
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section className="flex flex-col gap-3 border-t border-neutral-200 pt-5 first:border-t-0 first:pt-0">
-      <h3 className="text-sm font-semibold text-neutral-900">{title}</h3>
-      {children}
-    </section>
-  );
 }
 
 // 지원서 상세 패널: 프로필 요약, 필수 조건, 비공개 샘플(드라이브 플레이어), 포트폴리오, 추가 질문 답변, 상태 바꾸기, 의견 보내기, 팀 메모 (spec/applications.md 13).
@@ -57,8 +46,6 @@ export function ApplicantDetail({
   rejectIntent,
   isFull,
   readOnly,
-  identityRegistered,
-  requestSelect,
   onStatusChanged,
   onFeedbackSent,
   onNoteAdded,
@@ -67,10 +54,7 @@ export function ApplicantDetail({
   const t = useTranslations('applicants.detail');
   const tFace = useTranslations('creator.face');
   const tReject = useTranslations('chat.status.reason');
-  const locale = useLocale();
   const [isPending, startTransition] = useTransition();
-  const languageLabel = useLanguageLabel();
-  const regionNames = new Intl.DisplayNames(locale, { type: 'region' });
   const { creator } = applicant;
   const failed = applicant.requirements.failed;
   const canFeedback = applicant.status === 'applied' || applicant.status === 'reviewing';
@@ -78,18 +62,11 @@ export function ApplicantDetail({
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex items-center gap-3">
-        <Avatar name={creator.name} size="lg" />
-        <div className="flex min-w-0 flex-col gap-1">
-          <p className="text-base font-semibold text-neutral-900">{creator.name}</p>
-          <p className="text-sm text-neutral-600">
-            {regionNames.of(creator.country) ?? creator.country} ·{' '}
-            {creator.languages.map((code) => languageLabel(code)).join(', ')} ·{' '}
-            {tFace(creator.faceVisibility)}
-          </p>
-        </div>
-        <ApplicationStatusBadge status={applicant.status} />
-      </div>
+      <CreatorPanelHeader
+        creator={creator}
+        meta={tFace(creator.faceVisibility)}
+        trailing={<ApplicationStatusBadge status={applicant.status} />}
+      />
       <Link
         href={`/creators/${creator.handle}`}
         className={buttonStyles({ size: 'sm', className: 'self-start' })}
@@ -97,7 +74,7 @@ export function ApplicantDetail({
         {t('viewProfile')}
       </Link>
 
-      <Section title={t('requirements.title')}>
+      <PanelSection title={t('requirements.title')}>
         {failed.length === 0 ? (
           <Badge tone="success" className="w-fit">
             {t('requirements.met')}
@@ -111,10 +88,10 @@ export function ApplicantDetail({
             ))}
           </ul>
         )}
-      </Section>
+      </PanelSection>
 
       {!readOnly && (
-        <Section title={t('samples.title')}>
+        <PanelSection title={t('samples.title')}>
           {applicant.samples.length === 0 ? (
             <p className="text-sm text-neutral-600">{t('samples.none')}</p>
           ) : (
@@ -152,11 +129,11 @@ export function ApplicantDetail({
             </ul>
           )}
           <p className="text-xs text-neutral-500">{t('samples.note')}</p>
-        </Section>
+        </PanelSection>
       )}
 
       {applicant.portfolio.length > 0 && (
-        <Section title={t('portfolio')}>
+        <PanelSection title={t('portfolio')}>
           <ul className="flex flex-col gap-1.5">
             {applicant.portfolio.map((item) => (
               <li key={item.id}>
@@ -172,20 +149,20 @@ export function ApplicantDetail({
               </li>
             ))}
           </ul>
-        </Section>
+        </PanelSection>
       )}
 
       {applicant.answers.length > 0 && (
-        <Section title={t('answers')}>
+        <PanelSection title={t('answers')}>
           <ApplicantAnswers
             key={applicant.id}
             applicationId={applicant.id}
             answers={applicant.answers}
           />
-        </Section>
+        </PanelSection>
       )}
 
-      <Section title={t('status.title')}>
+      <PanelSection title={t('status.title')}>
         {applicant.status === 'rejected' &&
           (applicant.rejection?.code || applicant.rejection?.note) && (
             <p className="text-sm text-neutral-600">
@@ -206,8 +183,6 @@ export function ApplicantDetail({
             current={applicant.status}
             initialNext={rejectIntent ? 'rejected' : undefined}
             excluded={isFull ? ['selected'] : []}
-            identityRegistered={identityRegistered}
-            requestSelect={requestSelect}
             onCancel={() => {}}
             onChanged={(next, change) => {
               if (isApplicantStatus(next)) onStatusChanged(applicant, next, change);
@@ -228,7 +203,6 @@ export function ApplicantDetail({
                     'rejected',
                     'reviewing',
                     null,
-                    identityRegistered,
                   );
                   if (result.ok) onStatusChanged(applicant, 'reviewing', result.data);
                 })
@@ -256,27 +230,27 @@ export function ApplicantDetail({
           applicant.status !== 'rejected' && (
             <p className="text-xs text-neutral-500">{t('status.full')}</p>
           )}
-      </Section>
+      </PanelSection>
 
       {!readOnly && (
         <>
-          <Section title={t('feedback')}>
+          <PanelSection title={t('feedback')}>
             <FeedbackForm
               applicationId={applicant.id}
               feedbacks={applicant.feedbacks}
               canSend={canFeedback}
               onSent={(feedback) => onFeedbackSent(applicant, feedback)}
             />
-          </Section>
+          </PanelSection>
 
-          <Section title={t('notes')}>
+          <PanelSection title={t('notes')}>
             <TeamNotes
               applicationId={applicant.id}
               notes={applicant.notes}
               onAdded={(note) => onNoteAdded(applicant, note)}
               onDeleted={(noteId) => onNoteDeleted(applicant, noteId)}
             />
-          </Section>
+          </PanelSection>
         </>
       )}
     </div>

@@ -28,3 +28,17 @@ export function getAvatarUrl(path: string | null | undefined) {
     ? `${publicEnv.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/avatars/${path}`
     : null;
 }
+
+// 브랜드 로고 경로: orgs/{org_id}/{uuid}.{ext} (avatars 버킷). Storage 정책이 그 브랜드의 owner · admin 만 쓰게 한다.
+export function isOrgLogoPath(path: string, orgId: string) {
+  return (
+    path.startsWith(`orgs/${orgId}/`) &&
+    /^orgs\/[0-9a-f-]{36}\/[0-9a-f-]{36}\.(jpg|png|webp)$/.test(path)
+  );
+}
+
+// 경로에서 브랜드 id 를 꺼낸다 (브랜드 로고 경로가 아니면 null)
+export function orgIdOfLogoPath(path: string) {
+  const match = /^orgs\/([0-9a-f-]{36})\/[0-9a-f-]{36}\.(jpg|png|webp)$/.exec(path);
+  return match ? match[1] : null;
+}

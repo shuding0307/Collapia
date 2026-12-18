@@ -11,11 +11,11 @@ import {
   deriveStage,
   stageOfTab,
   type Collaboration,
-  type CollaborationForm,
   type CollaborationTab,
   type StepStatus,
+  ActivityAccountLinks,
+  activityAccounts,
 } from '@/entities/collaboration';
-import { toSocialHandle } from '@/entities/creator';
 import { StartChatButton } from '@/features/start-chat-with-creator';
 import { usePathname, useRouter } from '@/shared/i18n';
 import { cn } from '@/shared/lib';
@@ -32,32 +32,22 @@ interface Props {
 
 interface Filters {
   tab: CollaborationTab;
-  brand: string | null;
   job: string | null;
-  form: CollaborationForm | null;
 }
 
 function parseFilters(params: URLSearchParams): Filters {
   const tab = COLLABORATION_TABS.find((value) => value === params.get('tab')) ?? 'all';
-  const form = params.get('form');
-  return {
-    tab,
-    brand: params.get('brand'),
-    job: params.get('job'),
-    form: form === 'long' || form === 'single' ? form : null,
-  };
+  return { tab, job: params.get('job') };
 }
 
 function serialize(filters: Filters) {
   const params = new URLSearchParams();
   if (filters.tab !== 'all') params.set('tab', filters.tab);
-  if (filters.brand) params.set('brand', filters.brand);
   if (filters.job) params.set('job', filters.job);
-  if (filters.form) params.set('form', filters.form);
   return params.toString();
 }
 
-// 14 크리에이터 관리: 선정한 크리에이터를 탭(전체·웜업 중·확인 대기·활동 중·종료)·필터(브랜드·공고·형태)로 보고, 상세 패널에서 웜업을 확인하고 활동을 시작한다.
+// 14 크리에이터 관리: 선정한 크리에이터를 탭(전체·웜업 중·확인 대기·활동 중·종료)과 공고 선택으로 보고, 상세 패널에서 웜업을 확인하고 활동을 시작한다.
 // 처리하면 목록이 바로 바뀐다 (목업: 새로고침하면 처음으로). 모바일은 표 대신 카드 목록이다.
 export function CreatorManagement({ initial, initialOpenId }: Props) {
   const t = useTranslations('collabs');
@@ -83,22 +73,13 @@ export function CreatorManagement({ initial, initialOpenId }: Props) {
     [router, pathname],
   );
 
-  const brands = useMemo(
-    () => [...new Map(items.map((item) => [item.org.id, item.org.name]))],
-    [items],
-  );
   const jobs = useMemo(
     () => [...new Map(items.map((item) => [item.jobId, item.jobTitle]))],
     [items],
   );
 
-  // 탭 개수는 브랜드·공고·형태 필터를 적용한 결과로 센다.
-  const scoped = items.filter(
-    (item) =>
-      (!filters.brand || item.org.id === filters.brand) &&
-      (!filters.job || item.jobId === filters.job) &&
-      (!filters.form || item.form === filters.form),
-  );
+  // 탭 개수는 공고 선택을 적용한 결과로 센다.
+  const scoped = items.filter((item) => !filters.job || item.jobId === filters.job);
   const counts = Object.fromEntries(
     COLLABORATION_TABS.map((tab) => {
       const stage = stageOfTab(tab);
@@ -137,17 +118,7 @@ export function CreatorManagement({ initial, initialOpenId }: Props) {
 
   function account(item: Collaboration) {
     if (item.form === 'single') return '-';
-    if (!item.accountLink) return t('table.noAccount');
-    return (
-      <a
-        href={item.accountLink}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="underline underline-offset-2"
-      >
-        {toSocialHandle(item.accountLink)}
-      </a>
-    );
+    return <ActivityAccountLinks accounts={activityAccounts(item)} empty={t('table.noAccount')} />;
   }
 
   const progress = (item: Collaboration) =>
@@ -178,21 +149,6 @@ export function CreatorManagement({ initial, initialOpenId }: Props) {
           })}
         </div>
         <div className="flex flex-col gap-2 md:flex-row">
-          {brands.length > 1 && (
-            <Select
-              aria-label={t('filter.brand')}
-              value={filters.brand ?? ''}
-              className="md:w-40"
-              onChange={(event) => apply({ ...filters, brand: event.target.value || null })}
-            >
-              <option value="">{t('filter.allBrands')}</option>
-              {brands.map(([id, name]) => (
-                <option key={id} value={id}>
-                  {name}
-                </option>
-              ))}
-            </Select>
-          )}
           <Select
             aria-label={t('filter.job')}
             value={filters.job ?? ''}
@@ -205,18 +161,6 @@ export function CreatorManagement({ initial, initialOpenId }: Props) {
                 {title}
               </option>
             ))}
-          </Select>
-          <Select
-            aria-label={t('filter.form')}
-            value={filters.form ?? ''}
-            className="md:w-40"
-            onChange={(event) =>
-              apply({ ...filters, form: (event.target.value as CollaborationForm) || null })
-            }
-          >
-            <option value="">{t('filter.allForms')}</option>
-            <option value="long">{tForm('long')}</option>
-            <option value="single">{tForm('single')}</option>
           </Select>
         </div>
       </div>
@@ -320,13 +264,12 @@ export function CreatorManagement({ initial, initialOpenId }: Props) {
         </>
       )}
 
-      <p className="text-xs text-neutral-500">{t('note')}</p>
-
       <SidePanel
         isOpen={open !== null}
         onClose={() => setOpenId(null)}
         title={open?.creator.name ?? ''}
         closeLabel={t('detail.close')}
+        size="wide"
       >
         {open && (
           <CollaborationDetail

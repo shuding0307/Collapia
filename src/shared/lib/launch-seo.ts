@@ -23,7 +23,7 @@ export const BLOCKED_CRAWLERS = [
   'Omgilibot',
 ] as const;
 
-// 로그인 뒤 화면과 API. 색인할 이유가 없고, 화면마다 noindex 도 따로 걸려 있다
+// 로그인이 필요한 화면과 로그인 · 가입 화면. `/jobs/` 는 공고 상세만 막고 목록 `/jobs` 는 열어 둔다
 const PRIVATE_PATHS = [
   '/admin',
   '/studio',
@@ -36,6 +36,9 @@ const PRIVATE_PATHS = [
   '/reset-password',
   '/onboarding',
   '/managers',
+  '/jobs/',
+  '/brands',
+  '/creators',
 ] as const;
 
 function localePrefixes(locales: readonly string[], defaultLocale: string) {
@@ -62,7 +65,6 @@ export function launchRobotsTxt(origin: string, locales: readonly string[], defa
 
 interface Entry {
   path: string;
-  updatedAt?: string;
 }
 
 export function launchSitemapXml(
@@ -72,11 +74,10 @@ export function launchSitemapXml(
   entries: Entry[],
 ) {
   const prefixes = localePrefixes(locales, defaultLocale);
-  const urls = entries.flatMap(({ path, updatedAt }) =>
+  const urls = entries.flatMap(({ path }) =>
     prefixes.map((prefix) => {
       const loc = `${origin}${prefix}${path === '/' && prefix ? '' : path}`;
-      const lastmod = updatedAt ? `<lastmod>${updatedAt.slice(0, 10)}</lastmod>` : '';
-      return `  <url><loc>${loc}</loc>${lastmod}</url>`;
+      return `  <url><loc>${loc}</loc></url>`;
     }),
   );
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;

@@ -13,7 +13,6 @@ export function isCompanySignupOpen() {
 /** 사전 신청 폼 주소 (언어 접두사 없이) */
 export const PRE_REGISTER_PATHS = {
   creator: '/pre-register/creator',
-  brand: '/pre-register/brand',
 } as const;
 
 /** 사전 신청 모드에서 열어 두는 화면 (언어 접두사 없이). 그 밖의 화면은 랜딩으로 보낸다 */

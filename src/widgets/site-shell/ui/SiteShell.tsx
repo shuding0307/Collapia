@@ -1,8 +1,9 @@
 import { Suspense } from 'react';
 
+import { GuestLinkGate } from '@/features/prompt-login';
 import { FeedbackFab } from '@/features/send-feedback';
 import { PreviewRoleSwitch } from '@/features/switch-preview-role';
-import { getViewer, IS_PREVIEW_ROLE_ENABLED, PREVIEW_ROLES } from '@/entities/viewer';
+import { getAuthUser, getViewer, IS_PREVIEW_ROLE_ENABLED, PREVIEW_ROLES } from '@/entities/viewer';
 import { isCompanySignupOpen, isPrelaunchMode } from '@/shared/config/prelaunch';
 
 import { SiteFooter } from './SiteFooter';
@@ -20,11 +21,14 @@ interface Props {
 // 사전 신청 모드(회사 가입을 열기 전)에서는 로그인 · 메뉴 · 역할 미리보기 없이 로고와 언어 버튼만 둔다 (쿠키도 읽지 않는다).
 async function ViewerChrome({ variant }: { variant: 'full' | 'minimal' }) {
   const viewer = await getViewer();
+  // 온보딩 전인 계정은 viewer 가 null 이어도 로그인한 상태다
+  const isGuest = !viewer && !(await getAuthUser());
   return (
     <>
       <SiteHeader variant={variant} viewer={viewer} />
       {variant === 'full' && viewer && viewer.role !== 'admin' && <FeedbackFab />}
       {variant === 'full' && <MobileTabBar viewer={viewer} />}
+      {isGuest && <GuestLinkGate />}
       {IS_PREVIEW_ROLE_ENABLED && (
         <PreviewRoleSwitch roles={PREVIEW_ROLES} currentRole={viewer?.role ?? 'guest'} />
       )}

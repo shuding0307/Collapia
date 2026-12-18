@@ -40,6 +40,7 @@ const TYPE_KEYS: Record<string, NotificationType> = {
   'job.headcount_filled': 'jobHeadcountFilled',
   'job.deadline_soon': 'jobDeadlineSoon',
   'member.accepted': 'memberAccepted',
+  'member.requested': 'memberRequested',
   'offer.received': 'offerReceived',
   'offer.declined': 'offerDeclined',
   'review.requested': 'reviewRequested',
@@ -62,6 +63,8 @@ type Payload = {
   collaboration_id?: string;
   org_id?: string;
   conversation_id?: string;
+  /** 합류·연결을 요청한 사람의 이름 */
+  name?: string;
   /** 신고 처리 결과로 신고자에게 보이는 관리자 메모 */
   note?: string;
   /** 지워진 공고처럼 이름을 다시 찾을 수 없을 때 알림에 담아 둔 제목 */
@@ -214,7 +217,7 @@ function toNotification(row: NotificationRow, names: Names, viewerId: string): A
         collaboration?.job ??
         payload.title ??
         '',
-      name: collaboration?.creator ?? conversation?.creator ?? '',
+      name: collaboration?.creator ?? conversation?.creator ?? payload.name ?? '',
       note: payload.note ?? '',
     },
   };

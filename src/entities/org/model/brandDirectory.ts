@@ -6,6 +6,7 @@ import { INDUSTRY_KEYS } from './industries';
 export interface BrandCard {
   slug: string;
   name: string;
+  logoUrl?: string | null;
   industry: string;
   country: string;
   /** 직접 적은 국가명 (country 가 ZZ 일 때) */

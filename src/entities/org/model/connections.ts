@@ -11,6 +11,9 @@ export interface ManagerRequest {
   requestedOn: string;
 }
 
+// 초대할 때 고르는 역할: 외부 담당 매니저(기본) | 사원. 둘 다 브랜드 권한은 manager 다.
+export type InviteRoleTitle = 'external_manager' | 'employee';
+
 // 회사가 이메일(또는 COLLAPIA 아이디)로 보낸 초대
 export interface SentInvite {
   id: string;
@@ -19,6 +22,7 @@ export interface SentInvite {
   sentOn: string;
   expiresOn: string;
   status: 'pending' | 'expired';
+  roleTitle?: InviteRoleTitle;
 }
 
 export interface ConnectedManager {
