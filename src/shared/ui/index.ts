@@ -26,6 +26,7 @@ export { Radio } from './Radio';
 export { SectionHeading } from './SectionHeading';
 export { Select } from './Select';
 export { CountrySelect } from './CountrySelect';
+export { PanelSection } from './PanelSection';
 export { SidePanel } from './SidePanel';
 export { StarRating } from './StarRating';
 export { StepIndicator } from './StepIndicator';
