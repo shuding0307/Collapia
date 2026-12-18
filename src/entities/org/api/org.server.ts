@@ -11,6 +11,7 @@ import { listMockOrgConnections } from './listOrgConnections.query';
 import { MOCK_ORGS } from './mockOrgs';
 import { listOrgReviews as listMockOrgReviews } from './listOrgReviews.query';
 import { searchBrandCards, withReviewStats } from './readBrandCards';
+export { readIsCreatorOfOwnerlessOrg } from './readCanEditOrg';
 export { readMyJoinRequests } from './readMyJoinRequests';
 import { readOrgReviews } from './readOrgReviews';
 import { readBrandsByName, readMyBrandLinks, readOrgConnections } from './readConnections';

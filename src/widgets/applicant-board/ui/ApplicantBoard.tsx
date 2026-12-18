@@ -47,6 +47,12 @@ export function ApplicantBoard({
   const tStatus = useTranslations('application.status');
   const { filters } = useApplicantFilters();
   const [applicants, setApplicants] = useState(initialApplicants);
+  // 서버가 새 지원자 목록을 보내면 (새 지원, 새로고침) 그 목록으로 다시 맞춘다
+  const [syncedApplicants, setSyncedApplicants] = useState(initialApplicants);
+  if (syncedApplicants !== initialApplicants) {
+    setSyncedApplicants(initialApplicants);
+    setApplicants(initialApplicants);
+  }
   const [openId, setOpenId] = useState<string | null>(null);
   const [rejectIntent, setRejectIntent] = useState(false);
   const gate = useBrandIdentityGate({
