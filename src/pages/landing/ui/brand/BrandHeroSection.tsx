@@ -5,33 +5,23 @@ import { Link } from '@/shared/i18n';
 import { RoleTabList } from '../LandingRoleTabs';
 import { buttonStyles, PageContainer } from '@/shared/ui';
 
-interface Props {
-  /** 사전 신청 모드에서는 맨 아래로 내려가서 h2 로 그린다 */
-  isLead?: boolean;
-}
-
-export async function BrandHeroSection({ isLead = true }: Props) {
-  const Heading = isLead ? 'h1' : 'h2';
+export async function BrandHeroSection() {
   const t = await getTranslations('landing.brand.hero');
 
   return (
     <section
       aria-labelledby="brand-hero-title"
-      className={
-        isLead
-          ? 'mt-6 border-b border-neutral-200 bg-accent-subtle py-14 break-keep md:min-h-[620px]'
-          : 'py-16 break-keep md:py-24'
-      }
+      className="mt-6 border-b border-neutral-200 bg-accent-subtle py-14 break-keep md:min-h-[620px]"
     >
       <PageContainer className="flex flex-col gap-6">
-        {isLead && !isPrelaunchMode() && <RoleTabList className="mb-4" />}
-        <Heading
+        <RoleTabList className="mb-4" />
+        <h1
           id="brand-hero-title"
           className="max-w-3xl text-3xl leading-tight font-semibold tracking-tight text-neutral-900 md:text-5xl md:leading-tight"
         >
           <span className="block">{t('titleLine1')}</span>
           <span className="block">{t('titleLine2')}</span>
-        </Heading>
+        </h1>
         <p className="max-w-xl text-base leading-relaxed text-neutral-600 md:text-lg">
           {t('description')}
         </p>
