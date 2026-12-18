@@ -136,8 +136,8 @@
         "title": "A safe place to collaborate",
         "description": "Work with verified companies and start safer brand collaborations.",
         "verified": {
-          "title": "Jobs from verified companies only",
-          "description": "Browse jobs from brands that have completed company verification."
+          "title": "Verified brands carry a badge",
+          "description": "Brands that have completed company verification show a verified badge on their jobs."
         },
         "report": {
           "title": "Report outside payment or contact requests",
