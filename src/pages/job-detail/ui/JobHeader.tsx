@@ -50,12 +50,10 @@ export async function JobHeader({ job }: Props) {
           >
             {job.org.name}
           </Link>
-          {job.org.isVerified ? (
+          {job.org.isVerified && (
             <Badge icon={<BadgeCheck aria-hidden size={12} strokeWidth={1.5} />}>
               {tJob('verified')}
             </Badge>
-          ) : (
-            <Badge className="border-dashed">{tJob('unverified')}</Badge>
           )}
           {job.managerName && job.managerId && (
             <span>

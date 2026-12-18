@@ -137,7 +137,7 @@
         "title": "A safe place to collaborate",
         "verification": {
           "title": "Verification status is visible",
-          "description": "Unverified brands are marked \"Unverified brand\" on their jobs. Report anyone who asks for outside payment or contact before selection."
+          "description": "Report any job that asks for outside payment or contact before selection. Verified brands carry a verification mark."
         },
         "agreement": {
           "title": "Collaboration terms come first",
@@ -612,7 +612,7 @@
       "submit": "Send request",
       "sending": "Sending…",
       "sent": "Request sent to {brand}.",
-      "note": "If you can't find the brand, create a new brand page and post jobs right away (shown as unverified). To get verified, use <verify>Apply for a verified badge</verify>. Use <create>+ Register a new brand</create>.",
+      "note": "If you can't find the brand, create a new brand page and post jobs right away. To get verified, use <verify>Apply for a verified badge</verify>. Use <create>+ Register a new brand</create>.",
       "errors": {
         "selectBrand": "Choose a brand to send the request to."
       }
@@ -643,7 +643,7 @@
     "back": "Connect brands",
     "title": "Register a new brand",
     "intro": "If the brand you represent doesn't have a page yet, you can create it. You can post jobs under that brand right away.",
-    "notice": "Search first to check the brand doesn't already exist. A new brand page is shown as unverified and the real company can take it over later. You can get it verified through the badge application.",
+    "notice": "Search first to check the brand doesn't already exist. The real company can take over a new brand page later. You can verify it from the verification badge request.",
     "name": "Brand / company name",
     "nameHint": "You can't use the name of an already verified brand.",
     "website": "Brand website",
@@ -741,7 +741,7 @@
       "needMore": "The average rating shows once there are 3 or more reviews.",
       "ratingLabel": "Rated {rating} out of 5"
     },
-    "privacyNote": "Email, phone number and external messenger IDs are not shown to companies. Private samples attached to applications don't appear here either.",
+    "privacyNote": "Email, phone number and external messenger IDs are not shown to companies.",
     "report": "Report",
     "limited": "You have reached today's limit for creator profiles. You can view up to 100 profiles a day and 20 a minute. Please try again in a moment or tomorrow. Contact us if you need more for work.",
     "locked": {
@@ -841,7 +841,7 @@
       "menu": "Conversation menu",
       "close": "Close",
       "menuHint": "The other person isn't told when you report or block.",
-      "unverifiedNotice": "This brand is unverified. If you're asked to pay or move to an outside messenger before selection, please report it.",
+      "unverifiedNotice": "If you're asked to pay or move to an outside messenger before selection, please report it.",
       "safetyHint": "If you're asked to pay or contact outside the service before selection, please report it.",
       "select": "Choose a conversation."
     },
@@ -1310,7 +1310,6 @@
         "ended": "No ended collaborations."
       },
       "verified": "Verified",
-      "unverified": "Unverified brand",
       "brandPage": "Brand page",
       "startedOn": "Started {date}",
       "notStarted": "Not started",
@@ -1484,7 +1483,6 @@
     "productShipping": "Product shipped",
     "manager": "Manager {name}",
     "verified": "Verified",
-    "unverified": "Unverified brand",
     "meta": "{headcount, plural, one {# creator} other {# creators}} wanted · {applicants} applied",
     "deadline": {
       "rolling": "Open until filled",
@@ -2499,7 +2497,7 @@
       "filled": "Filled",
       "draft": "Draft"
     },
-    "unverifiedNotice": "This job is from an unverified brand. If anyone asks you to pay or chat outside COLLAPIA before selection, <report>report it</report>.",
+    "unverifiedNotice": "If anyone asks you to pay or chat outside COLLAPIA before selection, <report>please report it</report>.",
     "translate": {
       "show": "Translate",
       "showOriginal": "Show original"
@@ -3096,8 +3094,8 @@
       "brandPlaceholder": "Brand"
     },
     "footer": {
-      "note": "Unverified brands can publish right away and are marked “Unverified brand”.",
-      "unverified": "If you choose an unverified brand ({name}), it is marked “Unverified brand”",
+      "note": "Unverified brands can publish right away.",
+      "unverified": "{name} has a limit on open jobs",
       "postCount": "{count}/{limit} open",
       "applyVerification": "Apply for verification",
       "stepOne": "Pressing Next saves what you've written as a draft."

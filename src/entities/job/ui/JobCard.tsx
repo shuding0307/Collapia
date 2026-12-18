@@ -80,9 +80,7 @@ export function JobCard({ job, isCompact = false }: Props) {
             <Badge icon={<BadgeCheck aria-hidden size={12} strokeWidth={1.5} />}>
               {t('verified')}
             </Badge>
-          ) : (
-            <Badge className="border-dashed">{t('unverified')}</Badge>
-          )}
+          ) : null}
         </p>
 
         <ul className="flex flex-wrap gap-1.5">

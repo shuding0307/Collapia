@@ -15,6 +15,7 @@ import {
 } from '@/entities/collaboration';
 import { toSocialHandle } from '@/entities/creator';
 import { AgreementChangeSection } from '@/features/change-agreement-terms';
+import { AGREEMENT_CHANGE_ENABLED } from '@/shared/config/features';
 import { ReportButton } from '@/features/report-content';
 import { AgreementCard } from '@/features/respond-to-agreement';
 import { StepSubmitForm, type WarmupSubmission } from '@/features/submit-warmup-step';
@@ -181,7 +182,7 @@ export function CollaborationWorkspace({ initial }: Props) {
           />
         )}
 
-        {!isPendingAgreement && !isClosedByAgreement && (
+        {AGREEMENT_CHANGE_ENABLED && !isPendingAgreement && !isClosedByAgreement && (
           <AgreementChangeSection
             collaborationId={collaboration.id}
             stage={collaboration.stage}
