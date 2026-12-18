@@ -20,6 +20,7 @@ export function SignOutButton({ className }: Props) {
   function handleClick() {
     startTransition(async () => {
       await signOut();
+      router.replace('/');
       router.refresh();
     });
   }

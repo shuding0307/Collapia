@@ -22,10 +22,6 @@ interface Props {
   initialNext?: ApplicationStatus;
   /** 고를 수 없는 상태 (선정 인원이 다 찼을 때의 "선정") */
   excluded?: ApplicationStatus[];
-  /** 브랜드 신원정보가 등록돼 있는지 (선정에 필요) */
-  identityRegistered: boolean;
-  /** "선정"을 확정하기 전의 관문: 신원정보가 없으면 입력 창을 띄우고, 저장되면 proceed 를 부른다 */
-  requestSelect: (proceed: () => void) => void;
   onChanged: (status: ApplicationStatus, change: StatusChange) => void;
   onCancel: () => void;
 }
@@ -37,8 +33,6 @@ export function StatusChangeForm({
   current,
   initialNext,
   excluded = [],
-  identityRegistered,
-  requestSelect,
   onChanged,
   onCancel,
 }: Props) {
@@ -57,23 +51,21 @@ export function StatusChangeForm({
   function submit(event: React.FormEvent) {
     event.preventDefault();
     if (next === '') return;
-    if (next === 'selected') requestSelect(() => run(next, true));
-    else run(next, identityRegistered);
+    run(next);
   }
 
-  function run(target: ApplicationStatus, registered: boolean) {
+  function run(target: ApplicationStatus) {
     startTransition(async () => {
       const result = await changeApplicationStatus(
         applicationId,
         current,
         target,
         target === 'rejected' && reason ? { code: reason, note } : null,
-        registered,
       );
       if (result.ok) onChanged(result.data.status, result.data);
       else {
         setErrors(result.fieldErrors ?? {});
-        setMessage(result.fieldErrors?.identity ?? (result.fieldErrors ? '' : result.message));
+        setMessage(result.fieldErrors ? '' : result.message);
       }
     });
   }

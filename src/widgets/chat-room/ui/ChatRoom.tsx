@@ -18,7 +18,6 @@ import {
 import { RoomSafetyActions } from '@/features/block-conversation';
 import { markConversationRead } from '@/features/mark-conversation-read';
 import { useRoomMessages } from '@/features/receive-messages';
-import { useBrandIdentityGate } from '@/features/register-brand-identity';
 import { ReportButton } from '@/features/report-content';
 import { ChatRequestBar } from '@/features/respond-chat-request';
 import { MessageComposer } from '@/features/send-message';
@@ -34,13 +33,12 @@ interface Props {
   conversation: ConversationDetail;
   viewerSide: ChatSide;
   /** 이 브랜드가 신원정보를 등록했는지 (선정에 필요) */
-  brandHasIdentity: boolean;
   /** 지금 ("YYYY-MM-DDTHH:mm"). 서버가 정해 넘긴다 */
   now: string;
 }
 
 // 11 대화 화면: 헤더, 안내, 메시지, 입력, (PC) 오른쪽 패널. 보낸 메시지·상태 변경·차단은 이 화면의 상태에서 바로 바뀐다 (목업: 새로고침하면 처음으로).
-export function ChatRoom({ conversation, viewerSide, brandHasIdentity, now }: Props) {
+export function ChatRoom({ conversation, viewerSide, now }: Props) {
   const t = useTranslations('chat');
   const locale = useLocale();
   const isCreatorView = viewerSide === 'creator';
@@ -55,11 +53,6 @@ export function ChatRoom({ conversation, viewerSide, brandHasIdentity, now }: Pr
   const [blockedBy, setBlockedBy] = useState<ChatSide | null>(conversation.blockedBy);
   const [translated, setTranslated] = useState<Record<string, string>>({});
   const [isJobsOpen, setIsJobsOpen] = useState(false);
-  const gate = useBrandIdentityGate({
-    orgSlug: conversation.brand.slug,
-    orgName: conversation.brand.name,
-    initialRegistered: brandHasIdentity,
-  });
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const scroller = useRef<HTMLDivElement>(null);
 
@@ -269,8 +262,6 @@ export function ChatRoom({ conversation, viewerSide, brandHasIdentity, now }: Pr
         jobs={jobs}
         blockedBy={blockedBy}
         onStatusChanged={handleStatusChanged}
-        identityRegistered={gate.isRegistered}
-        requestSelect={gate.requestSelect}
         onBlockedChange={setBlockedBy}
       />
 
@@ -285,8 +276,6 @@ export function ChatRoom({ conversation, viewerSide, brandHasIdentity, now }: Pr
           viewerSide={viewerSide}
           creatorName={conversation.creator.name}
           onStatusChanged={handleStatusChanged}
-          identityRegistered={gate.isRegistered}
-          requestSelect={gate.requestSelect}
         />
       </BottomSheet>
       <BottomSheet
@@ -319,7 +308,6 @@ export function ChatRoom({ conversation, viewerSide, brandHasIdentity, now }: Pr
           <Notice>{t('room.menuHint')}</Notice>
         </div>
       </BottomSheet>
-      {gate.dialog}
     </div>
   );
 }
