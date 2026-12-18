@@ -6,6 +6,13 @@
 
 ---
 
+## 2026-12-18 (합류 요청 알림)
+
+- 확인: 회사 가입의 "기존 브랜드에 합류"(DB · 가입 화면 · 승인 대기 · 수락 RPC)는 이미 dev 에 있음. owner 가 요청을 모르고 있을 수 있어 알림이 빠진 게 문제였음.
+- 한 것: `org_members` 에 requested 행이 들어오면 그 브랜드 owner · admin 에게 `member.requested` 알림 (트리거 `20261218000300`, pgTAP 079 보강). 알림을 누르면 구성원 관리 화면으로 이동. 매니저의 연결 요청도 같은 알림을 받음.
+- 남은 것: PR3 (초대할 때 역할 선택, 인증 도메인이 있으면 회사 이메일 인증). 인증 도메인이 없는 브랜드는 owner 만 수락 (정책 · 구현 아직 없음, 지금은 owner · admin 모두 수락 가능).
+
+---
 ## 2026-12-18 (활동 계정 플랫폼별)
 
 - 한 것: 크리에이터의 활동 계정 등록을 한 카드에 플랫폼별 칸(아이콘 + 이름)으로 모아 한 번에 제출 (`ActivityAccountsForm`, 칸은 모두 필수, 이미 낸 플랫폼은 링크와 상태만). 협업 목록(크리에이터 관리 표 · 내 협업)의 "활동 계정"은 플랫폼 아이콘 + 계정 이름을 플랫폼마다 (`ActivityAccountLinks`, `activityAccounts`). 단계에 `platform` 을 실음. `PlatformIcon` (lucide 에 브랜드 아이콘이 없어 같은 선 스타일로 직접 그림, DESIGN.md 예외 기록), `platformOfLink` · `toSocialHandle` 을 `shared/lib` 로 올림.

@@ -30,6 +30,7 @@ export const NOTIFICATION_TYPES = [
   'jobTakenDown',
   'jobHeadcountFilled',
   'memberAccepted',
+  'memberRequested',
   'offerDeclined',
   'reviewRequested',
   'reviewPublished',

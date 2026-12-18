@@ -3484,6 +3484,7 @@
       "jobTakenDown": "\"{job}\", which you applied to, was taken down.",
       "jobHeadcountFilled": "\"{job}\" has filled all its spots. Close the job?",
       "memberAccepted": "You joined the {brand} team.",
+      "memberRequested": "{name} asked to join or connect with {brand}. Review and accept the request.",
       "offerDeclined": "Your offer for \"{job}\" was declined.",
       "reviewRequested": "How did the collaboration go? Leave a review within 14 days.",
       "reviewPublished": "A new review was published.",
