@@ -1,6 +1,6 @@
 'use client';
 
-import { MessageSquarePlus, Settings, UserRound } from 'lucide-react';
+import { FilePen, MessageSquarePlus, PenLine, Settings, UserRound } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useId, useRef, useState } from 'react';
 
@@ -13,13 +13,15 @@ interface Props {
   avatarUrl: string | null;
   profileHref: string | null;
   isCompany: boolean;
+  /** 공고 등록·임시글 불러오기를 보여 줄지 (회사·매니저) */
+  canPostJob: boolean;
 }
 
 const ITEM_CLASS =
   'flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-left text-sm text-neutral-900 transition-colors hover:bg-neutral-100';
 
 // 상단 오른쪽 프로필 메뉴 (spec/README 계정 유형과 권한).
-export function ProfileMenu({ name, avatarUrl, profileHref, isCompany }: Props) {
+export function ProfileMenu({ name, avatarUrl, profileHref, isCompany, canPostJob }: Props) {
   const t = useTranslations('profileMenu');
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -60,6 +62,19 @@ export function ProfileMenu({ name, avatarUrl, profileHref, isCompany }: Props) 
         >
           <p className="truncate px-3 pt-1.5 pb-2 text-sm font-medium text-neutral-900">{name}</p>
           <div className="my-1 h-px bg-neutral-200" />
+          {canPostJob && (
+            <>
+              <Link href="/studio/jobs/new" className={ITEM_CLASS} onClick={() => setIsOpen(false)}>
+                <PenLine aria-hidden size={16} strokeWidth={1.5} className="text-neutral-500" />
+                {t('postJob')}
+              </Link>
+              <Link href="/studio/jobs" className={ITEM_CLASS} onClick={() => setIsOpen(false)}>
+                <FilePen aria-hidden size={16} strokeWidth={1.5} className="text-neutral-500" />
+                {t('loadDraft')}
+              </Link>
+              <div className="my-1 h-px bg-neutral-200" />
+            </>
+          )}
           {profileHref && (
             <Link href={profileHref} className={ITEM_CLASS} onClick={() => setIsOpen(false)}>
               <UserRound aria-hidden size={16} strokeWidth={1.5} className="text-neutral-500" />

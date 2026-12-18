@@ -264,8 +264,6 @@ export function CreatorManagement({ initial, initialOpenId }: Props) {
         </>
       )}
 
-      <p className="text-xs text-neutral-500">{t('note')}</p>
-
       <SidePanel
         isOpen={open !== null}
         onClose={() => setOpenId(null)}
