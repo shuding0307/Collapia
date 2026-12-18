@@ -30,7 +30,7 @@ export {
   type CreatorReview,
   type CreatorReviewSummary,
 } from './model/review';
-export { toSocialHandle } from './lib/socialHandle';
+export { toSocialHandle } from '@/shared/lib';
 export { CreatorProfileCard } from './ui/CreatorProfileCard';
 export { CreatorPublicHeader } from './ui/CreatorPublicHeader';
 export {
