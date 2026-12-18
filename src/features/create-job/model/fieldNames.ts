@@ -16,7 +16,6 @@ export const FIELD_NAME_KEYS = [
   'faceRequirement',
   'languages',
   'countries',
-  'productShipping',
   'sampleRequired',
   'usageRights',
   'usageRightsText',

@@ -58,8 +58,7 @@ export interface JobDraft {
   languages: string[];
   /** 비어 있으면 국가 무관 */
   countries: string[];
-  /** 제품 배송 여부. 기본값 없이 직접 고른다 (null = 아직 안 고름) */
-  productShipping: boolean | null;
+  productShipping: boolean;
   /** 기본값 없음: 게시하려면 골라야 한다 (2026-12-15) */
   sampleRequired: boolean | null;
   usageRights: UsageRights;
@@ -96,7 +95,7 @@ export const EMPTY_JOB_DRAFT: JobDraft = {
   languages: [],
   // 크리에이터 국가는 한국이 기본이다 (2026-12-18). 한국 칩을 풀면 무관이 된다
   countries: ['KR'],
-  productShipping: null,
+  productShipping: false,
   sampleRequired: null,
   usageRights: 'organic',
   usageRightsText: '',

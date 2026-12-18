@@ -1446,7 +1446,7 @@ export type Database = {
           pay_usd_equiv: number | null;
           platforms: Database['public']['Enums']['platform'][];
           posted_by: string;
-          product_shipping: boolean | null;
+          product_shipping: boolean;
           published_at: string | null;
           reference_video_urls: string[];
           sample_required: boolean | null;
@@ -1494,7 +1494,7 @@ export type Database = {
           pay_usd_equiv?: number | null;
           platforms?: Database['public']['Enums']['platform'][];
           posted_by: string;
-          product_shipping?: boolean | null;
+          product_shipping?: boolean;
           published_at?: string | null;
           reference_video_urls?: string[];
           sample_required?: boolean | null;
@@ -1541,7 +1541,7 @@ export type Database = {
           pay_usd_equiv?: number | null;
           platforms?: Database['public']['Enums']['platform'][];
           posted_by?: string;
-          product_shipping?: boolean | null;
+          product_shipping?: boolean;
           published_at?: string | null;
           reference_video_urls?: string[];
           sample_required?: boolean | null;
@@ -2983,6 +2983,7 @@ export type Database = {
           p_manager_type?: Database['public']['Enums']['manager_type'];
           p_org_country?: string;
           p_org_industry?: string;
+          p_org_join_id?: string;
           p_org_name?: string;
           p_org_website?: string;
           p_user_agent?: string;

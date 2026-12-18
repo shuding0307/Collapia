@@ -28,28 +28,23 @@ export function ProductionSection({
   return (
     <FormSection id="job-production" number={4} title={t('title')}>
       <div className="grid gap-5 md:grid-cols-2">
-        <FieldGroup legend={t('shipping')} isRequired>
+        <FieldGroup legend={t('shipping')}>
           <div className="flex flex-wrap gap-2">
             <Chip
               type="radio"
               name="job-shipping"
               label={t('shippingYes')}
-              checked={draft.productShipping === true}
+              checked={draft.productShipping}
               onChange={() => onChange({ productShipping: true })}
             />
             <Chip
               type="radio"
               name="job-shipping"
               label={t('shippingNo')}
-              checked={draft.productShipping === false}
+              checked={!draft.productShipping}
               onChange={() => onChange({ productShipping: false })}
             />
           </div>
-          {errors.productShipping && (
-            <p role="alert" data-field-error className="text-xs text-danger">
-              {errors.productShipping}
-            </p>
-          )}
         </FieldGroup>
         <FieldGroup legend={t('sample')} isRequired>
           <div className="flex flex-wrap gap-2">

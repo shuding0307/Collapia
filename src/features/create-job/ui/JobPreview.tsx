@@ -52,7 +52,7 @@ export function JobPreview({ draft, org, managerName, contentLang }: Props) {
     videoLengthSec: toNumber(draft.videoLengthSec),
     isRolling: draft.isRolling,
     daysLeft: draft.isRolling ? null : draft.deadlineDaysLeft,
-    productShipping: draft.productShipping === true,
+    productShipping: draft.productShipping,
     sampleRequired: draft.sampleRequired === true,
     createdAt: '',
   };
