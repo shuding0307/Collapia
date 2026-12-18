@@ -34,7 +34,7 @@ export async function CreatorFlowSection() {
           {STEPS.map(({ key, icon: Icon }, index) => (
             <Reveal as="li" key={key} index={index}>
               <Card className="flex h-full flex-col gap-2.5 p-5">
-                <div aria-hidden className="flex items-center gap-3.5">
+                <div aria-hidden className="flex items-center justify-between gap-3.5">
                   <span className="rounded-full bg-accent-subtle px-2.5 py-0.5 text-xs font-semibold text-brand-deep tabular-nums">
                     {`0${index + 1}`}
                   </span>
