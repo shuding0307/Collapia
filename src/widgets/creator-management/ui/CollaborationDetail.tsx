@@ -173,7 +173,6 @@ export function CollaborationDetail({
   onAgreementChange,
 }: Props) {
   const t = useTranslations('collabs.detail');
-  const tForm = useTranslations('collabs.form');
   const locale = useLocale();
   const languageLabel = useLanguageLabel();
   const regionNames = new Intl.DisplayNames(locale, { type: 'region' });
@@ -212,12 +211,6 @@ export function CollaborationDetail({
         </div>
         <StageBadge stage={collaboration.stage} />
       </div>
-
-      <p className="text-sm text-neutral-600">
-        {collaboration.jobTitle} ·{' '}
-        <span className="font-semibold text-neutral-900">{tForm(collaboration.form)}</span> ·{' '}
-        {t('selectedOn', { date: formatDay(collaboration.selectedOn) })}
-      </p>
 
       <ol
         className="grid gap-2"
