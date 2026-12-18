@@ -5,7 +5,7 @@ import { useState, useTransition } from 'react';
 
 import { NotificationItem, type AppNotification } from '@/entities/notification';
 import { markAllNotificationsRead, markNotificationRead } from '@/features/mark-notification-read';
-import { Link } from '@/shared/i18n';
+import { Link, usePathname, useRouter } from '@/shared/i18n';
 import { Button, ButtonTabs, Card, EmptyState } from '@/shared/ui';
 
 interface Props {
@@ -18,12 +18,21 @@ type Filter = 'all' | 'unread';
 export function NotificationList({ notifications }: Props) {
   const t = useTranslations('notifications');
   const [items, setItems] = useState(notifications);
+  const [syncedItems, setSyncedItems] = useState(notifications);
+  if (syncedItems !== notifications) {
+    setSyncedItems(notifications);
+    setItems(notifications);
+  }
   const [filter, setFilter] = useState<Filter>('all');
   const [, startTransition] = useTransition();
+  const pathname = usePathname();
+  const router = useRouter();
   const unread = items.filter((item) => !item.isRead).length;
   const shown = filter === 'unread' ? items.filter((item) => !item.isRead) : items;
 
-  function read(id: string) {
+  // 알림이 가리키는 화면이 지금 화면이면 이동이 일어나지 않으니 새로고침해서 최신으로 보여 준다
+  function read(id: string, link: string) {
+    if (link.split(/[?#]/)[0] === pathname) router.refresh();
     setItems((prev) => prev.map((item) => (item.id === id ? { ...item, isRead: true } : item)));
     startTransition(async () => {
       await markNotificationRead(id);
@@ -65,7 +74,7 @@ export function NotificationList({ notifications }: Props) {
               <li key={item.id} className="border-b border-neutral-200 last:border-b-0">
                 <Link
                   href={item.link}
-                  onClick={() => read(item.id)}
+                  onClick={() => read(item.id, item.link)}
                   className="block px-5 py-4 transition-colors hover:bg-neutral-50"
                 >
                   <NotificationItem notification={item} />
