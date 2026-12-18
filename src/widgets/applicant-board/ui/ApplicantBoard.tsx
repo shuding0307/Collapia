@@ -210,6 +210,7 @@ export function ApplicantBoard({
         onClose={() => setOpenId(null)}
         title={open?.creator.name ?? ''}
         closeLabel={t('detail.close')}
+        size="wide"
       >
         {open && (
           <ApplicantDetail

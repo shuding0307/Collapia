@@ -42,3 +42,4 @@ export {
 } from './ui/CreatorPublicSections';
 export { CreatorSearchCardItem } from './ui/CreatorSearchCardItem';
 export { CreatorSummaryCard } from './ui/CreatorSummaryCard';
+export { CreatorPanelHeader } from './ui/CreatorPanelHeader';
