@@ -3481,6 +3481,7 @@
       "jobTakenDown": "지원한 \"{job}\" 공고가 내려갔어요.",
       "jobHeadcountFilled": "\"{job}\" 선정 인원이 다 찼어요. 공고를 마감할까요?",
       "memberAccepted": "{brand} 팀원으로 등록됐어요.",
+      "memberRequested": "{name} 님이 {brand} 합류·연결을 요청했어요. 확인하고 수락해 주세요.",
       "offerDeclined": "\"{job}\" 제안이 거절됐어요.",
       "reviewRequested": "협업은 어떠셨나요? 14일 안에 후기를 남겨 주세요.",
       "reviewPublished": "새 후기가 공개됐어요.",
