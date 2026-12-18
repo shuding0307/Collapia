@@ -6,7 +6,7 @@ import { ReportButton } from '@/features/report-content';
 import { OrgManagersAdmin, OrgMemberActions } from '@/widgets/org-members';
 import { OrgManagersCard, OrgProfileHeader, OrgReviews } from '@/entities/org';
 import { getOrganizationBySlug, listOrgReviews } from '@/entities/org/server';
-import { JobListRow } from '@/entities/job';
+import { JobCard } from '@/entities/job';
 import { listOrgJobs } from '@/entities/job/server';
 import { REVIEWS_ENABLED } from '@/shared/config/features';
 import type { Locale } from '@/shared/i18n';
@@ -44,26 +44,24 @@ export async function BrandPage({ params }: Props) {
       />
 
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <Card
-          as="section"
-          aria-labelledby="org-jobs-title"
-          className="flex flex-col gap-2 p-5 md:p-6"
-        >
+        <section aria-labelledby="org-jobs-title" className="flex flex-col gap-4">
           <h2 id="org-jobs-title" className="text-lg font-semibold text-neutral-900">
             {t('openJobs.title')}
           </h2>
           {jobs.length === 0 ? (
-            <p className="py-4 text-sm text-neutral-500">{t('openJobs.empty')}</p>
+            <Card className="p-5 md:p-6">
+              <p className="text-sm text-neutral-500">{t('openJobs.empty')}</p>
+            </Card>
           ) : (
-            <ul className="flex flex-col divide-y divide-neutral-200">
+            <ul className="flex flex-col gap-3">
               {jobs.map((job) => (
                 <li key={job.id}>
-                  <JobListRow job={job} />
+                  <JobCard job={job} />
                 </li>
               ))}
             </ul>
           )}
-        </Card>
+        </section>
 
         <OrgManagersCard
           managers={org.managers}

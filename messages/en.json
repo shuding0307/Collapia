@@ -3442,8 +3442,8 @@
       }
     },
     "language": {
-      "title": "Language",
-      "description": "Change the display language. You'll stay on this page in the other language."
+      "title": "Default language",
+      "description": "Choose the display language you see when you open the site. Your choice is remembered in this browser."
     }
   },
   "notifications": {
