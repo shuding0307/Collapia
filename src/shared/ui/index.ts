@@ -19,6 +19,7 @@ export { PasswordInput } from './PasswordInput';
 export { LinkTabs, type LinkTabItem } from './LinkTabs';
 export { Notice } from './Notice';
 export { PageContainer } from './PageContainer';
+export { Reveal } from './Reveal';
 export { PageHeader } from './PageHeader';
 export { PlatformIcon } from './PlatformIcon';
 export { Pagination } from './Pagination';
