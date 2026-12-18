@@ -43,7 +43,6 @@ export interface NavItem {
 const STUDIO_NAV: NavItem[] = [
   { href: '/studio/jobs/new', labelKey: 'postJob' },
   { href: '/studio/jobs', labelKey: 'myJobs' },
-  { href: '/jobs', labelKey: 'jobs' },
   { href: '/studio/creators', labelKey: 'creatorManagement' },
   { href: '/creators', labelKey: 'creatorSearch' },
   { href: '/messages', labelKey: 'messages' },
