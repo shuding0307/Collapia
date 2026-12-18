@@ -6,6 +6,11 @@
 
 ---
 
+## 2026-12-18 (P1 화면 정리)
+
+- 한 것: "미인증 브랜드" 표기 제거 (공고 카드 · 상세 · 내 협업, 관련 안내 문구는 표기 없이 주의 안내만 남김), 로그아웃하면 메인(`/`)으로, 크리에이터 공개 프로필의 "비공개 샘플 영상도 여기에는 나오지 않아요" 문구 제거, 협업 조건 변경 구역 숨김 (`AGREEMENT_CHANGE_ENABLED`), 브랜드 둘러보기 · 크리에이터 찾기 필터 숨김 (`DIRECTORY_FILTERS_ENABLED`, 이름 검색과 정렬은 유지). 둘 다 `shared/config/features.ts` 에서 켜고 끔.
+- 남은 것: P1 7 · 10 · 13 · 15 · 16 · 17 · 6(삭제 구현), P2 전부.
+
 ## 2026-12-18 (P0 버그)
 
 - 한 것: 지원 직후 지원 현황이 안 바뀌던 것 수정 — `MyApplicationsBoard` · `ApplicantBoard` · `NotificationList` 가 서버 목록을 `useState` 로 한 번만 복사해서 새 데이터가 와도 그대로였음. 서버가 새 목록을 보내면 다시 맞춤. 알림을 눌렀을 때 이동할 화면이 지금 화면이면 `router.refresh()` (종 · 알림 목록). 매니저가 만든 브랜드(owner 없음)의 설정 화면이 읽기 전용이던 것 수정 (`readIsCreatorOfOwnerlessOrg`, DB 규칙과 맞춤).
