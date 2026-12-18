@@ -109,18 +109,6 @@ export function ApplicantBoard({
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-sm text-neutral-600 tabular-nums">
-        {t('summary', { headcount, selected: selectedCount })} ·{' '}
-        {deadline
-          ? t('deadline', {
-              date: new Intl.DateTimeFormat(locale, {
-                month: 'numeric',
-                day: 'numeric',
-                timeZone: 'UTC',
-              }).format(new Date(`${deadline.slice(0, 10)}T00:00:00Z`)),
-            })
-          : t('rolling')}
-      </p>
       {readOnly && <Notice>{t('readOnlyNotice')}</Notice>}
       {isFull && !readOnly && (
         <Notice>
@@ -130,7 +118,20 @@ export function ApplicantBoard({
           </Link>
         </Notice>
       )}
-      <ApplicantToolbar counts={counts} />
+      <ApplicantToolbar counts={counts}>
+        <p className="text-sm text-neutral-600 tabular-nums">
+          {t('summary', { headcount, selected: selectedCount })} ·{' '}
+          {deadline
+            ? t('deadline', {
+                date: new Intl.DateTimeFormat(locale, {
+                  month: 'numeric',
+                  day: 'numeric',
+                  timeZone: 'UTC',
+                }).format(new Date(`${deadline.slice(0, 10)}T00:00:00Z`)),
+              })
+            : t('rolling')}
+        </p>
+      </ApplicantToolbar>
 
       {applicants.length === 0 ? (
         <EmptyState title={t('empty.title')} description={t('empty.description')} />
