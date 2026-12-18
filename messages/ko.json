@@ -210,10 +210,6 @@
           "title": "공고에 조건 명시",
           "description": "보수, 플랫폼, 영상 길이 같은 주요 조건을 공고에 적어 두면 크리에이터가 지원 전에 확인해요."
         },
-        "identity": {
-          "title": "선정 전 브랜드 정보 입력",
-          "description": "상호와 연락처 등은 협업을 시작하기 전에 크리에이터에게 보여줘요."
-        },
         "agreement": {
           "title": "협업 조건 확인",
           "description": "수정 횟수, 일정, 지급 조건을 협업 화면에서 확인하고 양쪽이 동의해요."
@@ -919,8 +915,7 @@
       "rejectedNotice": "불합격으로 바꾸면 그 공고에는 다시 지원할 수 없다는 안내가 함께 가요.",
       "errors": {
         "unknownReason": "목록에 있는 사유를 골라 주세요.",
-        "noteTooLong": "{max}자까지 쓸 수 있어요.",
-        "identityRequired": "선정하려면 브랜드 신원정보가 필요해요."
+        "noteTooLong": "{max}자까지 쓸 수 있어요."
       }
     },
     "errors": {
@@ -1264,16 +1259,7 @@
     "partyNotice": "COLLAPIA 는 이 계약의 당사자가 아니에요. 브랜드와 크리에이터가 직접 맺는 계약이고, 계약 내용과 보수는 두 분이 정해요. COLLAPIA 는 양식과 동의 기록만 제공하고 보수 지급을 책임지지 않아요.",
     "identity": {
       "title": "브랜드 신원정보",
-      "kind": "구분",
-      "kinds": {
-        "business": "사업자",
-        "individual": "개인"
-      },
-      "name": "상호 · 이름",
-      "representative": "대표자",
-      "address": "주소",
-      "phone": "연락처",
-      "registrationNumber": "사업자등록번호"
+      "name": "상호 · 이름"
     },
     "terms": {
       "title": "협업 조건",
@@ -3233,34 +3219,6 @@
       }
     }
   },
-  "brandIdentity": {
-    "title": "브랜드 신원정보 입력",
-    "intro": "선정하려면 브랜드 신원정보가 필요해요. 크리에이터가 협업 조건에 동의하기 전에 이 정보를 보고, 한 번 입력하면 다음 선정부터는 다시 묻지 않아요.",
-    "kind": "유형",
-    "kinds": {
-      "business": "사업자",
-      "individual": "개인 (사업자 아님)"
-    },
-    "companyName": "상호",
-    "personName": "이름",
-    "representative": "대표자",
-    "address": "주소",
-    "phone": "전화번호",
-    "registrationNumber": "사업자등록번호",
-    "registrationHint": "예: 000-00-00000",
-    "shownToCreator": "입력한 정보는 선정한 크리에이터에게 조건서와 함께 보여요.",
-    "cancel": "취소",
-    "saveAndContinue": "저장하고 선정하기",
-    "saving": "저장 중...",
-    "close": "닫기",
-    "errors": {
-      "required": "입력해 주세요.",
-      "tooLong": "{max}자까지 쓸 수 있어요.",
-      "invalidRegistrationNumber": "000-00-00000 형식으로 입력해 주세요."
-    },
-    "save": "저장",
-    "saved": "저장했어요. 다음 선정부터는 다시 묻지 않아요."
-  },
   "resetPassword": {
     "forgot": {
       "title": "비밀번호 찾기",
@@ -3382,10 +3340,6 @@
         "brandNameTaken": "이미 인증된 브랜드와 같은 이름이에요. 다른 이름을 써 주세요.",
         "nameLocked": "인증된 브랜드의 이름은 바꿀 수 없어요."
       }
-    },
-    "identity": {
-      "title": "신원정보",
-      "description": "크리에이터를 선정하려면 필요해요. 선정한 크리에이터가 협업 조건에 동의하기 전에 이 정보를 봐요. 미리 입력해 두면 선정할 때 다시 묻지 않아요. 브랜드 멤버 누구나 입력할 수 있어요."
     },
     "warmup": {
       "title": "기본 웜업 템플릿",
