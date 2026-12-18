@@ -14,6 +14,7 @@ import {
 import { searchCreatorsFor } from '@/entities/creator/server';
 import { getOrganizationBySlug } from '@/entities/org/server';
 import { getViewer } from '@/entities/viewer';
+import { DIRECTORY_FILTERS_ENABLED } from '@/shared/config/features';
 import { Link, redirect, type Locale } from '@/shared/i18n';
 import { loginHref } from '@/shared/lib';
 import { buttonStyles, Card, EmptyState, PageContainer, Pagination } from '@/shared/ui';
@@ -87,12 +88,20 @@ export async function CreatorSearchPage({ params, searchParams }: Props) {
 
       <div className="flex flex-col gap-4 md:gap-6">
         <CreatorSearchInput />
-        <MobileCreatorFilters />
+        {DIRECTORY_FILTERS_ENABLED && <MobileCreatorFilters />}
 
-        <div className="grid items-start gap-6 md:grid-cols-[18rem_minmax(0,1fr)]">
-          <div className="hidden md:block">
-            <CreatorFilterPanel />
-          </div>
+        <div
+          className={
+            DIRECTORY_FILTERS_ENABLED
+              ? 'grid items-start gap-6 md:grid-cols-[18rem_minmax(0,1fr)]'
+              : 'grid items-start gap-6'
+          }
+        >
+          {DIRECTORY_FILTERS_ENABLED && (
+            <div className="hidden md:block">
+              <CreatorFilterPanel />
+            </div>
+          )}
 
           <section aria-label={t('results')} className="flex flex-col gap-4">
             {!limited && (
