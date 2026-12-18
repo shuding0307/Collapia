@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl';
 
 import { Button, Chip, Field, FieldGroup, Input, Select, Textarea } from '@/shared/ui';
 
-import { JOB_LIMITS } from '../model/draft';
+import { isContentRequired, JOB_LIMITS } from '../model/draft';
 
 import { ContentLangTabs } from './ContentLangTabs';
 import { FormSection } from './FormSection';
@@ -64,7 +64,7 @@ export function ProductionSection({
             />
           </div>
           {errors.sampleRequired && (
-            <p role="alert" className="text-xs text-danger">
+            <p role="alert" data-field-error className="text-xs text-danger">
               {errors.sampleRequired}
             </p>
           )}
@@ -117,7 +117,7 @@ export function ProductionSection({
           label={isKo ? t('briefKo') : t('brief')}
           htmlFor="job-brief"
           error={isKo ? errors.briefKo : errors.brief}
-          isRequired
+          isRequired={isContentRequired(draft, contentLang)}
           hint={t('briefCount', { count: brief.length, max: JOB_LIMITS.brief })}
         >
           <Textarea
@@ -169,7 +169,7 @@ export function ProductionSection({
                 </Button>
               </div>
               {errors[`referenceUrls.${index}`] && (
-                <p role="alert" className="text-xs text-danger">
+                <p role="alert" data-field-error className="text-xs text-danger">
                   {errors[`referenceUrls.${index}`]}
                 </p>
               )}
@@ -238,7 +238,7 @@ export function ProductionSection({
             </ul>
           )}
           {errors.attachments && (
-            <p role="alert" className="text-xs text-danger">
+            <p role="alert" data-field-error className="text-xs text-danger">
               {errors.attachments}
             </p>
           )}

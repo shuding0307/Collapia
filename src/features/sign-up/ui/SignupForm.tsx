@@ -79,7 +79,7 @@ export function SignupForm() {
     >
       {message && <Notice tone="warning">{message}</Notice>}
       {/* 카카오로 시작하기 버튼은 잠시 숨김 (수현, 2026-12-06). 다시 켤 때 startKakaoSignup 으로 버튼을 되살린다. */}
-      <Field label={t('email')} htmlFor="signup-email" error={errors.email}>
+      <Field label={t('email')} htmlFor="signup-email" error={errors.email} isRequired>
         <Input
           id="signup-email"
           type="email"
@@ -93,7 +93,7 @@ export function SignupForm() {
           }}
         />
       </Field>
-      <Field label={t('password')} htmlFor="signup-password" error={errors.password}>
+      <Field label={t('password')} htmlFor="signup-password" error={errors.password} isRequired>
         <PasswordInput
           id="signup-password"
           autoComplete="new-password"
@@ -109,6 +109,7 @@ export function SignupForm() {
         label={t('passwordConfirm')}
         htmlFor="signup-password-confirm"
         error={errors.passwordConfirm}
+        isRequired
       >
         <PasswordInput
           id="signup-password-confirm"

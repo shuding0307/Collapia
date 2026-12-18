@@ -301,7 +301,7 @@ export function JobCreateForm({ orgs, managerName, initial, initialStep = 1 }: P
                   onChange={(event) => change({ termsAck: event.target.checked })}
                 />
                 {errors.termsAck && (
-                  <p role="alert" className="text-xs text-danger">
+                  <p role="alert" data-field-error className="text-xs text-danger">
                     {errors.termsAck}
                   </p>
                 )}
