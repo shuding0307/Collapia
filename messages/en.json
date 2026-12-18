@@ -2357,6 +2357,13 @@
       "kakaoUnavailable": "Kakao login isn't available right now. Please log in with email."
     }
   },
+  "loginPrompt": {
+    "title": "Log in to continue",
+    "description": "Log in to see job details and brand pages, and to apply.",
+    "login": "Log in",
+    "signup": "Sign up",
+    "close": "Close"
+  },
   "brandTerms": {
     "notice": {
       "title": "To work with creators on COLLAPIA, you need to accept the collaboration terms",

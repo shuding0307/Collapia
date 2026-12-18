@@ -19,8 +19,8 @@ interface Props {
 // 현재 주소(usePathname)는 주소에 따라 달라지는 경로에서는 요청 때 알 수 있어서, 자리를 비워 둔 채 Suspense 로 감싼다.
 function LocaleSwitchSlot() {
   return (
-    <Suspense fallback={<span aria-hidden className="inline-block h-9 w-24" />}>
-      <LocaleSwitch />
+    <Suspense fallback={<span aria-hidden className="inline-block h-9 w-9 sm:w-24" />}>
+      <LocaleSwitch isIconOnlyOnMobile />
     </Suspense>
   );
 }
@@ -31,7 +31,7 @@ export async function SiteHeader({ variant, viewer }: Props) {
 
   return (
     <header className="sticky top-0 z-20 border-b border-neutral-200 bg-neutral-0">
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-8 px-4 md:px-8">
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-3 px-4 sm:gap-8 md:px-8">
         <Logo suffix={variant === 'full' && isAdmin ? t('adminSuffix') : undefined} />
         {variant === 'full' ? (
           <div className="flex flex-1 items-center gap-2">

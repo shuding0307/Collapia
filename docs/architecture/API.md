@@ -105,12 +105,12 @@ DB 함수(④)는 오류를 낼 때 `message` 에 위 코드를 담는다 (예: 
 | `/onboarding` | 가입 후 역할 선택 → 정보 입력·동의 (2단계) | 로그인 + 온보딩 미완료 | SSR | `getViewer` |
 | `/verify-email` | 이메일 인증 안내 · 재발송 | 로그인 + 이메일 미인증 | SSR | — (`resendVerificationEmail`) |
 | `/jobs` | 08 공고 검색 (페이지 번호 1, 2, 3…) | 🌐 | 필터 없는 1페이지 ISR(60초) / 필터·2페이지 이후 SSR | `listJobs` |
-| `/jobs/[id]` | 09 공고 상세 | 🌐 (초안은 멤버만) | ISR + 태그 갱신 | `getJobById`, (클라) `getMyApplicationForJob` |
+| `/jobs/[id]` | 09 공고 상세 | 로그인 (2026-12-19) (초안은 멤버만) | ISR + 태그 갱신 | `getJobById`, (클라) `getMyApplicationForJob` |
 | `/creators?page=2&…` | 크리에이터 찾기 (페이지 번호 1, 2, 3…) | 🏢✅ (인증 회사·매니저만) | SSR, `noindex` | `searchCreators` |
-| `/creators/[handle]` | 06-1 크리에이터 프로필 (보는 사람마다 다름) | 🌐 기본 정보 · 🎨 본인: 전체 + 편집 버튼 · 🏢✅ 회사·매니저: 전체 + 채팅 걸기 · 🛡 관리자: 전체 + 인증 상태·신고 기록·경고/정지 + 연락처 "보기" | 공개 부분 ISR + 보는 사람별 부분은 로그인 후 채움. 기본 정보만 색인, 크리에이터가 검색 노출을 끄면 `noindex` (ADR-0010). 전체 정보는 본인·인증된 회사·매니저·관리자만, 그 외(비로그인, 다른 크리에이터, 미인증 회사)는 기본 정보만. 지원·채팅 관계 없는 프로필 열람은 하루 열람 한도에 세고 열람 기록을 남김 (policy/crawling) | `getCreatorByHandle`, `listPortfolio`, `listExperiences`, `getCreatorForBrand`, `adminGetCreatorModeration` |
-| `/brands` | 17 브랜드 둘러보기 (페이지 번호) | 🌐 | 필터 없는 1페이지 ISR / 필터 SSR | `listBrands` |
-| `/brands/[slug]` | 03 브랜드 페이지 | 🌐 | ISR | `getOrganization`, `listOrgJobs`, `listOrgManagers` |
-| `/managers/[id]` | 04 매니저 프로필 | 🌐 | ISR, `noindex` (ADR-0010) | `getManagerProfile`, `listManagerBrands` |
+| `/creators/[handle]` | 06-1 크리에이터 프로필 (보는 사람마다 다름) | 로그인: 기본 정보 (2026-12-19) · 🎨 본인: 전체 + 편집 버튼 · 🏢✅ 회사·매니저: 전체 + 채팅 걸기 · 🛡 관리자: 전체 + 인증 상태·신고 기록·경고/정지 + 연락처 "보기" | 공개 부분 ISR + 보는 사람별 부분은 로그인 후 채움. 기본 정보만 색인, 크리에이터가 검색 노출을 끄면 `noindex` (ADR-0010). 전체 정보는 본인·인증된 회사·매니저·관리자만, 그 외(비로그인, 다른 크리에이터, 미인증 회사)는 기본 정보만. 지원·채팅 관계 없는 프로필 열람은 하루 열람 한도에 세고 열람 기록을 남김 (policy/crawling) | `getCreatorByHandle`, `listPortfolio`, `listExperiences`, `getCreatorForBrand`, `adminGetCreatorModeration` |
+| `/brands` | 17 브랜드 둘러보기 (페이지 번호) | 로그인 (2026-12-19) | 필터 없는 1페이지 ISR / 필터 SSR | `listBrands` |
+| `/brands/[slug]` | 03 브랜드 페이지 | 로그인 (2026-12-19) | ISR | `getOrganization`, `listOrgJobs`, `listOrgManagers` |
+| `/managers/[id]` | 04 매니저 프로필 | 로그인 (2026-12-19) | ISR, `noindex` (ADR-0010) | `getManagerProfile`, `listManagerBrands` |
 | `/me/profile` | 02/04 내 프로필 편집 | 👤 | SSR | `getMyProfile` |
 | `/me/applications` | 12 내 지원 현황 | 🎨 | SSR | `listMyApplications`, `listMyOffers` |
 | `/me/collaborations` | 16 내 협업 (크리에이터의 회사 목록) | 🎨 | SSR | `listMyCollaborations` |

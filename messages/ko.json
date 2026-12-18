@@ -2357,6 +2357,13 @@
       "kakaoUnavailable": "카카오 로그인을 지금은 쓸 수 없어요. 이메일로 로그인해 주세요."
     }
   },
+  "loginPrompt": {
+    "title": "로그인이 필요해요",
+    "description": "로그인하면 공고 상세와 브랜드 정보를 보고 바로 지원할 수 있어요.",
+    "login": "로그인",
+    "signup": "회원가입",
+    "close": "닫기"
+  },
   "brandTerms": {
     "notice": {
       "title": "COLLAPIA 에서 크리에이터와 협업하려면 협업 조건 동의가 필요해요",
