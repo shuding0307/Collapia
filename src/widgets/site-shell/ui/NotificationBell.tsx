@@ -7,7 +7,7 @@ import { useEffect, useId, useRef, useState, useTransition } from 'react';
 import { NotificationItem, type AppNotification } from '@/entities/notification';
 import { markAllNotificationsRead, markNotificationRead } from '@/features/mark-notification-read';
 import { listRecentNotifications, useNewNotifications } from '@/features/receive-notifications';
-import { Link } from '@/shared/i18n';
+import { Link, usePathname, useRouter } from '@/shared/i18n';
 
 interface Props {
   /** 안 읽은 알림 수 (서버가 페이지를 그릴 때 센 값) */
@@ -27,6 +27,8 @@ export function NotificationBell({ unreadCount, viewerId }: Props) {
   const [, startTransition] = useTransition();
   const containerRef = useRef<HTMLDivElement>(null);
   const panelId = useId();
+  const pathname = usePathname();
+  const router = useRouter();
 
   useNewNotifications(viewerId, (notification) => {
     setItems((prev) => {
@@ -61,8 +63,10 @@ export function NotificationBell({ unreadCount, viewerId }: Props) {
     };
   }, [isOpen]);
 
-  function read(id: string) {
+  // 알림이 가리키는 화면이 지금 화면이면 이동이 일어나지 않으니 새로고침해서 최신으로 보여 준다
+  function read(id: string, link: string) {
     setIsOpen(false);
+    if (link.split(/[?#]/)[0] === pathname) router.refresh();
     if (items?.some((item) => item.id === id && !item.isRead)) {
       setUnread((count) => Math.max(0, count - 1));
     }
@@ -130,7 +134,7 @@ export function NotificationBell({ unreadCount, viewerId }: Props) {
                 <li key={item.id}>
                   <Link
                     href={item.link}
-                    onClick={() => read(item.id)}
+                    onClick={() => read(item.id, item.link)}
                     className="block rounded-md px-2.5 py-2.5 transition-colors hover:bg-neutral-100"
                   >
                     <NotificationItem notification={item} />

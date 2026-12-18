@@ -4,13 +4,13 @@ import { notFound } from 'next/navigation';
 
 import { getBrandIdentity } from '@/entities/collaboration/server';
 import { getWarmupTemplate } from '@/entities/job/server';
-import { getOrganizationById } from '@/entities/org/server';
+import { getOrganizationById, readIsCreatorOfOwnerlessOrg } from '@/entities/org/server';
 import { getViewer, requireMfa } from '@/entities/viewer';
 import { BrandProfileForm } from '@/features/edit-brand-profile';
 import { WarmupTemplateForm } from '@/features/edit-warmup-template';
 import { BrandIdentitySettings } from '@/features/register-brand-identity';
 import { Link, redirect, type Locale } from '@/shared/i18n';
-import { loginHref } from '@/shared/lib';
+import { isUuid, loginHref } from '@/shared/lib';
 import { Card, PageContainer, SectionHeading } from '@/shared/ui';
 
 interface Props {
@@ -46,7 +46,13 @@ export async function BrandSettingsPage({ params }: Props) {
   if (membership?.role === 'owner') {
     await requireMfa(viewer, `/studio/brands/${orgId}/settings`, typedLocale);
   }
-  const canEdit = membership?.role === 'owner' || membership?.role === 'admin';
+  // owner·admin, 또는 owner 가 없는 브랜드를 내가 만든 경우 (매니저가 만든 브랜드)
+  const canEdit =
+    membership?.role === 'owner' ||
+    membership?.role === 'admin' ||
+    (isUuid(org.id) &&
+      isUuid(viewer?.id ?? '') &&
+      (await readIsCreatorOfOwnerlessOrg(org.id, viewer?.id ?? '')));
 
   const [t, identity, warmupTemplate] = await Promise.all([
     getTranslations('brandSettings'),
