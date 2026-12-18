@@ -25,7 +25,7 @@ export function Field({ label, htmlFor, hint, error, isRequired, className, chil
       {children}
       {hint && !error && <p className="text-xs text-neutral-500">{hint}</p>}
       {error && (
-        <p role="alert" className="text-xs text-danger">
+        <p role="alert" data-field-error className="text-xs text-danger">
           {error}
         </p>
       )}

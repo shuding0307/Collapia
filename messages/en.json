@@ -371,7 +371,24 @@
       "submitting": "Saving…",
       "skipVerify": "Skip verification and start now",
       "skipHint": "Without verification you can have up to 3 jobs open at once.",
-      "representativeAck": "I'm authorized to create and manage this company's brand page"
+      "representativeAck": "I'm authorized to create and manage this company's brand page",
+      "mode": {
+        "label": "How to sign up as a company",
+        "create": "Create a new brand",
+        "join": "Join an existing brand"
+      },
+      "join": {
+        "name": "Your name",
+        "brand": "Brand to join",
+        "brandHint": "Find a brand already on COLLAPIA by name.",
+        "searchPlaceholder": "Search by brand name",
+        "results": "Matching brands",
+        "noResults": "We couldn't find that brand. Try creating a new brand instead.",
+        "selected": "Selected",
+        "approvalNotice": "After you send the request, the brand's owner or admin has to accept it before you can use the brand's features.",
+        "submit": "Send join request",
+        "submitting": "Sending request…"
+      }
     },
     "manager": {
       "title": "Manager / agency info",
@@ -1547,6 +1564,16 @@
       "description": "Remove a filter or try a different keyword.",
       "reset": "Reset filters"
     }
+  },
+  "brandPending": {
+    "metaTitle": "Waiting for approval",
+    "title": "Your join request was sent",
+    "intro": "Once the brand's owner or admin accepts, you can use the brand's features.",
+    "waiting": "Waiting for approval",
+    "accepted": "You've joined",
+    "acceptedCta": "Go to studio",
+    "empty": "You haven't sent any join requests.",
+    "home": "Back to home"
   },
   "brandList": {
     "metaTitle": "Browse brands",
@@ -3101,7 +3128,33 @@
       "publishedTitle": "Your job is live",
       "publishedBody": "We’ll let you know when creators apply.",
       "viewMyJobs": "View my jobs",
-      "stepOneMissing": "Some fields still need filling in. Check the messages in red."
+      "stepOneMissing": "Some fields still need filling in. Check the messages in red.",
+      "missingFields": "Needs attention: {fields}"
+    },
+    "fieldNames": {
+      "orgId": "Brand",
+      "title": "Job title (English)",
+      "titleKo": "Job title (Korean)",
+      "brief": "Brief (English)",
+      "briefKo": "Brief (Korean)",
+      "headcount": "Headcount",
+      "payAmount": "Amount",
+      "videosPerCreator": "Videos per creator",
+      "videoLength": "Video length",
+      "deadline": "Application deadline",
+      "platforms": "Platforms",
+      "otherPlatforms": "Other platforms",
+      "faceRequirement": "Face on camera",
+      "languages": "Languages",
+      "countries": "Countries",
+      "sampleRequired": "Sample video required",
+      "usageRights": "Usage rights",
+      "usageRightsText": "Usage rights details",
+      "referenceUrls": "Reference video links",
+      "attachments": "Brief files",
+      "questions": "Application questions",
+      "warmupSteps": "Warm-up",
+      "termsAck": "Collaboration terms"
     },
     "errors": {
       "required": "This field is required.",

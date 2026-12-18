@@ -1,7 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import {
-  CompanyInfoForm,
+  CompanyOnboarding,
   CreatorInfoForm,
   isOnboardingRole,
   openOnboardingRoles,
@@ -47,7 +47,7 @@ export async function InfoPage({ params, searchParams }: Props) {
       {roleValue === 'creator' && (
         <CreatorInfoForm defaultCountry={defaultCountry} defaultLanguage={typedLocale} />
       )}
-      {roleValue === 'company' && <CompanyInfoForm defaultCountry={defaultCountry} />}
+      {roleValue === 'company' && <CompanyOnboarding defaultCountry={defaultCountry} />}
       {roleValue === 'manager' && <ManagerInfoForm />}
     </PageContainer>
   );

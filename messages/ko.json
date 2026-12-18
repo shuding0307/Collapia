@@ -371,7 +371,24 @@
       "submitting": "저장하는 중…",
       "skipVerify": "인증은 나중에 하고 바로 시작하기",
       "skipHint": "인증하지 않으면 공고를 동시에 3개까지 게시할 수 있어요.",
-      "representativeAck": "이 회사를 대표해 브랜드 페이지를 만들고 관리할 권한이 있습니다"
+      "representativeAck": "이 회사를 대표해 브랜드 페이지를 만들고 관리할 권한이 있습니다",
+      "mode": {
+        "label": "회사 가입 방법",
+        "create": "새 브랜드 만들기",
+        "join": "기존 브랜드에 합류"
+      },
+      "join": {
+        "name": "내 이름",
+        "brand": "합류할 브랜드",
+        "brandHint": "이미 COLLAPIA 에 만들어진 브랜드를 이름으로 찾아 주세요.",
+        "searchPlaceholder": "브랜드 이름으로 검색",
+        "results": "검색된 브랜드",
+        "noResults": "찾는 브랜드가 없어요. 새 브랜드 만들기로 시작해 보세요.",
+        "selected": "선택됨",
+        "approvalNotice": "요청을 보내면 그 브랜드의 대표 · 관리자가 수락해야 브랜드 기능을 쓸 수 있어요.",
+        "submit": "합류 요청 보내기",
+        "submitting": "요청을 보내는 중…"
+      }
     },
     "manager": {
       "title": "매니저 · 에이전시 정보",
@@ -1547,6 +1564,16 @@
       "description": "필터를 줄이거나 다른 키워드로 검색해 보세요.",
       "reset": "필터 초기화"
     }
+  },
+  "brandPending": {
+    "metaTitle": "합류 승인 대기",
+    "title": "합류 요청을 보냈어요",
+    "intro": "브랜드의 대표 · 관리자가 수락하면 브랜드 기능을 쓸 수 있어요.",
+    "waiting": "승인 대기 중",
+    "accepted": "합류했어요",
+    "acceptedCta": "스튜디오로 가기",
+    "empty": "보낸 합류 요청이 없어요.",
+    "home": "홈으로"
   },
   "brandList": {
     "metaTitle": "브랜드 둘러보기",
@@ -3101,7 +3128,33 @@
       "publishedTitle": "공고를 게시했어요",
       "publishedBody": "크리에이터가 지원하면 알려 드려요.",
       "viewMyJobs": "내 공고 보기",
-      "stepOneMissing": "아직 채우지 않은 항목이 있어요. 빨간 글씨를 확인해 주세요."
+      "stepOneMissing": "아직 채우지 않은 항목이 있어요. 빨간 글씨를 확인해 주세요.",
+      "missingFields": "채워야 할 항목: {fields}"
+    },
+    "fieldNames": {
+      "orgId": "브랜드",
+      "title": "공고 제목 (영어)",
+      "titleKo": "공고 제목 (한국어)",
+      "brief": "브리프 (영어)",
+      "briefKo": "브리프 (한국어)",
+      "headcount": "모집 인원",
+      "payAmount": "금액",
+      "videosPerCreator": "1인당 영상 수",
+      "videoLength": "영상 길이",
+      "deadline": "지원 마감일",
+      "platforms": "플랫폼",
+      "otherPlatforms": "기타 플랫폼",
+      "faceRequirement": "얼굴 노출",
+      "languages": "언어",
+      "countries": "국가",
+      "sampleRequired": "샘플 영상 필수 여부",
+      "usageRights": "사용 권한",
+      "usageRightsText": "사용 권한 내용",
+      "referenceUrls": "레퍼런스 영상 링크",
+      "attachments": "브리프 파일",
+      "questions": "지원서 질문",
+      "warmupSteps": "웜업",
+      "termsAck": "협업 조건 동의"
     },
     "errors": {
       "required": "필수 항목이에요.",
