@@ -49,6 +49,11 @@
     "open": "Open profile menu",
     "myProfile": "My profile",
     "companyPage": "Company page",
+    "postJob": "Post a job",
+    "loadDraft": "Load a draft",
+    "draftsLoading": "Loading…",
+    "draftsEmpty": "No saved drafts",
+    "untitledDraft": "Untitled job",
     "settings": "Settings",
     "feedback": "Send feedback · My feedback",
     "signOut": "Log out"
@@ -1078,7 +1083,6 @@
   "collabs": {
     "title": "Creator management",
     "intro": "Manage the creators you selected in one place",
-    "note": "The collaboration form follows the job type. Canvas UGC is long-term (account registration, warm-up, then you start the activity); single UGC and reviews are active right after selection. Requesting changes needs a reason, and anyone connected to the brand can start or end a collaboration.",
     "tabs": {
       "label": "Stage",
       "all": "All",

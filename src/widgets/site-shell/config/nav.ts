@@ -41,14 +41,13 @@ export interface NavItem {
 }
 
 const STUDIO_NAV: NavItem[] = [
-  { href: '/studio/jobs/new', labelKey: 'postJob' },
   { href: '/studio/jobs', labelKey: 'myJobs' },
   { href: '/studio/creators', labelKey: 'creatorManagement' },
   { href: '/creators', labelKey: 'creatorSearch' },
-  { href: '/messages', labelKey: 'messages' },
 ];
 
 // 역할별 상단 메뉴 (와이어프레임 헤더 · spec/creator-management.md). 순서도 와이어프레임을 따른다.
+// 채팅은 알림 옆 아이콘, 공고 등록은 프로필 메뉴에 둔다 (2026-12-19).
 export const NAV_BY_ROLE: Record<ViewerRole | 'guest', NavItem[]> = {
   // 로그인하기 전에는 메뉴가 없다. 공고 목록은 랜딩의 "공고 둘러보기"로 들어간다 (2026-12-19, 수현)
   guest: [],
@@ -56,7 +55,6 @@ export const NAV_BY_ROLE: Record<ViewerRole | 'guest', NavItem[]> = {
     { href: '/jobs', labelKey: 'jobs' },
     { href: '/me/applications', labelKey: 'myApplications' },
     { href: '/me/collaborations', labelKey: 'myCollaborations' },
-    { href: '/messages', labelKey: 'messages' },
   ],
   company: STUDIO_NAV,
   manager: STUDIO_NAV,
