@@ -1,7 +1,7 @@
 import { useLocale, useTranslations } from 'next-intl';
 
 import type { StudioJobRow } from '@/entities/job';
-import { CloseJobButton } from '@/features/close-job';
+import { DeleteJobDraftButton } from '@/features/delete-job-draft';
 import { isUuid } from '@/shared/lib';
 import { Link } from '@/shared/i18n';
 import { Badge, buttonStyles, Card, Notice } from '@/shared/ui';
@@ -10,7 +10,7 @@ interface Props {
   job: StudioJobRow;
 }
 
-// 공고 한 줄: 제목·브랜드(담당 매니저)·상태, 지원자 수·선정 현황·마감, 공고 보기 (임시저장은 이어서 작성). 지원자 관리는 공고 페이지에서 한다.
+// 공고 한 줄: 제목·브랜드(담당 매니저)·상태, 지원자 수·선정 현황·마감, 지원자 관리 · 공고 보기 (임시저장은 이어서 작성 · 삭제). 마감은 공고 상세에서만 한다 (2026-12-18).
 export function StudioJobRowCard({ job }: Props) {
   const t = useTranslations('studioJobs.row');
   const locale = useLocale();
@@ -49,19 +49,24 @@ export function StudioJobRowCard({ job }: Props) {
         </div>
         <div className="flex flex-wrap gap-2">
           {job.status === 'draft' ? (
-            <Link
-              href={isUuid(job.id) ? `/studio/jobs/new?draft=${job.id}` : '/studio/jobs/new'}
-              className={buttonStyles()}
-            >
-              {t('continue')}
-            </Link>
+            <>
+              <DeleteJobDraftButton jobId={job.id} title={job.title} />
+              <Link
+                href={isUuid(job.id) ? `/studio/jobs/new?draft=${job.id}` : '/studio/jobs/new'}
+                className={buttonStyles({ variant: 'primary' })}
+              >
+                {t('continue')}
+              </Link>
+            </>
           ) : (
             <>
-              {isOpen && <CloseJobButton jobId={job.id} title={job.title} />}
               <Link
-                href={`/jobs/${job.id}`}
+                href={`/studio/jobs/${job.id}/applicants`}
                 className={buttonStyles({ variant: isOpen ? 'primary' : 'secondary' })}
               >
+                {t('manageApplicants')}
+              </Link>
+              <Link href={`/jobs/${job.id}`} className={buttonStyles()}>
                 {t('view')}
               </Link>
             </>
