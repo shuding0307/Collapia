@@ -15,6 +15,7 @@ import {
   type JobDraft,
   type PostingOrg,
 } from '../model/draft';
+import { missingFieldKeys } from '../model/fieldNames';
 import { isStepOneField, validateJobDraft } from '../model/validate';
 
 import { BasicSection } from './BasicSection';
@@ -77,6 +78,17 @@ export function JobCreateForm({ orgs, managerName, initial, initialStep = 1 }: P
     return locale === 'ko' ? 'ko' : 'en';
   });
   const org = orgs.find((item) => item.id === draft.orgId);
+
+  // 오류가 나면 맨 위 안내가 아니라 처음 막힌 칸으로 스크롤한다 (화면이 길어서 어디가 비었는지 안 보인다)
+  useEffect(() => {
+    if (status.kind !== 'error') return;
+    const frame = requestAnimationFrame(() => {
+      const target = document.querySelector('[data-field-error]');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      else window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [status, errors]);
 
   // 브라우저 뒤로 · 앞으로 가기로 주소의 step 이 바뀌면 단계도 따라간다
   useEffect(() => {
@@ -178,6 +190,7 @@ export function JobCreateForm({ orgs, managerName, initial, initialStep = 1 }: P
     });
   }
 
+  const missing = missingFieldKeys(errors);
   const sectionProps = { draft, errors, onChange: change };
   const langProps = { contentLang, onContentLangChange: setContentLang };
   const isCanvas = draft.jobType === 'canvas_ugc';
@@ -236,7 +249,19 @@ export function JobCreateForm({ orgs, managerName, initial, initialStep = 1 }: P
           onSubmit={(event) => event.preventDefault()}
           className="flex min-w-0 flex-col gap-4 md:gap-6"
         >
-          {status.kind === 'error' && <Notice tone="warning">{status.message}</Notice>}
+          {status.kind === 'error' && (
+            <Notice tone="warning">
+              {status.message}
+              {missing.length > 0 && (
+                <>
+                  {' '}
+                  {t('status.missingFields', {
+                    fields: missing.map((key) => t(`fieldNames.${key}`)).join(', '),
+                  })}
+                </>
+              )}
+            </Notice>
+          )}
           {status.kind === 'draftSaved' && <Notice>{t('status.draftSaved')}</Notice>}
           {status.kind === 'published' && (
             <Notice title={t('status.publishedTitle')}>
