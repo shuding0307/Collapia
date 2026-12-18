@@ -5,6 +5,8 @@ import { getTranslations } from 'next-intl/server';
 import { isVerifiedOrgName } from '@/entities/org';
 import { getOrganizationById } from '@/entities/org/server';
 import { getViewer } from '@/entities/viewer';
+import { getAvatarUrl, isOrgLogoPath } from '@/shared/api/uploads/avatar';
+import { removeOrgLogoFile } from '@/shared/api/uploads/avatar.server';
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
 import { isOtherCountry } from '@/shared/config/other-country';
 import { fail, isUuid, ok, type ActionResult } from '@/shared/lib';
@@ -71,4 +73,43 @@ export async function saveBrandProfile(
   }
   if (!data || data.length === 0) return fail('FORBIDDEN', tErrors('FORBIDDEN'));
   return ok(input);
+}
+
+// 브랜드 로고 바꾸기·지우기. 파일은 업로드 파이프라인(/api/uploads/*)이 이미 검증해 두었고, 여기서는 이 브랜드의 경로인지 확인하고 연결만 한다.
+// 로고는 공고 카드 · 공고 상세 · 브랜드 페이지에 같이 쓰인다 (2026-12-19). 이전 파일은 지운다.
+export async function saveOrgLogo(
+  orgId: string,
+  path: string | null,
+): Promise<ActionResult<{ avatarUrl: string | null }>> {
+  const [tErrors, viewer, org] = await Promise.all([
+    getTranslations('errors'),
+    getViewer(),
+    getOrganizationById(orgId),
+  ]);
+  if (!viewer) return fail('UNAUTHENTICATED', tErrors('UNAUTHENTICATED'));
+  if (!org) return fail('NOT_FOUND', tErrors('NOT_FOUND'));
+  if (!isUuid(org.id)) return ok({ avatarUrl: null });
+  if (path !== null && !isOrgLogoPath(path, org.id)) {
+    return fail('VALIDATION_FAILED', tErrors('VALIDATION_FAILED'));
+  }
+
+  // RLS(organizations update)가 owner · admin 만 허용한다. 바뀐 줄이 없으면 권한이 없는 것.
+  const supabase = await createSupabaseServerClient();
+  const { data: current } = await supabase
+    .from('organizations')
+    .select('logo_path')
+    .eq('id', org.id)
+    .maybeSingle();
+  const { data, error } = await supabase
+    .from('organizations')
+    .update({ logo_path: path })
+    .eq('id', org.id)
+    .select('id');
+  if (error) return fail('INTERNAL', tErrors('INTERNAL'));
+  if (!data || data.length === 0) return fail('FORBIDDEN', tErrors('FORBIDDEN'));
+
+  if (current?.logo_path && current.logo_path !== path) {
+    await removeOrgLogoFile(org.id, current.logo_path);
+  }
+  return ok({ avatarUrl: getAvatarUrl(path) });
 }

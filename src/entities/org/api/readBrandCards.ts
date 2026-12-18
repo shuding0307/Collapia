@@ -3,6 +3,7 @@ import 'server-only';
 import { connection } from 'next/server';
 
 import { createSupabasePublicClient } from '@/shared/api/supabase/public';
+import { getAvatarUrl } from '@/shared/api/uploads/avatar';
 import { REVIEWS_ENABLED } from '@/shared/config/features';
 
 import type { BrandCard, BrandFilters } from '../model/brandDirectory';
@@ -31,7 +32,7 @@ export async function searchBrandCards(
   let query = createSupabasePublicClient()
     .from('organizations')
     .select(
-      'id, slug, name, industry, country, country_text, verification_status, open_job_count, latest_job_at',
+      'id, slug, name, logo_path, industry, country, country_text, verification_status, open_job_count, latest_job_at',
       {
         count: 'exact',
         head: limit === 0,
@@ -62,6 +63,7 @@ export async function searchBrandCards(
       orgId: org.id,
       slug: org.slug,
       name: org.name,
+      logoUrl: getAvatarUrl(org.logo_path),
       industry: toIndustryKey(org.industry),
       country: org.country ?? 'KR',
       countryText: org.country_text,

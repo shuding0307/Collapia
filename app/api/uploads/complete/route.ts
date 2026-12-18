@@ -1,7 +1,9 @@
 import { NextResponse } from 'next/server';
 
 import { getAuthUser } from '@/entities/viewer';
-import { completeAvatarUpload } from '@/shared/api/uploads/avatar.server';
+import { readCanManageOrg } from '@/entities/org/server';
+import { orgIdOfLogoPath } from '@/shared/api/uploads/avatar';
+import { completeAvatarUpload, completeOrgLogoUpload } from '@/shared/api/uploads/avatar.server';
 import { completeChatAttachmentUpload } from '@/shared/api/uploads/chatAttachment.server';
 import { completeEvidenceUpload } from '@/shared/api/uploads/evidence.server';
 import { completeFeedbackShotUpload } from '@/shared/api/uploads/feedbackShot.server';
@@ -15,10 +17,20 @@ export async function POST(request: Request) {
   const body = (await request.json().catch(() => null)) as { kind?: string; path?: string } | null;
   if (
     !body ||
-    !['avatar', 'warmup', 'chat', 'feedback', 'evidence'].includes(String(body.kind)) ||
+    !['avatar', 'orgLogo', 'warmup', 'chat', 'feedback', 'evidence'].includes(String(body.kind)) ||
     typeof body.path !== 'string'
   ) {
     return NextResponse.json({ ok: false, reason: 'INVALID_IMAGE' }, { status: 400 });
+  }
+
+  if (body.kind === 'orgLogo') {
+    // 로고는 그 브랜드를 고칠 수 있는 사람만 (파일을 서버가 읽고 바꾸므로 여기서 권한을 먼저 확인한다)
+    const orgId = orgIdOfLogoPath(body.path);
+    if (!orgId || !(await readCanManageOrg(orgId, user.id))) {
+      return NextResponse.json({ ok: false, reason: 'FORBIDDEN' }, { status: 403 });
+    }
+    const logo = await completeOrgLogoUpload(orgId, body.path);
+    return NextResponse.json(logo, { status: logo.ok ? 200 : 400 });
   }
 
   const result =
