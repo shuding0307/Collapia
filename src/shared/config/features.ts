@@ -20,3 +20,7 @@ export const AGREEMENT_CHANGE_ENABLED = false;
 // 브랜드 둘러보기 · 크리에이터 찾기의 필터 (업종·국가·인증·언어 등). MVP 이후 (2026-12-18, 수현).
 // 이름 검색과 정렬은 남기고 필터만 숨긴다. 필터 파싱은 그대로라 주소의 쿼리는 계속 읽는다.
 export const DIRECTORY_FILTERS_ENABLED = false;
+
+// 크리에이터 프로필 편집의 "설정" 구역 ("검색엔진에 내 프로필 노출"). 프로필이 로그인 뒤 화면이 되어 효과가 없어서 숨김 (2026-12-19, 수현).
+// 저장 액션·search_indexable 값은 남겨 둔다. 켜려면 크리에이터 프로필을 로그인 없이 열고(guest-access) robots·sitemap 에 다시 넣는다.
+export const SEARCH_SETTING_ENABLED = false;

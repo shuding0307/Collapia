@@ -3,6 +3,7 @@
 import { useState } from 'react';
 
 import type { CreatorProfile } from '@/entities/creator';
+import { SEARCH_SETTING_ENABLED } from '@/shared/config/features';
 
 import type { SocialAccountInput } from '../model/validate';
 
@@ -43,7 +44,7 @@ export function CreatorProfileEditor({ profile }: Props) {
           if (idMap) setAccountIdMap(idMap);
         }}
       />
-      <SearchSettingSection profile={profile} />
+      {SEARCH_SETTING_ENABLED && <SearchSettingSection profile={profile} />}
     </div>
   );
 }
