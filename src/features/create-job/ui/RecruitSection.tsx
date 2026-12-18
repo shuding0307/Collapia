@@ -39,7 +39,7 @@ export function RecruitSection({ draft, errors, onChange }: SectionProps) {
             onChange={(event) => onChange({ headcount: event.target.value })}
           />
         </Field>
-        <FieldGroup legend={t('payType')}>
+        <FieldGroup legend={t('payType')} isRequired>
           <div className="flex gap-2">
             {PAY_TYPES.map((type) => (
               <Chip

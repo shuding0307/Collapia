@@ -62,6 +62,7 @@ export function BasicSection({
           label={isKo ? t('jobTitleKo') : t('jobTitle')}
           htmlFor="job-title"
           error={isKo ? errors.titleKo : errors.title}
+          isRequired
         >
           <Input
             id="job-title"
@@ -85,7 +86,7 @@ export function BasicSection({
           </strong>
         </p>
       )}
-      <FieldGroup legend={t('jobType')}>
+      <FieldGroup legend={t('jobType')} isRequired>
         <div className="flex flex-wrap gap-2">
           {JOB_TYPES.map((type) => (
             <Chip

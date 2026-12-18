@@ -46,13 +46,7 @@ export function ProductionSection({
             />
           </div>
         </FieldGroup>
-        <FieldGroup
-          legend={
-            <>
-              {t('sample')} <span className="text-danger">*</span>
-            </>
-          }
-        >
+        <FieldGroup legend={t('sample')} isRequired>
           <div className="flex flex-wrap gap-2">
             <Chip
               type="radio"
@@ -78,7 +72,7 @@ export function ProductionSection({
       </div>
 
       <div className="flex flex-col gap-2">
-        <Field label={t('usageRights')} htmlFor="job-usage">
+        <Field label={t('usageRights')} htmlFor="job-usage" isRequired>
           <Select
             id="job-usage"
             value={draft.usageRights}
@@ -123,6 +117,7 @@ export function ProductionSection({
           label={isKo ? t('briefKo') : t('brief')}
           htmlFor="job-brief"
           error={isKo ? errors.briefKo : errors.brief}
+          isRequired
           hint={t('briefCount', { count: brief.length, max: JOB_LIMITS.brief })}
         >
           <Textarea
