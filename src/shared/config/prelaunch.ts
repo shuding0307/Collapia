@@ -29,7 +29,7 @@ export const PRE_REGISTER_CONSENT_VERSION = 'pre-register-2026-12-08';
 export const PRE_REGISTER_RATE_LIMIT = { limit: 5, windowMs: 10 * 60 * 1000 } as const;
 
 // 회사 가입을 연 동안 추가로 여는 화면 (언어 접두사 없이). 앞부분이 같으면 하위 주소도 연다.
-// 공고 상세는 열되(회사가 올린 공고를 확인) 공고 목록 `/jobs` 는 크리에이터 쪽이라 닫아 둔다.
+// 공고 목록 `/jobs` 와 공고 상세도 연다 (회사가 올린 공고가 목록에 잘 보이는지 확인, 2026-12-18).
 const COMPANY_OPEN_PREFIXES = [
   '/signup',
   '/login',
@@ -42,6 +42,7 @@ const COMPANY_OPEN_PREFIXES = [
   '/notifications',
   '/admin',
   '/brands',
+  '/jobs',
   // 가입 동의에서 약관 · 처리방침으로 연결된다
   '/terms',
   '/privacy',
@@ -51,6 +52,5 @@ const COMPANY_OPEN_PREFIXES = [
 export function isPrelaunchPathAllowed(path: string) {
   if (PRELAUNCH_ALLOWED_PATHS.includes(path)) return true;
   if (!isCompanySignupOpen()) return false;
-  if (path.startsWith('/jobs/')) return true;
   return COMPANY_OPEN_PREFIXES.some((prefix) => path === prefix || path.startsWith(`${prefix}/`));
 }
