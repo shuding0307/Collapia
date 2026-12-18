@@ -6,6 +6,7 @@ import {
   PRE_REGISTER_PATHS,
 } from '@/shared/config/prelaunch';
 import { Link } from '@/shared/i18n';
+import { RoleTabList } from '../LandingRoleTabs';
 import { buttonStyles, PageContainer } from '@/shared/ui';
 
 interface Props {
@@ -20,9 +21,14 @@ export async function BrandHeroSection({ isLead = true }: Props) {
   return (
     <section
       aria-labelledby="brand-hero-title"
-      className={isLead ? 'pt-8 pb-16 break-keep md:pb-20' : 'py-16 break-keep md:py-24'}
+      className={
+        isLead
+          ? 'mt-6 border-b border-neutral-200 bg-accent-subtle py-14 break-keep md:min-h-[620px]'
+          : 'py-16 break-keep md:py-24'
+      }
     >
       <PageContainer className="flex flex-col gap-6">
+        {isLead && !isPrelaunchMode() && <RoleTabList className="mb-4" />}
         <Heading
           id="brand-hero-title"
           className="max-w-3xl text-3xl leading-tight font-semibold tracking-tight text-neutral-900 md:text-5xl md:leading-tight"

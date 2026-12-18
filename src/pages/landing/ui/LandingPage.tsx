@@ -1,5 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 
+import { isPrelaunchMode } from '@/shared/config/prelaunch';
+
 import { BrandLanding } from './brand/BrandLanding';
 import { CreatorLanding } from './creator/CreatorLanding';
 import { LandingRoleTabs } from './LandingRoleTabs';
@@ -10,6 +12,7 @@ export async function LandingPage() {
 
   return (
     <LandingRoleTabs
+      tabsInHero={!isPrelaunchMode()}
       label={t('label')}
       labels={{ creator: t('creator'), brand: t('brand') }}
       creator={<CreatorLanding />}
