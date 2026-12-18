@@ -4,7 +4,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useState, useTransition } from 'react';
 
 import { CollaborationTermsNotice } from '@/entities/org';
-import { Link } from '@/shared/i18n';
+import { Link, useRouter } from '@/shared/i18n';
 import { buttonStyles, Checkbox, Notice, StepIndicator } from '@/shared/ui';
 
 import { publishJob, saveJobDraft } from '../api/jobDraft.action';
@@ -69,6 +69,7 @@ export function JobCreateForm({ orgs, managerName, initial, initialStep = 1 }: P
   const [step, setStep] = useState<Step>(initial ? initialStep : 1);
   const [isPending, startTransition] = useTransition();
   const locale = useLocale();
+  const router = useRouter();
   // 제목·브리프 언어 탭 (English | 한국어, 하나 이상). 제목·브리프 칸의 탭이 함께 바뀐다.
   // 처음에는 화면 언어 탭. 이어서 작성하는 임시저장이 한 언어만 있으면 그 탭.
   const [contentLang, setContentLang] = useState<JobContentLang>(() => {
@@ -142,6 +143,8 @@ export function JobCreateForm({ orgs, managerName, initial, initialStep = 1 }: P
         setJobId(result.data.jobId);
         setErrors({});
         setStatus({ kind: mode === 'publish' ? 'published' : 'draftSaved' });
+        // 게시하면 게시된 공고 페이지로 간다 (미리보기 역할은 공고가 없어서 id 가 null 이라 안내만 남는다)
+        if (mode === 'publish' && result.data.jobId) router.push(`/jobs/${result.data.jobId}`);
       } else {
         // 서버가 임시저장은 해 두고 게시만 막혔을 때 공고 id 를 같이 알려 준다
         const { jobId: savedJobId, ...fieldErrors } = result.fieldErrors ?? {};
