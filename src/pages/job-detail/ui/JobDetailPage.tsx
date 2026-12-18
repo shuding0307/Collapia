@@ -12,7 +12,6 @@ import { EmptyState, Notice, PageContainer } from '@/shared/ui';
 
 import { JobBriefCard } from './JobBriefCard';
 import { JobHeader } from './JobHeader';
-import { JobQuestionsCard } from './JobQuestionsCard';
 
 interface Props {
   params: Promise<{ locale: string; id: string }>;
@@ -64,9 +63,9 @@ export async function JobDetailPage({ params }: Props) {
           <div className="flex min-w-0 flex-col gap-4 md:gap-6">
             <JobHeader job={job} />
             <JobSummaryList job={job} />
-            <Notice>{t('partyNotice')}</Notice>
             <JobBriefCard job={job} />
-            <JobQuestionsCard job={job} />
+            {/* 중개 플랫폼 안내는 맨 아래 (2026-12-18). 지원서 질문은 공고 페이지에 보이지 않고 지원할 때만 나온다 */}
+            <Notice>{t('partyNotice')}</Notice>
           </div>
           <JobActionCard job={job} />
         </div>
