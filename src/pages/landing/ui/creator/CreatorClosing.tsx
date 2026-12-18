@@ -1,4 +1,3 @@
-import { isPrelaunchMode } from '@/shared/config/prelaunch';
 import { PageContainer, Reveal } from '@/shared/ui';
 
 import { CreatorCtaBox } from './CreatorCtaBox';
@@ -10,12 +9,9 @@ export function CreatorClosing() {
     <div className="py-16 break-keep md:flex md:min-h-[720px] md:items-center md:py-10">
       <PageContainer className="flex flex-col gap-12">
         <CreatorTrust />
-        {/* 사전 신청 모드에서는 CTA 가 맨 위(CreatorPrelaunchLead)에 있다 */}
-        {!isPrelaunchMode() && (
-          <Reveal>
-            <CreatorCtaBox />
-          </Reveal>
-        )}
+        <Reveal>
+          <CreatorCtaBox />
+        </Reveal>
       </PageContainer>
     </div>
   );
