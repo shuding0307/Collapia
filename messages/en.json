@@ -164,9 +164,7 @@
         "titleLine1": "From recruiting creators to getting started,",
         "titleLine2": "manage it all in one place.",
         "description": "Set the pay, production terms and application questions yourself. Compare creators' portfolios and sample videos, and handle selection in one place.",
-        "primary": "Post a job for free",
-        "preRegister": "Pre-register",
-        "prelaunchNote": "We haven't launched yet. Register as a brand partner and hear about our launch first."
+        "primary": "Post a job for free"
       },
       "value": {
         "title": "Recruiting and selecting creators, made simpler",
@@ -234,7 +232,6 @@
         "primary": "Sign up as a brand",
         "secondary": "Browse brands",
         "comingSoon": "Browsing brands is coming soon.",
-        "preRegister": "Pre-register",
         "prelaunchDescription": "Register as a brand partner now and start recruiting creators as soon as we launch."
       }
     }
@@ -3543,8 +3540,7 @@
   },
   "preRegister": {
     "metadata": {
-      "creatorTitle": "UGC creator pre-registration",
-      "brandTitle": "Brand partner pre-registration"
+      "creatorTitle": "UGC creator pre-registration"
     },
     "backToLanding": "Back to home",
     "optional": "Optional",
@@ -3606,61 +3602,6 @@
         "depends": "Depends"
       },
       "privacyItems": "Name (creator name), email, platforms, UGC experience, on-camera preference"
-    },
-    "brand": {
-      "eyebrow": "BRAND",
-      "title": "Brand partner pre-registration",
-      "lead": "Looking to recruit UGC creators? Register as a brand partner ahead of launch.",
-      "switchPrompt": "Are you a creator?",
-      "switchLink": "Register as a creator",
-      "fields": {
-        "companyName": "Company name",
-        "contactName": "Contact name",
-        "email": "Work email",
-        "emailPlaceholder": "name@company.com",
-        "website": "Website",
-        "websitePlaceholder": "collapia.com",
-        "creatorTypes": "Creator types you want to recruit",
-        "creatorTypesHint": "Select all that apply.",
-        "creatorTypesOther": "Other type",
-        "otherPlaceholder": "Tell us more (up to 200 characters)",
-        "expectedCreators": "Expected number of creators",
-        "monthlyCampaigns": "Expected campaigns per month",
-        "recruitingMethods": "How you recruit creators today",
-        "recruitingMethodsHint": "Select all that apply.",
-        "recruitingMethodsOther": "Other method",
-        "selectPlaceholder": "Select one"
-      },
-      "creatorType": {
-        "review_unboxing": "Reviews & unboxing",
-        "beauty": "Beauty",
-        "fashion": "Fashion",
-        "food": "Food",
-        "tech_app": "Tech & apps",
-        "lifestyle": "Lifestyle",
-        "other": "Other"
-      },
-      "expectedCreators": {
-        "1_5": "1–5",
-        "6_20": "6–20",
-        "21_50": "21–50",
-        "50_plus": "50 or more",
-        "undecided": "Not sure yet"
-      },
-      "monthlyCampaigns": {
-        "1": "1",
-        "2_3": "2–3",
-        "4_plus": "4 or more",
-        "undecided": "Not sure yet"
-      },
-      "recruitingMethod": {
-        "direct_dm": "Direct DMs & outreach",
-        "agency": "Agency",
-        "other_platform": "Another platform",
-        "none": "None yet",
-        "other": "Other"
-      },
-      "privacyItems": "Company name, contact name, work email, website, recruiting plans (creator types, headcount, campaigns, methods)"
     }
   },
   "mfa": {
