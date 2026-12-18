@@ -185,7 +185,7 @@ SEO 와 첫 로딩 속도를 위해 **"공개 화면은 HTML 을 미리 만들�
 - **언어**: 공개 캐시 페이지는 언어(`ko`·`en`)별로 따로 ISR 캐시된다. 각 페이지에 `hreflang` 대체 링크, sitemap 은 언어별 주소를 모두 넣는다. 사용자가 쓴 글은 번역하지 않고 원문으로 색인 (ADR-0016).
 - 이미지 `next/image`, 영상은 클릭 전까지 썸네일만 (lazy).
 - 폰트는 **Pretendard** (CONVENTIONS 7장). npm `pretendard` 패키지의 dynamic subset CSS 를 전역 스타일에서 import 해 우리 도메인에서 제공 → 화면에 쓰인 글자 묶음만 내려받고, 외부 CDN 이 없어 CSP 수정도 필요 없다.
-- `generateMetadata` 로 페이지별 title/description/OG, `app/sitemap.ts`·`robots.ts` 자동 생성. sitemap 에는 공고 상세·브랜드 페이지·검색 노출을 켠 크리에이터 프로필만 넣고, `robots.ts` 에서 AI 학습·수집 크롤러를 차단한다 ([policy/crawling](../policy/crawling.md)).
+- `generateMetadata` 로 페이지별 title/description/OG, `app/sitemap.ts`·`robots.ts` 자동 생성. sitemap 에는 공고 상세·브랜드 페이지·검색 노출을 켠 크리에이터 프로필만 넣고, `robots.ts` 에서 AI 학습·수집 크롤러를 차단한다 ([policy/crawling](../policy/crawling.md)). **변경 (2026-12-19)**: 공고 상세 · 브랜드 · 크리에이터 화면이 로그인 뒤로 가서 sitemap 에는 랜딩과 공고 목록만 넣는다. 로그인 전 접근은 `proxy.ts` 가 막는다 (열어 둔 주소는 `src/shared/config/guest-access.ts`).
 
 ---
 
