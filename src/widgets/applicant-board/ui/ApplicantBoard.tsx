@@ -13,7 +13,6 @@ import {
 } from '@/entities/applicant';
 import type { StatusChange } from '@/features/change-application-status';
 import { ApplicantToolbar, useApplicantFilters } from '@/features/filter-applicants';
-import { useBrandIdentityGate } from '@/features/register-brand-identity';
 import { Link } from '@/shared/i18n';
 import { cn } from '@/shared/lib';
 import { buttonStyles, EmptyState, Notice, SidePanel } from '@/shared/ui';
@@ -30,7 +29,6 @@ interface Props {
   /** 관리자 보기: 상태·의견·메모를 바꿀 수 없다 */
   readOnly?: boolean;
   /** 이 공고의 브랜드와 신원정보 등록 여부 (선정에 필요) */
-  org: { slug: string; name: string; hasIdentity: boolean };
 }
 
 // 13 지원자 보드: 4열 보드(PC 기본)와 목록(모바일 기본), 필터, 카드 → 상세 패널. 상태를 바꾸면 크리에이터의 지원 현황과 채팅에 바로 반영돼요 (목업: 새로고침하면 처음으로).
@@ -40,7 +38,6 @@ export function ApplicantBoard({
   deadline,
   initialApplicants,
   readOnly = false,
-  org,
 }: Props) {
   const t = useTranslations('applicants');
   const locale = useLocale();
@@ -49,11 +46,6 @@ export function ApplicantBoard({
   const [applicants, setApplicants] = useState(initialApplicants);
   const [openId, setOpenId] = useState<string | null>(null);
   const [rejectIntent, setRejectIntent] = useState(false);
-  const gate = useBrandIdentityGate({
-    orgSlug: org.slug,
-    orgName: org.name,
-    initialRegistered: org.hasIdentity,
-  });
 
   const selectedCount = applicants.filter((item) => item.status === 'selected').length;
   const isFull = selectedCount >= headcount;
@@ -166,8 +158,6 @@ export function ApplicantBoard({
                       readOnly={readOnly}
                       onOpen={handleOpen}
                       onStatusChanged={handleStatusChanged}
-                      identityRegistered={gate.isRegistered}
-                      requestSelect={gate.requestSelect}
                     />
                   ))}
                   {items.length === 0 && (
@@ -189,8 +179,6 @@ export function ApplicantBoard({
                   readOnly={readOnly}
                   onOpen={handleOpen}
                   onStatusChanged={handleStatusChanged}
-                  identityRegistered={gate.isRegistered}
-                  requestSelect={gate.requestSelect}
                 />
               ))
             ) : (
@@ -222,8 +210,6 @@ export function ApplicantBoard({
             rejectIntent={rejectIntent}
             isFull={isFull}
             readOnly={readOnly}
-            identityRegistered={gate.isRegistered}
-            requestSelect={gate.requestSelect}
             onStatusChanged={handleStatusChanged}
             onFeedbackSent={(applicant: Applicant, feedback: SentFeedback) =>
               update(applicant.id, (item) => ({
@@ -243,7 +229,6 @@ export function ApplicantBoard({
           />
         )}
       </SidePanel>
-      {gate.dialog}
     </div>
   );
 }

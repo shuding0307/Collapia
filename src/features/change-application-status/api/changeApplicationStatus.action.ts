@@ -35,7 +35,6 @@ export async function changeApplicationStatus(
   from: ApplicationStatus,
   to: ApplicationStatus,
   reason: { code: string; note: string } | null,
-  brandIdentityRegistered: boolean,
 ): Promise<ActionResult<StatusChange>> {
   const [tErrors, t, viewer] = await Promise.all([
     getTranslations('errors'),
@@ -49,12 +48,6 @@ export async function changeApplicationStatus(
   if (applicationId === '') return fail('NOT_FOUND', tErrors('NOT_FOUND'));
   if (!(STATUS_TRANSITIONS[from] ?? []).includes(to)) {
     return fail('INVALID_TRANSITION', tErrors('INVALID_TRANSITION'));
-  }
-  // 선정하려면 브랜드 신원정보가 등록돼 있어야 한다 (크리에이터가 동의하기 전에 보는 정보, policy/collaboration-agreement 흐름 1).
-  if (to === 'selected' && !brandIdentityRegistered) {
-    return fail('VALIDATION_FAILED', tErrors('VALIDATION_FAILED'), {
-      identity: t('identityRequired'),
-    });
   }
   if (to === 'rejected' && reason) {
     if (!(REJECTION_REASONS as readonly string[]).includes(reason.code)) {
@@ -87,9 +80,6 @@ export async function changeApplicationStatus(
     const code: ErrorCode = (ERROR_CODES as readonly string[]).includes(error.message)
       ? (error.message as ErrorCode)
       : 'INTERNAL';
-    if (code === 'VALIDATION_FAILED' && error.details === 'identity') {
-      return fail(code, tErrors(code), { identity: t('identityRequired') });
-    }
     return fail(code, tErrors(code));
   }
   const result = data as { headcountReached?: boolean } | null;
