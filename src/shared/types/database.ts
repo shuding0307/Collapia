@@ -3369,7 +3369,8 @@ export type Database = {
       review_direction: 'creator_to_brand' | 'brand_to_creator';
       review_status: 'submitted' | 'published' | 'hidden';
       translation_source: 'message' | 'job';
-      usage_rights: 'organic' | 'ads_30d' | 'ads_90d' | 'unlimited' | 'custom';
+      usage_rights:
+        'organic' | 'ads_30d' | 'ads_90d' | 'ads_180d' | 'ads_365d' | 'unlimited' | 'custom';
       verification_approved_via: 'admin' | 'domain_auto';
       verification_method:
         'domain_email' | 'business_registration' | 'brand_invite' | 'other_proof';
@@ -3572,7 +3573,15 @@ export const Constants = {
       review_direction: ['creator_to_brand', 'brand_to_creator'],
       review_status: ['submitted', 'published', 'hidden'],
       translation_source: ['message', 'job'],
-      usage_rights: ['organic', 'ads_30d', 'ads_90d', 'unlimited', 'custom'],
+      usage_rights: [
+        'organic',
+        'ads_30d',
+        'ads_90d',
+        'ads_180d',
+        'ads_365d',
+        'unlimited',
+        'custom',
+      ],
       verification_approved_via: ['admin', 'domain_auto'],
       verification_method: ['domain_email', 'business_registration', 'brand_invite', 'other_proof'],
       verification_request_status: ['pending', 'approved', 'rejected', 'needs_info', 'revoked'],

@@ -47,7 +47,7 @@ export interface AgreementTerms {
   videoCountText?: string | null;
   maxLengthSec: number;
   platforms: ('tiktok' | 'instagram' | 'youtube')[];
-  usageRights: 'organic' | 'ads_30d' | 'ads_90d' | 'unlimited' | 'custom';
+  usageRights: 'organic' | 'ads_30d' | 'ads_90d' | 'ads_180d' | 'ads_365d' | 'unlimited' | 'custom';
   /** 사용 권한을 직접 입력했을 때의 글 (usageRights = custom) */
   usageRightsText?: string | null;
   productShipping: boolean;
