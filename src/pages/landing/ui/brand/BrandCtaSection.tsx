@@ -1,10 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 
-import {
-  isCompanySignupOpen,
-  isPrelaunchMode,
-  PRE_REGISTER_PATHS,
-} from '@/shared/config/prelaunch';
+import { isCompanySignupOpen, isPrelaunchMode } from '@/shared/config/prelaunch';
 import { Link } from '@/shared/i18n';
 import { buttonStyles } from '@/shared/ui';
 
@@ -45,14 +41,7 @@ export async function BrandCtaSection({ isLead = false }: Props) {
             {t(isPrelaunch ? 'prelaunchDescription' : 'description')}
           </p>
         </div>
-        {isPrelaunch ? (
-          <Link
-            href={PRE_REGISTER_PATHS.brand}
-            className={buttonStyles({ variant: 'primary', size: 'lg' })}
-          >
-            {t('preRegister')}
-          </Link>
-        ) : (
+        {!isPrelaunch && (
           <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
             <Link href="/signup" className={buttonStyles({ variant: 'primary' })}>
               {t('primary')}

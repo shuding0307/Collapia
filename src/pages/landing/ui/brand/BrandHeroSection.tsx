@@ -1,10 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 
-import {
-  isCompanySignupOpen,
-  isPrelaunchMode,
-  PRE_REGISTER_PATHS,
-} from '@/shared/config/prelaunch';
+import { isCompanySignupOpen, isPrelaunchMode } from '@/shared/config/prelaunch';
 import { Link } from '@/shared/i18n';
 import { RoleTabList } from '../LandingRoleTabs';
 import { buttonStyles, PageContainer } from '@/shared/ui';
@@ -39,17 +35,8 @@ export async function BrandHeroSection({ isLead = true }: Props) {
         <p className="max-w-xl text-base leading-relaxed text-neutral-600 md:text-lg">
           {t('description')}
         </p>
-        {isPrelaunchMode() && !isCompanySignupOpen() ? (
-          <div className="flex flex-col items-start gap-3">
-            <Link
-              href={PRE_REGISTER_PATHS.brand}
-              className={buttonStyles({ variant: 'primary', size: 'lg' })}
-            >
-              {t('preRegister')}
-            </Link>
-            <p className="text-sm text-neutral-500">{t('prelaunchNote')}</p>
-          </div>
-        ) : (
+        {/* 사전 신청 모드에서 회사 가입이 닫혀 있는 동안은 버튼을 두지 않는다 (기업 사전 신청은 없앴다) */}
+        {(!isPrelaunchMode() || isCompanySignupOpen()) && (
           <Link
             href="/signup"
             className={buttonStyles({ variant: 'primary', className: 'self-start' })}

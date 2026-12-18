@@ -158,9 +158,7 @@
         "titleLine1": "크리에이터 모집부터 활동 시작까지,",
         "titleLine2": "한곳에서 관리하세요.",
         "description": "보수부터 제작 조건, 지원서 질문까지 직접 설정하세요. 크리에이터의 포트폴리오와 샘플 영상을 비교하고 선정까지 한곳에서 관리할 수 있어요.",
-        "primary": "무료로 공고 올리기",
-        "preRegister": "사전 신청하기",
-        "prelaunchNote": "정식 출시 전이에요. 기업 파트너로 먼저 등록하면 출시 소식을 가장 먼저 알려 드려요."
+        "primary": "무료로 공고 올리기"
       },
       "value": {
         "title": "크리에이터 모집부터 선정까지, 더 간편하게",
@@ -228,7 +226,6 @@
         "primary": "브랜드로 가입하기",
         "secondary": "브랜드 둘러보기",
         "comingSoon": "브랜드 둘러보기는 준비 중이에요.",
-        "preRegister": "사전 신청하기",
         "prelaunchDescription": "기업 파트너로 미리 등록하면 출시되자마자 공고를 올리고 크리에이터를 모집할 수 있어요."
       }
     }
@@ -3538,8 +3535,7 @@
   },
   "preRegister": {
     "metadata": {
-      "creatorTitle": "UGC 크리에이터 사전 신청",
-      "brandTitle": "기업 파트너 사전 신청"
+      "creatorTitle": "UGC 크리에이터 사전 신청"
     },
     "backToLanding": "처음 화면으로",
     "optional": "선택",
@@ -3601,61 +3597,6 @@
         "depends": "상황에 따라"
       },
       "privacyItems": "이름(활동명), 이메일, 활동 플랫폼, UGC 경험, 얼굴 출연 가능 여부"
-    },
-    "brand": {
-      "eyebrow": "BRAND",
-      "title": "기업 파트너 사전 신청",
-      "lead": "UGC 크리에이터를 모집하고 싶다면 기업 파트너로 먼저 등록해 보세요.",
-      "switchPrompt": "크리에이터이신가요?",
-      "switchLink": "크리에이터로 신청하기",
-      "fields": {
-        "companyName": "회사명",
-        "contactName": "담당자 이름",
-        "email": "업무용 이메일",
-        "emailPlaceholder": "name@company.com",
-        "website": "웹사이트",
-        "websitePlaceholder": "collapia.com",
-        "creatorTypes": "모집하려는 크리에이터 유형",
-        "creatorTypesHint": "여러 개를 고를 수 있어요.",
-        "creatorTypesOther": "기타 유형",
-        "otherPlaceholder": "직접 입력 (200자 이내)",
-        "expectedCreators": "예상 모집 인원",
-        "monthlyCampaigns": "예상 캠페인 수 (월 기준)",
-        "recruitingMethods": "현재 크리에이터 모집 방식",
-        "recruitingMethodsHint": "여러 개를 고를 수 있어요.",
-        "recruitingMethodsOther": "기타 모집 방식",
-        "selectPlaceholder": "선택해 주세요"
-      },
-      "creatorType": {
-        "review_unboxing": "리뷰·언박싱",
-        "beauty": "뷰티",
-        "fashion": "패션",
-        "food": "푸드",
-        "tech_app": "테크·앱",
-        "lifestyle": "라이프스타일",
-        "other": "기타"
-      },
-      "expectedCreators": {
-        "1_5": "1–5명",
-        "6_20": "6–20명",
-        "21_50": "21–50명",
-        "50_plus": "50명 이상",
-        "undecided": "미정"
-      },
-      "monthlyCampaigns": {
-        "1": "1건",
-        "2_3": "2–3건",
-        "4_plus": "4건 이상",
-        "undecided": "미정"
-      },
-      "recruitingMethod": {
-        "direct_dm": "직접 DM·섭외",
-        "agency": "에이전시",
-        "other_platform": "다른 플랫폼",
-        "none": "아직 없음",
-        "other": "기타"
-      },
-      "privacyItems": "회사명, 담당자 이름, 업무용 이메일, 웹사이트, 모집 계획(크리에이터 유형 · 인원 · 캠페인 수 · 모집 방식)"
     }
   },
   "mfa": {
