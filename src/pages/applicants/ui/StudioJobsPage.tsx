@@ -52,7 +52,10 @@ export async function StudioJobsPage({ params, searchParams }: Props) {
     draft: jobs.filter((job) => job.status === 'draft').length,
     closed: jobs.filter((job) => job.status === 'closed').length,
   };
-  const visible = jobs.filter((job) => tab === 'all' || job.status === tab);
+  // 임시저장은 맨 위로 (그 안에서는 최신순 그대로)
+  const visible = jobs
+    .filter((job) => tab === 'all' || job.status === tab)
+    .sort((a, b) => Number(b.status === 'draft') - Number(a.status === 'draft'));
 
   return (
     <PageContainer size="medium" className="flex flex-col gap-6">
