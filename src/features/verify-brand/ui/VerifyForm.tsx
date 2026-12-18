@@ -247,7 +247,7 @@ export function VerifyForm({
             />
           </Field>
         </div>
-        <FieldGroup legend={t('brand.role')}>
+        <FieldGroup legend={t('brand.role')} isRequired>
           <div className="flex flex-wrap gap-3">
             {VERIFY_ROLES.map((value) => (
               <Radio

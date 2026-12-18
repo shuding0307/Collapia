@@ -44,7 +44,7 @@ export function ManagerInfoForm() {
           }}
         />
       </Field>
-      <FieldGroup legend={t('type')}>
+      <FieldGroup legend={t('type')} isRequired>
         <div className="flex flex-wrap gap-2">
           {TYPES.map((value) => (
             <Chip
