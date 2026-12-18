@@ -5,9 +5,19 @@ import { useState, useTransition } from 'react';
 
 import { PROFILE_COUNTRY_OPTIONS } from '@/entities/creator';
 import { INDUSTRY_KEYS } from '@/entities/org';
-import { Button, CountrySelect, Field, Input, Notice, Select, Textarea } from '@/shared/ui';
+import { uploadOrgLogo } from '@/shared/api/uploads/orgLogo.client';
+import {
+  AvatarUploader,
+  Button,
+  CountrySelect,
+  Field,
+  Input,
+  Notice,
+  Select,
+  Textarea,
+} from '@/shared/ui';
 
-import { saveBrandProfile } from '../api/saveBrandProfile.action';
+import { saveBrandProfile, saveOrgLogo } from '../api/saveBrandProfile.action';
 import { BRAND_PROFILE_LIMITS, type BrandProfileInput } from '../model/validate';
 
 interface Props {
@@ -17,10 +27,12 @@ interface Props {
   canEdit: boolean;
   /** 인증된 브랜드는 이름을 바꿀 수 없다 */
   isNameLocked: boolean;
+  /** 지금 로고 주소 */
+  logoUrl: string | null;
 }
 
-// 브랜드 기본 정보: 이름, 소개, 웹사이트, 업종, 국가. 로고·커버 사진은 4단계 업로드 파이프라인을 붙일 때 같이 넣는다.
-export function BrandProfileForm({ orgId, initial, canEdit, isNameLocked }: Props) {
+// 브랜드 기본 정보: 이름, 소개, 웹사이트, 업종, 국가. 로고는 올리자마자 저장한다 (공고 카드·상세·브랜드 페이지에 쓰인다). 커버 사진은 아직 없다.
+export function BrandProfileForm({ orgId, initial, canEdit, isNameLocked, logoUrl }: Props) {
   const t = useTranslations('brandSettings.profile');
   const tIndustry = useTranslations('onboarding.industries');
   const locale = useLocale();
@@ -60,6 +72,15 @@ export function BrandProfileForm({ orgId, initial, canEdit, isNameLocked }: Prop
     <form noValidate onSubmit={submit} className="flex flex-col gap-5">
       {!canEdit && <Notice>{t('readOnly')}</Notice>}
       {message && <Notice tone="warning">{message}</Notice>}
+      {canEdit && (
+        <AvatarUploader
+          name={values.name}
+          avatarUrl={logoUrl}
+          shape="square"
+          upload={(file) => uploadOrgLogo(file, orgId)}
+          onSave={(path) => saveOrgLogo(orgId, path)}
+        />
+      )}
       <Field
         label={t('name')}
         htmlFor="brand-name"
