@@ -71,7 +71,7 @@ export function BrandIdentityForm({
     <div className="flex flex-col gap-4">
       <p className="text-sm text-neutral-600">{t('intro')}</p>
       {message && <Notice tone="warning">{message}</Notice>}
-      <FieldGroup legend={t('kind')}>
+      <FieldGroup legend={t('kind')} isRequired>
         <div className="flex flex-wrap gap-2">
           {KINDS.map((value) => (
             <Chip

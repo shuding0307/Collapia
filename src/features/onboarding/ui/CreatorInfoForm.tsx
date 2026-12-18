@@ -83,7 +83,7 @@ export function CreatorInfoForm({ defaultCountry, defaultLanguage }: Props) {
           ))}
         </Select>
       </Field>
-      <FieldGroup legend={t('languages')} hint={t('languagesHint')}>
+      <FieldGroup legend={t('languages')} hint={t('languagesHint')} isRequired>
         <LanguageSelect
           value={languages}
           hasError={Boolean(form.errors.languages)}

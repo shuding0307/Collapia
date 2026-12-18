@@ -24,7 +24,7 @@ export function ConditionsSection({ draft, errors, onChange }: SectionProps) {
   return (
     <FormSection id="job-conditions" number={3} title={t('title')}>
       {/* 플랫폼 칩 옆에 "+ 기타" 버튼. 누르면 칸이 생기고, 생긴 칸은 비워 두면 게시할 수 없다 (2026-12-15) */}
-      <FieldGroup legend={t('platforms')}>
+      <FieldGroup legend={t('platforms')} isRequired>
         <div className="flex flex-wrap items-center gap-2">
           {JOB_PLATFORMS.map((platform) => (
             <Chip
@@ -76,7 +76,7 @@ export function ConditionsSection({ draft, errors, onChange }: SectionProps) {
         {(errors.platforms ||
           draft.otherPlatforms.some((_, index) => errors[`otherPlatforms.${index}`]) ||
           errors.otherPlatforms) && (
-          <p role="alert" className="text-xs text-danger">
+          <p role="alert" data-field-error className="text-xs text-danger">
             {errors.platforms ??
               errors.otherPlatforms ??
               draft.otherPlatforms
@@ -87,13 +87,7 @@ export function ConditionsSection({ draft, errors, onChange }: SectionProps) {
       </FieldGroup>
 
       <div className="grid gap-5 md:grid-cols-3">
-        <FieldGroup
-          legend={
-            <>
-              {t('face')} <span className="text-danger">*</span>
-            </>
-          }
-        >
+        <FieldGroup legend={t('face')} isRequired>
           <div className="flex flex-wrap gap-2">
             {FACE_REQUIREMENTS.map((value) => (
               <Chip
@@ -107,20 +101,20 @@ export function ConditionsSection({ draft, errors, onChange }: SectionProps) {
             ))}
           </div>
           {errors.faceRequirement && (
-            <p role="alert" className="text-xs text-danger">
+            <p role="alert" data-field-error className="text-xs text-danger">
               {errors.faceRequirement}
             </p>
           )}
         </FieldGroup>
 
-        <FieldGroup legend={t('languages')}>
+        <FieldGroup legend={t('languages')} isRequired>
           <LanguageSelect
             value={draft.languages}
             hasError={Boolean(errors.languages)}
             onChange={(languages) => onChange({ languages })}
           />
           {errors.languages && (
-            <p role="alert" className="text-xs text-danger">
+            <p role="alert" data-field-error className="text-xs text-danger">
               {errors.languages}
             </p>
           )}

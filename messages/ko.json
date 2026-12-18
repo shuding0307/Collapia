@@ -3129,7 +3129,8 @@
       "publishedBody": "크리에이터가 지원하면 알려 드려요.",
       "viewMyJobs": "내 공고 보기",
       "stepOneMissing": "아직 채우지 않은 항목이 있어요. 빨간 글씨를 확인해 주세요.",
-      "missingFields": "채워야 할 항목: {fields}"
+      "missingFields": "채워야 할 항목: {fields}",
+      "previewNotSaved": "미리보기 역할로는 저장되지 않아요. 실제 계정으로 로그인해서 올려 주세요."
     },
     "fieldNames": {
       "orgId": "브랜드",
