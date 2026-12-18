@@ -76,7 +76,7 @@ export function ConditionsSection({ draft, errors, onChange }: SectionProps) {
         {(errors.platforms ||
           draft.otherPlatforms.some((_, index) => errors[`otherPlatforms.${index}`]) ||
           errors.otherPlatforms) && (
-          <p role="alert" className="text-xs text-danger">
+          <p role="alert" data-field-error className="text-xs text-danger">
             {errors.platforms ??
               errors.otherPlatforms ??
               draft.otherPlatforms
@@ -101,7 +101,7 @@ export function ConditionsSection({ draft, errors, onChange }: SectionProps) {
             ))}
           </div>
           {errors.faceRequirement && (
-            <p role="alert" className="text-xs text-danger">
+            <p role="alert" data-field-error className="text-xs text-danger">
               {errors.faceRequirement}
             </p>
           )}
@@ -114,7 +114,7 @@ export function ConditionsSection({ draft, errors, onChange }: SectionProps) {
             onChange={(languages) => onChange({ languages })}
           />
           {errors.languages && (
-            <p role="alert" className="text-xs text-danger">
+            <p role="alert" data-field-error className="text-xs text-danger">
               {errors.languages}
             </p>
           )}

@@ -3120,6 +3120,7 @@
       "faceRequirement": "얼굴 노출",
       "languages": "언어",
       "countries": "국가",
+      "productShipping": "제품 배송",
       "sampleRequired": "샘플 영상 필수 여부",
       "usageRights": "사용 권한",
       "usageRightsText": "사용 권한 내용",

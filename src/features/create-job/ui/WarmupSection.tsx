@@ -76,7 +76,7 @@ export function WarmupSection({ draft, errors, onChange }: SectionProps) {
       }
     >
       {errors.warmupSteps && (
-        <p role="alert" className="text-sm text-danger">
+        <p role="alert" data-field-error className="text-sm text-danger">
           {errors.warmupSteps}
         </p>
       )}

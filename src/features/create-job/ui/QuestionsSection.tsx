@@ -79,7 +79,7 @@ export function QuestionsSection({ draft, errors, onChange }: SectionProps) {
       )}
 
       {errors.questions && (
-        <p role="alert" className="text-sm text-danger">
+        <p role="alert" data-field-error className="text-sm text-danger">
           {errors.questions}
         </p>
       )}
@@ -158,7 +158,7 @@ export function QuestionsSection({ draft, errors, onChange }: SectionProps) {
                   </div>
                 ))}
                 {errors[`${key}.options`] && (
-                  <p role="alert" className="text-xs text-danger">
+                  <p role="alert" data-field-error className="text-xs text-danger">
                     {errors[`${key}.options`]}
                   </p>
                 )}

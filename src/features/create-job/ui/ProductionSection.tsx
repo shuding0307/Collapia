@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl';
 
 import { Button, Chip, Field, FieldGroup, Input, Select, Textarea } from '@/shared/ui';
 
-import { JOB_LIMITS } from '../model/draft';
+import { isContentRequired, JOB_LIMITS } from '../model/draft';
 
 import { ContentLangTabs } from './ContentLangTabs';
 import { FormSection } from './FormSection';
@@ -28,23 +28,28 @@ export function ProductionSection({
   return (
     <FormSection id="job-production" number={4} title={t('title')}>
       <div className="grid gap-5 md:grid-cols-2">
-        <FieldGroup legend={t('shipping')}>
+        <FieldGroup legend={t('shipping')} isRequired>
           <div className="flex flex-wrap gap-2">
             <Chip
               type="radio"
               name="job-shipping"
               label={t('shippingYes')}
-              checked={draft.productShipping}
+              checked={draft.productShipping === true}
               onChange={() => onChange({ productShipping: true })}
             />
             <Chip
               type="radio"
               name="job-shipping"
               label={t('shippingNo')}
-              checked={!draft.productShipping}
+              checked={draft.productShipping === false}
               onChange={() => onChange({ productShipping: false })}
             />
           </div>
+          {errors.productShipping && (
+            <p role="alert" data-field-error className="text-xs text-danger">
+              {errors.productShipping}
+            </p>
+          )}
         </FieldGroup>
         <FieldGroup legend={t('sample')} isRequired>
           <div className="flex flex-wrap gap-2">
@@ -64,7 +69,7 @@ export function ProductionSection({
             />
           </div>
           {errors.sampleRequired && (
-            <p role="alert" className="text-xs text-danger">
+            <p role="alert" data-field-error className="text-xs text-danger">
               {errors.sampleRequired}
             </p>
           )}
@@ -117,7 +122,7 @@ export function ProductionSection({
           label={isKo ? t('briefKo') : t('brief')}
           htmlFor="job-brief"
           error={isKo ? errors.briefKo : errors.brief}
-          isRequired
+          isRequired={isContentRequired(draft, contentLang)}
           hint={t('briefCount', { count: brief.length, max: JOB_LIMITS.brief })}
         >
           <Textarea
@@ -169,7 +174,7 @@ export function ProductionSection({
                 </Button>
               </div>
               {errors[`referenceUrls.${index}`] && (
-                <p role="alert" className="text-xs text-danger">
+                <p role="alert" data-field-error className="text-xs text-danger">
                   {errors[`referenceUrls.${index}`]}
                 </p>
               )}
@@ -238,7 +243,7 @@ export function ProductionSection({
             </ul>
           )}
           {errors.attachments && (
-            <p role="alert" className="text-xs text-danger">
+            <p role="alert" data-field-error className="text-xs text-danger">
               {errors.attachments}
             </p>
           )}

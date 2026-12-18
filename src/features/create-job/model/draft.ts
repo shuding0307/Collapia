@@ -58,7 +58,8 @@ export interface JobDraft {
   languages: string[];
   /** 비어 있으면 국가 무관 */
   countries: string[];
-  productShipping: boolean;
+  /** 제품 배송 여부. 기본값 없이 직접 고른다 (null = 아직 안 고름) */
+  productShipping: boolean | null;
   /** 기본값 없음: 게시하려면 골라야 한다 (2026-12-15) */
   sampleRequired: boolean | null;
   usageRights: UsageRights;
@@ -93,8 +94,9 @@ export const EMPTY_JOB_DRAFT: JobDraft = {
   otherPlatforms: [],
   faceRequirement: null,
   languages: [],
-  countries: [],
-  productShipping: false,
+  // 크리에이터 국가는 한국이 기본이다 (2026-12-18). 한국 칩을 풀면 무관이 된다
+  countries: ['KR'],
+  productShipping: null,
   sampleRequired: null,
   usageRights: 'organic',
   usageRightsText: '',
@@ -145,4 +147,10 @@ export interface PostingOrg {
   isVerified: boolean;
   /** 지금 게시 중인 공고 수 */
   openJobCount: number;
+}
+
+/** 제목 · 브리프는 영어 · 한국어 중 하나 이상만 쓰면 된다. 다른 언어 탭에 글이 있으면 이 탭은 필수 표시(*)를 뺀다 */
+export function isContentRequired(draft: JobDraft, lang: JobContentLang) {
+  const other = lang === 'ko' ? [draft.title, draft.brief] : [draft.titleKo, draft.briefKo];
+  return other.every((text) => text.trim() === '');
 }
