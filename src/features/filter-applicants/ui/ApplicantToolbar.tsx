@@ -38,7 +38,21 @@ export function ApplicantToolbar({ counts, matchedCount }: Props) {
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-3">
-        <div role="group" aria-label={t('view.label')} className="flex gap-2">
+        <button
+          type="button"
+          onClick={() => {
+            setDraft(filters);
+            setIsOpen(true);
+          }}
+          className={cn(
+            buttonStyles({ size: 'sm' }),
+            'md:hidden',
+            activeCount > 0 && 'border-accent bg-accent-subtle text-accent hover:bg-accent-subtle',
+          )}
+        >
+          {activeCount > 0 ? t('filterWithCount', { count: activeCount }) : t('filter')}
+        </button>
+        <div role="group" aria-label={t('view.label')} className="ml-auto flex gap-2">
           {APPLICANT_VIEWS.map((value: ApplicantView) => {
             // 보기를 고르지 않았으면 PC 는 보드, 모바일은 목록이 기본이다.
             const isActive = view === value;
@@ -58,20 +72,6 @@ export function ApplicantToolbar({ counts, matchedCount }: Props) {
             );
           })}
         </div>
-        <button
-          type="button"
-          onClick={() => {
-            setDraft(filters);
-            setIsOpen(true);
-          }}
-          className={cn(
-            buttonStyles({ size: 'sm' }),
-            'md:hidden',
-            activeCount > 0 && 'border-accent bg-accent-subtle text-accent hover:bg-accent-subtle',
-          )}
-        >
-          {activeCount > 0 ? t('filterWithCount', { count: activeCount }) : t('filter')}
-        </button>
       </div>
 
       <div className="hidden md:block">
