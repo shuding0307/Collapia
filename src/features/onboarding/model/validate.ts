@@ -7,6 +7,7 @@ import {
   ONBOARDING_LIMITS,
   type CompanyInfoInput,
   type CreatorInfoInput,
+  type JoinBrandInput,
   type ManagerInfoInput,
 } from './types';
 
@@ -62,6 +63,14 @@ export function validateCreatorInfo(input: CreatorInfoInput): Issues {
   ) {
     issues.categories = { code: 'unknownOption' };
   }
+  return issues;
+}
+
+export function validateJoinBrand(input: JoinBrandInput): Issues {
+  const issues: Issues = {};
+  checkText(issues, 'name', input.name, ONBOARDING_LIMITS.personName, true);
+  if (!input.orgId) issues.orgId = { code: 'required' };
+  if (!input.termsAck) issues.termsAck = { code: 'termsAckRequired' };
   return issues;
 }
 
