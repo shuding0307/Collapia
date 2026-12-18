@@ -1,6 +1,6 @@
 -- 브랜드 신원정보 · 조건 확인 · 조건 변경 · 만료 (ADR-0021)
 begin;
-select plan(29);
+select plan(28);
 select tests.create_fixtures();
 
 -- creator_a → 단건 공고(org_v), creator_b → 단건 공고(만료용) · 캔버스 공고(거절용)
@@ -26,10 +26,7 @@ create temp table app_b_canvas as select pg_temp.apply_as(
 ) as id;
 grant select on app_a, app_b_single, app_b_canvas to authenticated, anon;
 
--- 신원정보: 없으면 선정 불가, 그 브랜드 멤버만 저장
-select tests.authenticate_as('owner_v');
-select throws_ok($$ select public.change_application_status((select id from app_a), 'selected') $$, 'P0001', 'VALIDATION_FAILED',
-  '신원정보 없이 선정 → 실패');
+-- 신원정보: 그 브랜드 멤버만 저장 (선정에는 더 이상 필요 없다, 080 참고)
 select tests.authenticate_as('owner_x');
 select throws_ok($$ select public.save_brand_identity(tests.uid('org_v'), 'individual', 'Hacker', '010') $$, 'P0001', 'NOT_FOUND',
   '다른 브랜드의 신원정보 저장 → 실패');
@@ -44,7 +41,8 @@ select is_empty($$ select 1 from public.brand_identities $$, '크리에이터는
 
 -- 선정 → 조건 확인 단계 + 공고 값 조건서 + 신원정보 스냅샷
 select tests.authenticate_as('owner_v');
-select lives_ok($$ select public.change_application_status((select id from app_a), 'selected') $$, '신원정보가 있으면 선정');
+select tests.authenticate_as('owner_v');
+select lives_ok($$ select public.change_application_status((select id from app_a), 'selected') $$, '신원정보가 있어도 선정');
 select tests.as_postgres();
 create temp table collab_a as select id from public.collaborations where application_id = (select id from app_a);
 grant select on collab_a to authenticated, anon;
