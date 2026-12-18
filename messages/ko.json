@@ -1487,7 +1487,7 @@
     "face": {
       "required": "얼굴 필수",
       "any": "얼굴 무관",
-      "not_allowed": "얼굴 불가"
+      "not_allowed": "얼굴 불필요"
     },
     "payType": {
       "per_video": "영상당",
@@ -1510,6 +1510,8 @@
       "organic": "오가닉만",
       "ads_30d": "광고 사용 30일",
       "ads_90d": "광고 사용 90일",
+      "ads_180d": "광고 사용 180일",
+      "ads_365d": "광고 사용 365일",
       "unlimited": "기간 제한 없음",
       "custom": "직접 입력"
     },
@@ -2555,7 +2557,7 @@
       "faceValue": {
         "required": "필수",
         "any": "무관",
-        "not_allowed": "불가"
+        "not_allowed": "불필요"
       },
       "languageCountryLabel": "언어 · 국가",
       "languageCountry": "{language} · {country} 타겟",
@@ -2977,7 +2979,7 @@
       "face": "얼굴 노출",
       "faceOptions": {
         "required": "필수",
-        "not_allowed": "불가",
+        "not_allowed": "불필요",
         "any": "무관"
       },
       "languages": "언어 (여러 개)",
@@ -2998,6 +3000,8 @@
         "organic": "오가닉 게시만",
         "ads_30d": "광고 사용 30일",
         "ads_90d": "광고 사용 90일",
+        "ads_180d": "광고 사용 180일",
+        "ads_365d": "광고 사용 365일",
         "unlimited": "기간 제한 없음",
         "custom": "직접 입력"
       },
@@ -3565,7 +3569,7 @@
   },
   "languageInput": {
     "otherLabel": "다른 언어 추가",
-    "placeholder": "언어 이름을 입력하세요",
+    "placeholder": "언어를 입력하세요",
     "addCustom": "\"{value}\" 추가",
     "remove": "{language} 빼기",
     "limitReached": "{max}개까지 넣을 수 있어요."
