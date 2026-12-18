@@ -23,7 +23,7 @@ export async function BrandHeroSection({ isLead = true }: Props) {
       aria-labelledby="brand-hero-title"
       className={
         isLead
-          ? 'mt-6 border-b border-neutral-200 bg-accent-subtle py-14 break-keep md:min-h-[620px]'
+          ? 'border-b border-neutral-200 bg-accent-subtle pt-6 pb-14 break-keep md:min-h-[620px] md:pt-8'
           : 'py-16 break-keep md:py-24'
       }
     >

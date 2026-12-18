@@ -22,13 +22,12 @@ export async function CreatorHeroSection({ isLead = true }: Props) {
     <section
       aria-labelledby="creator-hero-title"
       className={cn(
-        'border-b border-neutral-200 bg-accent-subtle py-14 break-keep md:flex md:min-h-[620px] md:items-center',
-        isLead && 'mt-6',
+        'border-b border-neutral-200 bg-accent-subtle pt-6 pb-14 break-keep md:flex md:min-h-[620px] md:pt-8',
       )}
     >
       <PageContainer className="flex flex-col gap-10">
         {isLead && !isPrelaunchMode() && <RoleTabList />}
-        <div className="flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-10 md:my-auto lg:flex-row lg:items-center lg:justify-between">
           <div className="reveal-on-load flex min-w-0 flex-col items-start gap-5">
             <Heading
               id="creator-hero-title"
