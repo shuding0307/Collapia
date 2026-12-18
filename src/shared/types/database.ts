@@ -2983,6 +2983,7 @@ export type Database = {
           p_manager_type?: Database['public']['Enums']['manager_type'];
           p_org_country?: string;
           p_org_industry?: string;
+          p_org_join_id?: string;
           p_org_name?: string;
           p_org_website?: string;
           p_user_agent?: string;

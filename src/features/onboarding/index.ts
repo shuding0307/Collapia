@@ -1,4 +1,4 @@
-export { CompanyInfoForm } from './ui/CompanyInfoForm';
+export { CompanyOnboarding } from './ui/CompanyOnboarding';
 export { CreatorInfoForm } from './ui/CreatorInfoForm';
 export { ManagerInfoForm } from './ui/ManagerInfoForm';
 export { OnboardingStepper } from './ui/OnboardingStepper';
