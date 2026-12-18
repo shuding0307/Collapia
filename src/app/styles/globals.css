@@ -69,3 +69,32 @@ body {
     cursor: not-allowed;
   }
 }
+
+/* 등장 효과 (shared/ui 의 Reveal). 화면에 들어올 때 한 번만 움직인다. */
+[data-reveal='hidden'] {
+  opacity: 0;
+  transform: translateY(28px);
+  filter: blur(8px);
+}
+
+[data-reveal='shown'] {
+  transition:
+    opacity 700ms ease-out,
+    transform 700ms ease-out,
+    filter 700ms ease-out;
+}
+
+/* 첫 화면(히어로)은 JS 를 기다리지 않고 CSS 로 바로 나타난다. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-on-load {
+    animation: reveal-on-load 700ms ease-out both;
+  }
+}
+
+@keyframes reveal-on-load {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(8px);
+  }
+}

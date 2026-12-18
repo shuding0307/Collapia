@@ -24,11 +24,11 @@ export function LandingRoleTabs({ label, labels, creator, brand }: Props) {
 
   return (
     <>
-      <PageContainer className="pt-10 md:pt-12">
+      <PageContainer className="flex justify-center pt-8">
         <div
           role="tablist"
           aria-label={label}
-          className="inline-flex gap-1 rounded-control border border-neutral-200 bg-neutral-100 p-1"
+          className="inline-flex gap-1 rounded-full border border-brand-light bg-neutral-0 p-1"
         >
           {ROLES.map((value) => {
             const isActive = value === role;
@@ -42,10 +42,10 @@ export function LandingRoleTabs({ label, labels, creator, brand }: Props) {
                 aria-controls={`${baseId}-${value}-panel`}
                 onClick={() => setRole(value)}
                 className={cn(
-                  'h-10 rounded-control px-4 text-[15px] transition-colors',
+                  'h-10 rounded-full px-4 text-[15px] transition-colors md:px-5',
                   isActive
-                    ? 'bg-neutral-0 font-semibold text-neutral-900 ring-1 ring-neutral-200'
-                    : 'font-medium text-neutral-500 hover:text-neutral-900',
+                    ? 'bg-accent font-semibold text-neutral-0'
+                    : 'font-medium text-neutral-600 hover:text-brand-deep',
                 )}
               >
                 {labels[value]}
