@@ -18,7 +18,7 @@ function Row({ label, value }: { label: string; value: React.ReactNode }) {
   );
 }
 
-// 협업 조건서: 당사자 고지, 브랜드 신원정보, 공고 값으로 자동 채워진 조건, 회사 추가 조건, 표준 조항 요약 (policy/collaboration-agreement).
+// 협업 조건서: 당사자 고지, 브랜드 이름, 공고 값으로 자동 채워진 조건, 회사 추가 조건, 표준 조항 요약 (policy/collaboration-agreement).
 // 크리에이터는 동의하기 전에, 회사는 협업 상세에서 다시 볼 수 있다.
 export function AgreementTermsView({ agreement }: Props) {
   const t = useTranslations('agreementTerms');
@@ -36,16 +36,7 @@ export function AgreementTermsView({ agreement }: Props) {
       <section className="flex flex-col gap-3">
         <h3 className="text-sm font-semibold text-neutral-900">{t('identity.title')}</h3>
         <dl className="flex flex-col divide-y divide-neutral-200">
-          <Row label={t('identity.kind')} value={t(`identity.kinds.${identity.kind}`)} />
           <Row label={t('identity.name')} value={identity.name} />
-          {identity.representative && (
-            <Row label={t('identity.representative')} value={identity.representative} />
-          )}
-          {identity.address && <Row label={t('identity.address')} value={identity.address} />}
-          <Row label={t('identity.phone')} value={identity.phone} />
-          {identity.registrationNumber && (
-            <Row label={t('identity.registrationNumber')} value={identity.registrationNumber} />
-          )}
         </dl>
       </section>
 

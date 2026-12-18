@@ -16,8 +16,6 @@ interface Props {
   jobs: JobThread[];
   blockedBy: ChatSide | null;
   onStatusChanged: (thread: JobThread, status: ApplicationStatus) => void;
-  identityRegistered: boolean;
-  requestSelect: (proceed: () => void) => void;
   onBlockedChange: (blockedBy: ChatSide | null) => void;
 }
 
@@ -28,8 +26,6 @@ export function RoomSidePanel({
   jobs,
   blockedBy,
   onStatusChanged,
-  identityRegistered,
-  requestSelect,
   onBlockedChange,
 }: Props) {
   const t = useTranslations('chat.panel');
@@ -58,8 +54,6 @@ export function RoomSidePanel({
           viewerSide={viewerSide}
           creatorName={conversation.creator.name}
           onStatusChanged={onStatusChanged}
-          identityRegistered={identityRegistered}
-          requestSelect={requestSelect}
         />
       </Card>
       <RoomSafetyActions

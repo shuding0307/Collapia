@@ -4,6 +4,7 @@ import { Search } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 
 import { BRAND_COUNTRY_OPTIONS, BRAND_SORTS, INDUSTRY_KEYS, type BrandSort } from '@/entities/org';
+import { DIRECTORY_FILTERS_ENABLED } from '@/shared/config/features';
 import { Checkbox, Input, Select } from '@/shared/ui';
 
 import { useBrandFilters } from '../model/useBrandFilters';
@@ -60,44 +61,46 @@ export function BrandFilterBar() {
           ))}
         </Select>
       </div>
-      <div className="flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center md:gap-4">
-        <Select
-          aria-label={t('filter.industry')}
-          value={filters.industry ?? ''}
-          className="md:w-44"
-          onChange={(event) => apply({ ...filters, industry: event.target.value || null })}
-        >
-          <option value="">{t('filter.allIndustries')}</option>
-          {INDUSTRY_KEYS.map((key) => (
-            <option key={key} value={key}>
-              {tIndustry(key)}
-            </option>
-          ))}
-        </Select>
-        <Select
-          aria-label={t('filter.country')}
-          value={filters.country ?? ''}
-          className="md:w-44"
-          onChange={(event) => apply({ ...filters, country: event.target.value || null })}
-        >
-          <option value="">{t('filter.allCountries')}</option>
-          {BRAND_COUNTRY_OPTIONS.map((code) => (
-            <option key={code} value={code}>
-              {regionNames.of(code)}
-            </option>
-          ))}
-        </Select>
-        <Checkbox
-          label={t('filter.verifiedOnly')}
-          checked={filters.verifiedOnly}
-          onChange={() => apply({ ...filters, verifiedOnly: !filters.verifiedOnly })}
-        />
-        <Checkbox
-          label={t('filter.hasJobsOnly')}
-          checked={filters.hasJobsOnly}
-          onChange={() => apply({ ...filters, hasJobsOnly: !filters.hasJobsOnly })}
-        />
-      </div>
+      {DIRECTORY_FILTERS_ENABLED && (
+        <div className="flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center md:gap-4">
+          <Select
+            aria-label={t('filter.industry')}
+            value={filters.industry ?? ''}
+            className="md:w-44"
+            onChange={(event) => apply({ ...filters, industry: event.target.value || null })}
+          >
+            <option value="">{t('filter.allIndustries')}</option>
+            {INDUSTRY_KEYS.map((key) => (
+              <option key={key} value={key}>
+                {tIndustry(key)}
+              </option>
+            ))}
+          </Select>
+          <Select
+            aria-label={t('filter.country')}
+            value={filters.country ?? ''}
+            className="md:w-44"
+            onChange={(event) => apply({ ...filters, country: event.target.value || null })}
+          >
+            <option value="">{t('filter.allCountries')}</option>
+            {BRAND_COUNTRY_OPTIONS.map((code) => (
+              <option key={code} value={code}>
+                {regionNames.of(code)}
+              </option>
+            ))}
+          </Select>
+          <Checkbox
+            label={t('filter.verifiedOnly')}
+            checked={filters.verifiedOnly}
+            onChange={() => apply({ ...filters, verifiedOnly: !filters.verifiedOnly })}
+          />
+          <Checkbox
+            label={t('filter.hasJobsOnly')}
+            checked={filters.hasJobsOnly}
+            onChange={() => apply({ ...filters, hasJobsOnly: !filters.hasJobsOnly })}
+          />
+        </div>
+      )}
     </div>
   );
 }

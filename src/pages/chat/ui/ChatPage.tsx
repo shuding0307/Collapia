@@ -9,7 +9,6 @@ import {
   type ChatTab,
 } from '@/entities/chat';
 import { getConversation, listConversations } from '@/entities/chat/server';
-import { getBrandIdentity } from '@/entities/collaboration/server';
 import { getViewer } from '@/entities/viewer';
 import { ConversationListRefresher } from '@/features/receive-messages';
 import { redirect, type Locale } from '@/shared/i18n';
@@ -50,7 +49,6 @@ export async function ChatPage({ params, searchParams }: Props) {
   if (id && !active) notFound();
   // 실제 계정은 서울 지금, 미리보기 역할은 목업 기준 시각. 쿠키를 읽은 뒤라 요청 시점에 정해진다.
   const now = isUuid(context.viewerId) ? toSeoulMinute() : CHAT_MOCK_NOW;
-  const hasIdentity = active ? (await getBrandIdentity(active.brand.slug)) !== null : false;
 
   const requestExpiry: Record<string, string> = {};
   if (active?.request) requestExpiry[active.id] = active.request.expiresOn;
@@ -78,13 +76,7 @@ export async function ChatPage({ params, searchParams }: Props) {
         />
       </div>
       {active ? (
-        <ChatRoom
-          key={active.id}
-          conversation={active}
-          viewerSide={context.side}
-          brandHasIdentity={hasIdentity}
-          now={now}
-        />
+        <ChatRoom key={active.id} conversation={active} viewerSide={context.side} now={now} />
       ) : (
         <div className="hidden items-center justify-center rounded-card border border-dashed border-neutral-300 p-10 text-sm text-neutral-500 md:flex">
           {t('room.select')}

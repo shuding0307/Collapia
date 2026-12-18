@@ -20,6 +20,7 @@ import {
 } from '@/features/manage-collaboration';
 import { TeamNotes } from '@/features/manage-team-notes';
 import { AgreementChangeSection } from '@/features/change-agreement-terms';
+import { AGREEMENT_CHANGE_ENABLED } from '@/shared/config/features';
 import { ReportButton } from '@/features/report-content';
 import { StartChatButton } from '@/features/start-chat-with-creator';
 import { WriteReviewButton } from '@/features/write-review';
@@ -271,13 +272,15 @@ export function CollaborationDetail({
         </Button>
       </section>
 
-      <AgreementChangeSection
-        collaborationId={collaboration.id}
-        stage={collaboration.stage}
-        agreement={collaboration.agreement}
-        side="brand"
-        onAgreementChange={onAgreementChange}
-      />
+      {AGREEMENT_CHANGE_ENABLED && (
+        <AgreementChangeSection
+          collaborationId={collaboration.id}
+          stage={collaboration.stage}
+          agreement={collaboration.agreement}
+          side="brand"
+          onAgreementChange={onAgreementChange}
+        />
+      )}
 
       {isLong && !isPendingAgreement && (
         <section className="flex flex-col gap-3">
