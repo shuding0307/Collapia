@@ -32,6 +32,12 @@ const TODAY = '2026-12-05';
 export function MyApplicationsBoard({ initialCards, tab }: Props) {
   const t = useTranslations('myApplications');
   const [cards, setCards] = useState(initialCards);
+  // 서버가 새 목록을 보내면 (지원 직후, 새로고침) 그 목록으로 다시 맞춘다
+  const [syncedCards, setSyncedCards] = useState(initialCards);
+  if (syncedCards !== initialCards) {
+    setSyncedCards(initialCards);
+    setCards(initialCards);
+  }
   const counts = countByTab(cards);
   const visible = cards.filter((card) => matchesTab(card, tab));
 
