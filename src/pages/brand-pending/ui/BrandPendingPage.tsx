@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
-import { readMyJoinRequests } from '@/entities/org/server';
+import { ReceivedInvites } from '@/features/connect-brand';
+import { getMyBrandLinks, readMyJoinRequests } from '@/entities/org/server';
 import { getViewer } from '@/entities/viewer';
 import { Link, redirect, type Locale } from '@/shared/i18n';
 import { loginHref } from '@/shared/lib';
@@ -20,9 +21,10 @@ export async function BrandPendingPage({ params }: Props) {
   if (!viewer) redirect({ href: loginHref('/me/brand-pending'), locale: typedLocale });
   if (viewer?.role !== 'company') redirect({ href: '/', locale: typedLocale });
 
-  const [t, requests] = await Promise.all([
+  const [t, requests, links] = await Promise.all([
     getTranslations('brandPending'),
     readMyJoinRequests(viewer?.id ?? ''),
+    getMyBrandLinks(viewer?.id ?? ''),
   ]);
   const joined = requests.some((request) => request.status === 'active');
 
@@ -32,6 +34,14 @@ export async function BrandPendingPage({ params }: Props) {
         <h1 className="text-2xl font-semibold text-neutral-900">{t('title')}</h1>
         <p className="text-sm leading-relaxed text-neutral-600">{t('intro')}</p>
       </div>
+      {links.invites.length > 0 && (
+        <section aria-labelledby="pending-invites" className="flex flex-col gap-3">
+          <h2 id="pending-invites" className="text-base font-semibold text-neutral-900">
+            {t('invitesTitle')}
+          </h2>
+          <ReceivedInvites initial={links.invites} />
+        </section>
+      )}
       {requests.length > 0 ? (
         <ul className="flex flex-col gap-3">
           {requests.map((request) => (

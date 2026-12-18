@@ -116,11 +116,21 @@ export async function cancelConnectionRequest(requestId: string): Promise<Action
   return ok(null);
 }
 
+// 초대를 받는 쪽은 외부 담당 매니저(매니저 계정)와 사원(회사 계정) 둘 다다.
+async function requireInvitee() {
+  const [t, viewer] = await Promise.all([getTranslations('errors'), getViewer()]);
+  if (!viewer) return { error: fail('UNAUTHENTICATED', t('UNAUTHENTICATED')) };
+  if (viewer.role !== 'manager' && viewer.role !== 'company') {
+    return { error: fail('FORBIDDEN', t('FORBIDDEN')) };
+  }
+  return { error: null, viewer };
+}
+
 export async function respondToBrandInvite(
   inviteId: string,
   accept: boolean,
 ): Promise<ActionResult<{ accepted: boolean }>> {
-  const auth = await requireManager();
+  const auth = await requireInvitee();
   if (auth.error) return auth.error;
   const tErrors = await getTranslations('errors');
   if (!inviteId) return fail('NOT_FOUND', tErrors('NOT_FOUND'));
@@ -131,7 +141,13 @@ export async function respondToBrandInvite(
       p_invite_id: inviteId,
       p_accept: accept,
     });
-    if (error) return fail(toErrorCode(error.message), tErrors(toErrorCode(error.message)));
+    if (error) {
+      if (error.details?.includes('domain_mismatch')) {
+        const t = await getTranslations('brandLinks.invites');
+        return fail('FORBIDDEN', t('domainMismatch'));
+      }
+      return fail(toErrorCode(error.message), tErrors(toErrorCode(error.message)));
+    }
   }
   return ok({ accepted: accept });
 }

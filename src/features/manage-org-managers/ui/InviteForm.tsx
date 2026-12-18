@@ -3,8 +3,8 @@
 import { useTranslations } from 'next-intl';
 import { useState, useTransition } from 'react';
 
-import { INVITE_VALID_DAYS, type SentInvite } from '@/entities/org';
-import { Button, Card, Field, Input, Notice } from '@/shared/ui';
+import { INVITE_VALID_DAYS, type InviteRoleTitle, type SentInvite } from '@/entities/org';
+import { Button, Card, Field, Input, Notice, Select } from '@/shared/ui';
 
 import { inviteManager } from '../api/manageManagers.action';
 
@@ -17,6 +17,7 @@ interface Props {
 export function InviteForm({ orgId, onInvited }: Props) {
   const t = useTranslations('orgManagers.invite');
   const [to, setTo] = useState('');
+  const [roleTitle, setRoleTitle] = useState<InviteRoleTitle>('external_manager');
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
   const [sent, setSent] = useState('');
@@ -25,7 +26,7 @@ export function InviteForm({ orgId, onInvited }: Props) {
   function submit(event: React.FormEvent) {
     event.preventDefault();
     startTransition(async () => {
-      const result = await inviteManager(orgId, to);
+      const result = await inviteManager(orgId, to, roleTitle);
       if (result.ok) {
         onInvited(result.data);
         setSent(result.data.to);
@@ -45,6 +46,20 @@ export function InviteForm({ orgId, onInvited }: Props) {
       <h2 className="text-base font-semibold text-neutral-900">{t('title')}</h2>
       <form noValidate onSubmit={submit} className="flex flex-col gap-3">
         {message && <Notice tone="warning">{message}</Notice>}
+        <Field label={t('role.label')} htmlFor="invite-role">
+          <Select
+            id="invite-role"
+            value={roleTitle}
+            onChange={(event) => {
+              setRoleTitle(event.target.value as InviteRoleTitle);
+              setError('');
+            }}
+          >
+            <option value="external_manager">{t('role.externalManager')}</option>
+            <option value="employee">{t('role.employee')}</option>
+          </Select>
+        </Field>
+        <p className="text-sm text-neutral-600">{t(`role.${roleTitle}Note`)}</p>
         <Field label={t('label')} htmlFor="invite-to" error={error}>
           <div className="flex gap-2">
             <Input

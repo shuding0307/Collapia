@@ -1960,6 +1960,7 @@ export type Database = {
           invited_by: string;
           org_id: string;
           profile_id: string | null;
+          role_title: Database['public']['Enums']['member_role_title'];
           status: Database['public']['Enums']['invite_status'];
         };
         ComputedFields: never;
@@ -1971,6 +1972,7 @@ export type Database = {
           invited_by: string;
           org_id: string;
           profile_id?: string | null;
+          role_title?: Database['public']['Enums']['member_role_title'];
           status?: Database['public']['Enums']['invite_status'];
         };
         Update: {
@@ -1981,6 +1983,7 @@ export type Database = {
           invited_by?: string;
           org_id?: string;
           profile_id?: string | null;
+          role_title?: Database['public']['Enums']['member_role_title'];
           status?: Database['public']['Enums']['invite_status'];
         };
         Relationships: [
