@@ -27,9 +27,11 @@ export async function HeaderViewerArea({ viewer }: Props) {
 
   return (
     <>
-      <div className="hidden md:block">
-        <MainNav items={items} label={t('label')} />
-      </div>
+      {items.length > 0 && (
+        <div className="hidden md:block">
+          <MainNav items={items} label={t('label')} />
+        </div>
+      )}
       <div className="ml-auto flex items-center gap-2">
         {viewer ? (
           <>

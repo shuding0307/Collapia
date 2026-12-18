@@ -50,7 +50,8 @@ const STUDIO_NAV: NavItem[] = [
 
 // 역할별 상단 메뉴 (와이어프레임 헤더 · spec/creator-management.md). 순서도 와이어프레임을 따른다.
 export const NAV_BY_ROLE: Record<ViewerRole | 'guest', NavItem[]> = {
-  guest: [{ href: '/jobs', labelKey: 'jobs' }],
+  // 로그인하기 전에는 메뉴가 없다. 공고 목록은 랜딩의 "공고 둘러보기"로 들어간다 (2026-12-19, 수현)
+  guest: [],
   creator: [
     { href: '/jobs', labelKey: 'jobs' },
     { href: '/me/applications', labelKey: 'myApplications' },
