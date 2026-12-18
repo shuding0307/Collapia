@@ -35,6 +35,7 @@
     "adminStats": "통계",
     "adminSuffix": "관리자",
     "browseJobs": "공고 둘러보기",
+    "preRegister": "사전 신청하기",
     "login": "로그인",
     "signup": "회원가입",
     "home": "COLLAPIA 홈",
@@ -49,6 +50,11 @@
     "open": "프로필 메뉴 열기",
     "myProfile": "내 프로필",
     "companyPage": "회사 페이지",
+    "postJob": "공고 등록",
+    "loadDraft": "임시글 불러오기",
+    "draftsLoading": "불러오는 중…",
+    "draftsEmpty": "임시저장한 공고가 없어요",
+    "untitledDraft": "제목 없는 공고",
     "settings": "설정",
     "feedback": "의견 보내기 · 내가 보낸 의견",
     "signOut": "로그아웃"
@@ -1075,7 +1081,6 @@
   "collabs": {
     "title": "크리에이터 관리",
     "intro": "선정한 크리에이터를 한곳에서 관리해요",
-    "note": "협업 형태는 공고 유형으로 정해져요. 캔버스 UGC 는 장기(활동 계정 등록 + 웜업 + 활동 시작 임명), 단건 UGC·리뷰는 선정 즉시 \"활동 중\"이라 활동 중·종료 탭에만 나와요. 보완 요청은 사유를 꼭 적고, 활동 시작·협업 종료는 그 브랜드에 연결된 회사·매니저 누구나 할 수 있어요.",
     "tabs": {
       "label": "협업 단계",
       "all": "전체",

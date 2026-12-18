@@ -3,6 +3,7 @@ import { Suspense } from 'react';
 
 import { LocaleSwitch } from '@/features/switch-locale';
 import type { Viewer } from '@/entities/viewer';
+import { isPrelaunchMode, PRE_REGISTER_PATHS } from '@/shared/config/prelaunch';
 import { Link } from '@/shared/i18n';
 import { buttonStyles } from '@/shared/ui';
 
@@ -46,8 +47,12 @@ export async function SiteHeader({ variant, viewer }: Props) {
           <div className="ml-auto flex items-center gap-2">
             <LocaleSwitchSlot />
             {variant === 'minimal' && (
-              <Link href="/jobs" className={buttonStyles({ size: 'sm' })}>
-                {t('browseJobs')}
+              // 사전 신청 모드에서는 공고 목록이 닫혀 있어 크리에이터 사전 신청으로 보낸다
+              <Link
+                href={isPrelaunchMode() ? PRE_REGISTER_PATHS.creator : '/jobs'}
+                className={buttonStyles({ size: 'sm' })}
+              >
+                {isPrelaunchMode() ? t('preRegister') : t('browseJobs')}
               </Link>
             )}
           </div>
