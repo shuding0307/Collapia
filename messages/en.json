@@ -540,9 +540,18 @@
       "required": "Enter the manager's email or COLLAPIA ID.",
       "invalid": "Use an email address or an ID of 3–30 letters, digits or underscores.",
       "alreadyInvited": "You've already sent this invite. You can resend it under Invites sent.",
+      "domainMismatch": "Employees can only be invited with an @{domain} email.",
+      "ownerOnly": "For brands without a verified domain, only the owner can accept employee join requests.",
       "emailOnly": "For now you can only invite by email. Enter the email the person signed up with."
     },
     "invite": {
+      "role": {
+        "label": "Role",
+        "externalManager": "External manager",
+        "employee": "Employee (our staff)",
+        "external_managerNote": "An outside manager such as an agency. They post jobs and manage applicants under this brand.",
+        "employeeNote": "A member of our company. If the brand has a verified company email domain, only addresses on that domain can be invited."
+      },
       "title": "Invite a manager",
       "label": "Manager's email or COLLAPIA ID",
       "submit": "Send invite",
@@ -588,6 +597,7 @@
     "title": "Connect brands · invitations",
     "intro": "When an owner or admin of a brand page invites you or accepts your request, you can post jobs under that brand right away. No verification needed. If the brand is verified, your jobs carry the ✓ badge too.",
     "invites": {
+      "domainMismatch": "Your email is not on the brand's verified company domain, so you can't join as an employee. Accept with an account that uses your company email.",
       "title": "Invitations received",
       "count": "{count} invitations",
       "empty": "No invitations.",
@@ -1559,6 +1569,7 @@
     "metaTitle": "Waiting for approval",
     "title": "Your join request was sent",
     "intro": "Once the brand's owner or admin accepts, you can use the brand's features.",
+    "invitesTitle": "Invites you received",
     "waiting": "Waiting for approval",
     "accepted": "You've joined",
     "acceptedCta": "Go to studio",

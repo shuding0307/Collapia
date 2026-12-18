@@ -3,7 +3,13 @@
 import { getTranslations } from 'next-intl/server';
 import { z } from 'zod';
 
-import { addDays, INVITE_VALID_DAYS, MOCK_TODAY, type SentInvite } from '@/entities/org';
+import {
+  addDays,
+  INVITE_VALID_DAYS,
+  MOCK_TODAY,
+  type InviteRoleTitle,
+  type SentInvite,
+} from '@/entities/org';
 import { getOrganizationById, listOrgConnections } from '@/entities/org/server';
 import { getViewer } from '@/entities/viewer';
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
@@ -35,11 +41,21 @@ async function authorize(orgId: string) {
 }
 
 // 실제 브랜드 초대: org_invites 행을 만든다 (RLS: 그 브랜드 owner·admin, 만료는 14일 기본값). 받는 사람은 가입 이메일로 알아본다.
-async function insertInvite(orgId: string, invitedBy: string, to: string) {
+async function insertInvite(
+  orgId: string,
+  invitedBy: string,
+  to: string,
+  roleTitle: InviteRoleTitle,
+) {
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase
     .from('org_invites')
-    .insert({ org_id: orgId, email: to.toLowerCase(), invited_by: invitedBy })
+    .insert({
+      org_id: orgId,
+      email: to.toLowerCase(),
+      invited_by: invitedBy,
+      role_title: roleTitle,
+    })
     .select('id, email, created_at, expires_at')
     .single();
   if (error || !data) return { error: true as const };
@@ -63,7 +79,24 @@ function newInvite(id: string, to: string): SentInvite {
   };
 }
 
-export async function inviteManager(orgId: string, to: string): Promise<ActionResult<SentInvite>> {
+// 사원 초대는 브랜드에 인증 도메인이 있으면 그 도메인 이메일로만 보낼 수 있다 (받는 쪽 수락 때도 DB 가 한 번 더 확인한다).
+async function employeeDomainProblem(orgId: string, email: string) {
+  const supabase = await createSupabaseServerClient();
+  const { data } = await supabase
+    .from('organizations')
+    .select('verified_domain')
+    .eq('id', orgId)
+    .maybeSingle();
+  const domain = data?.verified_domain?.toLowerCase();
+  if (!domain) return null;
+  return email.toLowerCase().endsWith(`@${domain}`) ? null : domain;
+}
+
+export async function inviteManager(
+  orgId: string,
+  to: string,
+  roleTitle: InviteRoleTitle = 'external_manager',
+): Promise<ActionResult<SentInvite>> {
   const auth = await authorize(orgId);
   if (auth.error) return auth.error;
 
@@ -84,7 +117,15 @@ export async function inviteManager(orgId: string, to: string): Promise<ActionRe
     if (!z.email().safeParse(target).success) {
       return fail('VALIDATION_FAILED', tErrors('VALIDATION_FAILED'), { to: t('emailOnly') });
     }
-    const created = await insertInvite(orgId, auth.viewer.id, target);
+    if (roleTitle === 'employee') {
+      const domain = await employeeDomainProblem(orgId, target);
+      if (domain) {
+        return fail('VALIDATION_FAILED', tErrors('VALIDATION_FAILED'), {
+          to: t('domainMismatch', { domain }),
+        });
+      }
+    }
+    const created = await insertInvite(orgId, auth.viewer.id, target, roleTitle);
     if ('error' in created) return fail('INTERNAL', tErrors('INTERNAL'));
     return ok(created.invite);
   }
@@ -112,7 +153,12 @@ export async function resendInvite(
       .eq('id', inviteId)
       .eq('org_id', orgId);
     if (closed.error) return fail('INTERNAL', tErrors('INTERNAL'));
-    const created = await insertInvite(orgId, auth.viewer.id, invite.to);
+    const created = await insertInvite(
+      orgId,
+      auth.viewer.id,
+      invite.to,
+      invite.roleTitle ?? 'external_manager',
+    );
     if ('error' in created) return fail('INTERNAL', tErrors('INTERNAL'));
     return ok(created.invite);
   }
@@ -157,7 +203,13 @@ export async function respondToManagerRequest(
           .eq('org_id', orgId)
           .eq('profile_id', requestId)
           .eq('status', 'requested');
-    if (error) return fail(toErrorCode(error.message), tErrors(toErrorCode(error.message)));
+    if (error) {
+      if (error.details?.includes('owner_only')) {
+        const t = await getTranslations('orgManagers.errors');
+        return fail('FORBIDDEN', t('ownerOnly'));
+      }
+      return fail(toErrorCode(error.message), tErrors(toErrorCode(error.message)));
+    }
   }
   return ok({ accepted: accept });
 }

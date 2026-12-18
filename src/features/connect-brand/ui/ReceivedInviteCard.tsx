@@ -1,10 +1,10 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
-import { useTransition } from 'react';
+import { useState, useTransition } from 'react';
 
 import { daysUntil, OrgVerifiedBadge, type ReceivedInvite } from '@/entities/org';
-import { Avatar, Button, Card, ConfirmActionButton } from '@/shared/ui';
+import { Avatar, Button, Card, ConfirmActionButton, Notice } from '@/shared/ui';
 
 import { respondToBrandInvite } from '../api/connectBrand.action';
 
@@ -17,6 +17,7 @@ interface Props {
 export function ReceivedInviteCard({ invite, onResolved }: Props) {
   const t = useTranslations('brandLinks.invites');
   const locale = useLocale();
+  const [error, setError] = useState('');
   const [isPending, startTransition] = useTransition();
   const received = new Intl.DateTimeFormat(locale, {
     month: 'numeric',
@@ -42,28 +43,32 @@ export function ReceivedInviteCard({ invite, onResolved }: Props) {
           </p>
         </div>
       </div>
-      <div className="flex gap-2">
-        <ConfirmActionButton
-          label={t('decline')}
-          title={t('declineTitle', { brand: invite.orgName })}
-          description={t('declineBody')}
-          confirmLabel={t('decline')}
-          cancelLabel={t('close')}
-          onConfirm={() => respondToBrandInvite(invite.id, false)}
-          onDone={() => onResolved(invite, false)}
-        />
-        <Button
-          variant="primary"
-          disabled={isPending}
-          onClick={() =>
-            startTransition(async () => {
-              const result = await respondToBrandInvite(invite.id, true);
-              if (result.ok) onResolved(invite, true);
-            })
-          }
-        >
-          {t('accept')}
-        </Button>
+      <div className="flex flex-col gap-2">
+        {error && <Notice tone="warning">{error}</Notice>}
+        <div className="flex gap-2">
+          <ConfirmActionButton
+            label={t('decline')}
+            title={t('declineTitle', { brand: invite.orgName })}
+            description={t('declineBody')}
+            confirmLabel={t('decline')}
+            cancelLabel={t('close')}
+            onConfirm={() => respondToBrandInvite(invite.id, false)}
+            onDone={() => onResolved(invite, false)}
+          />
+          <Button
+            variant="primary"
+            disabled={isPending}
+            onClick={() =>
+              startTransition(async () => {
+                const result = await respondToBrandInvite(invite.id, true);
+                if (result.ok) onResolved(invite, true);
+                else setError(result.message);
+              })
+            }
+          >
+            {t('accept')}
+          </Button>
+        </div>
       </div>
     </Card>
   );

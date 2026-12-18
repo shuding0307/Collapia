@@ -15,6 +15,7 @@ export {
   INVITE_VALID_DAYS,
   MOCK_TODAY,
   type ConnectedManager,
+  type InviteRoleTitle,
   type ManagerKind,
   type ManagerRequest,
   type OrgConnections,
