@@ -130,7 +130,7 @@ export function ApplicantBoard({
           </Link>
         </Notice>
       )}
-      <ApplicantToolbar counts={counts} matchedCount={matched.length} />
+      <ApplicantToolbar counts={counts} />
 
       {applicants.length === 0 ? (
         <EmptyState title={t('empty.title')} description={t('empty.description')} />
