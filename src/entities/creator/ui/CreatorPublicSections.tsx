@@ -3,7 +3,7 @@ import { useLocale, useTranslations } from 'next-intl';
 
 import { Badge, Card, StarRating } from '@/shared/ui';
 
-import { toSocialHandle } from '../lib/socialHandle';
+import { toSocialHandle } from '@/shared/lib';
 import type { CreatorReviewSummary } from '../model/review';
 import type { Experience, PortfolioItem, SocialAccount } from '../model/types';
 

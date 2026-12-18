@@ -6,9 +6,10 @@ import {
   creatorTodos,
   type Collaboration,
   type CollaborationStage,
+  ActivityAccountLinks,
+  activityAccounts,
 } from '@/entities/collaboration';
 import { listCreatorCollaborations } from '@/entities/collaboration/server';
-import { toSocialHandle } from '@/entities/creator';
 import { getViewer } from '@/entities/viewer';
 import { WriteReviewButton } from '@/features/write-review';
 import { REVIEWS_ENABLED } from '@/shared/config/features';
@@ -195,17 +196,11 @@ export async function MyCollaborationsPage({ params, searchParams }: Props) {
                       ·{' '}
                       {item.form === 'single' ? (
                         t('noAccount')
-                      ) : item.accountLink ? (
-                        <a
-                          href={item.accountLink}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="underline underline-offset-2"
-                        >
-                          {toSocialHandle(item.accountLink)}
-                        </a>
                       ) : (
-                        t('accountNotYet')
+                        <ActivityAccountLinks
+                          accounts={activityAccounts(item)}
+                          empty={t('accountNotYet')}
+                        />
                       )}
                     </p>
                   </div>

@@ -14,8 +14,9 @@ import {
   type CollaborationForm,
   type CollaborationTab,
   type StepStatus,
+  ActivityAccountLinks,
+  activityAccounts,
 } from '@/entities/collaboration';
-import { toSocialHandle } from '@/entities/creator';
 import { StartChatButton } from '@/features/start-chat-with-creator';
 import { usePathname, useRouter } from '@/shared/i18n';
 import { cn } from '@/shared/lib';
@@ -137,17 +138,7 @@ export function CreatorManagement({ initial, initialOpenId }: Props) {
 
   function account(item: Collaboration) {
     if (item.form === 'single') return '-';
-    if (!item.accountLink) return t('table.noAccount');
-    return (
-      <a
-        href={item.accountLink}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="underline underline-offset-2"
-      >
-        {toSocialHandle(item.accountLink)}
-      </a>
-    );
+    return <ActivityAccountLinks accounts={activityAccounts(item)} empty={t('table.noAccount')} />;
   }
 
   const progress = (item: Collaboration) =>

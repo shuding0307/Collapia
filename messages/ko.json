@@ -1361,7 +1361,9 @@
       "reviewed": "후기를 남겼어요",
       "review": "후기 쓰기",
       "reviewHint": "후기는 활동 중이거나 종료 후 14일 안에 쓸 수 있어요.",
-      "report": "문제 신고"
+      "report": "문제 신고",
+      "accountsTitle": "활동 계정 등록",
+      "accountsHint": "공고의 플랫폼마다 활동 계정 링크를 입력해 주세요. 모두 입력해야 제출할 수 있어요."
     },
     "agreement": {
       "title": "조건 확인",
@@ -1398,7 +1400,8 @@
         "photoSize": "사진은 {mb}MB 까지 올릴 수 있어요.",
         "noteRequired": "설명을 적어 주세요.",
         "noteTooLong": "{max}자까지 쓸 수 있어요."
-      }
+      },
+      "submitAccounts": "계정 제출"
     }
   },
   "studioJobs": {
