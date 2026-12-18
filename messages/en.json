@@ -82,77 +82,73 @@
     },
     "creator": {
       "hero": {
-        "title": "Apply to open UGC campaigns today",
-        "description": "Check what each collaboration involves up front and pick the brands that fit you.",
+        "title": "Brand content collaborations\nopen to everyone, <brand>COLLAPIA</brand>",
+        "description": "UGC is content made by everyday users.\nYou can work with brands you like and earn money, even without a large following.",
         "primary": "Browse jobs",
-        "secondary": "Sign up as a creator",
         "preRegister": "Pre-register",
         "prelaunchNote": "We haven't launched yet. Sign up early and hear about our launch first."
       },
-      "value": {
-        "title": "Know what a collaboration involves before you apply",
-        "filter": {
-          "title": "See only the jobs that fit",
-          "description": "Filter campaigns by platform, language, country, pay and face on camera. Always-open jobs have their own view too."
-        },
-        "sample": {
-          "title": "Samples stay with that brand",
-          "description": "A sample you submit is visible only to that brand and its manager. It can't be used in ads until the collaboration is confirmed."
-        },
-        "status": {
-          "title": "Track every application",
-          "description": "From applied to reviewing, selected or not selected. You see each status change right away."
-        }
-      },
-      "content": {
-        "title": "Content matters more than followers",
-        "description": "UGC isn't judged by follower count alone. Show your own videos and portfolio, and take on campaigns from all kinds of brands."
-      },
       "flow": {
-        "title": "How it works",
-        "description": "Get started in four simple steps.",
+        "title": "No complicated process.\nStart in four steps.",
+        "description": "Even if it's your first time,\nstarting a brand collaboration is easy.",
         "step1": {
           "title": "Build your profile",
-          "description": "Add your social account links, portfolio videos and past collaborations."
+          "description": "Add your interests and basic details to complete your profile."
         },
         "step2": {
           "title": "Find a job",
-          "description": "Browse jobs from many brands and find campaigns with terms that fit you."
+          "description": "Browse jobs from many brands and find the campaign you want."
         },
         "step3": {
           "title": "Apply",
-          "description": "Submit your portfolio or a sample video made for that campaign."
+          "description": "Check the terms and apply to the campaigns you like."
         },
         "step4": {
-          "title": "Talk to the brand and start",
-          "description": "Once selected, settle the details with the brand in chat and start the collaboration."
+          "title": "Start collaborating",
+          "description": "Once selected, make content to the brand's guidelines and get paid."
         }
       },
-      "conditions": {
-        "title": "Clear collaboration terms",
-        "description": "Pay, platform, video length and face on camera differ by brand. The key terms are shown on each job before you apply.",
-        "cta": "Try the job filters"
+      "check": {
+        "title": "See the details and terms\nin one place before you apply.",
+        "filter": "See only the jobs that fit",
+        "sample": "Samples are visible only to that brand",
+        "status": "Track every application at a glance",
+        "example": {
+          "open": "Open",
+          "label": "Example brand campaign",
+          "pay": "Pay",
+          "payPerVideo": "per video",
+          "payFixed": "fixed amount",
+          "headcount": "Openings",
+          "headcountValue": "{count, plural, one {# creator} other {# creators}}",
+          "conditions": "Example job terms",
+          "type": "Content type",
+          "platform": "Platform",
+          "length": "Video length",
+          "face": "Face on camera",
+          "provided": "Provided",
+          "providedProduct": "Product",
+          "providedNone": "None",
+          "deadline": "Apply by"
+        }
       },
       "trust": {
         "title": "A safe place to collaborate",
-        "verification": {
-          "title": "Verification status is visible",
-          "description": "Report any job that asks for outside payment or contact before selection. Verified brands carry a verification mark."
+        "description": "Work with verified companies and start safer brand collaborations.",
+        "verified": {
+          "title": "Jobs from verified companies only",
+          "description": "Browse jobs from brands that have completed company verification."
         },
-        "agreement": {
-          "title": "Collaboration terms come first",
-          "description": "Once selected, you review and accept the collaboration terms before work starts. You see the brand's details before you accept."
-        },
-        "review": {
-          "title": "Leave a review",
-          "description": "Read real reviews from creators and start better collaborations."
+        "report": {
+          "title": "Report outside payment or contact requests",
+          "description": "If anyone asks for an unfair payment or your personal contact details during a collaboration, you can report it."
         }
       },
       "cta": {
-        "title": "Start your first UGC collaboration here",
-        "description": "Stop spending time hunting for brands. Find campaigns that fit you and turn your videos into new opportunities.",
-        "primary": "Sign up as a creator",
-        "secondary": "Browse jobs",
+        "title": "Find a collaboration you like.",
+        "description": "Join brand campaigns that fit you and create new ways to earn.",
+        "primary": "Browse jobs",
+        "secondary": "Join a collaboration",
         "preRegister": "Pre-register",
         "prelaunchDescription": "Sign up now and be the first to find campaigns that fit you when we launch."
       }
@@ -235,15 +231,6 @@
         "preRegister": "Pre-register",
         "prelaunchDescription": "Register as a brand partner now and start recruiting creators as soon as we launch."
       }
-    },
-    "conditions": {
-      "pay": "Pay",
-      "headcount": "Creators wanted",
-      "platform": "Platform",
-      "length": "Video length",
-      "face": "Face on camera",
-      "listLabel": "Example job terms",
-      "headcountValue": "{count, plural, one {# creator} other {# creators}}"
     }
   },
   "signup": {
