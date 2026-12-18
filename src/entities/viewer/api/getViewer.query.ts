@@ -5,8 +5,8 @@ import { cookies } from 'next/headers';
 
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
 import { getAvatarUrl } from '@/shared/api/uploads/avatar';
+import { IS_PREVIEW_ROLE_ENABLED, PREVIEW_ROLE_COOKIE } from '@/shared/config/preview-role';
 
-import { IS_PREVIEW_ROLE_ENABLED, PREVIEW_ROLE_COOKIE } from '../config/preview';
 import type { Viewer, ViewerRole } from '../model/types';
 
 // 로컬·Preview 에서만 쓰는 미리보기 역할 (로그인 세션이 없을 때). 4~9단계에서 화면을 실데이터로 바꾸면서 지운다.
