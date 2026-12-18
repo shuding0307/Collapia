@@ -20,6 +20,7 @@ export { LinkTabs, type LinkTabItem } from './LinkTabs';
 export { Notice } from './Notice';
 export { PageContainer } from './PageContainer';
 export { PageHeader } from './PageHeader';
+export { PlatformIcon } from './PlatformIcon';
 export { Pagination } from './Pagination';
 export { Radio } from './Radio';
 export { SectionHeading } from './SectionHeading';

@@ -1361,7 +1361,9 @@
       "reviewed": "Review submitted",
       "review": "Write review",
       "reviewHint": "You can write a review while active or within 14 days after it ends.",
-      "report": "Report a problem"
+      "report": "Report a problem",
+      "accountsTitle": "Activity accounts",
+      "accountsHint": "Enter an activity account link for each platform in the job. All of them are required."
     },
     "agreement": {
       "title": "Review the terms",
@@ -1398,7 +1400,8 @@
         "photoSize": "Photos can be up to {mb}MB.",
         "noteRequired": "Enter a note.",
         "noteTooLong": "Up to {max} characters."
-      }
+      },
+      "submitAccounts": "Submit accounts"
     }
   },
   "studioJobs": {
