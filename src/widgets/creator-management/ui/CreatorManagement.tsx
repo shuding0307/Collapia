@@ -271,6 +271,7 @@ export function CreatorManagement({ initial, initialOpenId }: Props) {
         onClose={() => setOpenId(null)}
         title={open?.creator.name ?? ''}
         closeLabel={t('detail.close')}
+        size="wide"
       >
         {open && (
           <CollaborationDetail
