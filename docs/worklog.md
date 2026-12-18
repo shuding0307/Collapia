@@ -6,6 +6,11 @@
 
 ---
 
+## 2026-12-19 (SEO 키워드)
+
+- 모든 화면에 `<meta keywords>` 를 넣음 (루트 layout, 메시지 `metadata.keywords`): ugc 크리에이터 · UGC Creator · Korean ugc creator · ugc korean · UGC한국 · 크리에이터 협찬 · 크리에이터 광고 · 마케팅 · 크리에이터 마케팅 · ugc 마케팅. 영어 화면은 한글 키워드는 그대로 두고 마케팅 3개만 영어로.
+- 랜딩 제목·설명에 같은 말을 자연스럽게 넣음 (`metadata.landingTitle`, `landingDescription`). 검색 순위에는 keywords 태그보다 제목·설명·본문이 더 크게 작용하니, 랜딩 본문에도 이 말이 나오는지 후속으로 확인할 것.
+
 ## 2026-12-19 (기업 사전 신청 제거)
 
 - 기업(브랜드) 사전 신청 폼·서버 액션·`/pre-register/brand` 경로·메시지를 지움. 사전 신청 모드에서 회사 가입이 닫혀 있는 동안 브랜드 랜딩은 신청 버튼 없이 소개만 보여 준다.

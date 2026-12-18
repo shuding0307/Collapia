@@ -27,6 +27,8 @@ export async function generateMetadata({ params }: Omit<Props, 'children'>): Pro
     applicationName: t('title'),
     title: t('title'),
     description: t('description'),
+    // 검색 키워드 (policy/crawling). 구글은 안 쓰지만 네이버 등이 참고한다. 화면마다 따로 지정하지 않으면 모두 이어받는다.
+    keywords: t('keywords').split(','),
   };
 }
 
