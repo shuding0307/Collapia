@@ -1476,7 +1476,7 @@
     "face": {
       "required": "Face required",
       "any": "Face optional",
-      "not_allowed": "No face"
+      "not_allowed": "Face not needed"
     },
     "payType": {
       "per_video": "Per video",
@@ -1498,6 +1498,8 @@
       "organic": "Organic only",
       "ads_30d": "Ads for 30 days",
       "ads_90d": "Ads for 90 days",
+      "ads_180d": "Ads for 180 days",
+      "ads_365d": "Ads for 365 days",
       "unlimited": "No time limit",
       "custom": "Custom"
     },
@@ -2543,7 +2545,7 @@
       "faceValue": {
         "required": "Required",
         "any": "Optional",
-        "not_allowed": "Not allowed"
+        "not_allowed": "Not needed"
       },
       "languageCountryLabel": "Language · country",
       "languageCountry": "{language} · targeting {country}",
@@ -2965,7 +2967,7 @@
       "face": "Face on camera",
       "faceOptions": {
         "required": "Required",
-        "not_allowed": "Not allowed",
+        "not_allowed": "Not needed",
         "any": "Optional"
       },
       "languages": "Languages (choose any)",
@@ -2986,6 +2988,8 @@
         "organic": "Organic posts only",
         "ads_30d": "Ads for 30 days",
         "ads_90d": "Ads for 90 days",
+        "ads_180d": "Ads for 180 days",
+        "ads_365d": "Ads for 365 days",
         "unlimited": "No time limit",
         "custom": "Custom"
       },

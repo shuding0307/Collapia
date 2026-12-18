@@ -9,6 +9,8 @@ export const USAGE_RIGHTS: AgreementTerms['usageRights'][] = [
   'organic',
   'ads_30d',
   'ads_90d',
+  'ads_180d',
+  'ads_365d',
   'unlimited',
 ];
 
