@@ -33,9 +33,6 @@ interface Props {
   /** 선정 인원이 다 찼으면 선정을 막는다 */
   isFull: boolean;
   readOnly: boolean;
-  /** 브랜드 신원정보가 등록돼 있는지 · 선정 전 관문 (신원정보가 없으면 입력 창이 먼저 뜬다) */
-  identityRegistered: boolean;
-  requestSelect: (proceed: () => void) => void;
   onStatusChanged: (applicant: Applicant, status: ApplicantStatus, change: StatusChange) => void;
   onFeedbackSent: (applicant: Applicant, feedback: SentFeedback) => void;
   onNoteAdded: (applicant: Applicant, note: TeamNote) => void;
@@ -57,8 +54,6 @@ export function ApplicantDetail({
   rejectIntent,
   isFull,
   readOnly,
-  identityRegistered,
-  requestSelect,
   onStatusChanged,
   onFeedbackSent,
   onNoteAdded,
@@ -206,8 +201,6 @@ export function ApplicantDetail({
             current={applicant.status}
             initialNext={rejectIntent ? 'rejected' : undefined}
             excluded={isFull ? ['selected'] : []}
-            identityRegistered={identityRegistered}
-            requestSelect={requestSelect}
             onCancel={() => {}}
             onChanged={(next, change) => {
               if (isApplicantStatus(next)) onStatusChanged(applicant, next, change);
@@ -228,7 +221,6 @@ export function ApplicantDetail({
                     'rejected',
                     'reviewing',
                     null,
-                    identityRegistered,
                   );
                   if (result.ok) onStatusChanged(applicant, 'reviewing', result.data);
                 })

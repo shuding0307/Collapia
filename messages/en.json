@@ -210,10 +210,6 @@
           "title": "Terms stated in the job",
           "description": "List key terms such as pay, platform and video length in the job so creators can check them before applying."
         },
-        "identity": {
-          "title": "Brand details before selection",
-          "description": "Your business name and contact details are shown to the creator before the collaboration starts."
-        },
         "agreement": {
           "title": "Collaboration terms",
           "description": "Revisions, schedule and payment terms are reviewed on the collaboration screen and accepted by both sides."
@@ -919,8 +915,7 @@
       "rejectedNotice": "If you mark it as rejected, the creator is told they can't apply to this job again.",
       "errors": {
         "unknownReason": "Choose a reason from the list.",
-        "noteTooLong": "Up to {max} characters.",
-        "identityRequired": "Brand details are required to select a creator."
+        "noteTooLong": "Up to {max} characters."
       }
     },
     "errors": {
@@ -1264,16 +1259,7 @@
     "partyNotice": "COLLAPIA is not a party to this agreement. It is made directly between the brand and the creator, who set the terms and pay. COLLAPIA only provides the form and keeps the consent record, and is not responsible for payment.",
     "identity": {
       "title": "Brand details",
-      "kind": "Type",
-      "kinds": {
-        "business": "Business",
-        "individual": "Individual"
-      },
-      "name": "Name",
-      "representative": "Representative",
-      "address": "Address",
-      "phone": "Phone",
-      "registrationNumber": "Business registration no."
+      "name": "Name"
     },
     "terms": {
       "title": "Terms",
@@ -3235,34 +3221,6 @@
       }
     }
   },
-  "brandIdentity": {
-    "title": "Enter brand details",
-    "intro": "Brand details are needed to select a creator. Creators see them before agreeing to the terms. You only enter them once.",
-    "kind": "Type",
-    "kinds": {
-      "business": "Business",
-      "individual": "Individual (not a business)"
-    },
-    "companyName": "Business name",
-    "personName": "Name",
-    "representative": "Representative",
-    "address": "Address",
-    "phone": "Phone",
-    "registrationNumber": "Business registration number",
-    "registrationHint": "e.g. 000-00-00000",
-    "shownToCreator": "These details are shown to the creators you select, together with the terms.",
-    "cancel": "Cancel",
-    "saveAndContinue": "Save and select",
-    "saving": "Saving...",
-    "close": "Close",
-    "errors": {
-      "required": "This field is required.",
-      "tooLong": "Up to {max} characters.",
-      "invalidRegistrationNumber": "Use the format 000-00-00000."
-    },
-    "save": "Save",
-    "saved": "Saved. You won't be asked again when selecting."
-  },
   "resetPassword": {
     "forgot": {
       "title": "Find your password",
@@ -3384,10 +3342,6 @@
         "brandNameTaken": "This is the same name as a verified brand. Please use a different name.",
         "nameLocked": "The name of a verified brand can't be changed."
       }
-    },
-    "identity": {
-      "title": "Brand details",
-      "description": "Required to select a creator. Creators see these details before agreeing to the terms. Enter them here once and you won't be asked when selecting. Any brand member can fill them in."
     },
     "warmup": {
       "title": "Default warm-up template",

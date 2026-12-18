@@ -371,12 +371,12 @@ DB 함수(④)는 오류를 낼 때 `message` 에 위 코드를 담는다 (예: 
 | ③ | `activateCollaboration` | 🏢 | collaborationId | ④ `activate_collaboration`: **장기 협업만**. 모든 단계가 `approved` 이고 단계가 `review` 일 때만 → `active`, `activated_at`·`activated_by`, 채팅에 "정식 활동 시작" 시스템 메시지, 크리에이터 알림 |
 | ③ | `endCollaboration` | 🏢 | collaborationId | ④ `end_collaboration`: `active` → `ended`, 아직 후기를 안 쓴 쪽에 `review.requested`, 인증 사진 삭제 예정일 기록 (장기·단건 공통) |
 
-| ③ | `saveBrandIdentity` | 🏢 (그 org 멤버) | orgSlug, kind(business\|individual), name, phone, representative?, address?, registrationNumber?(000-00-00000) | ④ `save_brand_identity`: 브랜드마다 한 행. 사업자는 대표자·주소·등록번호 필수. 이미 보낸 조건서에는 스냅샷이라 영향 없음 |
+| ③ | ~~`saveBrandIdentity`~~ (2026-12-18 화면에서 제거, RPC 는 남아 있음) | 🏢 (그 org 멤버) | orgSlug, kind(business\|individual), name, phone, representative?, address?, registrationNumber?(000-00-00000) | ④ `save_brand_identity`: 브랜드마다 한 행. 사업자는 대표자·주소·등록번호 필수. 이미 보낸 조건서에는 스냅샷이라 영향 없음 |
 | ③ | `acceptAgreement` / `declineAgreement` | 🎨 (본인 협업) | agreementId | ④ `accept_agreement` / `decline_agreement`: 처음 조건서(7일 안)만. 동의 → 단건 `active`·장기 `warmup`, 거절 → 협업 `ended`(`agreement_declined`), 지원은 "선정" 그대로 |
 | ③ | `proposeAgreementChange` | 🏢 · 🎨 (당사자) | collaborationId, payType, payAmount, videoCount, maxLengthSec, usageRights, productShipping, additional?(≤2000자), note(필수 ≤500자) | ④ `propose_agreement_change`: 동의가 끝났고 끝나지 않은 협업. 플랫폼·통화는 바꿀 수 없음. 응답 대기 중이면 `CONFLICT`(pending), 거절당한 같은 내용 7일 안이면 `CONFLICT`(repeat), 바뀐 게 없으면 `VALIDATION_FAILED`(terms). 응답 기한 3일 |
 | ③ | `respondAgreementChange` / `withdrawAgreementChange` | 상대 쪽 / 제안한 쪽 | agreementId, accept(bool) / agreementId | ④ `respond_agreement_change`(동의하면 버전 +1) / `withdraw_agreement_change` |
 
-- 선정(`change_application_status` → `selected`)이 협업을 **`agreement`(조건 확인)** 로 만든다 (ADR-0021). 브랜드 신원정보가 없으면 `VALIDATION_FAILED`(identity). 공고 값으로 채운 조건서와 신원정보 스냅샷을 `collaboration_agreements` 에 넣고 크리에이터에게 `agreement.requested`.
+- 선정(`change_application_status` → `selected`)이 협업을 **`agreement`(조건 확인)** 로 만든다 (ADR-0021). 신원정보는 더 받지 않는다 (2026-12-18, 없으면 브랜드 이름만 담음). 공고 값으로 채운 조건서와 브랜드 정보 스냅샷을 `collaboration_agreements` 에 넣고 크리에이터에게 `agreement.requested`.
   - 단건(단건 UGC·리뷰·언박싱): 동의하면 `active` (`activated_at` = 동의 시각). 단계 없음.
   - 장기(캔버스 UGC): 공고 플랫폼마다 `activity_account` 단계(계정 링크 필수)를 만들고 공고의 웜업 단계를 복사해 두며, 동의하면 `warmup` 으로. 활동 시작은 `activateCollaboration` 으로만.
 - 예약 작업 `expire_agreements()` (매시간, SQL): 기한 지난 조건서·변경안 `expired`, 처음 조건서면 협업 `ended`(`agreement_expired`) + `agreement.expired`. pg_cron 등록은 10단계.
