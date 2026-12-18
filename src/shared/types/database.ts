@@ -1446,7 +1446,7 @@ export type Database = {
           pay_usd_equiv: number | null;
           platforms: Database['public']['Enums']['platform'][];
           posted_by: string;
-          product_shipping: boolean;
+          product_shipping: boolean | null;
           published_at: string | null;
           reference_video_urls: string[];
           sample_required: boolean | null;
@@ -1494,7 +1494,7 @@ export type Database = {
           pay_usd_equiv?: number | null;
           platforms?: Database['public']['Enums']['platform'][];
           posted_by: string;
-          product_shipping?: boolean;
+          product_shipping?: boolean | null;
           published_at?: string | null;
           reference_video_urls?: string[];
           sample_required?: boolean | null;
@@ -1541,7 +1541,7 @@ export type Database = {
           pay_usd_equiv?: number | null;
           platforms?: Database['public']['Enums']['platform'][];
           posted_by?: string;
-          product_shipping?: boolean;
+          product_shipping?: boolean | null;
           published_at?: string | null;
           reference_video_urls?: string[];
           sample_required?: boolean | null;
