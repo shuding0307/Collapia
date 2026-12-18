@@ -11,7 +11,15 @@ import { FormSection } from './FormSection';
 import type { ContentLangProps, SectionProps } from './section-types';
 
 // custom = 직접 입력 (2026-12-15)
-const USAGE_RIGHTS = ['organic', 'ads_30d', 'ads_90d', 'unlimited', 'custom'] as const;
+const USAGE_RIGHTS = [
+  'organic',
+  'ads_30d',
+  'ads_90d',
+  'ads_180d',
+  'ads_365d',
+  'unlimited',
+  'custom',
+] as const;
 
 // 4. 제작 · 권리: 제품 배송, 샘플 영상 필수, 사용 권한, 브리프, 레퍼런스 영상 링크, 첨부 파일.
 export function ProductionSection({
