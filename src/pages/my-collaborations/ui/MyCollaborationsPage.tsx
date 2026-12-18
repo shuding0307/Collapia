@@ -168,9 +168,7 @@ export async function MyCollaborationsPage({ params, searchParams }: Props) {
                       <BadgeCheck aria-hidden size={14} strokeWidth={1.5} />
                       {t('verified')}
                     </span>
-                  ) : (
-                    <span className="text-sm font-normal text-neutral-500">{t('unverified')}</span>
-                  )}
+                  ) : null}
                 </p>
                 <p className="text-sm text-neutral-600">
                   {org.industry} ·{' '}
