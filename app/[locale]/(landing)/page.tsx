@@ -12,7 +12,12 @@ interface Props {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = (await params).locale as Locale;
   const t = await getTranslations({ locale, namespace: 'metadata' });
-  return pageMetadata({ locale, path: '/', title: t('title'), description: t('description') });
+  return pageMetadata({
+    locale,
+    path: '/',
+    title: t('landingTitle'),
+    description: t('landingDescription'),
+  });
 }
 
 export default async function Page({ params }: Props) {
