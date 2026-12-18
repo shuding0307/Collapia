@@ -1452,7 +1452,8 @@
         "reason": "Reason: {message}",
         "noReason": "Check your notifications for details.",
         "guide": "Published jobs cannot be edited. Close this job and post a corrected one."
-      }
+      },
+      "manageApplicants": "Manage applicants"
     }
   },
   "errors": {
@@ -3781,5 +3782,13 @@
     "draftTitle": "Draft, not yet in effect",
     "draftBody": "This document is a draft under review and may change. The effective date and operator details will be added at launch.",
     "koreanOnly": "This document is available in Korean only. An English translation is in preparation; the Korean version prevails."
+  },
+  "deleteJobDraft": {
+    "button": "Delete",
+    "title": "Delete the draft \"{job}\"?",
+    "description": "A deleted draft can’t be restored. Published jobs can’t be deleted, only closed.",
+    "confirm": "Delete",
+    "cancel": "Cancel",
+    "untitled": "Untitled job"
   }
 }
