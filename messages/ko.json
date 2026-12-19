@@ -830,6 +830,7 @@
     },
     "message": {
       "statusChanged": "상태 변경",
+      "download": "내려받기",
       "events": {
         "applied": "{name} 님이 지원했어요",
         "reapplied": "{name} 님이 다시 지원했어요",
