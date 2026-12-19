@@ -1,10 +1,9 @@
 'use client';
 
-import { MessageSquarePlus, PenLine, Settings, UserRound } from 'lucide-react';
+import { FilePen, MessageSquarePlus, PenLine, Settings, UserRound } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useId, useRef, useState } from 'react';
 
-import { JobDraftPicker } from '@/features/pick-job-draft';
 import { SignOutButton } from '@/features/sign-out';
 import { Link } from '@/shared/i18n';
 import { Avatar } from '@/shared/ui';
@@ -69,7 +68,14 @@ export function ProfileMenu({ name, avatarUrl, profileHref, isCompany, canPostJo
                 <PenLine aria-hidden size={16} strokeWidth={1.5} className="text-neutral-500" />
                 {t('postJob')}
               </Link>
-              <JobDraftPicker itemClassName={ITEM_CLASS} onPicked={() => setIsOpen(false)} />
+              <Link
+                href="/studio/jobs?tab=draft"
+                className={ITEM_CLASS}
+                onClick={() => setIsOpen(false)}
+              >
+                <FilePen aria-hidden size={16} strokeWidth={1.5} className="text-neutral-500" />
+                {t('loadDraft')}
+              </Link>
               <div className="my-1 h-px bg-neutral-200" />
             </>
           )}
