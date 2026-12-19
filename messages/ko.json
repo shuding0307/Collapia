@@ -1446,7 +1446,7 @@
         "editRequested": "운영팀이 수정을 요청했어요",
         "reason": "사유: {message}",
         "noReason": "자세한 사유는 알림을 확인해 주세요.",
-        "guide": "게시한 공고는 고칠 수 없어서, 이 공고를 마감하고 고쳐서 새로 올려 주세요."
+        "guide": "지원자가 없으면 공고를 직접 수정할 수 있어요. 지원자가 생겼다면 이 공고를 마감하고 고쳐서 새로 올려 주세요."
       },
       "manageApplicants": "지원자 관리"
     }
@@ -2495,7 +2495,7 @@
     "moderation": {
       "hidden": "사유: {message}",
       "editRequested": "운영팀이 수정을 요청했어요. 사유: {message}",
-      "guide": "게시한 공고는 고칠 수 없어서, 이 공고를 마감하고 고쳐서 새로 올려 주세요."
+      "guide": "지원자가 없으면 공고를 직접 수정할 수 있어요. 지원자가 생겼다면 이 공고를 마감하고 고쳐서 새로 올려 주세요."
     },
     "hidden": {
       "title": "운영팀이 숨긴 공고예요",
@@ -2542,6 +2542,8 @@
       "closed": "마감된 공고예요",
       "close": "마감",
       "viewApplicants": "지원자 관리",
+      "edit": "공고 수정",
+      "copyAsNew": "이 내용으로 새 공고 쓰기",
       "adminOpen": "공고 관리에서 열기"
     },
     "conditions": {
@@ -2938,6 +2940,7 @@
   },
   "jobCreate": {
     "title": "새 공고 등록",
+    "editTitle": "공고 수정",
     "basic": {
       "title": "브랜드 · 기본 정보",
       "brand": "브랜드",
@@ -3121,10 +3124,12 @@
       "unverified": "게시 중 공고 수 제한이 있는 브랜드({name})예요",
       "postCount": "게시 중 {count}/{limit}",
       "applyVerification": "인증 배지 신청",
-      "stepOne": "다음을 누르면 지금까지 쓴 내용이 임시저장돼요."
+      "stepOne": "다음을 누르면 지금까지 쓴 내용이 임시저장돼요.",
+      "edit": "수정한 내용은 바로 공고에 반영돼요. 브랜드는 바꿀 수 없어요."
     },
     "actions": {
       "saveDraft": "임시저장",
+      "saveEdit": "수정 저장",
       "publish": "공고 게시",
       "saving": "처리하는 중",
       "next": "다음",
@@ -3132,6 +3137,10 @@
     },
     "status": {
       "draftSaved": "임시저장했어요.",
+      "editNotice": "지원자가 생기면 더 이상 수정할 수 없어요. 그 뒤에는 마감하고 새 공고를 올려 주세요.",
+      "copied": "기존 공고의 내용을 가져왔어요. 마감일을 새로 정하고 내용을 확인한 뒤 게시해 주세요.",
+      "updated": "공고를 수정했어요.",
+      "editLocked": "지원자가 생겨서 더 이상 수정할 수 없어요. 이 공고를 마감하고 새 공고를 올려 주세요.",
       "publishedTitle": "공고를 게시했어요",
       "publishedBody": "크리에이터가 지원하면 알려 드려요.",
       "viewMyJobs": "내 공고 보기",

@@ -11,7 +11,12 @@ import { fail, isUuid, ok, type ActionResult } from '@/shared/lib';
 import type { JobDraft, PostingOrg } from '../model/draft';
 import { validateJobDraft, type Issues } from '../model/validate';
 
-import { MAX_CUSTOM_QUESTIONS_CANVAS, publishJobDb, saveJobDraftDb } from './jobDb';
+import {
+  MAX_CUSTOM_QUESTIONS_CANVAS,
+  publishJobDb,
+  saveJobDraftDb,
+  updateOpenJobDb,
+} from './jobDb';
 
 // 공고 임시저장·게시 (API 3-5 saveJobDraft, publishJob). 게시는 publish_job RPC 가 필수 항목과 미인증 동시 게시 3개 제한을 DB 에서 다시 확인한다.
 // TODO(5단계 후반): revalidateTag — 공개 공고 페이지를 캐시하게 되면 건다.
@@ -60,13 +65,23 @@ type JobSaved = { jobId: string | null };
 async function run(
   raw: JobDraft,
   jobId: string | null,
-  mode: 'draft' | 'publish',
+  mode: 'draft' | 'publish' | 'update',
 ): Promise<ActionResult<JobSaved>> {
-  const draft = { ...raw, languages: normalizeLanguages(raw.languages) };
+  // 게시한 공고 수정은 게시와 같은 필수 항목을 본다. 협업 계약 책임 동의는 게시할 때 받았고, 이미 게시 중이라 미인증 동시 게시 한도에도 걸리지 않는다.
+  const isUpdate = mode === 'update';
+  const draft = {
+    ...raw,
+    languages: normalizeLanguages(raw.languages),
+    termsAck: isUpdate ? true : raw.termsAck,
+  };
   const checked = await guard(draft.orgId);
   if (checked.failure) return checked.failure;
   const today = new Date().toISOString().slice(0, 10);
-  const issues = validateJobDraft(draft, { mode, today, org: checked.org });
+  const issues = validateJobDraft(draft, {
+    mode: isUpdate ? 'publish' : mode,
+    today,
+    org: isUpdate ? null : checked.org,
+  });
   if (draft.jobType === 'canvas_ugc' && draft.questions.length > MAX_CUSTOM_QUESTIONS_CANVAS) {
     issues.questions = { code: 'tooMany', params: { max: MAX_CUSTOM_QUESTIONS_CANVAS } };
   }
@@ -76,6 +91,20 @@ async function run(
   if (!isUuid(checked.viewer.id)) {
     const tStatus = await getTranslations('jobCreate.status');
     return fail('FORBIDDEN', tStatus('previewNotSaved'));
+  }
+
+  if (isUpdate) {
+    if (!jobId) return fail('NOT_FOUND', checked.tErrors('NOT_FOUND'));
+    const updated = await updateOpenJobDb(draft, jobId);
+    if (updated.error) {
+      // 그 사이 지원이 들어왔다면 왜 고칠 수 없는지 알려 준다
+      const tStatus = await getTranslations('jobCreate.status');
+      return fail(
+        updated.error,
+        updated.isLocked ? tStatus('editLocked') : checked.tErrors(updated.error),
+      );
+    }
+    return ok({ jobId });
   }
 
   const saved = await saveJobDraftDb(draft, jobId);
@@ -104,4 +133,12 @@ export async function publishJob(
   jobId: string | null,
 ): Promise<ActionResult<JobSaved>> {
   return run(draft, jobId, 'publish');
+}
+
+// 게시한 공고 수정 (API 3-5 updateOpenJob). 지원이 하나라도 있으면 DB 가 거절한다.
+export async function updateOpenJob(
+  draft: JobDraft,
+  jobId: string,
+): Promise<ActionResult<JobSaved>> {
+  return run(draft, jobId, 'update');
 }

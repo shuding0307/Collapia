@@ -16,6 +16,8 @@ interface Props extends SectionProps, ContentLangProps {
   orgs: PostingOrg[];
   /** 매니저가 올리면 공고에 "브랜드 · 담당 매니저 이름"으로 함께 표시된다 */
   managerName: string | null;
+  /** 게시한 공고를 고칠 때는 브랜드를 바꿀 수 없다 */
+  isOrgLocked?: boolean;
 }
 
 // 1. 브랜드 · 기본 정보: 브랜드(연결된 브랜드 중 선택, 인증 여부 표시), 공고 제목, 공고 유형.
@@ -25,6 +27,7 @@ export function BasicSection({
   onChange,
   orgs,
   managerName,
+  isOrgLocked = false,
   contentLang,
   onContentLangChange,
 }: Props) {
@@ -39,6 +42,7 @@ export function BasicSection({
         <Select
           id="job-org"
           value={draft.orgId}
+          disabled={isOrgLocked}
           onChange={(event) => onChange({ orgId: event.target.value })}
         >
           <option value="">{t('brandPlaceholder')}</option>

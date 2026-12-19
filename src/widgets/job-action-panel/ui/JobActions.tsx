@@ -1,6 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 
 import { CloseJobButton } from '@/features/close-job';
+import { canEditOpenJob } from '@/features/create-job';
 import { SaveJobButton } from '@/features/save-job';
 import { getMyApplicationForJob } from '@/entities/application/server';
 import { isJobSaved } from '@/entities/job/server';
@@ -28,12 +29,13 @@ export async function JobActions({ jobId, jobTitle, orgSlug, jobStatus, variant 
   const [t, viewer] = await Promise.all([getTranslations('jobDetail.actions'), getViewer()]);
   const isBar = variant === 'bar';
   const mainClass = isBar ? 'flex-1' : 'w-full';
-  const wrapClass = isBar ? 'flex gap-2' : 'flex flex-col gap-2';
+  const wrapClass = isBar ? 'flex flex-wrap gap-2' : 'flex flex-col gap-2';
 
   // 지원자 관리는 이 공고 브랜드의 회사·매니저와 관리자에게만 보인다. 크리에이터·비로그인에게는 없다.
   if (viewer && (viewer.role === 'company' || viewer.role === 'manager')) {
     // 다른 브랜드의 회사·매니저는 이 공고에 할 수 있는 일이 없다.
     if (!viewer.orgs.some((org) => org.slug === orgSlug)) return null;
+    const canEdit = jobStatus === 'open' && (await canEditOpenJob(jobId));
     return (
       <div className={wrapClass}>
         <Link
@@ -42,7 +44,24 @@ export async function JobActions({ jobId, jobTitle, orgSlug, jobStatus, variant 
         >
           {t('viewApplicants')}
         </Link>
-        {/* 게시한 공고는 고칠 수 없다 (policy/jobs-and-applications). 할 수 있는 일은 마감뿐 */}
+        {/* 게시한 공고는 지원자가 생기기 전까지만 고칠 수 있다 (policy/jobs-and-applications). 삭제는 못 하고 마감만 한다 */}
+        {canEdit && (
+          <Link
+            href={`/studio/jobs/${jobId}/edit`}
+            className={buttonStyles({ className: mainClass })}
+          >
+            {t('edit')}
+          </Link>
+        )}
+        {/* 이 공고의 내용을 새 글 작성으로 가져와 새로 올린다 (임시저장은 "이어서 작성"이 따로 있다) */}
+        {jobStatus !== 'draft' && (
+          <Link
+            href={`/studio/jobs/new?from=${jobId}`}
+            className={buttonStyles({ className: mainClass })}
+          >
+            {t('copyAsNew')}
+          </Link>
+        )}
         {jobStatus === 'open' && (
           <CloseJobButton jobId={jobId} title={jobTitle} className={mainClass} />
         )}
