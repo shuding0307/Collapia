@@ -31,11 +31,11 @@ export async function SiteHeader({ variant, viewer }: Props) {
   const isAdmin = viewer?.role === 'admin';
 
   return (
-    <header className="sticky top-0 z-20 border-b border-neutral-200 bg-neutral-0">
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-3 px-4 sm:gap-8 md:px-8">
+    <header className="sticky top-0 z-20 overflow-x-clip border-b border-neutral-200 bg-neutral-0">
+      <div className="mx-auto flex h-16 w-full max-w-6xl min-w-0 items-center gap-2 px-4 sm:gap-8 md:px-8">
         <Logo suffix={variant === 'full' && isAdmin ? t('adminSuffix') : undefined} />
         {variant === 'full' ? (
-          <div className="flex flex-1 items-center gap-2">
+          <div className="flex min-w-0 flex-1 items-center gap-1 sm:gap-2">
             {viewer !== undefined ? (
               <HeaderViewerArea viewer={viewer} />
             ) : (
