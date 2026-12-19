@@ -5,6 +5,7 @@ import { LoginForm } from '@/features/log-in';
 import { Link, redirect, type Locale } from '@/shared/i18n';
 import { safeNextPath } from '@/shared/lib';
 import { Notice, PageContainer } from '@/shared/ui';
+import { ResumeSignupPanel } from '@/widgets/resume-signup';
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -17,9 +18,10 @@ export async function LoginPage({ params, searchParams }: Props) {
   setRequestLocale(locale as Locale);
   const rawNext = query.next;
   const next = safeNextPath(typeof rawNext === 'string' ? rawNext : undefined);
-  // 이미 로그인했으면 로그인 화면을 보여주지 않는다: 온보딩 전이면 온보딩으로, 아니면 가려던 곳(없으면 홈)으로.
+  // 이미 로그인했으면 로그인 화면을 보여주지 않는다: 가입을 마치지 않았으면 이어서 할지 묻고, 아니면 가려던 곳(없으면 홈)으로.
   if ((await getAuthUser()) !== null) {
-    redirect({ href: (await getViewer()) ? next : '/onboarding', locale: locale as Locale });
+    if (await getViewer()) redirect({ href: next, locale: locale as Locale });
+    return <ResumeSignupPanel />;
   }
   const t = await getTranslations('login.page');
 

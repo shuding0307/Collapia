@@ -17,6 +17,7 @@ import { ProfileMenu } from './ProfileMenu';
 
 interface Props {
   viewer: Viewer | null;
+  isSignupPending?: boolean;
 }
 
 // 사전 신청 모드 랜딩: 크리에이터 탭에서는 "사전 신청하기"만, 브랜드·매니저 탭에서는 로그인·회원가입만 보인다 (랜딩이 data-landing-role 로 고른 탭을 알린다).
@@ -25,7 +26,7 @@ const HIDE_ON_CREATOR_TAB = '[body:has([data-landing-role=creator])_&]:hidden';
 const HIDE_ON_BRAND_TAB = '[body:has([data-landing-role=brand])_&]:hidden';
 
 // 로그인 여부·역할에 따라 바뀌는 헤더 부분 (메뉴 + 오른쪽 계정 영역).
-export async function HeaderViewerArea({ viewer }: Props) {
+export async function HeaderViewerArea({ viewer, isSignupPending = false }: Props) {
   const t = await getTranslations('nav');
   // 페이지마다 안 읽은 수만 센다. 목록은 종을 열 때 읽는다.
   const unreadCount = viewer && viewer.role !== 'admin' ? await countUnread(viewer.id) : null;
@@ -72,6 +73,13 @@ export async function HeaderViewerArea({ viewer }: Props) {
             />
             <MobileMenu items={drawerItems} />
           </>
+        ) : isSignupPending ? (
+          <Link
+            href="/onboarding"
+            className={buttonStyles({ variant: 'primary', size: 'sm', className: 'shrink-0' })}
+          >
+            {t('continueSignup')}
+          </Link>
         ) : (
           <>
             {isPrelaunchMode() && (
