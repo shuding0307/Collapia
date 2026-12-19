@@ -15,6 +15,8 @@ interface Props {
   variant: 'full' | 'minimal' | 'prelaunch';
   /** undefined: 로그인 정보를 읽는 중 (메뉴 자리를 비워 둔다) */
   viewer?: Viewer | null;
+  /** 계정은 있는데 가입(역할 선택 · 기본 정보)을 마치지 않은 사람: 로그인·회원가입 대신 "가입 이어서 하기" */
+  isSignupPending?: boolean;
 }
 
 // 현재 주소(usePathname)는 주소에 따라 달라지는 경로에서는 요청 때 알 수 있어서, 자리를 비워 둔 채 Suspense 로 감싼다.
@@ -26,7 +28,7 @@ function LocaleSwitchSlot() {
   );
 }
 
-export async function SiteHeader({ variant, viewer }: Props) {
+export async function SiteHeader({ variant, viewer, isSignupPending = false }: Props) {
   const t = await getTranslations('nav');
   const isAdmin = viewer?.role === 'admin';
 
@@ -37,7 +39,7 @@ export async function SiteHeader({ variant, viewer }: Props) {
         {variant === 'full' ? (
           <div className="flex min-w-0 flex-1 items-center gap-1 sm:gap-2">
             {viewer !== undefined ? (
-              <HeaderViewerArea viewer={viewer} />
+              <HeaderViewerArea viewer={viewer} isSignupPending={isSignupPending} />
             ) : (
               <div className="ml-auto" />
             )}

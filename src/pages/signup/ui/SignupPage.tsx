@@ -5,6 +5,7 @@ import { SignupForm } from '@/features/sign-up';
 import { OnboardingStepper } from '@/features/onboarding';
 import { Link, redirect, type Locale } from '@/shared/i18n';
 import { PageContainer } from '@/shared/ui';
+import { ResumeSignupPanel } from '@/widgets/resume-signup';
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -14,9 +15,10 @@ interface Props {
 export async function SignupPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale as Locale);
-  // 이미 로그인했으면 가입 화면을 보여주지 않는다: 온보딩 전이면 온보딩으로, 아니면 홈으로.
+  // 이미 로그인했으면 가입 화면을 보여주지 않는다: 가입을 마치지 않았으면 이어서 할지 묻고, 아니면 홈으로.
   if ((await getAuthUser()) !== null) {
-    redirect({ href: (await getViewer()) ? '/' : '/onboarding', locale: locale as Locale });
+    if (await getViewer()) redirect({ href: '/', locale: locale as Locale });
+    return <ResumeSignupPanel />;
   }
   const t = await getTranslations('signup.page');
 

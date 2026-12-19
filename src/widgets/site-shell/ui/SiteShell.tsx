@@ -21,10 +21,11 @@ interface Props {
 async function ViewerChrome({ variant }: { variant: 'full' | 'minimal' }) {
   const viewer = await getViewer();
   // 온보딩 전인 계정은 viewer 가 null 이어도 로그인한 상태다
-  const isGuest = !viewer && !(await getAuthUser());
+  const hasAccount = !viewer && (await getAuthUser()) !== null;
+  const isGuest = !viewer && !hasAccount;
   return (
     <>
-      <SiteHeader variant={variant} viewer={viewer} />
+      <SiteHeader variant={variant} viewer={viewer} isSignupPending={hasAccount} />
       {variant === 'full' && viewer && viewer.role !== 'admin' && <FeedbackFab />}
       {isGuest && <GuestLinkGate />}
       {IS_PREVIEW_ROLE_ENABLED && (
