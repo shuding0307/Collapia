@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 
 import { getWarmupTemplate } from '@/entities/job/server';
 import { getOrganizationById, readIsCreatorOfOwnerlessOrg } from '@/entities/org/server';
-import { getViewer, requireMfa } from '@/entities/viewer';
+import { getViewer, requireOwnerMfa } from '@/entities/viewer';
 import { BrandProfileForm } from '@/features/edit-brand-profile';
 import { WarmupTemplateForm } from '@/features/edit-warmup-template';
 import { Link, redirect, type Locale } from '@/shared/i18n';
@@ -41,7 +41,7 @@ export async function BrandSettingsPage({ params }: Props) {
   const membership = viewer?.orgs.find((item) => item.slug === org.slug);
   if (!membership) redirect({ href: `/brands/${org.slug}`, locale: typedLocale });
   if (membership?.role === 'owner') {
-    await requireMfa(viewer, `/studio/brands/${orgId}/settings`, typedLocale);
+    await requireOwnerMfa(viewer, `/studio/brands/${orgId}/settings`, typedLocale);
   }
   // owner·admin, 또는 owner 가 없는 브랜드를 내가 만든 경우 (매니저가 만든 브랜드)
   const canEdit =

@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation';
 import { MANAGER_TABS, ManagersBoard, type ManagerTab } from '@/features/manage-org-managers';
 import { listOrgConnections } from '@/entities/org/server';
 import { getOrganizationById } from '@/entities/org/server';
-import { getViewer, requireMfa } from '@/entities/viewer';
+import { getViewer, requireOwnerMfa } from '@/entities/viewer';
 import { Link, redirect, type Locale } from '@/shared/i18n';
 import { loginHref } from '@/shared/lib';
 import { PageContainer } from '@/shared/ui';
@@ -37,7 +37,7 @@ export async function OrgManagersPage({ params, searchParams }: Props) {
     redirect({ href: `/brands/${org.slug}`, locale: typedLocale });
   }
   if (role === 'owner') {
-    await requireMfa(viewer, `/studio/brands/${orgId}/managers`, typedLocale);
+    await requireOwnerMfa(viewer, `/studio/brands/${orgId}/managers`, typedLocale);
   }
 
   const [t, connections] = await Promise.all([
