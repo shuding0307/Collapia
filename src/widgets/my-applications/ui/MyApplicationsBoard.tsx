@@ -71,6 +71,7 @@ export function MyApplicationsBoard({ initialCards, tab }: Props) {
         <InfoDisclosure
           label={t('rules.label')}
           title={t('rules.title')}
+          trigger="hover"
           className="md:w-72 md:shrink-0"
         >
           <ul className="flex flex-col gap-1">
