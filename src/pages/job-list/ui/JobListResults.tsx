@@ -8,6 +8,7 @@ import {
 } from '@/features/filter-jobs';
 import { JobCard, parseJobFilters, serializeJobFilters } from '@/entities/job';
 import { searchJobs } from '@/entities/job/server';
+import { JOB_FILTERS_ENABLED } from '@/shared/config/features';
 import { Link } from '@/shared/i18n';
 import { buttonStyles, EmptyState, Pagination } from '@/shared/ui';
 
@@ -45,12 +46,20 @@ export async function JobListResults({ searchParams }: Props) {
         <JobSearchInput />
         <JobSortSelect className="hidden w-44 md:block" />
       </div>
-      <MobileJobFilters />
+      {JOB_FILTERS_ENABLED && <MobileJobFilters />}
 
-      <div className="grid items-start gap-6 md:grid-cols-[18rem_minmax(0,1fr)]">
-        <div className="hidden md:block">
-          <JobFilterPanel />
-        </div>
+      <div
+        className={
+          JOB_FILTERS_ENABLED
+            ? 'grid items-start gap-6 md:grid-cols-[18rem_minmax(0,1fr)]'
+            : 'grid items-start gap-6'
+        }
+      >
+        {JOB_FILTERS_ENABLED && (
+          <div className="hidden md:block">
+            <JobFilterPanel />
+          </div>
+        )}
 
         <section aria-label={t('results')} className="flex flex-col gap-4">
           <div className="flex items-center justify-between">
