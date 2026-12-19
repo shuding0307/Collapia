@@ -28,3 +28,7 @@ export const SEARCH_SETTING_ENABLED = false;
 // 회사 owner 의 MFA (브랜드 설정 · 담당 매니저 관리 · 인증 신청 화면에서 요구하는 2단계 인증). 지금은 끔 (2026-12-19, 수현).
 // 앱 가드(`requireOwnerMfa`)만 건너뛴다. 관리자 MFA 는 이 스위치와 무관하게 DB(`is_admin` 의 aal2)와 화면이 계속 요구한다. 켜기 전에 owner 가 인증 앱을 등록할 수 있는지(/me/security) 확인한다.
 export const COMPANY_MFA_ENABLED = false;
+
+// 공고 목록의 필터 (협업 형태·카테고리·보상 등 필터 패널과 모바일 필터). MVP 이후 (2026-12-19, 수현).
+// 검색과 정렬은 남기고 필터만 숨긴다. 필터 파싱·countJobs 액션은 그대로라 주소의 쿼리는 계속 읽는다.
+export const JOB_FILTERS_ENABLED = false;
