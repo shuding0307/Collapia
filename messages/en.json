@@ -301,6 +301,12 @@
       "resending": "Sending...",
       "resent": "We sent the verification email again.",
       "wrongEmail": "Wrong email? Sign up again"
+    },
+    "resume": {
+      "title": "Finish setting up your account",
+      "description": "Your account is created. You still need to choose a role and fill in your basic info. Pick up where you left off.",
+      "continue": "Continue signing up",
+      "signOutHint": "To log in with a different account, log out first and then log in again."
     }
   },
   "onboarding": {
