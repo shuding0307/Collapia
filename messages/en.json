@@ -827,6 +827,7 @@
     },
     "message": {
       "statusChanged": "Status changed",
+      "download": "Download",
       "events": {
         "applied": "{name} applied",
         "reapplied": "{name} applied again",
