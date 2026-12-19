@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 
+import { SignOutButton } from '@/features/sign-out';
 import { countUnread } from '@/entities/notification/server';
 import type { Viewer } from '@/entities/viewer';
 import { isPrelaunchMode, PRE_REGISTER_PATHS } from '@/shared/config/prelaunch';
@@ -74,12 +75,17 @@ export async function HeaderViewerArea({ viewer, isSignupPending = false }: Prop
             <MobileMenu items={drawerItems} />
           </>
         ) : isSignupPending ? (
-          <Link
-            href="/onboarding"
-            className={buttonStyles({ variant: 'primary', size: 'sm', className: 'shrink-0' })}
-          >
-            {t('continueSignup')}
-          </Link>
+          <>
+            <SignOutButton
+              className={buttonStyles({ variant: 'ghost', size: 'sm', className: 'shrink-0' })}
+            />
+            <Link
+              href="/onboarding"
+              className={buttonStyles({ variant: 'primary', size: 'sm', className: 'shrink-0' })}
+            >
+              {t('continueSignup')}
+            </Link>
+          </>
         ) : (
           <>
             {isPrelaunchMode() && (
