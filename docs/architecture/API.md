@@ -225,12 +225,13 @@ DB 함수(④)는 오류를 낼 때 `message` 에 위 코드를 담는다 (예: 
 | ② | `listQuestionPresets` | 🏢 | jobType? | 질문 템플릿 목록 (예: canvas_ugc → "전용 계정 운영 가능?", "하루 업로드 가능 개수") |
 | ③ | `saveJobQuestions` | 🏢 | jobId, questions[]: { id?, kind, label, helpText?, options?[], required, knockout?, sortOrder } (최대 10개) | 공고 등록 화면의 "지원서 질문" 편집. 지원자가 1명이라도 생기면 기존 질문 수정·삭제 불가, 선택 질문 추가만 가능 |
 | ② | `getJobQuestionsForApplicant` | 👤 | jobId | 지원 화면용. **자동 불합격 조건(knockout)은 빼고** 질문만 반환 |
-| ~~③~~ | ~~`updateJob`~~ | | | **없음 (2026-12-09, 수현)**: 게시한 공고는 고칠 수 없다 ([정책](../policy/jobs-and-applications.md#공고)) |
+| ③ | `updateOpenJob` | 🏢 | jobId, `saveJobDraft` 와 같은 값 (orgId 는 바꿀 수 없음) | 게시 중이고 **지원이 하나도 없는** 공고만 통째로 고친다 (2026-12-19, 수현. 2026-12-09 "고칠 수 없음"을 바꿈). 게시할 때와 같은 필수 항목을 다시 확인. 지원이 있으면 `CONFLICT`(has applications), 마감 · 임시저장이면 `INVALID_TRANSITION`, 운영팀이 숨긴 공고면 `FORBIDDEN`, 다른 브랜드면 `NOT_FOUND`. ④ `update_open_job` ([정책](../policy/jobs-and-applications.md#공고)) |
 | ③ | `closeJob` | 🏢 | jobId | `closed`, 남은 지원자에게 안내 |
 | ③ | `deleteJobDraft` | 🏢 | jobId | draft 만 삭제 가능 |
 | ③ | `saveJob` / `unsaveJob` | 🎨 | jobId | 관심 공고 |
 | ② | `listSavedJobs` | 🎨 | cursor | |
 | ④ | `publish_job(job_id)` | | | org 인증 확인(RLS 이중) + status 변경 + published_at |
+| ④ | `update_open_job(job_id, job, questions, warmup_steps)` | | | 게시 중 · 숨김 아님 · 지원 0건인 공고를 통째로 고침 (2026-12-19). 공고 행을 `for update` 로 잠가 동시에 들어오는 지원(FK key share 잠금)과 겹치지 않게 하고, 필수 항목은 `publish_job` 과 같은 `private.job_missing_fields` 로 확인. 질문 · 웜업 단계를 지우고 다시 넣음 |
 | ③ | `setJobTranslation` | 🛡 | jobId, lang(en\|ko), title, brief (둘 다 비우면 번역 삭제) | **A3 운영팀 번역 (2026-12-15)**. 회사가 쓰지 않은 언어만, 게시 중 · 마감 · 숨김 공고만 (임시저장 · 회사가 쓴 버전은 `INVALID_TRANSITION`). 제목 · 브리프 짝이 안 맞으면 `VALIDATION_FAILED`. ④ `set_job_translation`: 관리자 확인, 출처 admin, audit_logs (`job.translation_set` / `_removed`) |
 
 ### 3-6. 지원 · 제안 · 선정 (10, 12, 13)
@@ -458,7 +459,7 @@ MVP 는 영상을 업로드받지 않는다 (ADR-0011). 아래 흐름은 이미�
 
 | 변경 | 갱신할 태그 |
 |---|---|
-| publishJob / closeJob | `job:{id}`, `jobs:list`, `org:{orgId}` |
+| publishJob / updateOpenJob / closeJob | `job:{id}`, `jobs:list`, `org:{orgId}` |
 | applyToJob / withdrawApplication | `job:{id}` (지원자 수) |
 | updateCreatorProfile / 포트폴리오 변경 | `creator:{handle}` |
 | updateOrganization / 인증 승인 | `org:{orgId}`, 해당 org 공고 전부 |

@@ -1446,7 +1446,7 @@
         "editRequested": "The team asked for changes",
         "reason": "Reason: {message}",
         "noReason": "Check your notifications for details.",
-        "guide": "Published jobs cannot be edited. Close this job and post a corrected one."
+        "guide": "You can edit a job yourself until it has applicants. If it already has applicants, close it and post a corrected one."
       },
       "manageApplicants": "Manage applicants"
     }
@@ -2495,7 +2495,7 @@
     "moderation": {
       "hidden": "Reason: {message}",
       "editRequested": "The team asked for changes. Reason: {message}",
-      "guide": "Published jobs cannot be edited. Close this job and post a corrected one."
+      "guide": "You can edit a job yourself until it has applicants. If it already has applicants, close it and post a corrected one."
     },
     "hidden": {
       "title": "This job was hidden by the team",
@@ -2542,6 +2542,8 @@
       "closed": "This job is closed",
       "close": "Close",
       "viewApplicants": "Manage applicants",
+      "edit": "Edit job",
+      "copyAsNew": "Post a new job from this one",
       "adminOpen": "Open in job management"
     },
     "conditions": {
@@ -2938,6 +2940,7 @@
   },
   "jobCreate": {
     "title": "Post a job",
+    "editTitle": "Edit job",
     "basic": {
       "title": "Brand and basics",
       "brand": "Brand",
@@ -3121,10 +3124,12 @@
       "unverified": "{name} has a limit on open jobs",
       "postCount": "{count}/{limit} open",
       "applyVerification": "Apply for verification",
-      "stepOne": "Pressing Next saves what you've written as a draft."
+      "stepOne": "Pressing Next saves what you've written as a draft.",
+      "edit": "Changes go live on the job right away. The brand can’t be changed."
     },
     "actions": {
       "saveDraft": "Save draft",
+      "saveEdit": "Save changes",
       "publish": "Publish job",
       "saving": "Working",
       "next": "Next",
@@ -3132,6 +3137,10 @@
     },
     "status": {
       "draftSaved": "Draft saved.",
+      "editNotice": "Once a creator applies, the job can’t be edited any more. After that, close it and post a new one.",
+      "copied": "We copied the details from your earlier job. Set a new deadline and check everything before you publish.",
+      "updated": "Job updated.",
+      "editLocked": "This job has applicants now, so it can’t be edited any more. Close it and post a new one.",
       "publishedTitle": "Your job is live",
       "publishedBody": "We’ll let you know when creators apply.",
       "viewMyJobs": "View my jobs",
