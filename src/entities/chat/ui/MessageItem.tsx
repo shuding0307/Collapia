@@ -98,16 +98,24 @@ export function MessageItem({ message, isMine, footer }: Props) {
             'inline-flex items-center gap-2 rounded-control border px-3 py-2 text-xs',
             isMine ? 'border-neutral-600' : 'border-neutral-200 bg-neutral-50',
           );
+          // PDF 는 열람(새 탭)과 별개로 내려받을 수 있다. 서명 URL 에 download 를 붙이면 Storage 가 첨부 파일로 내려준다.
           return file.url ? (
-            <a
-              key={key}
-              href={file.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={cn(className, 'underline-offset-2 hover:underline')}
-            >
-              {content}
-            </a>
+            <span key={key} className="flex flex-wrap items-center gap-2">
+              <a
+                href={file.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn(className, 'underline-offset-2 hover:underline')}
+              >
+                {content}
+              </a>
+              <a
+                href={`${file.url}${file.url.includes('?') ? '&' : '?'}download=${encodeURIComponent(file.name)}`}
+                className="text-xs underline underline-offset-2 opacity-80 hover:opacity-100"
+              >
+                {t('download')}
+              </a>
+            </span>
           ) : (
             <span key={key} className={className}>
               {content}
