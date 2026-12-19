@@ -6,4 +6,4 @@ export {
   type PreviewRole,
 } from '@/shared/config/preview-role';
 export type { OrgMemberRole, Viewer, ViewerOrg, ViewerRole } from './model/types';
-export { isBrandOwner, requireMfa } from './api/requireMfa';
+export { isBrandOwner, requireMfa, requireOwnerMfa } from './api/requireMfa';

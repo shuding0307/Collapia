@@ -1,6 +1,7 @@
 import 'server-only';
 
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
+import { COMPANY_MFA_ENABLED } from '@/shared/config/features';
 import { redirect, type Locale } from '@/shared/i18n';
 import { isUuid } from '@/shared/lib';
 
@@ -17,6 +18,12 @@ export async function requireMfa(viewer: Viewer | null, path: string, locale: Lo
   if (data?.currentLevel === 'aal2') return;
   const target = data?.nextLevel === 'aal2' ? '/login/mfa' : '/me/security';
   redirect({ href: `${target}?next=${encodeURIComponent(path)}`, locale });
+}
+
+// 회사 owner 화면용 가드: 회사 MFA 를 끈 동안(`COMPANY_MFA_ENABLED`)은 건너뛴다. 관리자 화면은 `requireMfa` 를 그대로 쓴다.
+export async function requireOwnerMfa(viewer: Viewer | null, path: string, locale: Locale) {
+  if (!COMPANY_MFA_ENABLED) return;
+  await requireMfa(viewer, path, locale);
 }
 
 // 회사 owner(브랜드 소유자) 인가
