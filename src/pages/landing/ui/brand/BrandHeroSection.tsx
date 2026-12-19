@@ -11,7 +11,7 @@ export async function BrandHeroSection() {
   return (
     <section
       aria-labelledby="brand-hero-title"
-      className="mt-6 border-b border-neutral-200 bg-accent-subtle py-14 break-keep md:min-h-[620px]"
+      className="border-b border-neutral-200 bg-accent-subtle pt-8 pb-14 break-keep md:min-h-[620px]"
     >
       <PageContainer className="flex flex-col gap-6">
         <RoleTabList className="mb-4" />
