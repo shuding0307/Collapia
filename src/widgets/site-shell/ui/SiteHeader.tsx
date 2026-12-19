@@ -1,6 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { Suspense } from 'react';
 
+import { SignOutButton } from '@/features/sign-out';
 import { LocaleSwitch } from '@/features/switch-locale';
 import type { Viewer } from '@/entities/viewer';
 import { isPrelaunchMode, PRE_REGISTER_PATHS } from '@/shared/config/prelaunch';
@@ -48,6 +49,12 @@ export async function SiteHeader({ variant, viewer, isSignupPending = false }: P
         ) : (
           <div className="ml-auto flex items-center gap-2">
             <LocaleSwitchSlot />
+            {variant === 'minimal' && isSignupPending && (
+              // 가입 · 온보딩 화면의 헤더에는 계정 메뉴가 없어서, 가입을 마치지 않은 계정이 빠져나갈 길을 둔다
+              <SignOutButton
+                className={buttonStyles({ variant: 'ghost', size: 'sm', className: 'shrink-0' })}
+              />
+            )}
             {variant === 'minimal' && (
               // 사전 신청 모드에서는 공고 목록이 닫혀 있어 크리에이터 사전 신청으로 보낸다
               <Link
