@@ -6,10 +6,11 @@ import { isPrelaunchMode, PRE_REGISTER_PATHS } from '@/shared/config/prelaunch';
 import { Link } from '@/shared/i18n';
 import { buttonStyles } from '@/shared/ui';
 
-import { NAV_BY_ROLE } from '../config/nav';
+import { NAV_BY_ROLE, TABS_BY_ROLE } from '../config/nav';
 import { HeaderLoginLink } from './HeaderLoginLink';
 import { ChatLink } from './ChatLink';
 import { MainNav } from './MainNav';
+import { MobileMenu } from './MobileMenu';
 import { NotificationBell } from './NotificationBell';
 import { ProfileMenu } from './ProfileMenu';
 
@@ -28,6 +29,19 @@ export async function HeaderViewerArea({ viewer }: Props) {
     href: item.href,
     label: t(item.labelKey),
   }));
+
+  // 모바일 서랍 메뉴: 탭이 있는 역할은 탭 목록(내 프로필 주소를 채운다), 관리자는 상단 메뉴를 그대로. 채팅은 헤더 아이콘이 맡는다.
+  const drawerItems = viewer
+    ? (
+        TABS_BY_ROLE[viewer.role] ??
+        NAV_BY_ROLE[viewer.role].map((item) => ({ ...item, icon: undefined }))
+      )
+        .filter((item) => item.labelKey !== 'messages')
+        .flatMap((item) => {
+          const href = item.href === 'profile' ? viewer.profileHref : item.href;
+          return href ? [{ href, label: t(item.labelKey), icon: item.icon }] : [];
+        })
+    : [];
 
   return (
     <>
@@ -50,6 +64,7 @@ export async function HeaderViewerArea({ viewer }: Props) {
               isCompany={viewer.role === 'company'}
               canPostJob={viewer.role === 'company' || viewer.role === 'manager'}
             />
+            <MobileMenu items={drawerItems} />
           </>
         ) : (
           <>

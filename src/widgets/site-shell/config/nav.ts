@@ -69,7 +69,7 @@ export const NAV_BY_ROLE: Record<ViewerRole | 'guest', NavItem[]> = {
   ],
 };
 
-// 모바일 하단 탭 (spec/mobile.md). 관리자·비로그인은 탭 없이 상단 헤더만 쓴다.
+// 모바일 서랍 메뉴 항목 (spec/mobile.md). 관리자는 탭이 없어 상단 메뉴를 그대로 쓰고, 비로그인은 메뉴가 없다.
 export const TABS_BY_ROLE: Partial<Record<ViewerRole, TabItem[]>> = {
   creator: [
     { href: '/jobs', labelKey: 'jobs', icon: 'search' },
