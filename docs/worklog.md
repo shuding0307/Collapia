@@ -6,6 +6,10 @@
 
 ---
 
+## 2026-12-19 (회사 owner MFA 끔)
+
+- 변경: 회사 owner 의 MFA 요구를 끔 (`COMPANY_MFA_ENABLED=false`). 브랜드 설정 · 담당 매니저 관리 · 인증 신청 화면이 `requireOwnerMfa` 로 가드를 건너뛴다. 관리자 MFA(화면 + DB aal2)는 그대로. 켜려면 스위치만 true 로.
+
 ## 2026-12-19 (임시글 불러오기 → 임시저장 목록 화면)
 
 - 변경: 프로필 메뉴 "임시글 불러오기"가 작은 펼침 목록 대신 `내 공고`의 임시저장 탭(`/studio/jobs?tab=draft`)으로 이동한다. 그 화면에서 이어서 작성 · 삭제(`DeleteJobDraftButton`)를 한다. 쓰이지 않게 된 `features/pick-job-draft` 와 메시지 문구는 같이 지움.

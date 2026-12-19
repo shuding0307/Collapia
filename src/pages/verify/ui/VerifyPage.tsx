@@ -2,7 +2,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { VerifyForm } from '@/features/verify-brand';
 import { getOrganizationBySlug } from '@/entities/org/server';
-import { getViewer, isBrandOwner, requireMfa } from '@/entities/viewer';
+import { getViewer, isBrandOwner, requireOwnerMfa } from '@/entities/viewer';
 import { redirect, type Locale } from '@/shared/i18n';
 import { loginHref } from '@/shared/lib';
 import { Badge, PageContainer } from '@/shared/ui';
@@ -23,7 +23,7 @@ export async function VerifyPage({ params }: Props) {
     redirect({ href: '/', locale: typedLocale });
   }
   if (!viewer) return null;
-  if (isBrandOwner(viewer)) await requireMfa(viewer, '/me/verify', typedLocale);
+  if (isBrandOwner(viewer)) await requireOwnerMfa(viewer, '/me/verify', typedLocale);
 
   const isCompany = viewer.role === 'company';
   // 내가 연결된 브랜드 (아직 인증되지 않은 것). 신청할 브랜드를 이름으로 찾는다.
