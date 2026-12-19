@@ -49,7 +49,8 @@
     "companyPage": "회사 페이지",
     "myJobs": "내 공고",
     "adminFeedback": "의견함",
-    "notifications": "알림"
+    "notifications": "알림",
+    "continueSignup": "가입 이어서 하기"
   },
   "profileMenu": {
     "open": "프로필 메뉴 열기",
