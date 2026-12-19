@@ -14,11 +14,11 @@ export async function CreatorHeroSection() {
   return (
     <section
       aria-labelledby="creator-hero-title"
-      className="mt-6 border-b border-neutral-200 bg-accent-subtle py-14 break-keep md:flex md:min-h-[620px] md:items-center"
+      className="border-b border-neutral-200 bg-accent-subtle pt-8 pb-14 break-keep md:flex md:min-h-[620px]"
     >
-      <PageContainer className="flex flex-col gap-10">
+      <PageContainer className="flex flex-col gap-10 md:flex-1">
         <RoleTabList />
-        <div className="flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-10 md:my-auto lg:flex-row lg:items-center lg:justify-between">
           <div className="reveal-on-load flex min-w-0 flex-col items-start gap-5">
             <h1
               id="creator-hero-title"
