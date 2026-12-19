@@ -7,7 +7,6 @@ import { getAuthUser, getViewer, IS_PREVIEW_ROLE_ENABLED, PREVIEW_ROLES } from '
 import { isCompanySignupOpen, isPrelaunchMode } from '@/shared/config/prelaunch';
 
 import { SiteFooter } from './SiteFooter';
-import { MobileTabBar } from './MobileTabBar';
 import { SiteHeader } from './SiteHeader';
 
 interface Props {
@@ -27,7 +26,6 @@ async function ViewerChrome({ variant }: { variant: 'full' | 'minimal' }) {
     <>
       <SiteHeader variant={variant} viewer={viewer} />
       {variant === 'full' && viewer && viewer.role !== 'admin' && <FeedbackFab />}
-      {variant === 'full' && <MobileTabBar viewer={viewer} />}
       {isGuest && <GuestLinkGate />}
       {IS_PREVIEW_ROLE_ENABLED && (
         <PreviewRoleSwitch roles={PREVIEW_ROLES} currentRole={viewer?.role ?? 'guest'} />
