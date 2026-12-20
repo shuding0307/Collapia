@@ -11,11 +11,17 @@ import { JOB_LIMITS, type JobDraft, type QuestionDraft } from '../model/draft';
 // 실제 로그인 계정의 공고 저장. 임시저장은 save_job_draft RPC 가 jobs 행 + 질문 + 웜업 단계를 한 트랜잭션으로 통째로 다시 쓰고
 // (security invoker 라 RLS 가 그 브랜드 멤버만 허용한다), 게시는 publish_job RPC 가 한다.
 
-type DbError = { code?: string; message: string };
+type DbError = { code?: string; message: string; details?: string };
 
 export interface JobSaveOutcome {
   error?: ErrorCode;
   jobId?: string;
+}
+
+export interface JobUpdateOutcome {
+  error?: ErrorCode;
+  /** 지원이 생겨서 더 이상 고칠 수 없다 (CONFLICT 중에서도 이 경우만) */
+  isLocked?: boolean;
 }
 
 function toErrorCode(error: DbError): ErrorCode {
@@ -76,12 +82,11 @@ async function canvasPresetQuestions(
   }));
 }
 
-export async function saveJobDraftDb(
+// 임시저장(save_job_draft)과 게시한 공고 수정(update_open_job)이 같이 쓰는 값: 공고 행 + 질문 + 웜업 단계
+async function buildJobPayload(
+  supabase: Awaited<ReturnType<typeof createSupabaseServerClient>>,
   draft: JobDraft,
-  existingJobId: string | null,
-): Promise<JobSaveOutcome> {
-  const supabase = await createSupabaseServerClient();
-
+) {
   const amount = draft.payAmount.trim();
   const isCanvas = draft.jobType === 'canvas_ugc';
   const row = {
@@ -120,7 +125,6 @@ export async function saveJobDraftDb(
     ),
   };
 
-  // 질문·웜업 단계는 save_job_draft 가 공고 행과 한 트랜잭션으로 통째로 다시 쓴다 (실패하면 아무것도 남지 않는다)
   const presets = isCanvas ? await canvasPresetQuestions(supabase) : [];
   const questions = [
     ...presets,
@@ -141,15 +145,37 @@ export async function saveJobDraftDb(
       }))
     : [];
 
-  const { data, error } = await supabase.rpc('save_job_draft', {
-    p_job_id: existingJobId ?? undefined,
-    p_org_id: draft.orgId,
+  return {
     p_job: row as unknown as Json,
     p_questions: questions as unknown as Json,
     p_warmup_steps: steps as unknown as Json,
+  };
+}
+
+export async function saveJobDraftDb(
+  draft: JobDraft,
+  existingJobId: string | null,
+): Promise<JobSaveOutcome> {
+  const supabase = await createSupabaseServerClient();
+  // 질문·웜업 단계는 save_job_draft 가 공고 행과 한 트랜잭션으로 통째로 다시 쓴다 (실패하면 아무것도 남지 않는다)
+  const payload = await buildJobPayload(supabase, draft);
+  const { data, error } = await supabase.rpc('save_job_draft', {
+    p_job_id: existingJobId ?? undefined,
+    p_org_id: draft.orgId,
+    ...payload,
   });
   if (error || !data) return { error: error ? toErrorCode(error) : 'INTERNAL' };
   return { jobId: data };
+}
+
+// 게시한 공고 수정: 지원이 하나도 없을 때만 DB(update_open_job)가 받는다. 게시할 때와 같은 필수 항목을 DB 가 다시 확인한다.
+export async function updateOpenJobDb(draft: JobDraft, jobId: string): Promise<JobUpdateOutcome> {
+  const supabase = await createSupabaseServerClient();
+  const payload = await buildJobPayload(supabase, draft);
+  const { error } = await supabase.rpc('update_open_job', { p_job_id: jobId, ...payload });
+  if (!error) return {};
+  const code = toErrorCode(error);
+  return { error: code, isLocked: code === 'CONFLICT' && error.details === 'has applications' };
 }
 
 export async function publishJobDb(jobId: string): Promise<{ error?: ErrorCode }> {

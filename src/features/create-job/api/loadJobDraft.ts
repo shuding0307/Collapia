@@ -41,9 +41,12 @@ function toQuestionDraft(row: {
   };
 }
 
-// 임시저장한 공고를 07 폼 값으로 되돌린다 (이어서 작성). 그 브랜드 멤버의 임시저장만 열린다 (RLS + 상태 확인).
+// 공고를 07 폼 값으로 되돌린다. accept 가 허용한 상태의 공고만 열린다. 질문은 그 브랜드 멤버만 읽는다 (RPC).
 // 캔버스 UGC 의 자동 질문(preset)은 저장할 때 다시 넣으므로 폼에는 직접 만든 질문만 담는다.
-export async function loadJobDraft(jobId: string): Promise<JobDraft | null> {
+async function loadJobForm(
+  jobId: string,
+  accept: (status: string) => boolean,
+): Promise<JobDraft | null> {
   const supabase = await createSupabaseServerClient();
   const { data: job } = await supabase
     .from('jobs')
@@ -52,7 +55,7 @@ export async function loadJobDraft(jobId: string): Promise<JobDraft | null> {
     )
     .eq('id', jobId)
     .maybeSingle();
-  if (!job || job.status !== 'draft') return null;
+  if (!job || !accept(job.status)) return null;
 
   const [questions, steps] = await Promise.all([
     supabase.rpc('get_job_questions_for_brand', { p_job_id: jobId }),
@@ -100,5 +103,28 @@ export async function loadJobDraft(jobId: string): Promise<JobDraft | null> {
       requirePhoto: step.require_photo,
       requireNote: step.require_note,
     })),
+  };
+}
+
+// 임시저장 "이어서 작성". 그 브랜드 멤버의 임시저장만 열린다 (RLS + 상태 확인).
+export function loadJobDraft(jobId: string) {
+  return loadJobForm(jobId, (status) => status === 'draft');
+}
+
+// 게시한 공고 수정 (지원자가 생기기 전까지). 지원이 없는지는 호출하는 쪽이 canEditOpenJob 으로 먼저 확인한다.
+export function loadOpenJobForEdit(jobId: string) {
+  return loadJobForm(jobId, (status) => status === 'open');
+}
+
+// "이 내용으로 새 공고 쓰기": 임시저장이 아닌 공고(게시 중 · 마감)의 내용을 새 글의 시작값으로 가져온다.
+// 마감일은 지난 날짜일 수 있어 비우고(상시모집은 그대로), 협업 계약 책임 동의는 게시할 때마다 새로 받는다.
+export async function loadJobForCopy(jobId: string): Promise<JobDraft | null> {
+  const draft = await loadJobForm(jobId, (status) => status !== 'draft');
+  if (!draft) return null;
+  return {
+    ...draft,
+    termsAck: false,
+    deadline: draft.isRolling ? draft.deadline : '',
+    deadlineDaysLeft: null,
   };
 }

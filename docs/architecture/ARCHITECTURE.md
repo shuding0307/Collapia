@@ -352,7 +352,7 @@ conversations (org ↔ creator 하나, ADR-0015) 1─N messages, conversation_re
 | org_members | 같은 org 멤버, 본인 행 | 본인이 `requested` 로만 insert / `active` 전환은 `accept_member` RPC (owner·admin) / 탈퇴는 본인 |
 | org_invites | 그 org owner·admin, 초대받은 본인 | owner·admin |
 | verification_requests | 해당 org 멤버, 관리자 | 생성: org 멤버 / 승인: 관리자만 (service role) |
-| jobs | `status='open'` 이면 누구나, draft·closed 는 org 멤버 | org 멤버가 초안 작성·수정. **`open` 전환은 `publish_job` RPC 로만** (미인증 org 동시 3개 제한) |
+| jobs | `status='open'` 이면 누구나, draft·closed 는 org 멤버 | org 멤버가 초안 작성·수정. **`open` 전환은 `publish_job` RPC 로만** (미인증 org 동시 3개 제한). 게시 중 공고는 지원이 0건일 때만 `update_open_job` RPC 로 고침 |
 | job_questions | 공고를 볼 수 있는 사람. 단 `knockout` 컬럼은 조회 권한이 없고, 브랜드 멤버는 `get_job_questions_for_brand()` 로 읽는다 | org 멤버, 지원자가 생기면 기존 질문 수정·삭제 불가 (선택 질문 추가만) |
 | offers | 받은 크리에이터, 보낸 org 멤버 | **RPC 전용** (`send_offer`, `decline_offer`. 수락은 `apply_to_job` 에 제안 id 를 넘겨 지원) |
 | applications | 지원한 크리에이터 본인 + 해당 공고 org 멤버 | **RPC 전용** (`apply_to_job`, `withdraw_application`, `change_application_status`) |

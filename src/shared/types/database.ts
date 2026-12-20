@@ -3294,6 +3294,10 @@ export type Database = {
         };
         Returns: Json;
       };
+      update_open_job: {
+        Args: { p_job: Json; p_job_id: string; p_questions?: Json; p_warmup_steps?: Json };
+        Returns: undefined;
+      };
       view_reported_sample: {
         Args: { p_reason: string; p_report_id: string };
         Returns: {
