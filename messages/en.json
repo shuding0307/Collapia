@@ -2508,6 +2508,11 @@
     "references": "Reference videos",
     "referenceItem": "Reference {n}",
     "referenceOpen": "Open reference {n} in a new tab ({platform})",
+    "referencePlay": "Play reference {n} here ({platform})",
+    "referencePlayer": "Reference {n} player ({platform})",
+    "referenceNewTab": "Open in a new tab",
+    "referenceClose": "Collapse",
+    "referenceFail": "If it doesn’t play, open it in a new tab.",
     "questions": "{count, plural, one {# application question} other {# application questions}}",
     "expand": {
       "more": "Show more",
