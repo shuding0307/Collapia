@@ -2508,6 +2508,11 @@
     "references": "레퍼런스 영상",
     "referenceItem": "레퍼런스 {n}",
     "referenceOpen": "레퍼런스 {n} 새 탭에서 보기 ({platform})",
+    "referencePlay": "레퍼런스 {n} 여기서 재생 ({platform})",
+    "referencePlayer": "레퍼런스 {n} 플레이어 ({platform})",
+    "referenceNewTab": "새 탭에서 열기",
+    "referenceClose": "접기",
+    "referenceFail": "재생되지 않으면 새 탭에서 열어 주세요.",
     "questions": "지원서 질문 {count}개",
     "expand": {
       "more": "더보기",
