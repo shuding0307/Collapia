@@ -71,6 +71,7 @@ export async function ApplicantsPage({ params }: Props) {
         jobId={job.id}
         headcount={job.headcount}
         deadline={job.deadline}
+        isClosed={job.status !== 'open'}
         initialApplicants={applicants}
         readOnly={isAdmin}
       />
