@@ -26,13 +26,14 @@ import { getDriveFileId } from '@/shared/lib';
 import { Badge, Button, buttonStyles, PanelSection } from '@/shared/ui';
 
 import { ApplicantAnswers } from './ApplicantAnswers';
+import type { SelectBlock } from './selectBlock';
 
 interface Props {
   applicant: Applicant;
   /** 상태 바꾸기 폼을 처음부터 "불합격"으로 열지 */
   rejectIntent: boolean;
   /** 선정 인원이 다 찼으면 선정을 막는다 */
-  isFull: boolean;
+  selectBlock: SelectBlock;
   readOnly: boolean;
   onStatusChanged: (applicant: Applicant, status: ApplicantStatus, change: StatusChange) => void;
   onFeedbackSent: (applicant: Applicant, feedback: SentFeedback) => void;
@@ -44,7 +45,7 @@ interface Props {
 export function ApplicantDetail({
   applicant,
   rejectIntent,
-  isFull,
+  selectBlock,
   readOnly,
   onStatusChanged,
   onFeedbackSent,
@@ -182,7 +183,7 @@ export function ApplicantDetail({
             creatorName={creator.name}
             current={applicant.status}
             initialNext={rejectIntent ? 'rejected' : undefined}
-            excluded={isFull ? ['selected'] : []}
+            excluded={selectBlock ? ['selected'] : []}
             onCancel={() => {}}
             onChanged={(next, change) => {
               if (isApplicantStatus(next)) onStatusChanged(applicant, next, change);
@@ -225,10 +226,12 @@ export function ApplicantDetail({
           </Link>
         )}
         {!readOnly &&
-          isFull &&
+          selectBlock &&
           applicant.status !== 'selected' &&
           applicant.status !== 'rejected' && (
-            <p className="text-xs text-neutral-500">{t('status.full')}</p>
+            <p className="text-xs text-neutral-500">
+              {t(selectBlock === 'closed' ? 'status.closed' : 'status.full')}
+            </p>
           )}
       </PanelSection>
 
