@@ -1417,8 +1417,8 @@ export type Database = {
       jobs: {
         Row: {
           applicant_count: number;
-          attachment_paths: string[];
           attachment_names: string[];
+          attachment_paths: string[];
           auto_reject_on_knockout: boolean;
           brief: string | null;
           brief_en: string | null;
@@ -1466,8 +1466,8 @@ export type Database = {
         ComputedFields: never;
         Insert: {
           applicant_count?: number;
-          attachment_paths?: string[];
           attachment_names?: string[];
+          attachment_paths?: string[];
           auto_reject_on_knockout?: boolean;
           brief?: string | null;
           brief_en?: string | null;
@@ -1514,8 +1514,8 @@ export type Database = {
         };
         Update: {
           applicant_count?: number;
-          attachment_paths?: string[];
           attachment_names?: string[];
+          attachment_paths?: string[];
           auto_reject_on_knockout?: boolean;
           brief?: string | null;
           brief_en?: string | null;
