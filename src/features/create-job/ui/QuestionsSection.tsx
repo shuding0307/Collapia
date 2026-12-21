@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 
-import { JOB_TEMPLATE_LOAD_ENABLED } from '@/shared/config/features';
+import { JOB_QUESTION_PRESET_ENABLED } from '@/shared/config/features';
 import { Badge, Button, Checkbox, Field, Input, Select } from '@/shared/ui';
 
 import { JOB_LIMITS, type QuestionDraft, type QuestionDraftKind } from '../model/draft';
@@ -55,7 +55,7 @@ export function QuestionsSection({ draft, errors, onChange }: SectionProps) {
       title={t('title')}
       aside={t('aside', { max: JOB_LIMITS.questionsMax })}
       action={
-        JOB_TEMPLATE_LOAD_ENABLED ? (
+        JOB_QUESTION_PRESET_ENABLED ? (
           <Select
             aria-label={t('loadPreset')}
             value=""
