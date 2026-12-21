@@ -531,6 +531,7 @@ export function getMockJobs(): JobSummary[] {
     title: seed.title,
     org: ORGS[seed.org],
     managerName: seed.manager ?? null,
+    photoUrl: ORGS[seed.org].logoUrl,
     jobType: seed.type,
     platforms: seed.platforms,
     otherPlatforms: seed.other ?? [],

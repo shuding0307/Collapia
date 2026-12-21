@@ -48,7 +48,7 @@ export function JobCard({ job, isCompact = false }: Props) {
     >
       <Avatar
         name={job.org.name}
-        src={job.org.logoUrl}
+        src={job.photoUrl}
         shape="square"
         size="lg"
         className={cn('hidden', !isCompact && 'md:inline-flex')}
