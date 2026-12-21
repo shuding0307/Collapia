@@ -21,6 +21,8 @@ export interface JobSummary {
   title: string;
   org: { id: string; slug: string; name: string; logoUrl: string | null; isVerified: boolean };
   managerName: string | null;
+  /** 공고에 보이는 사진: 올린 사람의 프로필 사진, 없으면 브랜드 로고, 둘 다 없으면 이름 첫 글자 (2026-12-22) */
+  photoUrl: string | null;
   jobType: JobType;
   platforms: JobPlatform[];
   otherPlatforms: string[];
