@@ -21,7 +21,6 @@ export {
 } from './form-schema';
 export { useFormGuard } from './use-form-guard';
 export { pageMetadata, snippet } from './page-metadata';
-export { prelaunchRobotsTxt, prelaunchSitemapXml } from './prelaunch-seo';
 export { BLOCKED_CRAWLERS, launchRobotsTxt, launchSitemapXml } from './launch-seo';
 export { pushDataLayerEvent } from './analytics';
 export { useSectionSave } from './use-section-save';

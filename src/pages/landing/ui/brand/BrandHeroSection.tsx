@@ -1,6 +1,5 @@
 import { getTranslations } from 'next-intl/server';
 
-import { isCompanySignupOpen, isPrelaunchMode } from '@/shared/config/prelaunch';
 import { Link } from '@/shared/i18n';
 import { RoleTabList } from '../LandingRoleTabs';
 import { buttonStyles, PageContainer } from '@/shared/ui';
@@ -25,15 +24,12 @@ export async function BrandHeroSection() {
         <p className="max-w-xl text-base leading-relaxed text-neutral-600 md:text-lg">
           {t('description')}
         </p>
-        {/* 사전 신청 모드에서 회사 가입이 닫혀 있는 동안은 버튼을 두지 않는다 (기업 사전 신청은 없앴다) */}
-        {(!isPrelaunchMode() || isCompanySignupOpen()) && (
-          <Link
-            href="/signup"
-            className={buttonStyles({ variant: 'primary', className: 'self-start' })}
-          >
-            {t('primary')}
-          </Link>
-        )}
+        <Link
+          href="/signup"
+          className={buttonStyles({ variant: 'primary', className: 'self-start' })}
+        >
+          {t('primary')}
+        </Link>
       </PageContainer>
     </section>
   );

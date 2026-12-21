@@ -72,8 +72,7 @@ export function LandingRoleTabs({ label, labels, creator, brand }: Props) {
 
   return (
     <RoleTabsContext.Provider value={{ role, setRole, baseId, label, labels }}>
-      {/* 헤더가 고른 탭을 알 수 있게 표시를 남긴다 (사전 신청 모드에서 헤더의 가입·로그인 버튼이 브랜드 탭에서만 보인다) */}
-      <div data-landing-role={role}>
+      <div>
         {ROLES.map((value) => (
           <div
             key={value}

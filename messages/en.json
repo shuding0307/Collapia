@@ -38,7 +38,6 @@
     "adminStats": "Stats",
     "adminSuffix": "Admin",
     "browseJobs": "Browse jobs",
-    "preRegister": "Pre-register",
     "login": "Log in",
     "signup": "Sign up",
     "home": "COLLAPIA home",
@@ -93,9 +92,7 @@
       "hero": {
         "title": "Brand content collaborations\nopen to everyone, <brand>COLLAPIA</brand>",
         "description": "UGC is content made by everyday users.\nYou can work with brands you like and earn money, even without a large following.",
-        "primary": "Browse jobs",
-        "preRegister": "Pre-register",
-        "prelaunchNote": "We haven't launched yet. Sign up early and hear about our launch first."
+        "primary": "Browse jobs"
       },
       "flow": {
         "title": "No complicated process.\nStart in four steps.",
@@ -157,8 +154,7 @@
         "title": "Find a collaboration you like.",
         "description": "Join brand campaigns that fit you and create new ways to earn.",
         "primary": "Browse jobs",
-        "secondary": "Join a collaboration",
-        "preRegister": "Pre-register"
+        "secondary": "Join a collaboration"
       }
     },
     "brand": {
@@ -417,7 +413,6 @@
       "tooMany": "You can pick up to {max}.",
       "termsAckRequired": "Please agree to follow the collaboration terms.",
       "consentMissing": "We couldn't find the consents from sign-up. Please log out and sign up again.",
-      "roleClosed": "Only companies can sign up for now. Creators and managers can pre-register.",
       "representativeAckRequired": "Please confirm you're authorized to create this brand page."
     }
   },
@@ -3579,72 +3574,6 @@
     "addCustom": "Add \"{value}\"",
     "remove": "Remove {language}",
     "limitReached": "You can add up to {max}."
-  },
-  "preRegister": {
-    "metadata": {
-      "creatorTitle": "UGC creator pre-registration"
-    },
-    "backToLanding": "Back to home",
-    "optional": "Optional",
-    "submit": "Pre-register",
-    "submitting": "Sending…",
-    "errors": {
-      "required": "This field is required.",
-      "invalid": "Please check this value.",
-      "invalidEmail": "Enter a valid email address.",
-      "invalidUrl": "Check the website address (e.g. collapia.com).",
-      "tooLong": "This is longer than allowed.",
-      "consentRequired": "You need to agree to pre-register.",
-      "tooFast": "Please wait a moment and try again."
-    },
-    "consent": {
-      "privacyLabel": "I agree to the collection and use of personal information (required)",
-      "marketingLabel": "I agree to receive promotional emails about events and offers (optional)",
-      "detailsLabel": "Details",
-      "itemsLabel": "Information collected",
-      "purposeLabel": "Purpose",
-      "purpose": "Launch announcements and responding to inquiries",
-      "retentionLabel": "Retention",
-      "retention": "Until 6 months after the official launch, or until you withdraw consent",
-      "refuse": "You may decline, but you can't pre-register without agreeing."
-    },
-    "result": {
-      "registeredTitle": "You're on the list",
-      "registeredDescription": "We'll email {email} as soon as we launch.",
-      "duplicateTitle": "This email is already registered",
-      "duplicateDescription": "{email} is already on the pre-registration list. We'll let you know when we launch."
-    },
-    "creator": {
-      "eyebrow": "CREATOR",
-      "title": "UGC creator pre-registration",
-      "lead": "If you want to start UGC collaborations, sign up early and hear about our launch first.",
-      "switchPrompt": "Are you with a brand?",
-      "switchLink": "Register as a brand partner",
-      "fields": {
-        "name": "Name or creator name",
-        "namePlaceholder": "e.g. Colla Kim",
-        "email": "Email",
-        "platforms": "Platforms you create on",
-        "platformsHint": "Select all that apply.",
-        "ugcExperience": "UGC experience",
-        "faceOnCamera": "Comfortable appearing on camera"
-      },
-      "platform": {
-        "instagram": "Instagram",
-        "tiktok": "TikTok",
-        "youtube": "YouTube"
-      },
-      "ugcExperience": {
-        "experienced": "Yes",
-        "none": "No"
-      },
-      "faceOnCamera": {
-        "available": "Yes",
-        "unavailable": "No",
-        "depends": "Depends"
-      },
-      "privacyItems": "Name (creator name), email, platforms, UGC experience, on-camera preference"
-    }
   },
   "mfa": {
     "setup": {
