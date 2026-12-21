@@ -4,7 +4,6 @@ import { GuestLinkGate } from '@/features/prompt-login';
 import { FeedbackFab } from '@/features/send-feedback';
 import { PreviewRoleSwitch } from '@/features/switch-preview-role';
 import { getAuthUser, getViewer, IS_PREVIEW_ROLE_ENABLED, PREVIEW_ROLES } from '@/entities/viewer';
-import { isCompanySignupOpen, isPrelaunchMode } from '@/shared/config/prelaunch';
 
 import { SiteFooter } from './SiteFooter';
 import { SiteHeader } from './SiteHeader';
@@ -38,13 +37,9 @@ async function ViewerChrome({ variant }: { variant: 'full' | 'minimal' }) {
 export function SiteShell({ variant = 'full', isFlush = false, children }: Props) {
   return (
     <div className="flex min-h-screen flex-col">
-      {isPrelaunchMode() && !isCompanySignupOpen() ? (
-        <SiteHeader variant="prelaunch" />
-      ) : (
-        <Suspense fallback={<SiteHeader variant={variant} />}>
-          <ViewerChrome variant={variant} />
-        </Suspense>
-      )}
+      <Suspense fallback={<SiteHeader variant={variant} />}>
+        <ViewerChrome variant={variant} />
+      </Suspense>
       <main className={isFlush ? 'flex-1 pb-14 md:pb-0' : 'flex-1 py-6 pb-24 md:py-10'}>
         {children}
       </main>

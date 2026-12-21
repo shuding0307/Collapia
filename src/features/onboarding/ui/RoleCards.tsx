@@ -1,10 +1,9 @@
 import { Building2, Camera, Users } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
-import { isPrelaunchMode } from '@/shared/config/prelaunch';
 import { Link } from '@/shared/i18n';
 
-import { openOnboardingRoles, type OnboardingRole } from '../model/types';
+import { ONBOARDING_ROLES, type OnboardingRole } from '../model/types';
 
 const ICONS = { creator: Camera, company: Building2, manager: Users } as const;
 
@@ -13,7 +12,7 @@ export function RoleCards() {
   const t = useTranslations('onboarding.role');
   return (
     <ul className="grid gap-3 md:grid-cols-3">
-      {openOnboardingRoles(isPrelaunchMode()).map((role: OnboardingRole) => {
+      {ONBOARDING_ROLES.map((role: OnboardingRole) => {
         const Icon = ICONS[role];
         return (
           <li key={role}>

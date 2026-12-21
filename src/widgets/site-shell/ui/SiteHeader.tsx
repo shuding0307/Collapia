@@ -4,7 +4,6 @@ import { Suspense } from 'react';
 import { SignOutButton } from '@/features/sign-out';
 import { LocaleSwitch } from '@/features/switch-locale';
 import type { Viewer } from '@/entities/viewer';
-import { isPrelaunchMode, PRE_REGISTER_PATHS } from '@/shared/config/prelaunch';
 import { Link } from '@/shared/i18n';
 import { buttonStyles } from '@/shared/ui';
 
@@ -12,8 +11,8 @@ import { HeaderViewerArea } from './HeaderViewerArea';
 import { Logo } from './Logo';
 
 interface Props {
-  /** minimal: 가입·온보딩 화면처럼 메뉴 없이 로고와 "공고 둘러보기"만 · prelaunch: 사전 신청 모드, 로고와 언어 버튼만 */
-  variant: 'full' | 'minimal' | 'prelaunch';
+  /** minimal: 가입·온보딩 화면처럼 메뉴 없이 로고와 "공고 둘러보기"만 */
+  variant: 'full' | 'minimal';
   /** undefined: 로그인 정보를 읽는 중 (메뉴 자리를 비워 둔다) */
   viewer?: Viewer | null;
   /** 계정은 있는데 가입(역할 선택 · 기본 정보)을 마치지 않은 사람: 로그인·회원가입 대신 "가입 이어서 하기" */
@@ -56,12 +55,8 @@ export async function SiteHeader({ variant, viewer, isSignupPending = false }: P
               />
             )}
             {variant === 'minimal' && (
-              // 사전 신청 모드에서는 공고 목록이 닫혀 있어 크리에이터 사전 신청으로 보낸다
-              <Link
-                href={isPrelaunchMode() ? PRE_REGISTER_PATHS.creator : '/jobs'}
-                className={buttonStyles({ size: 'sm' })}
-              >
-                {isPrelaunchMode() ? t('preRegister') : t('browseJobs')}
+              <Link href="/jobs" className={buttonStyles({ size: 'sm' })}>
+                {t('browseJobs')}
               </Link>
             )}
           </div>

@@ -1,4 +1,4 @@
-// 출시 후 robots.txt · sitemap.xml 본문 (policy/crawling). 사전 신청 모드의 본문은 prelaunch-seo.ts.
+// robots.txt · sitemap.xml 본문 (policy/crawling).
 
 // 학습·답변용 AI 크롤러와 데이터 수집 봇. robots.txt 는 규칙을 지키는 봇만 따르므로 방화벽 봇 차단과 함께 쓴다.
 export const BLOCKED_CRAWLERS = [

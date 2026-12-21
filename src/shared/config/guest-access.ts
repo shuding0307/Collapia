@@ -4,14 +4,13 @@
 /** 이 주소만 연다. 하위 주소는 닫혀 있다 (`/jobs` 는 열고 `/jobs/[id]` 는 닫는다) */
 const OPEN_PATHS: readonly string[] = ['/', '/jobs', '/terms', '/privacy'];
 
-/** 하위 주소까지 연다 (로그인 · 가입 · 사전 신청) */
+/** 하위 주소까지 연다 (로그인 · 가입) */
 const OPEN_PREFIXES: readonly string[] = [
   '/login',
   '/signup',
   '/forgot-password',
   '/reset-password',
   '/onboarding',
-  '/pre-register',
 ];
 
 /** 로그인하지 않아도 볼 수 있는 화면인지 (언어 접두사를 뺀 주소) */
