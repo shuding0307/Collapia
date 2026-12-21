@@ -403,6 +403,7 @@ conversations (org ↔ creator 하나, ADR-0015) 1─N messages, conversation_re
 | `verification` | private | 사업자등록증 등 증빙 — 관리자만 |
 | `chat-attachments` | private | 채팅 첨부 (이미지·PDF) — 대화 참여자만 |
 | `feedback-attachments` | private | 서비스 의견 스크린샷 — 관리자만 읽기, 작성자는 쓰기만 |
+| `job-attachments` | private | 공고 첨부 (이미지·PDF, 최대 5개·10MB) — 올리기는 그 브랜드 멤버, 읽기는 그 브랜드 멤버와 숨기지 않은 게시·마감 공고를 보는 로그인한 사람 (서명 URL 10분). 경로 `{org_id}/{uuid}.ext`, 어떤 공고에도 안 달린 채 24시간 지나면 정리 (2026-12-22) |
 | `warmup-proofs` | private | 웜업 인증 사진 — 그 크리에이터와 그 브랜드 멤버만. 경로 `warmup-proofs/{collaboration_id}/{uuid}`. 협업 종료 90일 뒤 삭제 |
 | (나중) `portfolio` | private (공개 항목은 서명 URL) | 포트폴리오 영상 직접 업로드 |
 | (나중) `application-samples` | private | 공고 전용 샘플 영상 직접 업로드 — 해당 브랜드만 |

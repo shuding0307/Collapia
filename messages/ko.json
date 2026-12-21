@@ -2495,6 +2495,12 @@
     }
   },
   "jobDetail": {
+    "attachments": {
+      "title": "첨부 파일",
+      "open": "열기",
+      "download": "내려받기",
+      "unavailable": "파일을 불러오지 못했어요"
+    },
     "moderation": {
       "hidden": "사유: {message}",
       "editRequested": "운영팀이 수정을 요청했어요. 사유: {message}",
@@ -3032,6 +3038,15 @@
       "attachmentsHint": "PDF·이미지, 최대 {max}개.",
       "addAttachment": "파일 추가",
       "removeAttachment": "{name} 삭제",
+      "attachmentUploading": "올리는 중…",
+      "attachmentNeedOrg": "파일을 올리려면 먼저 위에서 브랜드를 골라 주세요.",
+      "attachmentTooMany": "파일은 최대 {max}개까지 올릴 수 있어요. 넘는 파일은 올리지 않았어요.",
+      "attachmentErrors": {
+        "INVALID_TYPE": "PDF, JPG, PNG, WebP 파일만 올릴 수 있어요.",
+        "TOO_LARGE": "파일 하나당 10MB 까지 올릴 수 있어요.",
+        "INVALID_IMAGE": "파일을 읽을 수 없어요. 다른 파일로 다시 올려 주세요.",
+        "FAILED": "파일을 올리지 못했어요. 잠시 뒤 다시 시도해 주세요."
+      },
       "briefKo": "브리프 (한국어)",
       "briefPlaceholderKo": "제품 설명, 꼭 넣을 내용, 금지 사항, 참고 링크",
       "usageCustom": "사용 권한 내용",

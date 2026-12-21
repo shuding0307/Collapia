@@ -1,6 +1,7 @@
 import { ArrowLeft } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
+import { Suspense } from 'react';
 
 import { JobActionBar, JobActionCard } from '@/widgets/job-action-panel';
 import { JobViewRecorder } from '@/features/record-job-view';
@@ -11,6 +12,7 @@ import { Link, type Locale } from '@/shared/i18n';
 import { EmptyState, Notice, PageContainer } from '@/shared/ui';
 
 import { JobBriefCard } from './JobBriefCard';
+import { JobAttachments } from './JobAttachments';
 import { JobHeader } from './JobHeader';
 
 interface Props {
@@ -64,6 +66,9 @@ export async function JobDetailPage({ params }: Props) {
             <JobHeader job={job} />
             <JobSummaryList job={job} />
             <JobBriefCard job={job} />
+            <Suspense fallback={null}>
+              <JobAttachments jobId={job.id} />
+            </Suspense>
             {/* 중개 플랫폼 안내는 맨 아래 (2026-12-18). 지원서 질문은 공고 페이지에 보이지 않고 지원할 때만 나온다 */}
             <Notice>{t('partyNotice')}</Notice>
           </div>

@@ -1418,6 +1418,7 @@ export type Database = {
         Row: {
           applicant_count: number;
           attachment_paths: string[];
+          attachment_names: string[];
           auto_reject_on_knockout: boolean;
           brief: string | null;
           brief_en: string | null;
@@ -1466,6 +1467,7 @@ export type Database = {
         Insert: {
           applicant_count?: number;
           attachment_paths?: string[];
+          attachment_names?: string[];
           auto_reject_on_knockout?: boolean;
           brief?: string | null;
           brief_en?: string | null;
@@ -1513,6 +1515,7 @@ export type Database = {
         Update: {
           applicant_count?: number;
           attachment_paths?: string[];
+          attachment_names?: string[];
           auto_reject_on_knockout?: boolean;
           brief?: string | null;
           brief_en?: string | null;

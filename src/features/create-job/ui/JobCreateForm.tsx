@@ -131,7 +131,12 @@ export function JobCreateForm({
   }
 
   function change(patch: Partial<JobDraft>) {
-    setDraft((prev) => ({ ...prev, ...patch }));
+    // 첨부 파일은 올린 브랜드 폴더에 있어서, 브랜드를 바꾸면 비운다
+    setDraft((prev) => ({
+      ...prev,
+      ...patch,
+      ...(patch.orgId !== undefined && patch.orgId !== prev.orgId ? { attachments: [] } : {}),
+    }));
     // 고친 칸의 오류 문구는 바로 지운다 (다음 저장 때 다시 확인한다)
     const keys = Object.keys(patch);
     setErrors((prev) =>

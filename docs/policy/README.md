@@ -158,5 +158,6 @@
 | 2026-12-19 | **변경: 게시한 공고는 지원자가 생기기 전까지 고칠 수 있음** (수현. 2026-12-09 "고칠 수 없음"을 바꿈). 지원이 한 건이라도 생기면 잠김. 게시한 공고 삭제는 그대로 불가 (2026-12-18). 공고 상세에 "공고 수정" · "이 내용으로 새 공고 쓰기" 추가 | [jobs-and-applications](./jobs-and-applications.md#공고), [spec/jobs](../spec/jobs.md) |
 | 2026-12-22 | **공고 작성의 지원서 질문 "템플릿 불러오기"를 화면에서 뺌** (수현). 기본 질문 만들기 코드는 남기고 `JOB_QUESTION_PRESET_ENABLED` 스위치로 숨김. 웜업의 "브랜드 기본 템플릿 불러오기"는 그대로 둔다 | [jobs-and-applications](./jobs-and-applications.md#공고) |
 | 2026-12-22 | **마감된 공고에서는 지원자를 선정할 수 없음** (수현). 화면과 DB(`change_application_status`)가 함께 막는다. 검토 중 · 불합격 처리는 그대로 가능 | [jobs-and-applications](./jobs-and-applications.md#공고) |
+| 2026-12-22 | **공고 첨부 파일(PDF · 이미지)을 실제로 올리고 저장해 공고 상세에 보여줌** (수현). 이전에는 고른 파일 이름만 목록에 두고 올리지도 저장하지도 않았다. 최대 5개 · 10MB, 로그인한 사람만 열람 | [jobs-and-applications](./jobs-and-applications.md#공고), [spec/jobs](../spec/jobs.md) |
 | 2026-12-21 | **공고 상세 옛 색인을 지우려고 robots 의 `/jobs/` 막기를 잠시 뺌** (수현). 막아 두면 구글이 다시 읽지 못해 옛 색인이 남아서, 다시 읽고 로그인 리다이렉트를 보게 한다. 색인에서 빠진 걸 확인하면 다시 막는다 | [crawling](./crawling.md#페이지별-범위) |
 | 2026-12-19 | **기업(브랜드) 사전 신청 폼을 없앰** (수현). 사전 신청은 크리에이터만 받고, 기업은 회사 가입을 여는 쪽으로 간다. 화면·서버 액션·메시지를 지움 (DB `brand_pre_registrations` 테이블은 이미 받은 신청 때문에 남김) | [accounts](./accounts.md) |
