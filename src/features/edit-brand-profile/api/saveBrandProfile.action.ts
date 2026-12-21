@@ -2,8 +2,7 @@
 
 import { getTranslations } from 'next-intl/server';
 
-import { isVerifiedOrgName } from '@/entities/org';
-import { getOrganizationById } from '@/entities/org/server';
+import { getOrganizationById, isVerifiedOrgName } from '@/entities/org/server';
 import { getViewer } from '@/entities/viewer';
 import { getAvatarUrl, isOrgLogoPath } from '@/shared/api/uploads/avatar';
 import { removeOrgLogoFile } from '@/shared/api/uploads/avatar.server';
@@ -47,9 +46,9 @@ export async function saveBrandProfile(
     );
     return fail('VALIDATION_FAILED', tErrors('VALIDATION_FAILED'), fieldErrors);
   }
-  if (!isUuid(org.id)) return ok(input);
+  if (!isUuid(org.id)) return fail('NOT_FOUND', tErrors('NOT_FOUND'));
 
-  // 실제 브랜드: DB 에 저장 (RLS 가 owner·admin 만 허용한다). 같은 이름의 인증된 브랜드는 DB 트리거도 막는다.
+  // DB 에 저장 (RLS 가 owner·admin 만 허용한다). 같은 이름의 인증된 브랜드는 DB 트리거도 막는다.
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase
     .from('organizations')
@@ -88,7 +87,7 @@ export async function saveOrgLogo(
   ]);
   if (!viewer) return fail('UNAUTHENTICATED', tErrors('UNAUTHENTICATED'));
   if (!org) return fail('NOT_FOUND', tErrors('NOT_FOUND'));
-  if (!isUuid(org.id)) return ok({ avatarUrl: null });
+  if (!isUuid(org.id)) return fail('NOT_FOUND', tErrors('NOT_FOUND'));
   if (path !== null && !isOrgLogoPath(path, org.id)) {
     return fail('VALIDATION_FAILED', tErrors('VALIDATION_FAILED'));
   }

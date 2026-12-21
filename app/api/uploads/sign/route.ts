@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 
-import { getAuthUser, IS_PREVIEW_ROLE_ENABLED } from '@/entities/viewer';
+import { getAuthUser } from '@/entities/viewer';
 import { signAvatarUpload, signOrgLogoUpload } from '@/shared/api/uploads/avatar.server';
 import { signChatAttachmentUpload } from '@/shared/api/uploads/chatAttachment.server';
 import { signEvidenceUpload } from '@/shared/api/uploads/evidence.server';
@@ -26,11 +26,7 @@ export async function POST(request: Request) {
   if (!body || !kinds.includes(String(body.kind))) {
     return NextResponse.json({ ok: false, reason: 'INVALID_TYPE' }, { status: 400 });
   }
-  if (!user) {
-    // 로그인 세션이 없는 미리보기 역할은 올리지 않고 화면에서만 미리 본다 (로컬·Preview 전용).
-    if (IS_PREVIEW_ROLE_ENABLED) return NextResponse.json({ ok: true, data: { preview: true } });
-    return NextResponse.json({ ok: false, reason: 'FORBIDDEN' }, { status: 401 });
-  }
+  if (!user) return NextResponse.json({ ok: false, reason: 'FORBIDDEN' }, { status: 401 });
 
   // 사용자당 시간당 20건 (policy/reports-and-sanctions 이용 한도). 토큰을 발급하기 전에 센다.
   const supabase = await createSupabaseServerClient();

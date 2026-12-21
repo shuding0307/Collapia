@@ -172,7 +172,7 @@ export function JobCreateForm({
         setStatus({
           kind: mode === 'draft' ? 'draftSaved' : mode === 'update' ? 'updated' : 'published',
         });
-        // 게시하거나 고치면 그 공고 페이지로 간다 (미리보기 역할은 공고가 없어서 id 가 null 이라 안내만 남는다)
+        // 게시하거나 고치면 그 공고 페이지로 간다
         if (mode !== 'draft' && result.data.jobId) router.push(`/jobs/${result.data.jobId}`);
       } else {
         // 서버가 임시저장은 해 두고 게시만 막혔을 때 공고 id 를 같이 알려 준다

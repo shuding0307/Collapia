@@ -4,7 +4,6 @@ import { NextResponse, type NextRequest } from 'next/server';
 
 import { publicEnv } from '@/shared/config/env';
 import { isGuestPathAllowed } from '@/shared/config/guest-access';
-import { IS_PREVIEW_ROLE_ENABLED, PREVIEW_ROLE_COOKIE } from '@/shared/config/preview-role';
 import { splitLocalePath } from '@/shared/i18n/locale-path';
 import { routing } from '@/shared/i18n/routing';
 import { loginHref } from '@/shared/lib/login-href';
@@ -17,12 +16,6 @@ function guestRedirectPath({ pathname, search }: URL): string | null {
   if (isGuestPathAllowed(path)) return null;
   const prefix = locale && locale !== routing.defaultLocale ? `/${locale}` : '';
   return `${prefix}${loginHref(`${path}${search}`)}`;
-}
-
-// 로컬·Preview 에서는 세션이 없으면 미리보기 역할이 로그인한 사람을 대신한다 (getViewer 와 같은 기준, 기본은 크리에이터).
-function hasPreviewViewer(request: NextRequest) {
-  if (!IS_PREVIEW_ROLE_ENABLED) return false;
-  return request.cookies.get(PREVIEW_ROLE_COOKIE)?.value !== 'guest';
 }
 
 // 언어 판별·리다이렉트 (ADR-0016) 뒤에, 로그인 세션을 갱신해서 쿠키에 다시 싣는다 (Supabase SSR).
@@ -51,7 +44,7 @@ export default async function proxy(request: NextRequest) {
   const isPageRequest = request.method === 'GET' || request.method === 'HEAD';
   // 언어 리다이렉트가 먼저다. 옮겨 간 주소로 다시 들어올 때 확인한다.
   if (isPageRequest && !response.headers.has('location')) {
-    const isGuest = !data?.claims?.sub && !hasPreviewViewer(request);
+    const isGuest = !data?.claims?.sub;
     const target = isGuest ? guestRedirectPath(request.nextUrl) : null;
     if (target) {
       const redirect = NextResponse.redirect(new URL(target, request.url), 307);

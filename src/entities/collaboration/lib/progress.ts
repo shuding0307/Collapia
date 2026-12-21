@@ -1,4 +1,4 @@
-import { COLLABORATION_MOCK_DAY, REVIEW_WINDOW_DAYS, type Collaboration } from '../model/types';
+import type { Collaboration } from '../model/types';
 
 import { pendingChange } from './agreementChange';
 
@@ -34,12 +34,8 @@ export function canWriteReview(collaboration: Collaboration) {
   if (collaboration.reviewed) return false;
   if (collaboration.stage === 'active') return true;
   if (collaboration.stage !== 'ended' || !collaboration.endedOn) return false;
-  if (collaboration.reviewWindowOpen !== undefined) return collaboration.reviewWindowOpen;
-  const elapsed =
-    (Date.parse(`${COLLABORATION_MOCK_DAY}T00:00:00Z`) -
-      Date.parse(`${collaboration.endedOn}T00:00:00Z`)) /
-    86_400_000;
-  return elapsed <= REVIEW_WINDOW_DAYS;
+  // 후기 쓰기 기간(종료 후 14일)은 서버가 계산해 reviewWindowOpen 으로 알려 준다
+  return collaboration.reviewWindowOpen === true;
 }
 
 // 크리에이터가 해야 할 일: 조건 동의, 활동 계정 등록·웜업 제출, 보완 요청 (16 "해야 할 일")
@@ -51,9 +47,9 @@ export interface CreatorTodo {
   status: 'pending' | 'todo' | 'revision';
 }
 
-export function creatorTodos(collaboration: Collaboration): CreatorTodo[] {
+export function creatorTodos(collaboration: Collaboration, today: string): CreatorTodo[] {
   if (collaboration.stage === 'ended') return [];
-  const change = pendingChange(collaboration.agreement);
+  const change = pendingChange(collaboration.agreement, today);
   const changeTodos: CreatorTodo[] =
     change?.proposedBy === 'brand'
       ? [

@@ -72,7 +72,7 @@ export async function CreatorSearchPage({ params, searchParams }: Props) {
   }
 
   const filters = parseCreatorFilters(toUrlSearchParams(raw));
-  const { items, total, page, totalPages, limited } = await searchCreatorsFor(viewer.id, filters);
+  const { items, total, page, totalPages, limited } = await searchCreatorsFor(filters);
 
   function getPageHref(target: number) {
     const query = serializeCreatorFilters({ ...filters, page: target }).toString();

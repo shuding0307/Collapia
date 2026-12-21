@@ -2,7 +2,6 @@
 
 import { getTranslations } from 'next-intl/server';
 
-import { ADMIN_MOCK_TODAY } from '@/entities/admin';
 import { getCreatorIdByHandle } from '@/entities/creator/server';
 import { getViewer } from '@/entities/viewer';
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
@@ -65,11 +64,15 @@ function seoulToday() {
   }).format(new Date());
 }
 
-// 신고 대상의 DB id. 크리에이터는 프로필 주소로 찾는다. 목업 대상(가짜 id)이면 null.
+// 신고 대상의 DB id. 크리에이터는 프로필 주소로 찾는다. 없으면 null.
 async function dbTargetId(target: ReportTarget) {
   if (target.type === 'user')
     return isUuid(target.id) ? target.id : getCreatorIdByHandle(target.id);
   return isUuid(target.id) ? target.id : null;
+}
+
+function addDays(date: string, days: number) {
+  return new Date(Date.parse(date) + days * 86_400_000).toISOString().slice(0, 10);
 }
 
 export interface SubmitReportInput {
@@ -84,13 +87,9 @@ export interface SubmitReportResult {
   resultDueOn: string | null;
 }
 
-function addDays(date: string, days: number) {
-  return new Date(Date.parse(date) + days * 86_400_000).toISOString().slice(0, 10);
-}
-
 // 신고·분쟁 접수 (API 3-8 submitReport). 로그인한 사용자만, 하루 10건까지. 상대에게는 알리지 않고, 접수하면 관리자 신고 처리(A5)에 들어간다.
 // 분쟁은 접수 확인 3영업일 안, 결과는 접수 14일 안 (초안).
-// 실제 대상은 submit_report RPC (대상이 있고 볼 수 있는지, 분쟁은 그 협업 당사자인지, 하루 10건 한도). 목업 대상은 저장하지 않는다.
+// 실제 대상은 submit_report RPC (대상이 있고 볼 수 있는지, 분쟁은 그 협업 당사자인지, 하루 10건 한도).
 // 접수 확인 알림은 운영팀이 확인한 뒤 보낸다 (자동 알림 없음).
 export async function submitReport(
   input: SubmitReportInput,
@@ -120,13 +119,8 @@ export async function submitReport(
   }
   const reason = input.reason as ReportReason;
 
-  const targetId = isUuid(viewer.id) ? await dbTargetId(input.target) : null;
-  if (!targetId) {
-    return ok({
-      receivedOn: ADMIN_MOCK_TODAY,
-      resultDueOn: isDispute(input.target) ? addDays(ADMIN_MOCK_TODAY, 14) : null,
-    });
-  }
+  const targetId = await dbTargetId(input.target);
+  if (!targetId) return fail('NOT_FOUND', tErrors('NOT_FOUND'));
   const supabase = await createSupabaseServerClient();
   const { error } = await supabase.rpc('submit_report', {
     p_target_type: DB_TARGETS[input.target.type],

@@ -1,7 +1,7 @@
 import { Check } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 
-import { DEFAULT_JOB_FILTERS, getJobs } from '@/entities/job';
+import type { JobSummary } from '@/entities/job';
 import { Reveal } from '@/shared/ui';
 
 import { LandingSection } from '../LandingSection';
@@ -11,11 +11,39 @@ const CHECKS = ['filter', 'sample', 'status'] as const;
 
 // 지원 전에 확인할 수 있는 것 세 가지와 공고 한 건의 조건 예시.
 export async function CreatorCheckSection() {
-  const [t, { items }] = await Promise.all([
-    getTranslations('landing.creator.check'),
-    getJobs(DEFAULT_JOB_FILTERS),
-  ]);
-  const job = items[0];
+  const t = await getTranslations('landing.creator.check');
+  // 조건을 어떻게 보여주는지 알려 주는 예시 공고 (실제 공고가 아니다. 카드에 "예시"가 표시된다)
+  const job: JobSummary = {
+    id: 'example',
+    title: t('example.jobTitle'),
+    org: {
+      id: 'example',
+      slug: 'example',
+      name: t('example.orgName'),
+      logoUrl: null,
+      isVerified: true,
+    },
+    managerName: null,
+    photoUrl: null,
+    jobType: 'canvas_ugc',
+    platforms: ['tiktok'],
+    otherPlatforms: [],
+    faceRequirement: 'any',
+    languages: [],
+    countries: [],
+    payType: 'per_video',
+    payAmount: 2000,
+    currency: 'USD',
+    payUsdEquiv: 200000,
+    headcount: 5,
+    applicantCount: 0,
+    videoLengthSec: 30,
+    isRolling: false,
+    daysLeft: 17,
+    productShipping: false,
+    sampleRequired: false,
+    createdAt: '2026-01-01T00:00:00.000Z',
+  };
 
   return (
     <LandingSection id="creator-check" isFullScreen>
@@ -46,7 +74,7 @@ export async function CreatorCheckSection() {
             ))}
           </ul>
         </div>
-        {job && <ExampleJobCard job={job} />}
+        <ExampleJobCard job={job} />
       </Reveal>
     </LandingSection>
   );

@@ -1,4 +1,3 @@
-export { getMockTranslation, listMockConversationIds } from './api/mockChat';
 export { chatViewerFrom } from './lib/chatViewer';
 export { daysUntil, toSeoulMinute } from './lib/dates';
 export { formatClock, formatDayLabel, formatListTime } from './lib/formatChatTime';
@@ -6,7 +5,6 @@ export {
   CHAT_ATTACHMENT_MAX_BYTES,
   CHAT_ATTACHMENT_MAX_COUNT,
   CHAT_ATTACHMENT_TYPES,
-  CHAT_MOCK_NOW,
   CHAT_TABS,
   MESSAGE_MAX,
   type ApplicationStatus,

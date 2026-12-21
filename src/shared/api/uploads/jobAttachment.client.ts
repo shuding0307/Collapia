@@ -7,7 +7,7 @@ import { isJobAttachmentMimeType, JOB_ATTACHMENT_MAX_BYTES } from './jobAttachme
 export async function uploadJobAttachment(
   file: File,
   orgId: string,
-): Promise<{ path: string } | { preview: true } | { error: ImageUploadError }> {
+): Promise<{ path: string } | { error: ImageUploadError }> {
   if (!isJobAttachmentMimeType(file.type)) return { error: 'INVALID_TYPE' };
   if (file.size > JOB_ATTACHMENT_MAX_BYTES) return { error: 'TOO_LARGE' };
   return uploadImage(file, { kind: 'jobAttachment', bucket: 'job-attachments', orgId });

@@ -9,7 +9,7 @@ import { isUuid } from '@/shared/lib';
 export async function markConversationRead(conversationId: string): Promise<void> {
   if (!isUuid(conversationId)) return;
   const viewer = await getViewer();
-  if (!viewer || !isUuid(viewer.id)) return;
+  if (!viewer) return;
   const supabase = await createSupabaseServerClient();
   await supabase.rpc('mark_conversation_read', { p_conversation_id: conversationId });
 }

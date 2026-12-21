@@ -40,11 +40,7 @@ export function UserModerationPanel({ user, onModerated }: Props) {
 
   function run(input: UserModerationInput) {
     startTransition(async () => {
-      const result = await moderateUser(
-        user.id,
-        { status: user.status, warningCount: user.warningCount, isVerified },
-        input,
-      );
+      const result = await moderateUser(user.id, input);
       setConfirming(null);
       if (result.ok) {
         setErrors({});

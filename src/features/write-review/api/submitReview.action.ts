@@ -6,7 +6,7 @@ import { canWriteReview } from '@/entities/collaboration';
 import { getBrandCollaboration, getCreatorCollaboration } from '@/entities/collaboration/server';
 import { getViewer } from '@/entities/viewer';
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
-import { ERROR_CODES, fail, isUuid, ok, type ActionResult, type ErrorCode } from '@/shared/lib';
+import { ERROR_CODES, fail, ok, type ActionResult, type ErrorCode } from '@/shared/lib';
 
 import { PAYMENT_ANSWERS, REVIEW_BODY_MAX, type PaymentAnswer } from '../model/limits';
 
@@ -23,7 +23,7 @@ function errorCodeOf(message: string): ErrorCode {
 
 // 후기 쓰기 (API 3-9 submitReview). 선정된 협업의 양쪽이 서로 1개씩, 활동 중이거나 종료 후 14일 안에 쓴다.
 // 서로 모르게 쓰고 동시에 공개한다 (공개 전에는 고칠 수 있다).
-// 실제 협업은 submit_review RPC (양쪽 다 쓰면 즉시 공개·알림, 보수 응답은 크리에이터 것만 저장하고 운영팀만 본다). 목업 협업은 저장하지 않는다.
+// 실제 협업은 submit_review RPC (양쪽 다 쓰면 즉시 공개·알림, 보수 응답은 크리에이터 것만 저장하고 운영팀만 본다).
 export async function submitReview(
   collaborationId: string,
   rating: number,
@@ -39,14 +39,10 @@ export async function submitReview(
   const isCreator = viewer.role === 'creator';
   const isBrand = viewer.role === 'company' || viewer.role === 'manager';
   if (!isCreator && !isBrand) return fail('FORBIDDEN', tErrors('FORBIDDEN'));
-  // 그 협업의 당사자가 아니면 읽히지 않는다 (실제 협업은 RLS, 목업은 핸들·브랜드로 거른다)
+  // 그 협업의 당사자가 아니면 읽히지 않는다 (RLS)
   const collaboration = isCreator
-    ? await getCreatorCollaboration(collaborationId, {
-        id: viewer.id,
-        handle: viewer.profileHref?.split('/').pop() ?? '',
-      })
+    ? await getCreatorCollaboration(collaborationId, { id: viewer.id })
     : await getBrandCollaboration(collaborationId, {
-        id: viewer.id,
         orgSlugs: viewer.orgs.map((org) => org.slug),
       });
   if (!collaboration) return fail('NOT_FOUND', tErrors('NOT_FOUND'));
@@ -71,20 +67,18 @@ export async function submitReview(
     });
   }
 
-  if (isUuid(collaborationId)) {
-    const supabase = await createSupabaseServerClient();
-    const { error } = await supabase.rpc('submit_review', {
-      p_application_id: collaboration.applicationId,
-      p_rating: rating,
-      p_body: text || undefined,
-      p_payment_received: isCreator && answer ? PAYMENT_VALUES[answer] : undefined,
-    });
-    if (error) {
-      const code = errorCodeOf(error.message);
-      // 기간이 지났거나(INVALID_TRANSITION) 이미 공개된 후기(CONFLICT)는 더 쓸 수 없다
-      if (code === 'INVALID_TRANSITION' || code === 'CONFLICT') return fail(code, t('closed'));
-      return fail(code, tErrors(code));
-    }
+  const supabase = await createSupabaseServerClient();
+  const { error } = await supabase.rpc('submit_review', {
+    p_application_id: collaboration.applicationId,
+    p_rating: rating,
+    p_body: text || undefined,
+    p_payment_received: isCreator && answer ? PAYMENT_VALUES[answer] : undefined,
+  });
+  if (error) {
+    const code = errorCodeOf(error.message);
+    // 기간이 지났거나(INVALID_TRANSITION) 이미 공개된 후기(CONFLICT)는 더 쓸 수 없다
+    if (code === 'INVALID_TRANSITION' || code === 'CONFLICT') return fail(code, t('closed'));
+    return fail(code, tErrors(code));
   }
   return ok(null);
 }
