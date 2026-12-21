@@ -27,14 +27,14 @@ export async function CreatorHeroSection() {
                 brand: (chunks) => <span className="text-accent">{chunks}</span>,
               })}
             </h1>
-            <p className="text-base leading-relaxed text-neutral-600 md:text-[17px] md:whitespace-pre-line">
+            <p className="text-base leading-relaxed text-neutral-600 md:text-lg md:whitespace-pre-line">
               {t('description')}
             </p>
             <Link
               href="/jobs"
               className={buttonStyles({
                 className:
-                  'mt-2 border-brand-light text-[15px] text-brand-deep hover:border-accent hover:bg-neutral-0',
+                  'mt-2 border-brand-light text-base text-brand-deep hover:border-accent hover:bg-neutral-0',
               })}
             >
               {t('primary')}

@@ -23,17 +23,17 @@ export async function CreatorCheckSection() {
         <div className="flex flex-col gap-6">
           <h2
             id="creator-check-title"
-            className="text-2xl leading-snug font-semibold text-neutral-900 md:text-[28px] md:leading-snug md:whitespace-pre-line"
+            className="text-2xl leading-snug font-semibold text-neutral-900 md:text-3xl md:leading-snug md:whitespace-pre-line"
           >
             {t('title')}
           </h2>
-          <ul className="flex flex-col gap-3.5">
+          <ul className="flex flex-col gap-4">
             {CHECKS.map((key, index) => (
               <Reveal
                 as="li"
                 key={key}
                 index={index + 1}
-                className="flex items-center gap-3 text-[15px] font-semibold text-neutral-900"
+                className="flex items-center gap-3 text-base font-semibold text-neutral-900"
               >
                 <span
                   aria-hidden

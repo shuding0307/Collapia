@@ -13,11 +13,11 @@ export async function CreatorCtaBox() {
       aria-labelledby="creator-cta-title"
       className="flex flex-col gap-5 rounded-2xl md:px-8 md:py-7 lg:flex-row lg:items-center lg:justify-between"
     >
-      <div className="flex flex-col gap-1.5">
+      <div className="flex flex-col gap-2">
         <h2 id="creator-cta-title" className="text-2xl font-semibold text-neutral-900">
           {t('title')}
         </h2>
-        <p className="text-[15px] leading-relaxed text-neutral-600">{t('description')}</p>
+        <p className="text-base leading-relaxed text-neutral-600">{t('description')}</p>
       </div>
       <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
         <Link

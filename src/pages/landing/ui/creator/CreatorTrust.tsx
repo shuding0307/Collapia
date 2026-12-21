@@ -17,14 +17,14 @@ export async function CreatorTrust() {
       aria-labelledby="creator-trust-title"
       className="grid items-center gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
     >
-      <Reveal className="flex flex-col gap-2.5">
+      <Reveal className="flex flex-col gap-3">
         <h2
           id="creator-trust-title"
-          className="text-2xl leading-snug font-semibold text-neutral-900 md:text-[28px] md:leading-snug"
+          className="text-2xl leading-snug font-semibold text-neutral-900 md:text-3xl md:leading-snug"
         >
           {t('title')}
         </h2>
-        <p className="text-[15px] leading-relaxed text-neutral-600">{t('description')}</p>
+        <p className="text-base leading-relaxed text-neutral-600">{t('description')}</p>
       </Reveal>
       <ul className="grid gap-3 sm:grid-cols-2">
         {ITEMS.map(({ key, icon: Icon }, index) => (
@@ -32,9 +32,7 @@ export async function CreatorTrust() {
             <Card className="flex h-full flex-col gap-2 p-5">
               <Icon aria-hidden size={28} strokeWidth={1.5} className="text-accent" />
               <h3 className="mt-1 font-semibold text-neutral-900">{t(`${key}.title`)}</h3>
-              <p className="text-[13px] leading-relaxed text-neutral-600">
-                {t(`${key}.description`)}
-              </p>
+              <p className="text-sm leading-relaxed text-neutral-600">{t(`${key}.description`)}</p>
             </Card>
           </Reveal>
         ))}

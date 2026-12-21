@@ -33,9 +33,9 @@ export async function BrandTrustSection() {
                 strokeWidth={1.5}
                 className="mt-0.5 shrink-0 text-neutral-500"
               />
-              <div className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-2">
                 <h3 className="font-semibold text-neutral-900">{t(`${key}.title`)}</h3>
-                <p className="text-[15px] leading-relaxed text-neutral-600">
+                <p className="text-base leading-relaxed text-neutral-600">
                   {t(`${key}.description`)}
                 </p>
               </div>

@@ -24,10 +24,10 @@ export async function BrandValueSection() {
         </h2>
         <ul className="grid gap-10 md:grid-cols-3">
           {ITEMS.map(({ key, icon: Icon }) => (
-            <li key={key} className="flex flex-col gap-2.5">
+            <li key={key} className="flex flex-col gap-3">
               <Icon aria-hidden size={20} strokeWidth={1.5} className="text-neutral-500" />
               <h3 className="font-semibold text-neutral-900">{t(`${key}.title`)}</h3>
-              <p className="text-[15px] leading-relaxed text-neutral-600">
+              <p className="text-base leading-relaxed text-neutral-600">
                 {t(`${key}.description`)}
               </p>
             </li>
