@@ -2495,6 +2495,12 @@
     }
   },
   "jobDetail": {
+    "attachments": {
+      "title": "Attachments",
+      "open": "Open",
+      "download": "Download",
+      "unavailable": "Couldn't load this file"
+    },
     "moderation": {
       "hidden": "Reason: {message}",
       "editRequested": "The team asked for changes. Reason: {message}",
@@ -3032,6 +3038,15 @@
       "attachmentsHint": "PDFs or images, up to {max}.",
       "addAttachment": "Add files",
       "removeAttachment": "Remove {name}",
+      "attachmentUploading": "Uploading…",
+      "attachmentNeedOrg": "Choose a brand above before uploading files.",
+      "attachmentTooMany": "You can upload up to {max} files. The extra files were not uploaded.",
+      "attachmentErrors": {
+        "INVALID_TYPE": "Only PDF, JPG, PNG and WebP files can be uploaded.",
+        "TOO_LARGE": "Each file can be up to 10 MB.",
+        "INVALID_IMAGE": "We couldn't read that file. Try a different one.",
+        "FAILED": "Couldn't upload the file. Please try again in a moment."
+      },
       "briefKo": "Brief (Korean)",
       "briefPlaceholderKo": "제품 설명, 꼭 넣을 내용, 금지 사항, 참고 링크",
       "usageCustom": "Usage rights details",

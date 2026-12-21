@@ -97,6 +97,8 @@ async function buildJobPayload(
     title_ko: draft.titleKo.trim() || null,
     brief_ko: draft.briefKo.trim() || null,
     reference_video_urls: draft.referenceUrls.map((url) => url.trim()).filter(Boolean),
+    attachment_paths: draft.attachments.map((item) => item.path),
+    attachment_names: draft.attachments.map((item) => item.name),
     headcount: toInt(draft.headcount),
     pay_type: draft.payType,
     pay_amount: amount === '' ? null : toMinorUnits(Number(amount), draft.currency),

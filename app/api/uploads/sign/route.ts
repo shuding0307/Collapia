@@ -5,11 +5,12 @@ import { signAvatarUpload, signOrgLogoUpload } from '@/shared/api/uploads/avatar
 import { signChatAttachmentUpload } from '@/shared/api/uploads/chatAttachment.server';
 import { signEvidenceUpload } from '@/shared/api/uploads/evidence.server';
 import { signFeedbackShotUpload } from '@/shared/api/uploads/feedbackShot.server';
+import { signJobAttachmentUpload } from '@/shared/api/uploads/jobAttachment.server';
 import { signWarmupProofUpload } from '@/shared/api/uploads/warmupProof.server';
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
 import { isUuid } from '@/shared/lib';
 
-// POST /api/uploads/sign — 업로드 토큰 발급 (API 5장). 프로필 사진(avatar)·브랜드 로고(orgLogo)·웜업 인증 사진(warmup)·채팅 첨부(chat)·의견 스크린샷(feedback)·인증 증빙(evidence). 로그인 필요. 사용자당 시간당 20건까지.
+// POST /api/uploads/sign — 업로드 토큰 발급 (API 5장). 프로필 사진(avatar)·브랜드 로고(orgLogo)·웜업 인증 사진(warmup)·채팅 첨부(chat)·공고 첨부(jobAttachment)·의견 스크린샷(feedback)·인증 증빙(evidence). 로그인 필요. 사용자당 시간당 20건까지.
 export async function POST(request: Request) {
   const user = await getAuthUser();
   const body = (await request.json().catch(() => null)) as {
@@ -21,7 +22,7 @@ export async function POST(request: Request) {
     orgId?: string;
   } | null;
 
-  const kinds = ['avatar', 'orgLogo', 'warmup', 'chat', 'feedback', 'evidence'];
+  const kinds = ['avatar', 'orgLogo', 'warmup', 'chat', 'jobAttachment', 'feedback', 'evidence'];
   if (!body || !kinds.includes(String(body.kind))) {
     return NextResponse.json({ ok: false, reason: 'INVALID_TYPE' }, { status: 400 });
   }
@@ -53,6 +54,14 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: false, reason: 'FORBIDDEN' }, { status: 400 });
     }
     const result = await signChatAttachmentUpload({ conversationId, ...file });
+    return NextResponse.json(result, { status: result.ok ? 200 : 400 });
+  }
+  if (body.kind === 'jobAttachment') {
+    const orgId = String(body.orgId ?? '');
+    if (!isUuid(orgId)) {
+      return NextResponse.json({ ok: false, reason: 'FORBIDDEN' }, { status: 400 });
+    }
+    const result = await signJobAttachmentUpload({ orgId, ...file });
     return NextResponse.json(result, { status: result.ok ? 200 : 400 });
   }
   if (body.kind === 'evidence') {
