@@ -1,3 +1,4 @@
+import { MOCK_DATA_ENABLED } from '@/shared/config/preview-role';
 import {
   MIN_REVIEWS_FOR_CREATOR_AVERAGE,
   type CreatorContactState,
@@ -132,6 +133,7 @@ export function listMockCreatorHandles() {
 
 // 목업 크리에이터(가짜 데이터)에서 찾는다. 실제 DB 조회는 server.ts 의 getCreatorByHandle 이 목업에 없을 때 이어서 한다.
 export async function getMockCreatorByHandle(handle: string): Promise<CreatorProfile | null> {
+  if (!MOCK_DATA_ENABLED) return null;
   if (handle === 'haneul') return getMockCreatorProfile();
   return fromCard(handle);
 }

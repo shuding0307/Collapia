@@ -1,5 +1,6 @@
 import 'server-only';
 
+import { MOCK_DATA_ENABLED } from '@/shared/config/preview-role';
 import { isUuid } from '@/shared/lib';
 
 import type { BrandLinks, BrandSearchResult } from '../model/brandLinks';
@@ -23,20 +24,25 @@ import {
   readOrganizationMeta,
 } from './readOrganization';
 
-// 목업 브랜드면 가짜 데이터, 아니면 DB(organizations)에서 읽는다. 쿠키를 읽으므로 <Suspense> 안에서 부른다.
+// 목업 브랜드는 미리보기 환경(MOCK_DATA_ENABLED)에서만 있다.
+function mockOrgs(): OrgProfile[] {
+  return MOCK_DATA_ENABLED ? MOCK_ORGS : [];
+}
+
+// 목업 브랜드(미리보기 환경만)면 가짜 데이터, 아니면 DB(organizations)에서 읽는다. 쿠키를 읽으므로 <Suspense> 안에서 부른다.
 export async function getOrganizationBySlug(slug: string): Promise<OrgProfile | null> {
-  return MOCK_ORGS.find((org) => org.slug === slug) ?? readOrganizationBySlug(slug);
+  return mockOrgs().find((org) => org.slug === slug) ?? readOrganizationBySlug(slug);
 }
 
 export async function getOrganizationById(id: string): Promise<OrgProfile | null> {
-  const mock = MOCK_ORGS.find((org) => org.id === id);
+  const mock = mockOrgs().find((org) => org.id === id);
   if (mock) return mock;
   return isUuid(id) ? readOrganizationById(id) : null;
 }
 
 // 검색엔진용 메타데이터. 쿠키를 읽지 않는다.
 export async function getOrganizationMeta(slug: string) {
-  const mock = MOCK_ORGS.find((org) => org.slug === slug);
+  const mock = mockOrgs().find((org) => org.slug === slug);
   if (mock) return { name: mock.name, description: mock.description };
   return readOrganizationMeta(slug);
 }
@@ -75,7 +81,7 @@ export async function searchBrandsByName(
   connectedSlugs: string[],
 ): Promise<BrandSearchResult[]> {
   const [mock, real] = await Promise.all([
-    searchMockBrandsByName(query, connectedSlugs),
+    MOCK_DATA_ENABLED ? searchMockBrandsByName(query, connectedSlugs) : [],
     readBrandsByName(query, connectedSlugs),
   ]);
   return [...real, ...mock].slice(0, 8);
