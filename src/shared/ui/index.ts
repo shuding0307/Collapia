@@ -9,6 +9,7 @@ export { ConfirmDialog } from './ConfirmDialog';
 export { Checkbox } from './Checkbox';
 export { Chip } from './Chip';
 export { Dialog } from './Dialog';
+export { ErrorDialog } from './ErrorDialog';
 export { EmptyState } from './EmptyState';
 export { ExpandableText } from './ExpandableText';
 export { Field } from './Field';

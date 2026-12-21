@@ -3150,6 +3150,8 @@
       "publishedBody": "We’ll let you know when creators apply.",
       "viewMyJobs": "View my jobs",
       "stepOneMissing": "Some fields still need filling in. Check the messages in red.",
+      "errorTitle": "Couldn't save",
+      "errorClose": "OK",
       "missingFields": "Needs attention: {fields}",
       "previewNotSaved": "Preview roles can't save jobs. Please log in with a real account."
     },

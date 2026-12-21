@@ -5,7 +5,7 @@ import { useEffect, useState, useTransition } from 'react';
 
 import { CollaborationTermsNotice } from '@/entities/org';
 import { Link, useRouter } from '@/shared/i18n';
-import { buttonStyles, Checkbox, Notice, StepIndicator } from '@/shared/ui';
+import { buttonStyles, Checkbox, ErrorDialog, Notice, StepIndicator } from '@/shared/ui';
 
 import { publishJob, saveJobDraft, updateOpenJob } from '../api/jobDraft.action';
 import {
@@ -81,6 +81,8 @@ export function JobCreateForm({
   );
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
+  // 닫은 오류 상태. 같은 오류 객체는 다시 열지 않고, 새 오류가 생기면 다시 열린다
+  const [closedError, setClosedError] = useState<Status | null>(null);
   // 한 번 저장하면 생기는 공고 id. 이어서 저장하면 같은 공고를 고친다 (새 공고를 또 만들지 않는다).
   const [jobId, setJobId] = useState<string | null>(initial?.jobId ?? null);
   const isEdit = Boolean(editJobId);
@@ -296,17 +298,22 @@ export function JobCreateForm({
           className="flex min-w-0 flex-col gap-4 md:gap-6"
         >
           {status.kind === 'error' && (
-            <Notice tone="warning">
-              {status.message}
-              {missing.length > 0 && (
-                <>
-                  {' '}
-                  {t('status.missingFields', {
-                    fields: missing.map((key) => t(`fieldNames.${key}`)).join(', '),
-                  })}
-                </>
-              )}
-            </Notice>
+            <ErrorDialog
+              isOpen={closedError !== status}
+              onClose={() => setClosedError(status)}
+              title={t('status.errorTitle')}
+              message={[
+                status.message,
+                missing.length > 0
+                  ? t('status.missingFields', {
+                      fields: missing.map((key) => t(`fieldNames.${key}`)).join(', '),
+                    })
+                  : '',
+              ]
+                .filter(Boolean)
+                .join('\n')}
+              closeLabel={t('status.errorClose')}
+            />
           )}
           {isEdit && status.kind === 'idle' && <Notice>{t('status.editNotice')}</Notice>}
           {isCopy && status.kind === 'idle' && <Notice>{t('status.copied')}</Notice>}
