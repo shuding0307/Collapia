@@ -32,3 +32,7 @@ export const COMPANY_MFA_ENABLED = false;
 // 공고 목록의 필터 (협업 형태·카테고리·보상 등 필터 패널과 모바일 필터). MVP 이후 (2026-12-19, 수현).
 // 검색과 정렬은 남기고 필터만 숨긴다. 필터 파싱·countJobs 액션은 그대로라 주소의 쿼리는 계속 읽는다.
 export const JOB_FILTERS_ENABLED = false;
+
+// 공고 작성 "지원서 질문"의 "템플릿 불러오기"(기본 질문 묶음). 화면에서 뺌 (2026-12-22, 수현).
+// 기본 질문 만들기(`model/presets`)는 남겨 둔다. 웜업의 "브랜드 기본 템플릿 불러오기"는 그대로 둔다.
+export const JOB_QUESTION_PRESET_ENABLED = false;
