@@ -947,6 +947,7 @@
     "deadline": "마감 {date}",
     "rolling": "상시 모집",
     "fullNotice": "선정 인원({count}명)이 다 찼어요. 더 받지 않으려면 공고를 마감해 주세요.",
+    "closedNotice": "마감된 공고라서 더 선정할 수 없어요. 검토 중 · 불합격 처리는 할 수 있어요.",
     "viewJob": "공고 보기",
     "empty": {
       "title": "아직 지원자가 없어요",
@@ -1011,7 +1012,8 @@
       "sampleSubmitted": "샘플 있음",
       "toManagement": "크리에이터 관리에서 보기",
       "reopen": "검토 중으로 되돌리기",
-      "fullHint": "선정 인원이 다 찼어요"
+      "fullHint": "선정 인원이 다 찼어요",
+      "closedHint": "마감된 공고예요"
     },
     "detail": {
       "close": "닫기",
@@ -1042,6 +1044,7 @@
         "cannotReopen": "불합격은 24시간 안에만 되돌릴 수 있어요.",
         "toManagement": "크리에이터 관리에서 보기",
         "full": "선정 인원이 다 차서 더 선정할 수 없어요.",
+        "closed": "마감된 공고라서 선정할 수 없어요.",
         "selectedNotice": "선정했어요. 크리에이터에게 협업 조건서가 갔고, 7일 안에 동의하면 협업이 시작돼요."
       },
       "feedback": "의견 보내기",

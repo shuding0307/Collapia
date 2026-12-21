@@ -947,6 +947,7 @@
     "deadline": "Closes {date}",
     "rolling": "Rolling",
     "fullNotice": "The {count} spots are filled. Close the job if you don't want more.",
+    "closedNotice": "This job is closed, so you can't select more applicants. You can still review or reject.",
     "viewJob": "View job",
     "empty": {
       "title": "No applicants yet",
@@ -1011,7 +1012,8 @@
       "sampleSubmitted": "Sample submitted",
       "toManagement": "View in creator management",
       "reopen": "Move back to review",
-      "fullHint": "All spots are filled"
+      "fullHint": "All spots are filled",
+      "closedHint": "This job is closed"
     },
     "detail": {
       "close": "Close",
@@ -1042,6 +1044,7 @@
         "cannotReopen": "A rejection can only be undone within 24 hours.",
         "toManagement": "View in creator management",
         "full": "All spots are filled, so you can't select more.",
+        "closed": "This job is closed, so you can't select applicants.",
         "selectedNotice": "Selected. The creator has received the collaboration terms; the collaboration starts once they agree within 7 days."
       },
       "feedback": "Send feedback",

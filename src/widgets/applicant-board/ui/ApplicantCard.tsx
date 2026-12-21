@@ -10,12 +10,14 @@ import { Link, useLanguageLabel } from '@/shared/i18n';
 import { cn } from '@/shared/lib';
 import { Avatar, Badge, Button, buttonStyles, Tag } from '@/shared/ui';
 
+import type { SelectBlock } from './selectBlock';
+
 interface Props {
   applicant: Applicant;
   /** 카드를 누르면 상세 패널을 연다. reject 는 "불합격" 버튼으로 열었을 때 */
   onOpen: (applicant: Applicant, intent?: 'reject') => void;
   onStatusChanged: (applicant: Applicant, status: ApplicantStatus, change: StatusChange) => void;
-  isFull: boolean;
+  selectBlock: SelectBlock;
   readOnly: boolean;
   /** 목록 보기의 한 줄 모양 */
   variant: 'card' | 'row';
@@ -26,7 +28,7 @@ export function ApplicantCard({
   applicant,
   onOpen,
   onStatusChanged,
-  isFull,
+  selectBlock,
   readOnly,
   variant,
 }: Props) {
@@ -70,8 +72,10 @@ export function ApplicantCard({
           <Button
             size="sm"
             variant="primary"
-            disabled={isPending || isFull}
-            title={isFull ? t('fullHint') : undefined}
+            disabled={isPending || selectBlock !== null}
+            title={
+              selectBlock ? t(selectBlock === 'closed' ? 'closedHint' : 'fullHint') : undefined
+            }
             onClick={() => change('selected')}
           >
             {tStatus('selected')}
