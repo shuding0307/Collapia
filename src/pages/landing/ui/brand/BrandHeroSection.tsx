@@ -24,7 +24,10 @@ export async function BrandHeroSection() {
         <p className="max-w-xl text-base leading-relaxed text-neutral-600 md:text-lg">
           {t('description')}
         </p>
-        <Link href="/signup" className={buttonStyles({ variant: 'primary', className: 'self-start' })}>
+        <Link
+          href="/signup"
+          className={buttonStyles({ variant: 'primary', className: 'self-start' })}
+        >
           {t('primary')}
         </Link>
       </PageContainer>
