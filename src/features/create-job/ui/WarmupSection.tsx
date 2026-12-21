@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useTransition } from 'react';
 
 import { buildDefaultWarmupSteps, WarmupStepsEditor, type WarmupStepDraft } from '@/entities/job';
+import { JOB_TEMPLATE_LOAD_ENABLED } from '@/shared/config/features';
 import { Button, InfoDisclosure } from '@/shared/ui';
 
 import { loadWarmupTemplate } from '../api/loadWarmupTemplate.action';
@@ -66,13 +67,15 @@ export function WarmupSection({ draft, errors, onChange }: SectionProps) {
         </InfoDisclosure>
       }
       action={
-        <Button
-          size="sm"
-          disabled={isLoading || steps.length >= JOB_LIMITS.warmupStepsMax}
-          onClick={loadTemplate}
-        >
-          {t('loadTemplate')}
-        </Button>
+        JOB_TEMPLATE_LOAD_ENABLED ? (
+          <Button
+            size="sm"
+            disabled={isLoading || steps.length >= JOB_LIMITS.warmupStepsMax}
+            onClick={loadTemplate}
+          >
+            {t('loadTemplate')}
+          </Button>
+        ) : undefined
       }
     >
       {errors.warmupSteps && (
