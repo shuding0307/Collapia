@@ -2490,6 +2490,7 @@
     }
   },
   "jobDetail": {
+    "sampleBanner": "This job requires a sample video",
     "attachments": {
       "title": "Attachments",
       "open": "Open",

@@ -2490,6 +2490,7 @@
     }
   },
   "jobDetail": {
+    "sampleBanner": "샘플 영상이 필요한 공고예요",
     "attachments": {
       "title": "첨부 파일",
       "open": "열기",
