@@ -153,77 +153,60 @@
     },
     "brand": {
       "hero": {
-        "titleLine1": "From recruiting creators to getting started,",
-        "titleLine2": "manage it all in one place.",
-        "description": "Set the pay, production terms and application questions yourself. Compare creators' portfolios and sample videos, and handle selection in one place.",
+        "title": "From recruiting creators\nto <accent>managing collaborations</accent>, all in one place.",
+        "description": "Set the pay, production terms and application questions yourself,\nthen compare creators' portfolios and sample videos.",
         "primary": "Post a job for free"
       },
       "value": {
         "title": "Recruiting and selecting creators, made simpler",
-        "board": {
-          "title": "Applicants and samples at a glance",
-          "description": "Review answers and sample videos, then move each card to reviewing, selected or not selected. Internal team notes are never shown to creators."
+        "review": {
+          "title": "From reviewing applicants\nto selecting them, simply",
+          "description": "Check each applicant's answers and sample videos, then sort them into reviewing, selected or not selected. Share opinions in internal team notes, which creators never see."
         },
         "offer": {
-          "title": "Reach out to creators first",
-          "description": "Verified brands can browse creator profiles and request a chat."
+          "title": "Offer your job directly\nto the creators you want",
+          "description": "Look through creators' profiles and portfolios, and invite them to your brand's campaign first.",
+          "chip": "+ Offer"
         },
-        "manager": {
-          "title": "Work with your manager",
-          "description": "Invite your manager or agency to the brand and run jobs together."
+        "team": {
+          "title": "Work together\nwith your team",
+          "description": "Invite your manager or teammates to manage jobs and select creators together."
         }
       },
       "flow": {
-        "title": "How it works",
-        "description": "From posting a job to starting work, in four steps",
+        "title": "From posting a job to starting work,\nin four steps.",
+        "description": "No complicated process. Recruit creators who fit your brand\nand start collaborating.",
         "step1": {
           "title": "Create a brand page",
-          "description": "Add a logo, an intro and your website, and invite a manager."
+          "description": "Add your brand details and invite your manager to get ready."
         },
         "step2": {
           "title": "Post a campaign",
-          "description": "Set the pay, platforms, deadline and your own application questions."
+          "description": "Set the pay, schedule, platforms, headcount, production terms and application questions yourself."
         },
         "step3": {
           "title": "Review and select applicants",
-          "description": "Watch samples on the board and move each applicant to reviewing, selected or not selected."
+          "description": "Check creators' profiles and sample videos, and choose who to work with."
         },
         "step4": {
-          "title": "Sign and start working",
-          "description": "Once both sides accept the agreement, continue in the same chat room."
-        }
-      },
-      "rules": {
-        "titleLine1": "Set the terms up front,",
-        "titleLine2": "and start once both sides confirm",
-        "description": "Set collaboration terms such as pay, schedule and revisions, then confirm them with the creator you select before work begins.",
-        "intermediary": "COLLAPIA connects brands and creators as an intermediary platform and is not a party to the collaboration agreement.",
-        "consent": {
-          "title": "Terms stated in the job",
-          "description": "List key terms such as pay, platform and video length in the job so creators can check them before applying."
-        },
-        "agreement": {
-          "title": "Collaboration terms",
-          "description": "Revisions, schedule and payment terms are reviewed on the collaboration screen and accepted by both sides."
+          "title": "Register accounts and go live",
+          "description": "Once the selected creator registers their activity accounts, the collaboration moves to active."
         }
       },
       "trust": {
-        "title": "Built for collaborations you can trust",
-        "badge": {
-          "title": "Build trust with a verification badge",
-          "description": "Confirm with a company email domain or business registration to get a badge. Without it you can still have 3 jobs open."
-        },
-        "review": {
-          "title": "Reviews build trust for the next job",
-          "description": "When a collaboration ends, both the brand and the creator can write a review. Real experiences appear on your brand page for future collaborations."
+        "title": "Build trust with brand verification",
+        "description": "Verify your brand and a verification badge appears on your jobs,\ngiving creators more reason to trust you.",
+        "limit": "Unverified brands can have up to 3 jobs.",
+        "badge": "Verified brands show a verification badge.",
+        "terms": {
+          "title": "Set clear collaboration terms",
+          "description": "Set the pay, schedule, number of revisions and other terms up front,\nand start once both sides have confirmed them."
         }
       },
       "cta": {
-        "title": "Start your brand's first UGC campaign",
-        "description": "Create a brand page and recruit creators on your terms. You can post a job right after signing up.",
-        "primary": "Sign up as a brand",
-        "secondary": "Browse brands",
-        "comingSoon": "Browsing brands is coming soon."
+        "title": "Start your brand's first UGC campaign.",
+        "description": "Post a job now and work with the creators you want.",
+        "primary": "Post a job for free"
       }
     }
   },
@@ -329,16 +312,13 @@
     },
     "creator": {
       "title": "Creator basics",
-      "subtitle": "You'll fill in the rest of your profile next.",
       "displayName": "Display name",
       "displayNameHint": "Your profile address is generated randomly. You can change it to one you like in Edit profile.",
       "country": "Country of residence",
       "submit": "Next",
       "submitting": "Saving…",
       "languages": "Languages",
-      "languagesHint": "Shown on your profile and used when brands search for creators.",
       "face": "Face on camera",
-      "faceHint": "Tell brands whether you can appear on camera. It's used when brands search for creators, and you can change it later in your profile.",
       "categories": "Categories (optional)",
       "categoriesHint": "You can change these later in your profile."
     },
