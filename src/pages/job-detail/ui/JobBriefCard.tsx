@@ -1,6 +1,10 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 
-import { AdminTranslatedText, TranslatableText } from '@/features/translate-job-content';
+import {
+  AdminTranslatedText,
+  ShowOriginalButton,
+  TranslatableText,
+} from '@/features/translate-job-content';
 import { ReferenceVideos, type JobDetail } from '@/entities/job';
 import { Card, ExpandableText } from '@/shared/ui';
 
@@ -32,7 +36,10 @@ export async function JobBriefCard({ job }: Props) {
 
   return (
     <Card as="section" className="flex flex-col gap-5 p-5 md:p-8">
-      <h2 className="text-lg font-semibold text-neutral-900">{t('brief')}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-lg font-semibold text-neutral-900">{t('brief')}</h2>
+        {job.adminOriginal && <ShowOriginalButton />}
+      </div>
       <ExpandableText
         moreLabel={t('expand.more')}
         lessLabel={t('expand.less')}
