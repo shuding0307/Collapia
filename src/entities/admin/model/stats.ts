@@ -1,10 +1,7 @@
-import { ADMIN_MOCK_TODAY } from './verification';
-
 // A6 통계 (spec/admin.md A6). 영상 조회수는 다루지 않고, 개인을 알아볼 수 있는 값도 보여주지 않는다.
 export const STATS_RANGES = ['7d', '30d', '90d', 'custom'] as const;
 export type StatsRange = (typeof STATS_RANGES)[number];
 
-// 목업 자료는 오늘로부터 90일 전까지만 있다.
 export const STATS_MAX_DAYS = 90;
 
 export interface StatsQuery {
@@ -28,7 +25,7 @@ const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 // 주소 쿼리에서 기간을 읽는다. 값이 이상하면 30일로 돌아간다.
 export function parseStatsQuery(
   params: Record<string, string | string[] | undefined>,
-  today: string = ADMIN_MOCK_TODAY,
+  today: string,
 ): StatsQuery {
   const pick = (key: string) => {
     const value = params[key];
@@ -57,9 +54,6 @@ export function parseStatsQuery(
   const days = range === '7d' ? 7 : range === '90d' ? 90 : 30;
   return { range, from: shiftDate(today, -(days - 1)), to: today };
 }
-
-export const STATS_EARLIEST = statsEarliest(ADMIN_MOCK_TODAY);
-export const STATS_LATEST = ADMIN_MOCK_TODAY;
 
 export interface DailyStat {
   /** "YYYY-MM-DD" */

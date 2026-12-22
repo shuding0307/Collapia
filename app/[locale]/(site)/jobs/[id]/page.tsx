@@ -2,17 +2,11 @@ import type { Metadata } from 'next';
 import { Suspense } from 'react';
 
 import { JobDetailPage, JobDetailSkeleton } from '@/pages/job-detail';
-import { listMockJobIds } from '@/entities/job';
 import { getJobMeta } from '@/entities/job/server';
 import { pageMetadata, snippet } from '@/shared/lib';
 
 interface Props {
   params: Promise<{ locale: string; id: string }>;
-}
-
-// 5단계에서 ISR + revalidateTag('job:{id}') 로 바꾼다. 목업은 가짜 공고 id 를 미리 만들어 둔다.
-export function generateStaticParams() {
-  return listMockJobIds().map((id) => ({ id }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

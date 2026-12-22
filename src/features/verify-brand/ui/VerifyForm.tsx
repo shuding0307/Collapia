@@ -129,7 +129,7 @@ export function VerifyForm({
     return t('errors.uploadAgain');
   }
 
-  // 증빙 파일을 그 브랜드 폴더(관리자만 읽음)에 올린다. 이미 올린 파일은 다시 올리지 않는다. 미리보기 역할은 올리지 않는다.
+  // 증빙 파일을 그 브랜드 폴더(관리자만 읽음)에 올린다. 이미 올린 파일은 다시 올리지 않는다.
   async function uploadAll(files: FileMeta[], orgId: string, field: string) {
     const uploaded: FileMeta[] = [];
     for (const item of files) {

@@ -20,7 +20,6 @@ interface Props {
   collaborationId: string;
   /** 활동 계정 등록 단계 (공고의 플랫폼마다 하나, 계정 링크만 받는 것) */
   steps: CollaborationStep[];
-  agreementStatus: 'pending' | 'accepted';
   /** 단계 상태 글자 (예: 제출됨 · 승인됨) */
   statusLabel: (status: CollaborationStep['status']) => string;
   onSubmitted: (step: CollaborationStep, submission: WarmupSubmission, submittedOn: string) => void;
@@ -32,13 +31,7 @@ function platformOf(step: CollaborationStep): PlatformKey | null {
 
 // 활동 계정 등록: 공고의 플랫폼마다 칸을 하나씩 두고 (아이콘 + 플랫폼 이름) 한 번에 제출한다 (2026-12-18).
 // 이미 낸 플랫폼은 링크만 보이고, 제출 전 · 보완 요청인 플랫폼만 입력할 수 있다. 칸은 모두 필수라 하나라도 비면 아무것도 내지 않는다.
-export function ActivityAccountsForm({
-  collaborationId,
-  steps,
-  agreementStatus,
-  statusLabel,
-  onSubmitted,
-}: Props) {
+export function ActivityAccountsForm({ collaborationId, steps, statusLabel, onSubmitted }: Props) {
   const t = useTranslations('myCollabs.step');
   const tErrors = useTranslations('myCollabs.step.errors');
   const tPlatform = useTranslations('job.platform');
@@ -69,7 +62,7 @@ export function ActivityAccountsForm({
           note: '',
           addToProfile,
         };
-        const result = await submitWarmupStep(collaborationId, step.id, input, agreementStatus);
+        const result = await submitWarmupStep(collaborationId, step.id, input);
         if (result.ok) onSubmitted(step, input, result.data.submittedOn);
         else if (result.fieldErrors?.link) failed[step.id] = result.fieldErrors.link;
         else generalMessage = result.message;

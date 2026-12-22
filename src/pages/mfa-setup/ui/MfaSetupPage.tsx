@@ -4,7 +4,7 @@ import { getViewer } from '@/entities/viewer';
 import { MfaEnrollForm } from '@/features/manage-mfa';
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
 import { Link, redirect, type Locale } from '@/shared/i18n';
-import { isUuid, loginHref, safeNextPath } from '@/shared/lib';
+import { loginHref, safeNextPath } from '@/shared/lib';
 import { Notice, PageContainer } from '@/shared/ui';
 
 interface Props {
@@ -26,7 +26,7 @@ export async function MfaSetupPage({ params, searchParams }: Props) {
   const t = await getTranslations('mfa.setup');
 
   let isEnrolled = false;
-  if (viewer && isUuid(viewer.id)) {
+  if (viewer) {
     const supabase = await createSupabaseServerClient();
     const { data } = await supabase.auth.mfa.listFactors();
     isEnrolled = (data?.totp ?? []).some((factor) => factor.status === 'verified');

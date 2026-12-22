@@ -21,10 +21,7 @@ export async function AdminFeedbackPage({ params }: Props) {
   if (viewer?.role !== 'admin') redirect({ href: '/', locale: locale as Locale });
   await requireMfa(viewer, '/admin/feedback', locale as Locale);
 
-  const [t, items] = await Promise.all([
-    getTranslations('adminFeedback'),
-    listAdminFeedback(viewer?.id ?? ''),
-  ]);
+  const [t, items] = await Promise.all([getTranslations('adminFeedback'), listAdminFeedback()]);
 
   return (
     <PageContainer className="flex flex-col gap-6">

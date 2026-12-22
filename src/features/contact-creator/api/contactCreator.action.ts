@@ -3,7 +3,7 @@
 import { getTranslations } from 'next-intl/server';
 import { after } from 'next/server';
 
-import { getCreatorContactState, type CreatorContactState } from '@/entities/creator';
+import type { CreatorContactState } from '@/entities/creator';
 import { getCreatorByHandle, getCreatorIdByHandle } from '@/entities/creator/server';
 import { listOrgJobs } from '@/entities/job/server';
 import { getOrganizationBySlug } from '@/entities/org/server';
@@ -16,7 +16,7 @@ import { ERROR_CODES, fail, ok, type ActionResult, type ErrorCode } from '@/shar
 import { CONTACT_MESSAGE_MAX } from '../model/limits';
 
 // 프로필에서 채팅 요청 보내기·공고 제안하기 (API 3-7 sendChatRequest · 3-6 sendOffer).
-// 실제 크리에이터는 send_chat_request / send_offer RPC (인증 브랜드만, 하루 한도·차단·중복 검사, 크리에이터 알림). 목업 크리에이터는 저장하지 않는다.
+// 실제 크리에이터는 send_chat_request / send_offer RPC (인증 브랜드만, 하루 한도·차단·중복 검사, 크리에이터 알림).
 // 채팅 요청은 크리에이터가 수락해야 방이 열리고, 제안은 방을 열지 않는다 (ADR-0020).
 // 새 채팅 요청이면 받은 채팅 요청 메일을 응답 뒤에 바로 보낸다 (동의·설정은 발송 쪽이 확인, 실패하면 예약 호출이 다시 보낸다).
 
@@ -35,7 +35,8 @@ async function authorize(handle: string, orgId?: string) {
   if (viewer.role !== 'company' && viewer.role !== 'manager') {
     return { error: fail('FORBIDDEN', t('FORBIDDEN')) };
   }
-  if (!creator) return { error: fail('NOT_FOUND', t('NOT_FOUND')) };
+  const creatorId = creator ? await getCreatorIdByHandle(handle) : null;
+  if (!creator || !creatorId) return { error: fail('NOT_FOUND', t('NOT_FOUND')) };
   const orgs = await Promise.all(viewer.orgs.map((item) => getOrganizationBySlug(item.slug)));
   const verified = orgs.filter((org) => org?.verification.isVerified);
   if (verified.length === 0) return { error: fail('ORG_NOT_VERIFIED', t('ORG_NOT_VERIFIED')) };
@@ -45,8 +46,7 @@ async function authorize(handle: string, orgId?: string) {
   return {
     error: null,
     verifiedOrgIds: verified.flatMap((org) => (org ? [org.id] : [])),
-    // 실제 크리에이터면 id, 목업 크리에이터면 null
-    creatorId: await getCreatorIdByHandle(handle),
+    creatorId,
   };
 }
 
@@ -67,10 +67,7 @@ export async function sendChatRequest(
     getTranslations('creatorPublic.chat.errors'),
     getTranslations('errors'),
   ]);
-  // 목업 크리에이터는 목업 관계로 미리 거른다. 실제 크리에이터는 RPC 가 방·요청 상태를 DB 값으로 검사한다.
-  if (!auth.creatorId && (await getCreatorContactState(handle, orgId)) !== 'none') {
-    return fail('CONFLICT', tErrors('CONFLICT'));
-  }
+  // RPC 가 방·요청 상태를 DB 값으로 검사한다.
   const text = message.trim();
   if (text === '') {
     return fail('VALIDATION_FAILED', tErrors('VALIDATION_FAILED'), { message: t('required') });
@@ -80,8 +77,6 @@ export async function sendChatRequest(
       message: t('tooLong', { max: CONTACT_MESSAGE_MAX }),
     });
   }
-  if (!auth.creatorId) return ok({ state: 'requested' });
-
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase.rpc('send_chat_request', {
     p_org_id: orgId,
@@ -133,8 +128,6 @@ export async function sendOffer(
       message: t('tooLong', { max: CONTACT_MESSAGE_MAX }),
     });
   }
-  if (!auth.creatorId) return ok(null);
-
   const supabase = await createSupabaseServerClient();
   const { error } = await supabase.rpc('send_offer', {
     p_job_id: jobId,

@@ -38,7 +38,7 @@ export function ReportActionPanel({ report, onHandled }: Props) {
 
   function run(action: ReportAction) {
     startTransition(async () => {
-      const result = await handleReport(report.id, report.status, {
+      const result = await handleReport(report.id, {
         action,
         message,
         duration: action === 'suspend' ? duration : undefined,

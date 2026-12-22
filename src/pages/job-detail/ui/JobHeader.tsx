@@ -28,6 +28,7 @@ export async function JobHeader({ job }: Props) {
     ...job.platforms.map((platform) => tJob(`platform.${platform}`)),
     ...job.otherPlatforms,
     ...(job.faceRequirement ? [tJob(`face.${job.faceRequirement}`)] : []),
+    ...(job.sampleRequired ? [tJob('sampleRequiredLong')] : []),
     ...job.languages.map(toLanguageLabel((code) => tLanguage(code))),
   ];
 

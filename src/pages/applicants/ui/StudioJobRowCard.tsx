@@ -2,7 +2,6 @@ import { useLocale, useTranslations } from 'next-intl';
 
 import type { StudioJobRow } from '@/entities/job';
 import { DeleteJobDraftButton } from '@/features/delete-job-draft';
-import { isUuid } from '@/shared/lib';
 import { Link } from '@/shared/i18n';
 import { Badge, buttonStyles, Card, Notice } from '@/shared/ui';
 
@@ -52,7 +51,7 @@ export function StudioJobRowCard({ job }: Props) {
             <>
               <DeleteJobDraftButton jobId={job.id} title={job.title} />
               <Link
-                href={isUuid(job.id) ? `/studio/jobs/new?draft=${job.id}` : '/studio/jobs/new'}
+                href={`/studio/jobs/new?draft=${job.id}`}
                 className={buttonStyles({ variant: 'primary' })}
               >
                 {t('continue')}

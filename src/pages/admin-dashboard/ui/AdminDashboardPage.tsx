@@ -31,7 +31,7 @@ export async function AdminDashboardPage({ params, searchParams }: Props) {
   const range = parseDashboardRange(typeof raw === 'string' ? raw : undefined);
   const [t, dashboard] = await Promise.all([
     getTranslations('adminDashboard'),
-    getAdminDashboard(viewer?.id ?? '', range),
+    getAdminDashboard(range),
   ]);
 
   return (

@@ -69,3 +69,8 @@ export function countByTab(cards: MyApplicationCard[]): Record<MyApplicationTab,
     MY_APPLICATION_TABS.map((tab) => [tab, cards.filter((card) => matchesTab(card, tab)).length]),
   ) as Record<MyApplicationTab, number>;
 }
+
+// 이 공고에 내가 한 지원 (지원 버튼 · 지원 화면 분기에 쓴다)
+export interface MyApplicationForJob {
+  status: ApplicationStatus;
+}

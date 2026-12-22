@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import {
   canWriteReview,
   creatorTodos,
+  toSeoulDay,
   type Collaboration,
   type CollaborationStage,
   ActivityAccountLinks,
@@ -66,10 +67,7 @@ export async function MyCollaborationsPage({ params, searchParams }: Props) {
     getTranslations('myCollabs.list'),
     getTranslations('collabs.stage'),
     getTranslations('collabs.form'),
-    listCreatorCollaborations({
-      id: viewer.id,
-      handle: viewer.profileHref?.split('/').pop() ?? '',
-    }),
+    listCreatorCollaborations({ id: viewer.id }),
   ]);
   const tab = parseTab(query.tab);
   const isEnded = (item: Collaboration) => item.stage === 'ended';
@@ -78,7 +76,7 @@ export async function MyCollaborationsPage({ params, searchParams }: Props) {
     ended: all.filter(isEnded).length,
   };
   const visible = all.filter((item) => (tab === 'ended' ? isEnded(item) : !isEnded(item)));
-  const todos = all.flatMap((item) => creatorTodos(item));
+  const todos = all.flatMap((item) => creatorTodos(item, toSeoulDay()));
 
   // 브랜드별로 묶는다 (처음 나온 순서)
   const groups = [...new Map(visible.map((item) => [item.org.id, item.org])).values()].map(

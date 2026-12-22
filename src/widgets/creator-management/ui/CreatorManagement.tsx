@@ -6,7 +6,7 @@ import { useCallback, useMemo, useState } from 'react';
 
 import {
   approvedCount,
-  collaborationToday,
+  toSeoulDay,
   COLLABORATION_TABS,
   deriveStage,
   stageOfTab,
@@ -48,7 +48,7 @@ function serialize(filters: Filters) {
 }
 
 // 14 크리에이터 관리: 선정한 크리에이터를 탭(전체·웜업 중·확인 대기·활동 중·종료)과 공고 선택으로 보고, 상세 패널에서 웜업을 확인하고 활동을 시작한다.
-// 처리하면 목록이 바로 바뀐다 (목업: 새로고침하면 처음으로). 모바일은 표 대신 카드 목록이다.
+// 처리하면 목록이 바로 바뀐다. 모바일은 표 대신 카드 목록이다.
 export function CreatorManagement({ initial, initialOpenId }: Props) {
   const t = useTranslations('collabs');
   const tForm = useTranslations('collabs.form');
@@ -281,14 +281,14 @@ export function CreatorManagement({ initial, initialOpenId }: Props) {
               update(open.id, (item) => ({
                 ...item,
                 stage: 'active',
-                startedOn: collaborationToday(item.id),
+                startedOn: toSeoulDay(),
               }))
             }
             onEnded={() =>
               update(open.id, (item) => ({
                 ...item,
                 stage: 'ended',
-                endedOn: collaborationToday(item.id),
+                endedOn: toSeoulDay(),
                 reviewWindowOpen: true,
               }))
             }

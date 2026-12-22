@@ -65,6 +65,12 @@ export async function JobDetailPage({ params }: Props) {
           <div className="flex min-w-0 flex-col gap-4 md:gap-6">
             <JobHeader job={job} />
             <JobSummaryList job={job} />
+            {/* 샘플 영상이 필수인 공고는 지원 전에 눈에 띄게 알린다 (PC · 모바일 공통) */}
+            {job.sampleRequired && (
+              <Notice tone="warning" title={t('sampleBanner')}>
+                {t('side.sampleNotice')}
+              </Notice>
+            )}
             <JobBriefCard job={job} />
             <Suspense fallback={null}>
               <JobAttachments jobId={job.id} />

@@ -6,7 +6,6 @@ import { useRef, useState, useTransition } from 'react';
 import type { CollaborationStep } from '@/entities/collaboration';
 import type { ImageUploadError } from '@/shared/api/uploads/image.client';
 import { uploadWarmupProof } from '@/shared/api/uploads/warmupProof.client';
-import { isUuid } from '@/shared/lib';
 import { Button, Checkbox, Field, Input, Textarea } from '@/shared/ui';
 
 import {
@@ -25,20 +24,13 @@ interface Props {
   /** 다시 제출이면 버튼 글자가 바뀌고 이전 내용이 채워진다 */
   isResubmit: boolean;
   /** 조건에 동의한 협업만 낼 수 있다 */
-  agreementStatus: 'pending' | 'accepted';
   onSubmitted: (submission: WarmupSubmission, submittedOn: string) => void;
 }
 
 // 단계 제출 칸: 회사가 켠 것(계정 링크 / 인증 사진 최대 3장 / 설명 500자)만 보인다.
 // 계정 링크 옆 "내 프로필 계정 링크에도 추가" 체크, 인증 사진에는 계정 화면만 담고 다른 개인정보는 가리라고 안내한다.
-// 실제 협업은 제출할 때 아직 안 올린 사진을 먼저 비공개 버킷에 올리고 그 경로를 넘긴다. 목업 협업은 올리지 않는다.
-export function StepSubmitForm({
-  collaborationId,
-  step,
-  isResubmit,
-  agreementStatus,
-  onSubmitted,
-}: Props) {
+// 실제 협업은 제출할 때 아직 안 올린 사진을 먼저 비공개 버킷에 올리고 그 경로를 넘긴다.
+export function StepSubmitForm({ collaborationId, step, isResubmit, onSubmitted }: Props) {
   const t = useTranslations('myCollabs.step');
   const tErrors = useTranslations('myCollabs.step.errors');
   const [link, setLink] = useState(step.submission?.link ?? '');
@@ -55,7 +47,7 @@ export function StepSubmitForm({
     event.preventDefault();
     startTransition(async () => {
       let picked = photos;
-      if (isUuid(collaborationId) && requires.includes('photo') && picked.length <= PHOTO_MAX) {
+      if (requires.includes('photo') && picked.length <= PHOTO_MAX) {
         const uploaded: PickedPhoto[] = [];
         for (const photo of picked) {
           const result =
@@ -82,7 +74,7 @@ export function StepSubmitForm({
         note,
         addToProfile,
       };
-      const result = await submitWarmupStep(collaborationId, step.id, input, agreementStatus);
+      const result = await submitWarmupStep(collaborationId, step.id, input);
       if (result.ok) onSubmitted(input, result.data.submittedOn);
       else {
         setErrors(result.fieldErrors ?? {});

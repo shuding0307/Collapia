@@ -1,5 +1,3 @@
-export { getMockAnswerTranslations } from './api/mockAnswerTranslations';
-export { APPLICANT_MOCK_DAY, getApplicantById } from './api/mockApplicants';
 export {
   APPLICANT_VIEWS,
   countActiveApplicantFilters,
@@ -11,7 +9,6 @@ export {
   serializeApplicantFilters,
 } from './model/filters';
 export {
-  APPLICANT_MOCK_NOW,
   APPLICANT_STATUSES,
   isApplicantStatus,
   type Applicant,

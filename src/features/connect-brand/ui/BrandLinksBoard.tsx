@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
-import { MOCK_TODAY, type BrandLinks, type ReceivedInvite, type SentRequest } from '@/entities/org';
+import { todayIso, type BrandLinks, type ReceivedInvite, type SentRequest } from '@/entities/org';
 import { Card, EmptyState } from '@/shared/ui';
 
 import { ReceivedInviteCard } from './ReceivedInviteCard';
@@ -14,7 +14,7 @@ interface Props {
   initial: BrandLinks;
 }
 
-// 05-2 브랜드 연결: 받은 초대, 브랜드에 연결 요청 보내기, 보낸 요청. 처리하면 목록이 바로 바뀐다 (목업: 새로고침하면 처음으로).
+// 05-2 브랜드 연결: 받은 초대, 브랜드에 연결 요청 보내기, 보낸 요청. 처리하면 목록이 바로 바뀐다.
 export function BrandLinksBoard({ initial }: Props) {
   const t = useTranslations('brandLinks');
   const [invites, setInvites] = useState(initial.invites);
@@ -32,7 +32,7 @@ export function BrandLinksBoard({ initial }: Props) {
           isVerified: invite.isVerified,
           requestedOn: invite.receivedOn,
           status: 'connected',
-          resolvedOn: MOCK_TODAY,
+          resolvedOn: todayIso(),
         },
         ...prev.filter((item) => item.orgId !== invite.orgId),
       ]);

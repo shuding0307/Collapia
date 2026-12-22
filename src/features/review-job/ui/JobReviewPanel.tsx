@@ -25,15 +25,7 @@ export function JobReviewPanel({ job, onReviewed }: Props) {
 
   function run(input: JobReviewInput) {
     startTransition(async () => {
-      const result = await reviewJob(
-        job.id,
-        {
-          status: job.status,
-          hasFlags: job.reviewFlags.length > 0,
-          isEditRequested: job.isEditRequested,
-        },
-        input,
-      );
+      const result = await reviewJob(job.id, input);
       setIsDeleteOpen(false);
       if (result.ok) {
         setErrors({});

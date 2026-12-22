@@ -15,7 +15,7 @@ interface Props {
   params: Promise<{ locale: string; orgId: string }>;
 }
 
-// 목업의 업종은 자유 글이라 선택지에 가장 가까운 것을 미리 골라 둔다. 5단계에서 업종을 키로 저장하면 지운다.
+// 업종이 자유 글인 예전 브랜드는 선택지에 가장 가까운 것을 미리 골라 둔다.
 function guessIndustry(text: string) {
   if (/스킨|뷰티|화장/.test(text)) return 'beauty';
   if (/간식|식품|농산물|음료/.test(text)) return 'food';
@@ -47,9 +47,7 @@ export async function BrandSettingsPage({ params }: Props) {
   const canEdit =
     membership?.role === 'owner' ||
     membership?.role === 'admin' ||
-    (isUuid(org.id) &&
-      isUuid(viewer?.id ?? '') &&
-      (await readIsCreatorOfOwnerlessOrg(org.id, viewer?.id ?? '')));
+    (isUuid(org.id) && (await readIsCreatorOfOwnerlessOrg(org.id, viewer?.id ?? '')));
 
   const [t, warmupTemplate] = await Promise.all([
     getTranslations('brandSettings'),

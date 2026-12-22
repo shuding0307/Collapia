@@ -28,7 +28,7 @@ export async function CreatorManagementPage({ params }: Props) {
 
   const [t, collaborations] = await Promise.all([
     getTranslations('collabs'),
-    listBrandCollaborations({ id: viewer.id, orgSlugs: viewer.orgs.map((org) => org.slug) }),
+    listBrandCollaborations({ orgSlugs: viewer.orgs.map((org) => org.slug) }),
   ]);
 
   return (

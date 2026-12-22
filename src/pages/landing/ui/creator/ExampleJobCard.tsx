@@ -8,7 +8,7 @@ interface Props {
   job: JobSummary;
 }
 
-// 공고 조건을 어떻게 보여주는지 알려 주는 예시 카드. 누를 수 없고, 값은 목업 공고에서 가져온다.
+// 공고 조건을 어떻게 보여주는지 알려 주는 예시 카드. 누를 수 없고, 값은 예시로 정해 둔 것이다.
 export async function ExampleJobCard({ job }: Props) {
   const [t, tJob, locale] = await Promise.all([
     getTranslations('landing.creator.check.example'),
