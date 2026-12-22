@@ -2513,7 +2513,7 @@
       "applicants": "Applicants",
       "applicantsValue": "{count}",
       "timeLeft": "Time left",
-      "sampleNotice": "You need a link to a sample video made for this job when you apply. Only this brand and its manager can see it."
+      "sampleNotice": "You need a sample video made for this job only when you apply. Only the manager of this job can see it."
     },
     "actions": {
       "apply": "Apply",

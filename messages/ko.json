@@ -2513,7 +2513,7 @@
       "applicants": "지원자",
       "applicantsValue": "{count}명",
       "timeLeft": "마감까지",
-      "sampleNotice": "지원할 때 이 공고 전용 샘플 영상 링크가 필요해요. 샘플은 이 브랜드와 담당 매니저만 볼 수 있어요."
+      "sampleNotice": "지원할 때 해당 공고의 전용 샘플 영상이 필요해요. 샘플은 해당 공고의 담당 매니저만 볼 수 있어요."
     },
     "actions": {
       "apply": "지원하기",
