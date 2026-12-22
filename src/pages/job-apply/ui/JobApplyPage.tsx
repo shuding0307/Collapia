@@ -75,6 +75,8 @@ export async function JobApplyPage({ params }: Props) {
         title={t('portfolio.title')}
         aside={
           <span className="text-sm font-normal text-neutral-500">
+            {/* 샘플 영상이 필수가 아닌 공고는 포트폴리오 영상 고르기가 선택이다 */}
+            {!job.sampleRequired && `${t('portfolio.optional')} `}
             {t('portfolio.max', { max: MAX_PORTFOLIO_ITEMS })}
           </span>
         }
