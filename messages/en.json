@@ -3297,7 +3297,6 @@
     "bodyPlaceholder": "Tell us what was hard or what you'd like to see",
     "screenshots": "Screenshots (optional)",
     "screenshotsHint": "Up to {max} images, visible to our team only",
-    "autoInfo": "To help us look into it, we also send the page you were on ({page}) and your browser info.",
     "privacy": "Please don't include contact details or passwords.",
     "cancel": "Cancel",
     "submit": "Send",
