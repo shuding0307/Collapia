@@ -37,12 +37,15 @@ export function SocialAccountsSection({ profile, onAccountsChange }: Props) {
 
   const form = useSectionSave(
     () => saveSocialAccounts(accounts),
-    ({ idMap }) => {
+    ({ idMap }, { rebase }) => {
       if (Object.keys(idMap).length === 0) return;
       const next = accounts.map((account) => ({ ...account, id: idMap[account.id] ?? account.id }));
       setAccounts(next);
       onAccountsChange(next, idMap);
+      // 임시 id 가 실제 id 로 바뀐 값을 새 기준으로 잡는다 (사용자가 고친 게 아니다)
+      rebase();
     },
+    accounts,
   );
 
   function update(next: SocialAccountInput[]) {
@@ -63,6 +66,7 @@ export function SocialAccountsSection({ profile, onAccountsChange }: Props) {
       save={{
         onSave: form.save,
         isPending: form.isPending,
+        isDirty: form.isDirty,
         status: form.status,
         message: form.message,
       }}
