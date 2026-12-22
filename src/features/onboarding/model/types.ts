@@ -1,3 +1,5 @@
+import type { FaceVisibility } from '@/entities/creator';
+
 export const ONBOARDING_ROLES = ['creator', 'company', 'manager'] as const;
 export type OnboardingRole = (typeof ONBOARDING_ROLES)[number];
 
@@ -9,6 +11,8 @@ export interface CreatorInfoInput {
   displayName: string;
   country: string;
   languages: string[];
+  /** 얼굴 노출 여부 (필수, 비어 있으면 아직 안 고른 것) */
+  face: FaceVisibility | '';
   categories: string[];
 }
 

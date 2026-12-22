@@ -3,7 +3,11 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
 
-import { CREATOR_CATEGORIES, PROFILE_COUNTRY_OPTIONS } from '@/entities/creator';
+import {
+  CREATOR_CATEGORIES,
+  PROFILE_COUNTRY_OPTIONS,
+  type FaceVisibility,
+} from '@/entities/creator';
 import {
   Button,
   Chip,
@@ -24,6 +28,8 @@ interface Props {
   defaultLanguage: string;
 }
 
+const FACE_OPTIONS: FaceVisibility[] = ['yes', 'no', 'any'];
+
 function toggle(list: string[], item: string) {
   return list.includes(item) ? list.filter((value) => value !== item) : [...list, item];
 }
@@ -32,11 +38,13 @@ function toggle(list: string[], item: string) {
 export function CreatorInfoForm({ defaultCountry, defaultLanguage }: Props) {
   const t = useTranslations('onboarding.creator');
   const tCategory = useTranslations('editProfile.categories');
+  const tFace = useTranslations('editProfile.basic.faceOptions');
   const locale = useLocale();
   const regionNames = new Intl.DisplayNames(locale, { type: 'region' });
   const [displayName, setDisplayName] = useState('');
   const [country, setCountry] = useState(defaultCountry);
   const [languages, setLanguages] = useState<string[]>([defaultLanguage]);
+  const [face, setFace] = useState<FaceVisibility | ''>('');
   const [categories, setCategories] = useState<string[]>([]);
   const form = useOnboardingSubmit();
 
@@ -46,7 +54,7 @@ export function CreatorInfoForm({ defaultCountry, defaultLanguage }: Props) {
       onSubmit={(event) => {
         event.preventDefault();
         form.submit(() =>
-          completeCreatorOnboarding({ displayName, country, languages, categories }),
+          completeCreatorOnboarding({ displayName, country, languages, face, categories }),
         );
       }}
       className="flex flex-col gap-5 rounded-card border border-neutral-200 bg-neutral-0 p-6"
@@ -95,6 +103,28 @@ export function CreatorInfoForm({ defaultCountry, defaultLanguage }: Props) {
         {form.errors.languages && (
           <p role="alert" className="text-xs text-danger">
             {form.errors.languages}
+          </p>
+        )}
+      </FieldGroup>
+      <FieldGroup legend={t('face')} hint={t('faceHint')} isRequired>
+        <div className="flex flex-wrap gap-2">
+          {FACE_OPTIONS.map((value) => (
+            <Chip
+              key={value}
+              type="radio"
+              name="creator-face"
+              label={tFace(value)}
+              checked={face === value}
+              onChange={() => {
+                setFace(value);
+                form.clearError('face');
+              }}
+            />
+          ))}
+        </div>
+        {form.errors.face && (
+          <p role="alert" className="text-xs text-danger">
+            {form.errors.face}
           </p>
         )}
       </FieldGroup>

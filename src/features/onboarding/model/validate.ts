@@ -51,11 +51,15 @@ function checkLanguages(issues: Issues, languages: string[]) {
   if (issue) issues.languages = issue;
 }
 
+const FACE_VALUES: readonly string[] = ['yes', 'no', 'any'];
+
 export function validateCreatorInfo(input: CreatorInfoInput): Issues {
   const issues: Issues = {};
   checkText(issues, 'displayName', input.displayName, ONBOARDING_LIMITS.displayName, true);
   checkCountry(issues, input.country);
   checkLanguages(issues, input.languages);
+  if (input.face === '') issues.face = { code: 'required' };
+  else if (!FACE_VALUES.includes(input.face)) issues.face = { code: 'unknownOption' };
   if (input.categories.length > ONBOARDING_LIMITS.categoriesMax) {
     issues.categories = { code: 'tooMany', params: { max: ONBOARDING_LIMITS.categoriesMax } };
   } else if (
