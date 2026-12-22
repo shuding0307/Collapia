@@ -28,6 +28,12 @@
 ## 2026-12-22 (SNS 계정 주소 입력 예시를 플랫폼별로)
 
 - 한 것(수현 요청): 프로필 편집의 SNS 계정 추가에서 주소 입력 칸의 예시(placeholder)가 항상 TikTok 주소였던 것을 플랫폼에 맞게 바꿨다: TikTok `https://www.tiktok.com/@계정`, Instagram `https://www.instagram.com/계정/`, YouTube `https://www.youtube.com/@계정` (영어는 `@account`). `editProfile.sns.urlPlaceholder` 를 플랫폼별 키로 나눔.
+## 2026-12-22 (지원서에서 포트폴리오 영상 고르기 삭제)
+
+- 정한 것(수현): 지원할 때 "포트폴리오에서 영상 선택"을 뺀다. 회사가 지원자 프로필을 열면 포트폴리오를 볼 수 있기 때문이다 (인증 브랜드 · 지원받은 브랜드는 프로필 전체를 본다).
+- 한 것: 지원서 2번 구역 · `PortfolioPicker` · 입력 · 검사(`portfolioLimit`) · `apply.portfolio` 메시지 · `getMyPortfolioItems` 삭제, `apply_to_job` 호출에서 `p_portfolio_item_ids` 를 더 이상 넘기지 않는다(DB 함수 인자는 기본값이라 마이그레이션 없음). 샘플 구역이 2번, 질문이 3번(샘플 필수 아니면 2번)이 된다. 이전에 올린 "(선택)" 표시(#222)는 구역과 함께 사라졌다.
+- 남긴 것: 지원자 상세의 포트폴리오 구역은 옛 지원서(이미 고른 영상이 있는 것)를 위해 그대로 둔다. 새 지원서에는 비어 있어서 안 보인다.
+- 확인 필요: 미인증 브랜드도 **내 공고에 지원한 크리에이터**의 프로필은 전체를 볼 수 있는지(관계 규칙 `has_creator_relation`)를 실계정으로 한 번 확인한다. 크리에이터가 포트폴리오를 `public` 으로 둔 것만 보인다. 브라우저로는 못 봤다.
 
 ---
 

@@ -22,7 +22,7 @@ interface Props {
 
 type Step = 1 | 2;
 
-const STEP_ONE_FIELDS = ['sampleUrl', 'portfolio'];
+const STEP_ONE_FIELDS = ['sampleUrl'];
 
 // 지원서 폼. PC 는 한 화면, 모바일은 2단계 (spec/mobile.md M4). 입력 칸은 서버 액션이 다시 검증한다.
 export function ApplyForm({ jobId, backHref, stepOne, stepTwo }: Props) {

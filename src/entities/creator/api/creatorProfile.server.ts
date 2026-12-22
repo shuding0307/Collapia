@@ -2,7 +2,7 @@ import 'server-only';
 
 import { isUuid } from '@/shared/lib';
 
-import type { CreatorProfile, CreatorSummary, PortfolioItem } from '../model/types';
+import type { CreatorProfile, CreatorSummary } from '../model/types';
 
 import {
   readCreatorMeta,
@@ -37,10 +37,4 @@ export async function getMyCreatorSummary(viewerId: string): Promise<CreatorSumm
     faceVisibility: profile.faceVisibility,
     rate: profile.rate,
   };
-}
-
-// 지원서에 첨부할 수 있는 내 포트폴리오 링크
-export async function getMyPortfolioItems(viewerId: string): Promise<PortfolioItem[]> {
-  if (!isUuid(viewerId)) return [];
-  return (await readCreatorProfileById(viewerId))?.portfolio ?? [];
 }

@@ -2588,16 +2588,6 @@
       "auto": "자동 첨부",
       "hint": "연락처는 첨부되지 않아요."
     },
-    "portfolio": {
-      "title": "포트폴리오에서 영상 선택",
-      "optional": "(선택)",
-      "max": "(최대 {max}개)",
-      "selected": "선택됨",
-      "thumbnail": "썸네일",
-      "limitReached": "최대 {max}개까지 고를 수 있어요.",
-      "empty": "아직 포트폴리오에 영상이 없어요. 영상 링크를 추가하면 여기서 고를 수 있어요.",
-      "emptyAction": "포트폴리오 추가"
-    },
     "sample": {
       "title": "이 공고 전용 샘플 영상",
       "required": "필수",
@@ -2645,7 +2635,6 @@
     "errors": {
       "sampleRequired": "샘플 영상 링크를 붙여 넣어 주세요.",
       "sampleInvalid": "구글 드라이브(drive.google.com) 링크만 받아요.",
-      "portfolioLimit": "포트폴리오는 최대 3개까지 고를 수 있어요.",
       "answerRequired": "필수 질문이에요. 답을 입력해 주세요.",
       "answerInvalid": "답변 형식을 확인해 주세요.",
       "messageTooLong": "1,000자 이하로 적어 주세요."
