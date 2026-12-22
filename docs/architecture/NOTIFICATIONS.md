@@ -54,6 +54,10 @@
   - 규칙: 필수 서비스(브랜드 의견)는 그 그룹의 메일을 끄지 않았으면 보내고, 공고·지원 정보(채팅 요청)는 `job_info_email` 동의가 있고 끄지 않았을 때만 보낸다. 비밀번호 변경 알림(`account.security`)은 대기열 없이 동의와 상관없이 바로 보낸다.
   - 메일 문구는 받는 사람의 `profiles.locale` 로 쓴다 (messages 의 `email`). 환경 변수: `RESEND_API_KEY`, `RESEND_FROM`, `CRON_SECRET` (비워 두면 메일을 보내지 않고 건너뜀 처리). 알림 설정 화면은 아직 목업이라 설정 행이 없으면 켜진 것으로 본다.
   - 가입 인증·비밀번호 재설정 메일 템플릿은 `supabase/templates/` (한국어·영어를 가입 때 저장한 언어로 나눔). 로컬은 `config.toml` 이 읽고, 클라우드는 대시보드 Authentication → Emails 에 같은 내용을 붙여 넣는다.
+- **웹 푸시 구현 (2026-12-22)**: Service Worker `public/sw.js`(알림 표시 · 누르면 그 대화방 열기), 웹 앱 매니페스트 `app/manifest.ts`, 구독 저장 · 삭제 서버 액션(`savePushSubscription` · `removePushSubscription`, `push_subscriptions`), 설정 화면의 푸시 카드(켜기 · 끄기). 보내는 쪽은 `sendMessage` 서버 액션이 끝난 뒤(`after`) `pushNewMessage` 가 상대편에게 보낸다 (`web-push` 라이브러리, 내용 없이 "새 메시지가 도착했어요"만).
+  - 보낼지는 DB 함수 `claim_message_push` 가 한 번에 정한다: 그 대화방을 10분 안에 읽은 사람은 건너뛰고, 사람마다 대화방마다 1시간에 한 번만 (`conversation_reads.last_push_at`). "10분 이상 접속하지 않았을 때"는 접속 기록이 없어서 "그 방을 마지막으로 읽은 시각"으로 갈음한다.
+  - 브라우저가 구독을 없앤 경우(404 · 410)는 보낼 때 저장된 구독을 지운다. 같은 기기를 다른 계정이 쓰면 구독이 지금 로그인한 계정으로 옮겨진다.
+  - 환경 변수: `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` (`npx web-push generate-vapid-keys`). 하나라도 없으면 푸시를 보내지 않고, 설정 화면은 "준비 중"으로 나온다. 환경(개발 · 운영)마다 한 쌍씩 만든다. 공개 키를 바꾸면 이미 켠 사람은 다시 켜야 한다.
 - 광고성 메일(`promo.*`)은 보내지 않는다. 그래서 가입 화면에서 **광고성 정보 수신 동의를 받지 않고**, `consent.changed`·`consent.reconfirm` 도 없다. 광고 메일을 시작할 때 2-1장 규칙대로 동의를 받는다.
 - 웹 푸시를 허용하지 않은 사용자는 새 메시지를 서비스 안 배지로만 안다. 푸시 권한은 첫 대화가 열릴 때 요청한다 (가입 직후에 묻지 않음).
 - iPhone 은 사이트를 홈 화면에 추가한 경우에만 웹 푸시를 받는다. 그래서 **안내와 추가 방법 화면이 MVP 에 필요하다** (1-2장).

@@ -3469,7 +3469,11 @@
         },
         "note": "The Home Screen app keeps its own login, so you may need to log in again the first time.",
         "later": "Got it"
-      }
+      },
+      "disable": "Turn off on this device",
+      "enabling": "Turning on…",
+      "unconfigured": "Push notifications are coming soon.",
+      "failed": "Couldn't turn on push notifications. Please try again in a moment."
     },
     "language": {
       "title": "Default language",
@@ -3669,5 +3673,8 @@
     "confirm": "Delete",
     "cancel": "Cancel",
     "untitled": "Untitled job"
+  },
+  "webPush": {
+    "newMessage": "You have a new message"
   }
 }

@@ -1,25 +1,73 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { Badge, Button, Card, Dialog, SectionHeading } from '@/shared/ui';
 
+import {
+  isDeviceSubscribed,
+  isPushConfigured,
+  subscribeDevice,
+  unsubscribeDevice,
+} from '../model/pushClient';
 import { notifyPushStatusChanged, usePushStatus } from '../model/usePushStatus';
 
 const STEPS = ['share', 'add', 'confirm', 'open'] as const;
 
 // 푸시 알림 (새 메시지, 웹 푸시): 이 기기의 상태를 보여주고 켠다. iPhone 은 홈 화면에 추가해야 해서 추가 방법 시트를 함께 보여준다.
 // 권한 요청은 반드시 버튼을 누른 순간에만 한다 (iOS 규칙).
-// TODO(8단계): Service Worker 등록 + push_subscriptions 저장 + 보내기(`message.received`). 지금은 브라우저 알림 권한까지만 다룬다.
+// 켜면 Service Worker(/sw.js)를 등록하고 이 기기의 구독을 push_subscriptions 에 저장한다. 보내는 쪽은 send-message 의 pushNewMessage.
 export function PushNotificationCard() {
   const t = useTranslations('notificationSettings.push');
   const status = usePushStatus();
   const [isGuideOpen, setIsGuideOpen] = useState(false);
+  // 이 기기가 푸시를 받도록 구독돼 있는지 (알림 허용과는 따로다: 허용해도 구독을 만들기 전이거나 끊었을 수 있다)
+  const [isSubscribed, setIsSubscribed] = useState<boolean | null>(null);
+  const [isWorking, setIsWorking] = useState(false);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (status !== 'granted') return;
+    let isActive = true;
+    isDeviceSubscribed().then((value) => {
+      if (isActive) setIsSubscribed(value);
+    });
+    return () => {
+      isActive = false;
+    };
+  }, [status]);
 
   async function enable() {
-    await Notification.requestPermission();
-    notifyPushStatusChanged();
+    setError('');
+    setIsWorking(true);
+    try {
+      // 권한 요청은 버튼을 누른 이 순간에만 한다 (iOS 규칙)
+      if (Notification.permission !== 'granted') await Notification.requestPermission();
+      notifyPushStatusChanged();
+      if (Notification.permission === 'granted') {
+        const isOk = await subscribeDevice();
+        setIsSubscribed(isOk);
+        if (!isOk) setError(t('failed'));
+      }
+    } catch {
+      setError(t('failed'));
+    } finally {
+      setIsWorking(false);
+    }
+  }
+
+  async function disable() {
+    setError('');
+    setIsWorking(true);
+    try {
+      await unsubscribeDevice();
+      setIsSubscribed(false);
+    } catch {
+      setError(t('failed'));
+    } finally {
+      setIsWorking(false);
+    }
   }
 
   return (
@@ -29,19 +77,34 @@ export function PushNotificationCard() {
         description={t('description')}
         action={
           status !== 'checking' && (
-            <Badge tone={status === 'granted' ? 'success' : 'neutral'}>
-              {t(`status.${status}`)}
+            <Badge tone={status === 'granted' && isSubscribed ? 'success' : 'neutral'}>
+              {t(`status.${status === 'granted' && isSubscribed === false ? 'default' : status}`)}
             </Badge>
           )
         }
       />
       {status !== 'checking' && (
-        <p className="text-sm leading-relaxed text-neutral-600">{t(`help.${status}`)}</p>
+        <p className="text-sm leading-relaxed text-neutral-600">
+          {!isPushConfigured && status !== 'unsupported' && status !== 'needsHomeScreen'
+            ? t('unconfigured')
+            : t(`help.${status === 'granted' && isSubscribed === false ? 'default' : status}`)}
+        </p>
       )}
-      {status === 'default' && (
-        <Button variant="primary" className="self-start" onClick={enable}>
-          {t('enable')}
+      {isPushConfigured &&
+        (status === 'default' || (status === 'granted' && isSubscribed === false)) && (
+          <Button variant="primary" className="self-start" disabled={isWorking} onClick={enable}>
+            {isWorking ? t('enabling') : t('enable')}
+          </Button>
+        )}
+      {isPushConfigured && status === 'granted' && isSubscribed === true && (
+        <Button className="self-start" disabled={isWorking} onClick={disable}>
+          {t('disable')}
         </Button>
+      )}
+      {error && (
+        <p role="alert" className="text-sm text-danger">
+          {error}
+        </p>
       )}
       {status === 'needsHomeScreen' && (
         <Button className="self-start" onClick={() => setIsGuideOpen(true)}>
