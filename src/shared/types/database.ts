@@ -874,6 +874,7 @@ export type Database = {
         };
         Update: {
           conversation_id?: string;
+          last_push_at?: string | null;
           last_read_at?: string;
           profile_id?: string;
         };
