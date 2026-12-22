@@ -233,9 +233,6 @@ export async function MyCollaborationsPage({ params, searchParams }: Props) {
           </Card>
         ))
       )}
-      <p className="rounded-control border border-dashed border-neutral-300 px-4 py-3 text-sm text-neutral-600">
-        {t('note')}
-      </p>
     </PageContainer>
   );
 }
