@@ -42,8 +42,12 @@ export function ReferenceVideos({ videos }: Props) {
             <span className="text-xs text-neutral-500">{platform}</span>
           </>
         );
-        const tileClass =
-          'flex aspect-[9/16] w-full flex-col items-center justify-center gap-2 rounded-card border border-neutral-200 bg-neutral-100 text-sm text-neutral-600 transition-colors hover:border-neutral-300 hover:bg-neutral-200';
+        // 펼치기 전 타일은 펼친 플레이어와 같은 크기 · 비율이다 (펼쳐도 자리가 커지거나 줄지 않는다). 새 탭 링크 타일은 작게 둔다.
+        const isPortrait = embed?.orientation === 'portrait';
+        const sizeClass = isPortrait ? 'w-[21rem] max-w-full' : 'w-full max-w-md';
+        const tileClass = `flex w-full flex-col items-center justify-center gap-2 rounded-card border border-neutral-200 bg-neutral-100 text-sm text-neutral-600 transition-colors hover:border-neutral-300 hover:bg-neutral-200 ${
+          !embed || isPortrait ? 'aspect-[9/16]' : 'aspect-video'
+        }`;
 
         if (!embed) {
           return (
@@ -63,7 +67,7 @@ export function ReferenceVideos({ videos }: Props) {
 
         if (!openUrls.has(video.url)) {
           return (
-            <li key={video.url} className="w-36 md:w-44">
+            <li key={video.url} className={sizeClass}>
               <button
                 type="button"
                 onClick={() => toggle(video.url)}
@@ -77,9 +81,8 @@ export function ReferenceVideos({ videos }: Props) {
           );
         }
 
-        const isPortrait = embed.orientation === 'portrait';
         return (
-          <li key={video.url} className={isPortrait ? 'w-[21rem] max-w-full' : 'w-full max-w-md'}>
+          <li key={video.url} className={sizeClass}>
             <div className="flex flex-col gap-2">
               <iframe
                 title={t('referencePlayer', { n: index + 1, platform })}
