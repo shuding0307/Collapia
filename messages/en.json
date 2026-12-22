@@ -2589,9 +2589,9 @@
       "hint": "Your contact details are not attached."
     },
     "sample": {
-      "title": "Sample video for this job",
+      "title": "Sample video made for this job only",
       "required": "Required",
-      "intro": "Make one video for this job following the brief, and paste its Google Drive link.",
+      "intro": "Make one video for this job and paste its Google Drive link.",
       "guide1": "Set sharing to “Anyone with the link”.",
       "guide2": "Make a separate file just for this job.",
       "label": "Google Drive link",
