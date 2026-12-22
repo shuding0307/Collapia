@@ -25,6 +25,9 @@
 
 - 정한 것(수현): 지원서 아래의 "제출하면 상태가 \"지원 완료\"로 시작해요. 회사가 지원서를 보고 먼저 채팅을 걸면 대화할 수 있어요." 안내 상자를 지운다 (`apply.notice` 한 · 영 메시지 키도 삭제). "이 플랫폼은 중개만 해요" 안내(`partyNotice`)는 그대로.
 - 알아 둘 점: 지원 직후 상태가 "지원 완료"로 시작하고 채팅은 회사가 먼저 걸어야 열린다는 안내가 지원 화면에서 사라졌다. 필요하면 지원 완료 후 화면이나 내 지원에서 안내한다.
+## 2026-12-22 (SNS 계정 주소 입력 예시를 플랫폼별로)
+
+- 한 것(수현 요청): 프로필 편집의 SNS 계정 추가에서 주소 입력 칸의 예시(placeholder)가 항상 TikTok 주소였던 것을 플랫폼에 맞게 바꿨다: TikTok `https://www.tiktok.com/@계정`, Instagram `https://www.instagram.com/계정/`, YouTube `https://www.youtube.com/@계정` (영어는 `@account`). `editProfile.sns.urlPlaceholder` 를 플랫폼별 키로 나눔.
 
 ---
 

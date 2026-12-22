@@ -102,7 +102,7 @@ export function SocialAccountsSection({ profile, onAccountsChange }: Props) {
                           type="url"
                           inputMode="url"
                           value={account.url}
-                          placeholder={t('urlPlaceholder')}
+                          placeholder={t(`urlPlaceholder.${platform}`)}
                           onChange={(event) => patch(account.id, { url: event.target.value })}
                         />
                       </Field>

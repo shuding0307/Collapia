@@ -2850,7 +2850,11 @@
       "description": "선택 사항이에요. 플랫폼마다 계정을 여러 개 등록할 수 있어요.",
       "none": "등록한 계정이 없어요.",
       "url": "계정 주소",
-      "urlPlaceholder": "https://www.tiktok.com/@계정",
+      "urlPlaceholder": {
+        "tiktok": "https://www.tiktok.com/@계정",
+        "instagram": "https://www.instagram.com/계정/",
+        "youtube": "https://www.youtube.com/@계정"
+      },
       "label": "계정 이름",
       "labelPlaceholder": "예: 앱 전용 계정",
       "accountDescription": "설명",
