@@ -2513,7 +2513,7 @@
       "applicants": "Applicants",
       "applicantsValue": "{count}",
       "timeLeft": "Time left",
-      "sampleNotice": "You need a link to a sample video made for this job when you apply. Only this brand and its manager can see it."
+      "sampleNotice": "You need a sample video made for this job only when you apply. Only the manager of this job can see it."
     },
     "actions": {
       "apply": "Apply",
@@ -2602,8 +2602,7 @@
       "previewTitle": "Sample video preview",
       "previewFail": "If it doesn’t play, check that sharing is set to “Anyone with the link”.",
       "previewUnavailable": "We can’t show a preview. Check that this is a link to a Drive file.",
-      "usage": "Usage: used only to decide who to select, never in ads.",
-      "visibleOnly": "Only this brand and its manager can see it.",
+      "usage": "The sample video you submit is used only to decide whether to select you.",
       "retention": "Retention",
       "retentionTitle": "When is a sample deleted?",
       "retentionItems": {
@@ -2643,7 +2642,7 @@
       "answerInvalid": "Check the format of your answer.",
       "messageTooLong": "Keep it to 1,000 characters or fewer."
     },
-    "partyNotice": "COLLAPIA is a platform and not a party to collaboration agreements. If you are selected, you review the brand's terms and details and agree before the collaboration starts."
+    "partyNotice": "COLLAPIA is a platform and not a party to collaboration agreements. If you are selected, you review the brand's terms and details."
   },
   "application": {
     "status": {
