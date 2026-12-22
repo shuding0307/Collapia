@@ -2956,6 +2956,7 @@
       "rollingRulesLabel": "상시 모집 규칙",
       "rollingRulesTitle": "상시 모집 지원 만료",
       "rollingRules": "지원 후 90일 동안 상태가 바뀌지 않으면 그 지원은 \"만료\"로 바뀌고 크리에이터에게 알림이 가요. 만료된 지원의 샘플 영상은 30일 뒤 삭제돼요.",
+      "rollingRulesBasic": "지원 후 90일 동안 상태가 바뀌지 않으면 그 지원은 \"만료\"로 바뀌고 크리에이터에게 알림이 가요.",
       "videosPerCreatorPlaceholder": "예: 3개, 3~5개"
     },
     "conditions": {

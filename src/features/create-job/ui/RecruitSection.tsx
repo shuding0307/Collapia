@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 
 import { PAY_TYPES } from '@/entities/job';
+import { SAMPLE_RETENTION_NOTICE_ENABLED } from '@/shared/config/features';
 import type { CurrencyCode } from '@/shared/lib';
 import { Checkbox, Chip, Field, FieldGroup, InfoDisclosure, Input, Select } from '@/shared/ui';
 
@@ -153,7 +154,7 @@ export function RecruitSection({ draft, errors, onChange }: SectionProps) {
             label={t('rollingRulesLabel')}
             title={t('rollingRulesTitle')}
           >
-            {t('rollingRules')}
+            {t(SAMPLE_RETENTION_NOTICE_ENABLED ? 'rollingRules' : 'rollingRulesBasic')}
           </InfoDisclosure>
         </div>
       </div>

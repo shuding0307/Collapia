@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 
+import { SAMPLE_RETENTION_NOTICE_ENABLED } from '@/shared/config/features';
 import { getDriveFileId, isDriveLink } from '@/shared/lib';
 import { Field, InfoDisclosure, Input } from '@/shared/ui';
 
@@ -56,13 +57,15 @@ export function SampleLinkField() {
       {hasUnsupportedLink && <p className="text-xs text-neutral-500">{t('previewUnavailable')}</p>}
       <p className="text-sm text-neutral-600">{t('usage')}</p>
       <p className="text-sm text-neutral-600">{t('visibleOnly')}</p>
-      <InfoDisclosure label={t('retention')} title={t('retentionTitle')}>
-        <ul className="flex flex-col gap-1">
-          {RETENTION_KEYS.map((key) => (
-            <li key={key}>{t(`retentionItems.${key}`)}</li>
-          ))}
-        </ul>
-      </InfoDisclosure>
+      {SAMPLE_RETENTION_NOTICE_ENABLED && (
+        <InfoDisclosure label={t('retention')} title={t('retentionTitle')}>
+          <ul className="flex flex-col gap-1">
+            {RETENTION_KEYS.map((key) => (
+              <li key={key}>{t(`retentionItems.${key}`)}</li>
+            ))}
+          </ul>
+        </InfoDisclosure>
+      )}
     </div>
   );
 }
