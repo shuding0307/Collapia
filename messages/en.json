@@ -2611,6 +2611,7 @@
     },
     "portfolio": {
       "title": "Choose videos from your portfolio",
+      "optional": "(Optional)",
       "max": "(up to {max})",
       "selected": "Selected",
       "thumbnail": "Thumbnail",

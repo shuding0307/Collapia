@@ -2611,6 +2611,7 @@
     },
     "portfolio": {
       "title": "포트폴리오에서 영상 선택",
+      "optional": "(선택)",
       "max": "(최대 {max}개)",
       "selected": "선택됨",
       "thumbnail": "썸네일",

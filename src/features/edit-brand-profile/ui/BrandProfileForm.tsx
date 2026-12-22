@@ -38,6 +38,9 @@ export function BrandProfileForm({ orgId, initial, canEdit, isNameLocked, logoUr
   const locale = useLocale();
   const regionNames = new Intl.DisplayNames(locale, { type: 'region' });
   const [values, setValues] = useState(initial);
+  // 마지막으로 저장한(또는 처음 불러온) 값. 바뀐 게 없으면 저장 버튼을 끈다
+  const [savedValues, setSavedValues] = useState(initial);
+  const isDirty = JSON.stringify(values) !== JSON.stringify(savedValues);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [message, setMessage] = useState('');
   const [isSaved, setIsSaved] = useState(false);
@@ -55,9 +58,11 @@ export function BrandProfileForm({ orgId, initial, canEdit, isNameLocked, logoUr
 
   function submit(event: React.FormEvent) {
     event.preventDefault();
+    const snapshot = values;
     startTransition(async () => {
-      const result = await saveBrandProfile(orgId, values);
+      const result = await saveBrandProfile(orgId, snapshot);
       if (result.ok) {
+        setSavedValues(snapshot);
         setErrors({});
         setMessage('');
         setIsSaved(true);
@@ -160,7 +165,7 @@ export function BrandProfileForm({ orgId, initial, canEdit, isNameLocked, logoUr
       </div>
       {canEdit && (
         <div className="flex items-center gap-3">
-          <Button type="submit" variant="primary" disabled={isPending}>
+          <Button type="submit" variant="primary" disabled={isPending || !isDirty}>
             {isPending ? t('saving') : t('save')}
           </Button>
           {isSaved && (

@@ -46,9 +46,11 @@ export function ManagerProfileEditor({ manager }: Props) {
   const [specialties, setSpecialties] = useState<string[]>(manager.specialties);
 
   // 이름이 헤더(프로필 메뉴)에도 쓰여서 저장하면 새로 읽는다.
+  const input = { displayName, agencyName, type, countries, languages, specialties };
   const form = useSectionSave(
-    () => saveManagerProfile({ displayName, agencyName, type, countries, languages, specialties }),
+    () => saveManagerProfile(input),
     () => router.refresh(),
+    input,
   );
   const errors = form.fieldErrors;
 
@@ -60,6 +62,7 @@ export function ManagerProfileEditor({ manager }: Props) {
       save={{
         onSave: form.save,
         isPending: form.isPending,
+        isDirty: form.isDirty,
         status: form.status,
         message: form.message,
       }}
