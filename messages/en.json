@@ -2604,8 +2604,6 @@
       "intro": "Make one video for this job following the brief, and paste its Google Drive link.",
       "guide1": "Set sharing to “Anyone with the link”.",
       "guide2": "Make a separate file just for this job.",
-      "guide3": "Don’t share the link anywhere else.",
-      "guide4": "Don’t change or delete the file after you submit.",
       "label": "Google Drive link",
       "previewTitle": "Sample video preview",
       "previewFail": "If it doesn’t play, check that sharing is set to “Anyone with the link”.",
