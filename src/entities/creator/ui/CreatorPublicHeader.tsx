@@ -1,5 +1,6 @@
 import { useLocale, useTranslations } from 'next-intl';
 
+import { CREATOR_RATE_ENABLED } from '@/shared/config/features';
 import { useLanguageLabel } from '@/shared/i18n';
 import { formatMoney } from '@/shared/lib';
 import { Avatar, Card, Tag } from '@/shared/ui';
@@ -43,7 +44,7 @@ export function CreatorPublicHeader({ profile, showRate }: Props) {
           </ul>
         )}
       </div>
-      {showRate && profile.rate && (
+      {CREATOR_RATE_ENABLED && showRate && profile.rate && (
         <div className="flex flex-col gap-0.5 md:items-end">
           <span className="text-xs text-neutral-500">{t('rate')}</span>
           <span className="text-xl font-semibold text-neutral-900 tabular-nums">

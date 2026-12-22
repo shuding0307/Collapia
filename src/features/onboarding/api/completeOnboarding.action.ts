@@ -69,6 +69,8 @@ type RpcParams = {
 interface CompanyExtras {
   countryText?: string;
   authorityAck?: boolean;
+  /** 크리에이터 가입에서 고른 얼굴 노출 여부. 프로필이 만들어진 뒤에 저장한다 */
+  faceVisibility?: 'yes' | 'no' | 'any';
 }
 
 async function saveOnboarding(
@@ -122,6 +124,12 @@ async function saveOnboarding(
       .update({ country_text: extras.countryText })
       .eq('created_by', user.id);
   }
+  if (extras.faceVisibility) {
+    await supabase
+      .from('creator_profiles')
+      .update({ face_visibility: extras.faceVisibility })
+      .eq('profile_id', user.id);
+  }
   if (extras.authorityAck) {
     await createSupabaseAdminClient()
       .from('organizations')
@@ -147,6 +155,7 @@ export async function completeCreatorOnboarding(
       p_categories: input.categories,
     },
     '/me/profile',
+    { faceVisibility: input.face === '' ? undefined : input.face },
   );
 }
 
