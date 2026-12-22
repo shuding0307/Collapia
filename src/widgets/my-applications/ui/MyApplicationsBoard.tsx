@@ -10,6 +10,7 @@ import {
   type MyApplicationCard,
   type MyApplicationTab,
 } from '@/entities/application';
+import { APPLICATION_RULES_NOTICE_ENABLED } from '@/shared/config/features';
 import { Link } from '@/shared/i18n';
 import { buttonStyles, EmptyState, InfoDisclosure, LinkTabs } from '@/shared/ui';
 
@@ -68,18 +69,20 @@ export function MyApplicationsBoard({ initialCards, tab }: Props) {
             count: counts[value],
           }))}
         />
-        <InfoDisclosure
-          label={t('rules.label')}
-          title={t('rules.title')}
-          trigger="hover"
-          className="md:w-72 md:shrink-0"
-        >
-          <ul className="flex flex-col gap-1">
-            {RULE_KEYS.map((key) => (
-              <li key={key}>{t(`rules.items.${key}`)}</li>
-            ))}
-          </ul>
-        </InfoDisclosure>
+        {APPLICATION_RULES_NOTICE_ENABLED && (
+          <InfoDisclosure
+            label={t('rules.label')}
+            title={t('rules.title')}
+            trigger="hover"
+            className="md:w-72 md:shrink-0"
+          >
+            <ul className="flex flex-col gap-1">
+              {RULE_KEYS.map((key) => (
+                <li key={key}>{t(`rules.items.${key}`)}</li>
+              ))}
+            </ul>
+          </InfoDisclosure>
+        )}
       </div>
 
       {visible.length > 0 ? (
