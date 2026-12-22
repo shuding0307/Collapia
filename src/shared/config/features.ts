@@ -40,3 +40,8 @@ export const JOB_QUESTION_PRESET_ENABLED = false;
 // 크리에이터의 "희망 단가" (프로필 편집 입력 · 프로필 카드 · 크리에이터 요약 · 공개 프로필 머리). 화면에서 뺌 (2026-12-22, 수현).
 // 저장된 값(rate_amount · currency)과 편집 화면의 상태는 그대로 두어서 다시 켜도 값이 남고, 저장해도 지워지지 않는다.
 export const CREATOR_RATE_ENABLED = false;
+
+// 샘플 영상 보관 · 삭제 · 만료 안내 (지원서 샘플 칸의 "보관 기간", 내 지원의 "샘플 보관 · 만료 규칙", 만료된 지원 카드의 샘플 삭제일,
+// 공고 작성의 상시 모집 규칙 중 샘플 삭제 문장). 화면에서 뺌 (2026-12-22, 수현). 영상 업로드 기능을 만든 뒤에 다시 보이게 한다.
+// 규칙 자체(삭제 예약 · 90일 만료 · 재지원)는 서버가 그대로 지킨다. 다시 켜기 전에 문구를 정책(policy/jobs-and-applications)과 맞춰 본다.
+export const SAMPLE_RETENTION_NOTICE_ENABLED = false;

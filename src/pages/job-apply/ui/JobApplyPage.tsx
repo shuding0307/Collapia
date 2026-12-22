@@ -7,13 +7,11 @@ import {
   ApplyMessageField,
   ApplyQuestionField,
   ApplySection,
-  MAX_PORTFOLIO_ITEMS,
-  PortfolioPicker,
   SampleLinkField,
 } from '@/features/apply-to-job';
 import { getMyApplicationForJob } from '@/entities/application/server';
 import { CreatorSummaryCard } from '@/entities/creator';
-import { getMyCreatorSummary, getMyPortfolioItems } from '@/entities/creator/server';
+import { getMyCreatorSummary } from '@/entities/creator/server';
 import { getJobById } from '@/entities/job/server';
 import { getViewer } from '@/entities/viewer';
 import { Link, redirect, type Locale } from '@/shared/i18n';
@@ -45,55 +43,59 @@ export async function JobApplyPage({ params }: Props) {
   }
   if (application?.status === 'rejected') redirect({ href: jobHref, locale: typedLocale });
 
-  const [t, creator, portfolio] = await Promise.all([
+  const [t, creator] = await Promise.all([
     getTranslations('apply'),
     getMyCreatorSummary(viewer?.id ?? ''),
-    getMyPortfolioItems(viewer?.id ?? ''),
   ]);
   if (!creator) redirect({ href: '/onboarding', locale: typedLocale });
   if (!creator) return null;
-  // 샘플 섹션은 공고가 샘플을 필수로 정했을 때만 있어서 뒤 번호가 하나씩 당겨진다.
-  const questionsNumber = job.sampleRequired ? 4 : 3;
+  // 1단계 구역은 순서대로 번호를 자동으로 매긴다. 샘플 구역은 공고가 샘플을 필수로 정했을 때만 들어가서
+  // 구역이 늘거나 줄어도 번호를 손으로 고치지 않는다. 2단계(질문)는 그다음 번호다.
+  const stepOneSections = [
+    {
+      id: 'apply-profile',
+      title: t('profile.title'),
+      aside: undefined,
+      body: (
+        <>
+          <CreatorSummaryCard
+            creator={creator}
+            trailing={
+              <Badge icon={<Check aria-hidden size={12} strokeWidth={1.5} />} className="shrink-0">
+                {t('profile.auto')}
+              </Badge>
+            }
+          />
+          <p className="text-sm text-neutral-500">{t('profile.hint')}</p>
+        </>
+      ),
+    },
+    ...(job.sampleRequired
+      ? [
+          {
+            id: 'apply-sample',
+            title: t('sample.title'),
+            aside: <Badge tone="accent">{t('sample.required')}</Badge>,
+            body: <SampleLinkField />,
+          },
+        ]
+      : []),
+  ];
+  const questionsNumber = stepOneSections.length + 1;
 
   const stepOne = (
     <>
-      <ApplySection id="apply-profile" number={1} title={t('profile.title')}>
-        <CreatorSummaryCard
-          creator={creator}
-          trailing={
-            <Badge icon={<Check aria-hidden size={12} strokeWidth={1.5} />} className="shrink-0">
-              {t('profile.auto')}
-            </Badge>
-          }
-        />
-        <p className="text-sm text-neutral-500">{t('profile.hint')}</p>
-      </ApplySection>
-
-      <ApplySection
-        id="apply-portfolio"
-        number={2}
-        title={t('portfolio.title')}
-        aside={
-          <span className="text-sm font-normal text-neutral-500">
-            {/* 샘플 영상이 필수가 아닌 공고는 포트폴리오 영상 고르기가 선택이다 */}
-            {!job.sampleRequired && `${t('portfolio.optional')} `}
-            {t('portfolio.max', { max: MAX_PORTFOLIO_ITEMS })}
-          </span>
-        }
-      >
-        <PortfolioPicker items={portfolio} />
-      </ApplySection>
-
-      {job.sampleRequired && (
+      {stepOneSections.map((section, index) => (
         <ApplySection
-          id="apply-sample"
-          number={3}
-          title={t('sample.title')}
-          aside={<Badge tone="accent">{t('sample.required')}</Badge>}
+          key={section.id}
+          id={section.id}
+          number={index + 1}
+          title={section.title}
+          aside={section.aside}
         >
-          <SampleLinkField />
+          {section.body}
         </ApplySection>
-      )}
+      ))}
     </>
   );
 
