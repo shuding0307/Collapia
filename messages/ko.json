@@ -2642,7 +2642,6 @@
       "next": "다음 · 질문 답변",
       "previous": "이전"
     },
-    "notice": "제출하면 상태가 \"지원 완료\"로 시작해요. 회사가 지원서를 보고 먼저 채팅을 걸면 대화할 수 있어요.",
     "errors": {
       "sampleRequired": "샘플 영상 링크를 붙여 넣어 주세요.",
       "sampleInvalid": "구글 드라이브(drive.google.com) 링크만 받아요.",
