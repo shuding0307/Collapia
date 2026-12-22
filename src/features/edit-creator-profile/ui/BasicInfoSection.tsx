@@ -59,21 +59,22 @@ export function BasicInfoSection({ profile }: Props) {
 
   const router = useRouter();
   // 활동명·프로필 주소가 헤더(프로필 메뉴)에도 쓰여서 저장하면 새로 읽는다.
+  const input = {
+    displayName,
+    headline,
+    bio,
+    country,
+    languages,
+    faceVisibility: face,
+    rateAmount,
+    currency,
+    categories,
+    handle,
+  };
   const form = useSectionSave(
-    () =>
-      saveBasicInfo({
-        displayName,
-        headline,
-        bio,
-        country,
-        languages,
-        faceVisibility: face,
-        rateAmount,
-        currency,
-        categories,
-        handle,
-      }),
+    () => saveBasicInfo(input),
     () => router.refresh(),
+    input,
   );
   const errors = form.fieldErrors;
 
@@ -84,6 +85,7 @@ export function BasicInfoSection({ profile }: Props) {
       save={{
         onSave: form.save,
         isPending: form.isPending,
+        isDirty: form.isDirty,
         status: form.status,
         message: form.message,
       }}

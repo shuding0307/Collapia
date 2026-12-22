@@ -29,8 +29,12 @@ export function PortfolioSection({ profile }: Props) {
   const [draftError, setDraftError] = useState('');
   const form = useSectionSave(
     () => savePortfolioLinks(items),
-    ({ idMap }) =>
-      setItems((prev) => prev.map((item) => ({ ...item, id: idMap[item.id] ?? item.id }))),
+    ({ idMap }) => {
+      setItems((prev) => prev.map((item) => ({ ...item, id: idMap[item.id] ?? item.id })));
+      // 임시 id 가 실제 id 로 바뀐 값을 새 기준으로 잡는다 (사용자가 고친 게 아니다)
+      form.rebase();
+    },
+    items,
   );
 
   function platformLabel(url: string) {
@@ -67,6 +71,7 @@ export function PortfolioSection({ profile }: Props) {
       save={{
         onSave: form.save,
         isPending: form.isPending,
+        isDirty: form.isDirty,
         status: form.status,
         message: form.message,
       }}
