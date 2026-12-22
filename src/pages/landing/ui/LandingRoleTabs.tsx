@@ -42,7 +42,7 @@ export function RoleTabList({ className }: { className?: string }) {
               aria-controls={`${baseId}-${value}-panel`}
               onClick={() => setRole(value)}
               className={cn(
-                'h-10 rounded-full px-4 text-[15px] transition-colors md:px-5',
+                'h-10 rounded-full px-4 text-base transition-colors md:px-5',
                 isActive
                   ? 'bg-accent font-semibold text-neutral-0'
                   : 'font-medium text-neutral-600 hover:text-brand-deep',
