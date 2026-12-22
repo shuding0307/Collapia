@@ -149,6 +149,11 @@
         "description": "Join brand campaigns that fit you and create new ways to earn.",
         "primary": "Browse jobs",
         "secondary": "Join a collaboration"
+      },
+      "coaching": {
+        "title": "Not sure how to start as a UGC creator?",
+        "description": "We're preparing 1:1 coaching that covers filming, editing and building your portfolio.",
+        "cta": "Join the coaching interest survey"
       }
     },
     "brand": {
