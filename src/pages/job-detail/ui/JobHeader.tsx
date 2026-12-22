@@ -2,7 +2,12 @@ import { BadgeCheck } from 'lucide-react';
 import { getLocale, getTranslations } from 'next-intl/server';
 
 import { ReportButton } from '@/features/report-content';
-import { TranslatableText, TranslateToggleButton } from '@/features/translate-job-content';
+import {
+  AdminTranslatedText,
+  ShowOriginalButton,
+  TranslatableText,
+  TranslateToggleButton,
+} from '@/features/translate-job-content';
 import { JobConditionGrid, type JobDetail } from '@/entities/job';
 import { formatMoney } from '@/shared/lib';
 import { Link, toLanguageLabel } from '@/shared/i18n';
@@ -73,7 +78,14 @@ export async function JobHeader({ job }: Props) {
           id="job-title"
           className="col-span-2 row-start-2 text-xl font-semibold text-neutral-900 md:col-span-1 md:col-start-2 md:row-start-1 md:text-2xl"
         >
-          {job.translation ? (
+          {job.adminOriginal ? (
+            <AdminTranslatedText
+              translated={job.title}
+              translatedLang={job.contentLang}
+              original={job.adminOriginal.title}
+              originalLang={job.adminOriginal.lang}
+            />
+          ) : job.translation ? (
             <TranslatableText
               original={job.title}
               originalLang={job.contentLang}
@@ -86,10 +98,11 @@ export async function JobHeader({ job }: Props) {
         </h1>
       </div>
 
-      {(hasTranslation || job.status !== 'open') && (
+      {(hasTranslation || job.adminOriginal || job.status !== 'open') && (
         <div className="flex flex-wrap items-center gap-2">
           {job.status !== 'open' && <Badge>{t(`status.${job.status}`)}</Badge>}
           {hasTranslation && <TranslateToggleButton />}
+          {job.adminOriginal && <ShowOriginalButton />}
         </div>
       )}
 

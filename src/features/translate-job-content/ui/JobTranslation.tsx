@@ -70,3 +70,46 @@ export function TranslatableText({
 export function TranslateToggleButton() {
   return TRANSLATION_ENABLED ? <TranslateToggleButtonInner /> : null;
 }
+
+interface AdminTranslatedProps {
+  /** 운영팀이 번역해 채운 글 (기본으로 보인다) */
+  translated: string;
+  translatedLang: string;
+  /** 브랜드가 쓴 원문 */
+  original: string;
+  originalLang: string;
+  className?: string;
+}
+
+// 운영팀이 번역한 글은 기본으로 보여 주고, "원문 보기"를 누르면 브랜드가 쓴 원문으로 바꾼다 (JobTranslationProvider 의 같은 상태를 쓴다).
+export function AdminTranslatedText({
+  translated,
+  translatedLang,
+  original,
+  originalLang,
+  className,
+}: AdminTranslatedProps) {
+  const { isTranslated: isOriginal } = useContext(TranslationContext);
+  return (
+    <span lang={isOriginal ? originalLang : translatedLang} className={className}>
+      {isOriginal ? original : translated}
+    </span>
+  );
+}
+
+// 작은 "원문 보기 / 번역 보기" 버튼. 운영팀이 번역한 공고에만 둔다.
+export function ShowOriginalButton() {
+  const t = useTranslations('jobDetail.adminTranslated');
+  const { isTranslated: isOriginal, toggle } = useContext(TranslationContext);
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      aria-pressed={isOriginal}
+      className="inline-flex items-center gap-1 self-start text-xs text-neutral-500 underline underline-offset-2 transition-colors hover:text-neutral-900"
+    >
+      <Languages aria-hidden size={14} strokeWidth={1.5} />
+      {isOriginal ? t('showTranslation') : t('showOriginal')}
+    </button>
+  );
+}

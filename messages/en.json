@@ -2558,7 +2558,11 @@
       "usageRights": "Usage rights",
       "videoSpecText": "Up to {seconds}s · {videos} per creator"
     },
-    "partyNotice": "COLLAPIA connects brands and creators and is not a party to collaboration agreements. When you are selected, both sides must accept the collaboration terms before the collaboration starts."
+    "partyNotice": "COLLAPIA connects brands and creators and is not a party to collaboration agreements. When you are selected, both sides must accept the collaboration terms before the collaboration starts.",
+    "adminTranslated": {
+      "showOriginal": "View original",
+      "showTranslation": "View translation"
+    }
   },
   "creator": {
     "face": {

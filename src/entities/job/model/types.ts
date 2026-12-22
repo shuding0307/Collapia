@@ -80,6 +80,8 @@ export interface JobDetail extends JobSummary {
   /** 제목·브리프가 쓰인 언어 (화면 언어와 다르면 "번역 보기") */
   contentLang: 'ko' | 'en';
   brief: string;
+  /** 보여 주는 제목·브리프가 운영팀이 번역해 채운 것이면, 브랜드가 쓴 원문 ("원문 보기") */
+  adminOriginal?: { lang: 'ko' | 'en'; title: string; brief: string } | null;
   /** 번역문. translateText (ADR-0017) 로 만든다 (번역 연결 전이라 아직 없다). */
   translation: { title: string; brief: string; questions: Record<string, string> } | null;
   referenceVideos: ReferenceVideo[];
