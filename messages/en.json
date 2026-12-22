@@ -2853,7 +2853,11 @@
       "description": "Optional. You can add several accounts per platform.",
       "none": "No accounts added.",
       "url": "Account link",
-      "urlPlaceholder": "https://www.tiktok.com/@account",
+      "urlPlaceholder": {
+        "tiktok": "https://www.tiktok.com/@account",
+        "instagram": "https://www.instagram.com/account/",
+        "youtube": "https://www.youtube.com/@account"
+      },
       "label": "Account name",
       "labelPlaceholder": "e.g. App-only account",
       "accountDescription": "Description",

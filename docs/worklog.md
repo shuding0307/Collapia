@@ -6,6 +6,12 @@
 
 ---
 
+## 2026-12-22 (SNS 계정 주소 입력 예시를 플랫폼별로)
+
+- 한 것(수현 요청): 프로필 편집의 SNS 계정 추가에서 주소 입력 칸의 예시(placeholder)가 항상 TikTok 주소였던 것을 플랫폼에 맞게 바꿨다: TikTok `https://www.tiktok.com/@계정`, Instagram `https://www.instagram.com/계정/`, YouTube `https://www.youtube.com/@계정` (영어는 `@account`). `editProfile.sns.urlPlaceholder` 를 플랫폼별 키로 나눔.
+
+---
+
 ## 2026-12-22 (내 협업 안내 문구 제거)
 
 - 정한 것(수현): 내 협업 목록 맨 아래의 안내 상자("브랜드별로 묶어서 보여줘요. 본인만 볼 수 있어요. 조건 확인, 활동 계정 등록, 웜업 제출, 보완 요청은 맨 위에 모아요.")를 뺀다. 화면 구성(브랜드별 묶음, 해야 할 일을 맨 위)은 그대로이고 설명 문구만 지웠다. `myCollabs.list.note` 메시지 키도 지움.
