@@ -2642,7 +2642,7 @@
       "answerInvalid": "Check the format of your answer.",
       "messageTooLong": "Keep it to 1,000 characters or fewer."
     },
-    "partyNotice": "COLLAPIA is a platform and not a party to collaboration agreements. If you are selected, you review the brand's terms and details and agree before the collaboration starts."
+    "partyNotice": "COLLAPIA is a platform and not a party to collaboration agreements. If you are selected, you review the brand's terms and details."
   },
   "application": {
     "status": {

@@ -2642,7 +2642,7 @@
       "answerInvalid": "답변 형식을 확인해 주세요.",
       "messageTooLong": "1,000자 이하로 적어 주세요."
     },
-    "partyNotice": "COLLAPIA 는 중개 플랫폼이며 협업 계약의 당사자가 아니에요. 선정되면 회사가 낸 조건과 브랜드 정보를 확인하고 동의한 뒤에 협업이 시작돼요."
+    "partyNotice": "COLLAPIA 는 중개 플랫폼이며 협업 계약의 당사자가 아니에요. 선정되면 회사가 낸 조건과 브랜드 정보를 확인하고"
   },
   "application": {
     "status": {
