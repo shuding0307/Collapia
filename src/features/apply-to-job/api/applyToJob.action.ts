@@ -70,22 +70,19 @@ export async function applyToJob(
     .eq('job_id', job.id);
   const { error } = await supabase.rpc('apply_to_job', {
     p_job_id: job.id,
-    p_portfolio_item_ids: input.portfolioIds,
     p_sample_urls: input.sampleUrl ? [input.sampleUrl] : [],
     p_answers: toRpcAnswers((questions ?? []) as unknown as RawQuestion[], input.answers),
     p_cover_note: input.message || undefined,
   });
   if (error) {
     if (error.message === 'VALIDATION_FAILED') {
-      // 검사에 걸린 칸을 알려 준다 (details: sample_urls · portfolio_item_ids · answer:{질문 id})
+      // 검사에 걸린 칸을 알려 준다 (details: sample_urls · answer:{질문 id})
       const detail = error.details ?? '';
       const field = detail.startsWith('answer:')
         ? `${ANSWER_FIELD_PREFIX}${detail.slice('answer:'.length)}`
         : detail === 'sample_urls'
           ? 'sampleUrl'
-          : detail === 'portfolio_item_ids'
-            ? 'portfolio'
-            : null;
+          : null;
       const code = detail.startsWith('answer:') ? 'answerInvalid' : 'sampleInvalid';
       return {
         ...fail(

@@ -2588,16 +2588,6 @@
       "auto": "Attached automatically",
       "hint": "Your contact details are not attached."
     },
-    "portfolio": {
-      "title": "Choose videos from your portfolio",
-      "optional": "(Optional)",
-      "max": "(up to {max})",
-      "selected": "Selected",
-      "thumbnail": "Thumbnail",
-      "limitReached": "You can choose up to {max}.",
-      "empty": "Your portfolio has no videos yet. Add a video link and you can choose it here.",
-      "emptyAction": "Add to portfolio"
-    },
     "sample": {
       "title": "Sample video for this job",
       "required": "Required",
@@ -2648,7 +2638,6 @@
     "errors": {
       "sampleRequired": "Paste a link to your sample video.",
       "sampleInvalid": "Only Google Drive (drive.google.com) links are accepted.",
-      "portfolioLimit": "You can choose up to 3 portfolio videos.",
       "answerRequired": "This question is required. Please answer it.",
       "answerInvalid": "Check the format of your answer.",
       "messageTooLong": "Keep it to 1,000 characters or fewer."
