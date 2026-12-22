@@ -2,17 +2,11 @@ import type { Metadata } from 'next';
 import { Suspense } from 'react';
 
 import { BrandPage, BrandPageSkeleton } from '@/pages/brand-page';
-import { listMockOrgSlugs } from '@/entities/org';
 import { getOrganizationMeta } from '@/entities/org/server';
 import { pageMetadata, snippet } from '@/shared/lib';
 
 interface Props {
   params: Promise<{ locale: string; slug: string }>;
-}
-
-// 5단계에서 ISR + revalidateTag('org:{orgId}') 로 바꾼다. 목업은 가짜 브랜드 slug 를 미리 만들어 둔다.
-export function generateStaticParams() {
-  return listMockOrgSlugs().map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

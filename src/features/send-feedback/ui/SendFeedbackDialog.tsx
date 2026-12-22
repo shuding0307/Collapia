@@ -47,7 +47,7 @@ function FeedbackForm({ onClose }: { onClose: () => void }) {
 
   function submit() {
     startTransition(async () => {
-      // 스크린샷은 먼저 운영팀만 보는 비공개 버킷에 올린다. 미리보기 역할은 올리지 않는다.
+      // 스크린샷은 먼저 운영팀만 보는 비공개 버킷에 올린다.
       const screenshots: string[] = [];
       if (files.length <= FEEDBACK_SCREENSHOTS_MAX) {
         for (const file of files) {

@@ -1,4 +1,3 @@
-export { getManagerById, listMockManagerIds } from './api/getManagerById.query';
 export {
   MANAGER_SPECIALTIES,
   type ManagerBrandLink,

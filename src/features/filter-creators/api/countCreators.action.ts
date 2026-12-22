@@ -11,7 +11,7 @@ export async function countCreators(query: string): Promise<number> {
   if (viewer?.role !== 'company' && viewer?.role !== 'manager') return 0;
   const filters = parseCreatorFilters(new URLSearchParams(query.slice(0, 1000)));
   try {
-    return await countCreatorsFor(viewer.id, filters);
+    return await countCreatorsFor(filters);
   } catch {
     // 인증 전 브랜드 등 DB 가 거절하면 숫자를 보여주지 않는다
     return 0;

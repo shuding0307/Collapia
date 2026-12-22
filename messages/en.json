@@ -74,14 +74,6 @@
   "feedback": {
     "fab": "Send feedback"
   },
-  "previewRole": {
-    "label": "Preview role",
-    "guest": "Signed out",
-    "creator": "Creator",
-    "company": "Company",
-    "manager": "Manager",
-    "admin": "Admin"
-  },
   "landing": {
     "tabs": {
       "label": "Choose who this is for",
@@ -120,6 +112,8 @@
         "sample": "Samples are visible only to that brand",
         "status": "Track every application at a glance",
         "example": {
+          "jobTitle": "App review canvas UGC · 30 videos",
+          "orgName": "FitPlan",
           "open": "Open",
           "label": "Example brand campaign",
           "pay": "Pay",
@@ -3165,8 +3159,7 @@
       "stepOneMissing": "Some fields still need filling in. Check the messages in red.",
       "errorTitle": "Couldn't save",
       "errorClose": "OK",
-      "missingFields": "Needs attention: {fields}",
-      "previewNotSaved": "Preview roles can't save jobs. Please log in with a real account."
+      "missingFields": "Needs attention: {fields}"
     },
     "fieldNames": {
       "orgId": "Brand",

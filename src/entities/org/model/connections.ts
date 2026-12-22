@@ -43,10 +43,12 @@ export interface OrgConnections {
 // 초대는 14일 동안 유효하다 (DB `org_invites.expires_at` 기본값 그대로, 2026-12-05 결정).
 export const INVITE_VALID_DAYS = 14;
 
-// 목업에서 "오늘". 렌더 중에 현재 시각을 읽으면 Cache Components 가 막아서 고정값을 쓴다.
-export const MOCK_TODAY = '2026-12-05';
+// 오늘 ("YYYY-MM-DD", UTC 기준). 요청 시점에 정해지는 화면과 이벤트 처리에서만 부른다.
+export function todayIso() {
+  return new Date().toISOString().slice(0, 10);
+}
 
-export function daysUntil(date: string, from: string = MOCK_TODAY) {
+export function daysUntil(date: string, from: string) {
   const diff = (Date.parse(`${date}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000;
   return Math.max(0, Math.round(diff));
 }

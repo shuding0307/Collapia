@@ -7,18 +7,17 @@ import { createSupabaseServerClient } from '@/shared/api/supabase/server';
 import { getAvatarUrl, isOwnAvatarPath } from '@/shared/api/uploads/avatar';
 import { removeAvatarFile } from '@/shared/api/uploads/avatar.server';
 import { normalizeLanguages } from '@/shared/config/languages';
-import { ERROR_CODES, fail, isUuid, ok, type ActionResult, type ErrorCode } from '@/shared/lib';
+import { ERROR_CODES, fail, ok, type ActionResult, type ErrorCode } from '@/shared/lib';
 
 import { validateManagerProfile, type ManagerProfileInput } from '../model/validate';
 
 // 매니저 프로필 편집 저장 (spec/profiles.md 04). 실제 매니저는 save_manager_profile RPC 로 한 번에 저장한다 (RLS: 본인 행만).
-// 미리보기 역할(가짜 id)은 검증까지만 하는 목업이다.
 async function guard() {
   const [tErrors, viewer] = await Promise.all([getTranslations('errors'), getViewer()]);
   if (!viewer) return { failure: fail('UNAUTHENTICATED' as const, tErrors('UNAUTHENTICATED')) };
   if (viewer.role !== 'manager')
     return { failure: fail('FORBIDDEN' as const, tErrors('FORBIDDEN')) };
-  return { tErrors, viewer, isReal: isUuid(viewer.id) };
+  return { tErrors, viewer };
 }
 
 export async function saveManagerProfile(raw: ManagerProfileInput): Promise<ActionResult<null>> {
@@ -44,8 +43,6 @@ export async function saveManagerProfile(raw: ManagerProfileInput): Promise<Acti
     );
     return fail('VALIDATION_FAILED', checked.tErrors('VALIDATION_FAILED'), fieldErrors);
   }
-  if (!checked.isReal) return ok(null);
-
   const supabase = await createSupabaseServerClient();
   const { error } = await supabase.rpc('save_manager_profile', {
     p_manager: {
@@ -71,7 +68,6 @@ export async function saveManagerAvatar(
 ): Promise<ActionResult<{ avatarUrl: string | null }>> {
   const checked = await guard();
   if (checked.failure) return checked.failure;
-  if (!checked.isReal) return ok({ avatarUrl: null });
 
   const userId = checked.viewer.id;
   if (path !== null && !isOwnAvatarPath(path, userId)) {

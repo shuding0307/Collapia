@@ -12,9 +12,8 @@ import {
   CREATORS_PER_PAGE,
   type CreatorSearchCard,
   type CreatorSearchFilters,
+  type CreatorSearchResult,
 } from '../model/search';
-
-import type { CreatorSearchResult } from './searchCreators.query';
 
 function isCategory(value: string): value is CreatorCategory {
   return (CREATOR_CATEGORIES as readonly string[]).includes(value);

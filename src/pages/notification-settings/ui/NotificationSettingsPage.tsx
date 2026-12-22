@@ -26,7 +26,7 @@ export async function NotificationSettingsPage({ params }: Props) {
 
   const [t, settings] = await Promise.all([
     getTranslations('notificationSettings'),
-    getNotificationSettings(viewer.id),
+    getNotificationSettings(),
   ]);
 
   return (

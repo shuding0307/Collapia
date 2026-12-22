@@ -5,7 +5,6 @@ import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 
 import {
-  CHAT_MOCK_NOW,
   formatDayLabel,
   MessageItem,
   toSeoulMinute,
@@ -23,7 +22,6 @@ import { ChatRequestBar } from '@/features/respond-chat-request';
 import { MessageComposer } from '@/features/send-message';
 import { TranslateMessage } from '@/features/translate-message';
 import { Link } from '@/shared/i18n';
-import { isUuid } from '@/shared/lib';
 import { BottomSheet, Button, buttonStyles, Card, EmptyState, Notice } from '@/shared/ui';
 
 import { JobThreadList } from './JobThreadList';
@@ -37,7 +35,7 @@ interface Props {
   now: string;
 }
 
-// 11 대화 화면: 헤더, 안내, 메시지, 입력, (PC) 오른쪽 패널. 보낸 메시지·상태 변경·차단은 이 화면의 상태에서 바로 바뀐다 (목업: 새로고침하면 처음으로).
+// 11 대화 화면: 헤더, 안내, 메시지, 입력, (PC) 오른쪽 패널. 보낸 메시지·상태 변경·차단은 이 화면의 상태에서 바로 바뀐다.
 export function ChatRoom({ conversation, viewerSide, now }: Props) {
   const t = useTranslations('chat');
   const locale = useLocale();
@@ -84,7 +82,7 @@ export function ChatRoom({ conversation, viewerSide, now }: Props) {
       {
         kind: 'system',
         id: `s-${thread.id}-${next}`,
-        at: isUuid(conversation.id) ? toSeoulMinute() : CHAT_MOCK_NOW,
+        at: toSeoulMinute(),
         event: 'status_changed',
         jobId: thread.jobId,
         jobTitle: thread.jobTitle,

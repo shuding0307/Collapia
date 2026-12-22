@@ -9,7 +9,7 @@ export interface CollaborationStep {
   id: string;
   /** account: 공고 플랫폼마다 자동으로 생기는 활동 계정 등록 (필수, 지울 수 없다) */
   kind: 'account' | 'warmup';
-  /** 활동 계정 등록 단계의 플랫폼 (목업 · 예전 데이터는 없다) */
+  /** 활동 계정 등록 단계의 플랫폼 (예전 데이터는 없다) */
   platform?: 'tiktok' | 'instagram' | 'youtube' | null;
   title: string;
   description: string;
@@ -19,7 +19,7 @@ export interface CollaborationStep {
   submission: {
     link: string | null;
     photoCount: number;
-    /** 인증 사진 서명 URL (실제 협업만, 10분). 목업이거나 만들지 못한 사진은 없음 */
+    /** 인증 사진 서명 URL (10분). 만들지 못한 사진은 없음 */
     photoUrls?: (string | null)[];
     note: string | null;
     /** "YYYY-MM-DD" */
@@ -135,7 +135,7 @@ export interface Collaboration {
   conversationId: string | null;
   /** 후기를 이미 썼는지 */
   reviewed: boolean;
-  /** 후기 기간(활동 중이거나 종료 후 14일 안)이 열려 있는지. 실제 협업은 읽을 때 정하고, 목업은 비워 두고 목업 기준일로 계산한다 */
+  /** 후기 기간(활동 중이거나 종료 후 14일 안)이 열려 있는지. 읽을 때 정한다 */
   reviewWindowOpen?: boolean;
 }
 
@@ -149,8 +149,6 @@ export const COLLABORATION_TABS = [
 ] as const;
 export type CollaborationTab = (typeof COLLABORATION_TABS)[number];
 
-// 목업에서 "오늘". 후기 쓰기 기간(종료 후 14일) 계산에 쓴다. 렌더 중에 현재 시각을 읽으면 Cache Components 가 막아서 고정값을 쓴다.
-export const COLLABORATION_MOCK_DAY = '2026-12-05';
 export const REVIEW_WINDOW_DAYS = 14;
 // 크리에이터가 조건에 동의해야 하는 기한 (초안, policy/collaboration-agreement)
 export const AGREEMENT_RESPONSE_DAYS = 7;

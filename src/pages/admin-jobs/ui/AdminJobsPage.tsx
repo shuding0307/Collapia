@@ -21,10 +21,7 @@ export async function AdminJobsPage({ params }: Props) {
   if (viewer?.role !== 'admin') redirect({ href: '/', locale: locale as Locale });
   await requireMfa(viewer, '/admin/jobs', locale as Locale);
 
-  const [t, jobs] = await Promise.all([
-    getTranslations('adminJobs'),
-    listAdminJobs(viewer?.id ?? ''),
-  ]);
+  const [t, jobs] = await Promise.all([getTranslations('adminJobs'), listAdminJobs()]);
 
   return (
     <PageContainer className="flex flex-col gap-6">

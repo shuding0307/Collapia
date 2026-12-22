@@ -1,18 +1,12 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 
-import {
-  CHAT_MOCK_NOW,
-  CHAT_TABS,
-  chatViewerFrom,
-  toSeoulMinute,
-  type ChatTab,
-} from '@/entities/chat';
+import { CHAT_TABS, chatViewerFrom, toSeoulMinute, type ChatTab } from '@/entities/chat';
 import { getConversation, listConversations } from '@/entities/chat/server';
 import { getViewer } from '@/entities/viewer';
 import { ConversationListRefresher } from '@/features/receive-messages';
 import { redirect, type Locale } from '@/shared/i18n';
-import { isUuid, loginHref } from '@/shared/lib';
+import { loginHref } from '@/shared/lib';
 import { PageContainer } from '@/shared/ui';
 import { ChatRoom } from '@/widgets/chat-room';
 
@@ -47,8 +41,8 @@ export async function ChatPage({ params, searchParams }: Props) {
     id ? getConversation(id, context) : null,
   ]);
   if (id && !active) notFound();
-  // 실제 계정은 서울 지금, 미리보기 역할은 목업 기준 시각. 쿠키를 읽은 뒤라 요청 시점에 정해진다.
-  const now = isUuid(context.viewerId) ? toSeoulMinute() : CHAT_MOCK_NOW;
+  // 서울 지금. 쿠키를 읽은 뒤라 요청 시점에 정해진다.
+  const now = toSeoulMinute();
 
   const requestExpiry: Record<string, string> = {};
   if (active?.request) requestExpiry[active.id] = active.request.expiresOn;
@@ -64,7 +58,7 @@ export async function ChatPage({ params, searchParams }: Props) {
 
   return (
     <PageContainer className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-[20rem_minmax(0,1fr)]">
-      <ConversationListRefresher enabled={isUuid(context.viewerId)} />
+      <ConversationListRefresher enabled />
       <div className={id ? 'hidden md:block' : undefined}>
         <ConversationList
           conversations={conversations}

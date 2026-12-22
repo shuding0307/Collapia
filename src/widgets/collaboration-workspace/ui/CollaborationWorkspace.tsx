@@ -7,7 +7,7 @@ import { useState } from 'react';
 import {
   approvedCount,
   canWriteReview,
-  collaborationToday,
+  toSeoulDay,
   deriveStage,
   type Collaboration,
   type CollaborationStage,
@@ -47,7 +47,7 @@ function isGroupedAccountStep(step: CollaborationStep) {
 }
 
 // 15 협업 상세 · 웜업 진행 (크리에이터용): 진행 바, 처음에는 조건 확인(동의 / 거절), 장기는 활동 계정 등록 + 웜업 단계 제출, 오른쪽에 진행 안내·채팅·브랜드 페이지·후기.
-// 제출·동의하면 이 화면의 단계가 바로 바뀐다 (목업: 새로고침하면 처음으로).
+// 제출·동의하면 이 화면의 단계가 바로 바뀐다.
 export function CollaborationWorkspace({ initial }: Props) {
   const t = useTranslations('myCollabs.detail');
   const tStage = useTranslations('myCollabs.detail.progress');
@@ -82,7 +82,7 @@ export function CollaborationWorkspace({ initial }: Props) {
       agreement: {
         ...current.agreement,
         status: 'accepted',
-        respondedOn: collaborationToday(current.id),
+        respondedOn: toSeoulDay(),
       },
     }));
   }
@@ -91,12 +91,12 @@ export function CollaborationWorkspace({ initial }: Props) {
     setCollaboration((current) => ({
       ...current,
       stage: 'ended',
-      endedOn: collaborationToday(current.id),
+      endedOn: toSeoulDay(),
       endedReason: 'agreement_declined',
       agreement: {
         ...current.agreement,
         status: 'declined',
-        respondedOn: collaborationToday(current.id),
+        respondedOn: toSeoulDay(),
       },
     }));
   }
@@ -236,7 +236,6 @@ export function CollaborationWorkspace({ initial }: Props) {
                   <ActivityAccountsForm
                     collaborationId={collaboration.id}
                     steps={accountSteps}
-                    agreementStatus="accepted"
                     statusLabel={(status) => tStep(status)}
                     onSubmitted={handleSubmitted}
                   />
@@ -294,7 +293,6 @@ export function CollaborationWorkspace({ initial }: Props) {
                         collaborationId={collaboration.id}
                         step={step}
                         isResubmit={step.status === 'revision'}
-                        agreementStatus="accepted"
                         onSubmitted={(input, submittedOn) =>
                           handleSubmitted(step, input, submittedOn)
                         }

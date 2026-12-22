@@ -38,7 +38,7 @@ export function ReviewPanel({ request, onReviewed }: Props) {
 
   function run(input: ReviewInput) {
     startTransition(async () => {
-      const result = await reviewVerification(request.id, request.status, input);
+      const result = await reviewVerification(request.id, input);
       if (result.ok) {
         setIsRevokeOpen(false);
         setErrors({});

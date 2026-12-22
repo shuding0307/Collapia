@@ -8,11 +8,11 @@
 
 import { getTranslations } from 'next-intl/server';
 
-import { isVerifiedOrgName } from '@/entities/org';
+import { isVerifiedOrgName } from '@/entities/org/server';
 import { getViewer } from '@/entities/viewer';
 import { createSupabaseAdminClient } from '@/shared/api/supabase/admin';
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
-import { fail, isUuid, ok, type ActionResult } from '@/shared/lib';
+import { fail, ok, type ActionResult } from '@/shared/lib';
 
 import { validateNewBrand, type NewBrandInput } from '../model/validate';
 export async function createBrand(input: NewBrandInput): Promise<ActionResult<{ name: string }>> {
@@ -34,7 +34,6 @@ export async function createBrand(input: NewBrandInput): Promise<ActionResult<{ 
     );
     return fail('VALIDATION_FAILED', tErrors('VALIDATION_FAILED'), fieldErrors);
   }
-  if (!isUuid(viewer.id)) return ok({ name: input.name.trim() });
   const supabase = await createSupabaseServerClient();
   const { data: orgId, error } = await supabase.rpc('create_organization', {
     p_name: input.name.trim(),

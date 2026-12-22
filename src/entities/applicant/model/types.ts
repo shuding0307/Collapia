@@ -27,7 +27,7 @@ export interface TeamNote {
   body: string;
   /** "YYYY-MM-DDTHH:mm" */
   at: string;
-  /** 내가 쓴 메모인지 (지우기는 작성자만). 목업은 비워 두고 누구나 지울 수 있게 보여 준다 */
+  /** 내가 쓴 메모인지 (지우기는 작성자만) */
   isMine?: boolean;
 }
 
@@ -96,6 +96,3 @@ export interface ApplicantFilters {
   language: string | null;
   sample: SampleFilter | null;
 }
-
-// 목업에서 "지금". 불합격 되돌리기 24시간 계산에 쓴다. 렌더 중에 현재 시각을 읽으면 Cache Components 가 막아서 고정값을 쓴다.
-export const APPLICANT_MOCK_NOW = '2026-12-05T18:00';

@@ -84,3 +84,10 @@ export function serializeBrandFilters(filters: BrandFilters): URLSearchParams {
 export function isUnfilteredBrandQuery(filters: BrandFilters) {
   return serializeBrandFilters({ ...filters, page: 1 }).toString() === '';
 }
+
+export interface BrandSearchPage {
+  items: BrandCard[];
+  total: number;
+  page: number;
+  totalPages: number;
+}

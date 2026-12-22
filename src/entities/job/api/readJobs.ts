@@ -10,7 +10,7 @@ import { getAvatarUrl } from '@/shared/api/uploads/avatar';
 
 import { pickJobText } from '../lib/localizedJobText';
 
-import type { StudioJobRow } from './listStudioJobs.query';
+import type { StudioJobRow } from '../model/list';
 import type { JobFilters } from '../model/filters';
 import type {
   CurrencyCode,
@@ -162,7 +162,6 @@ async function keywordCondition(keyword: string) {
 }
 
 // 공고 찾기: 게시 중 공고를 검색·필터·정렬해 앞에서부터 limit 개와 전체 개수를 돌려준다 (limit 0 이면 개수만).
-// 정렬은 getJobs.query 의 compareJobs 와 같다.
 export async function searchOpenJobs(
   filters: JobFilters,
   limit: number,

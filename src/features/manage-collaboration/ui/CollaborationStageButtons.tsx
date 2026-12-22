@@ -2,7 +2,6 @@
 
 import { useTranslations } from 'next-intl';
 
-import type { CollaborationStage, StepStatus } from '@/entities/collaboration';
 import { ConfirmActionButton } from '@/shared/ui';
 
 import { endCollaboration, startActivity } from '../api/collaborationActions.action';
@@ -11,17 +10,11 @@ interface StartProps {
   collaborationId: string;
   /** 모든 단계가 승인되면 켜진다 */
   enabled: boolean;
-  stepStatuses: StepStatus[];
   onDone: () => void;
 }
 
 // "활동 시작": 누르면 "정식 활동을 시작할까요?" 확인 뒤 임명된다.
-export function StartActivityButton({
-  collaborationId,
-  enabled,
-  stepStatuses,
-  onDone,
-}: StartProps) {
+export function StartActivityButton({ collaborationId, enabled, onDone }: StartProps) {
   const t = useTranslations('collabs.stage');
   if (!enabled) {
     return (
@@ -42,7 +35,7 @@ export function StartActivityButton({
       description={t('startBody')}
       confirmLabel={t('start')}
       cancelLabel={t('close')}
-      onConfirm={() => startActivity(collaborationId, stepStatuses)}
+      onConfirm={() => startActivity(collaborationId)}
       onDone={onDone}
     />
   );
@@ -51,12 +44,11 @@ export function StartActivityButton({
 interface EndProps {
   collaborationId: string;
   enabled: boolean;
-  stage: CollaborationStage;
   onDone: () => void;
 }
 
 // "협업 종료": 종료한 협업은 다시 열 수 없다.
-export function EndCollaborationButton({ collaborationId, enabled, stage, onDone }: EndProps) {
+export function EndCollaborationButton({ collaborationId, enabled, onDone }: EndProps) {
   const t = useTranslations('collabs.stage');
   if (!enabled) {
     return (
@@ -76,7 +68,7 @@ export function EndCollaborationButton({ collaborationId, enabled, stage, onDone
       description={t('endBody')}
       confirmLabel={t('end')}
       cancelLabel={t('close')}
-      onConfirm={() => endCollaboration(collaborationId, stage)}
+      onConfirm={() => endCollaboration(collaborationId)}
       onDone={onDone}
     />
   );

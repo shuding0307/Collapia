@@ -7,7 +7,6 @@ import { createSupabaseServerClient } from '@/shared/api/supabase/server';
 import { fail, isUuid, ok, type ActionResult } from '@/shared/lib';
 
 // 관심 공고 저장·해제 (API 3-5 saveJob · unsaveJob). 크리에이터 본인만 (RLS: 본인 행만 넣고 지울 수 있다).
-// 미리보기 역할이나 목업 공고는 저장하지 않고 화면 상태만 바꾼다.
 export async function setJobSaved(
   jobId: string,
   saved: boolean,
@@ -18,7 +17,7 @@ export async function setJobSaved(
   if (typeof jobId !== 'string' || jobId === '') {
     return fail('VALIDATION_FAILED', tErrors('VALIDATION_FAILED'));
   }
-  if (!isUuid(viewer.id) || !isUuid(jobId)) return ok({ saved });
+  if (!isUuid(jobId)) return fail('NOT_FOUND', tErrors('NOT_FOUND'));
 
   const supabase = await createSupabaseServerClient();
   const { error } = saved
