@@ -2588,24 +2588,12 @@
       "auto": "자동 첨부",
       "hint": "연락처는 첨부되지 않아요."
     },
-    "portfolio": {
-      "title": "포트폴리오에서 영상 선택",
-      "optional": "(선택)",
-      "max": "(최대 {max}개)",
-      "selected": "선택됨",
-      "thumbnail": "썸네일",
-      "limitReached": "최대 {max}개까지 고를 수 있어요.",
-      "empty": "아직 포트폴리오에 영상이 없어요. 영상 링크를 추가하면 여기서 고를 수 있어요.",
-      "emptyAction": "포트폴리오 추가"
-    },
     "sample": {
       "title": "이 공고 전용 샘플 영상",
       "required": "필수",
       "intro": "브리프에 맞춰 이 공고용 영상 1개를 만들어 구글 드라이브 링크로 붙여 넣어 주세요.",
       "guide1": "공유 설정을 \"링크가 있는 모든 사용자\"로 바꿔 주세요.",
       "guide2": "이 공고 전용 파일을 따로 만들어 주세요.",
-      "guide3": "다른 곳에 링크를 공유하지 마세요.",
-      "guide4": "제출한 뒤에는 파일을 바꾸거나 지우지 마세요.",
       "label": "구글 드라이브 링크",
       "previewTitle": "샘플 영상 미리보기",
       "previewFail": "재생이 안 되면 공유 설정이 \"링크가 있는 모든 사용자\"인지 확인해 주세요.",
@@ -2644,11 +2632,9 @@
       "next": "다음 · 질문 답변",
       "previous": "이전"
     },
-    "notice": "제출하면 상태가 \"지원 완료\"로 시작해요. 회사가 지원서를 보고 먼저 채팅을 걸면 대화할 수 있어요.",
     "errors": {
       "sampleRequired": "샘플 영상 링크를 붙여 넣어 주세요.",
       "sampleInvalid": "구글 드라이브(drive.google.com) 링크만 받아요.",
-      "portfolioLimit": "포트폴리오는 최대 3개까지 고를 수 있어요.",
       "answerRequired": "필수 질문이에요. 답을 입력해 주세요.",
       "answerInvalid": "답변 형식을 확인해 주세요.",
       "messageTooLong": "1,000자 이하로 적어 주세요."
@@ -2853,7 +2839,11 @@
       "description": "선택 사항이에요. 플랫폼마다 계정을 여러 개 등록할 수 있어요.",
       "none": "등록한 계정이 없어요.",
       "url": "계정 주소",
-      "urlPlaceholder": "https://www.tiktok.com/@계정",
+      "urlPlaceholder": {
+        "tiktok": "https://www.tiktok.com/@계정",
+        "instagram": "https://www.instagram.com/계정/",
+        "youtube": "https://www.youtube.com/@계정"
+      },
       "label": "계정 이름",
       "labelPlaceholder": "예: 앱 전용 계정",
       "accountDescription": "설명",
@@ -2958,6 +2948,7 @@
       "rollingRulesLabel": "상시 모집 규칙",
       "rollingRulesTitle": "상시 모집 지원 만료",
       "rollingRules": "지원 후 90일 동안 상태가 바뀌지 않으면 그 지원은 \"만료\"로 바뀌고 크리에이터에게 알림이 가요. 만료된 지원의 샘플 영상은 30일 뒤 삭제돼요.",
+      "rollingRulesBasic": "지원 후 90일 동안 상태가 바뀌지 않으면 그 지원은 \"만료\"로 바뀌고 크리에이터에게 알림이 가요.",
       "videosPerCreatorPlaceholder": "예: 3개, 3~5개"
     },
     "conditions": {
@@ -3297,7 +3288,6 @@
     "bodyPlaceholder": "어떤 점이 불편했는지, 어떻게 되면 좋을지 적어 주세요",
     "screenshots": "스크린샷 (선택)",
     "screenshotsHint": "이미지 {max}장까지, 운영팀만 볼 수 있어요",
-    "autoInfo": "문제 확인을 위해 지금 보던 화면 주소({page})와 브라우저 정보를 함께 보내요.",
     "privacy": "연락처나 비밀번호 같은 개인정보는 적지 말아 주세요.",
     "cancel": "취소",
     "submit": "보내기",

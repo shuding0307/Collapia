@@ -2588,24 +2588,12 @@
       "auto": "Attached automatically",
       "hint": "Your contact details are not attached."
     },
-    "portfolio": {
-      "title": "Choose videos from your portfolio",
-      "optional": "(Optional)",
-      "max": "(up to {max})",
-      "selected": "Selected",
-      "thumbnail": "Thumbnail",
-      "limitReached": "You can choose up to {max}.",
-      "empty": "Your portfolio has no videos yet. Add a video link and you can choose it here.",
-      "emptyAction": "Add to portfolio"
-    },
     "sample": {
       "title": "Sample video for this job",
       "required": "Required",
       "intro": "Make one video for this job following the brief, and paste its Google Drive link.",
       "guide1": "Set sharing to “Anyone with the link”.",
       "guide2": "Make a separate file just for this job.",
-      "guide3": "Don’t share the link anywhere else.",
-      "guide4": "Don’t change or delete the file after you submit.",
       "label": "Google Drive link",
       "previewTitle": "Sample video preview",
       "previewFail": "If it doesn’t play, check that sharing is set to “Anyone with the link”.",
@@ -2644,11 +2632,9 @@
       "next": "Next · questions",
       "previous": "Back"
     },
-    "notice": "Your status starts as “Applied”. If the brand reviews your application and starts a chat, you can talk with them.",
     "errors": {
       "sampleRequired": "Paste a link to your sample video.",
       "sampleInvalid": "Only Google Drive (drive.google.com) links are accepted.",
-      "portfolioLimit": "You can choose up to 3 portfolio videos.",
       "answerRequired": "This question is required. Please answer it.",
       "answerInvalid": "Check the format of your answer.",
       "messageTooLong": "Keep it to 1,000 characters or fewer."
@@ -2853,7 +2839,11 @@
       "description": "Optional. You can add several accounts per platform.",
       "none": "No accounts added.",
       "url": "Account link",
-      "urlPlaceholder": "https://www.tiktok.com/@account",
+      "urlPlaceholder": {
+        "tiktok": "https://www.tiktok.com/@account",
+        "instagram": "https://www.instagram.com/account/",
+        "youtube": "https://www.youtube.com/@account"
+      },
       "label": "Account name",
       "labelPlaceholder": "e.g. App-only account",
       "accountDescription": "Description",
@@ -2958,6 +2948,7 @@
       "rollingRulesLabel": "Open-ended rules",
       "rollingRulesTitle": "Expiry of open-ended applications",
       "rollingRules": "If an application has no status change for 90 days, it becomes “expired” and the creator is notified. The sample video of an expired application is deleted 30 days later.",
+      "rollingRulesBasic": "If an application's status doesn't change for 90 days, it expires and the creator is notified.",
       "videosPerCreatorPlaceholder": "e.g. 3, 3–5"
     },
     "conditions": {
@@ -3297,7 +3288,6 @@
     "bodyPlaceholder": "Tell us what was hard or what you'd like to see",
     "screenshots": "Screenshots (optional)",
     "screenshotsHint": "Up to {max} images, visible to our team only",
-    "autoInfo": "To help us look into it, we also send the page you were on ({page}) and your browser info.",
     "privacy": "Please don't include contact details or passwords.",
     "cancel": "Cancel",
     "submit": "Send",

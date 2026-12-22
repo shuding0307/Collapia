@@ -11,6 +11,7 @@ import {
   type MyApplicationCard,
   type MyApplicationItem,
 } from '@/entities/application';
+import { SAMPLE_RETENTION_NOTICE_ENABLED } from '@/shared/config/features';
 import { Link } from '@/shared/i18n';
 import { buttonStyles, Card } from '@/shared/ui';
 import { cn } from '@/shared/lib';
@@ -59,7 +60,7 @@ function ApplicationNote({ card }: { card: MyApplicationItem }) {
   if (card.status === 'expired') {
     return (
       <p className="text-sm text-neutral-600">
-        {card.sampleDeleteOn
+        {SAMPLE_RETENTION_NOTICE_ENABLED && card.sampleDeleteOn
           ? t('expiredWithSample', { date: formatMonthDay(card.sampleDeleteOn, locale) })
           : t('expired')}
       </p>

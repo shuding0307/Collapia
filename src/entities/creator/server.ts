@@ -4,7 +4,6 @@ export {
   getCreatorMeta,
   getMyCreatorProfile,
   getMyCreatorSummary,
-  getMyPortfolioItems,
 } from './api/creatorProfile.server';
 export {
   getCreatorContact,

@@ -3,12 +3,10 @@ import { z } from 'zod';
 import { isDriveLink } from '@/shared/lib';
 import type { JobQuestion } from '@/entities/job';
 
-export const MAX_PORTFOLIO_ITEMS = 3;
 // 한도 숫자는 정책 문서에 아직 없다. 확정되면 policy/jobs-and-applications 로 옮긴다.
 export const MAX_MESSAGE_LENGTH = 1000;
 
 export interface ApplicationInput {
-  portfolioIds: string[];
   sampleUrl: string;
   /** 질문 id → 고른·적은 값 (여러 개 선택은 여러 값) */
   answers: Record<string, string[]>;
@@ -16,15 +14,9 @@ export interface ApplicationInput {
 }
 
 export type ApplicationErrorCode =
-  | 'sampleRequired'
-  | 'sampleInvalid'
-  | 'portfolioLimit'
-  | 'answerRequired'
-  | 'answerInvalid'
-  | 'messageTooLong';
+  'sampleRequired' | 'sampleInvalid' | 'answerRequired' | 'answerInvalid' | 'messageTooLong';
 
 export const EMPTY_APPLICATION_INPUT: ApplicationInput = {
-  portfolioIds: [],
   sampleUrl: '',
   answers: {},
   message: '',
@@ -49,9 +41,6 @@ export function parseApplicationForm(
   }
 
   return {
-    portfolioIds: formData
-      .getAll('portfolio')
-      .filter((value): value is string => typeof value === 'string'),
     sampleUrl: textField.parse(formData.get('sampleUrl') ?? ''),
     answers,
     message: textField.parse(formData.get('message') ?? ''),
@@ -88,7 +77,6 @@ export function validateApplication(
   else if (input.sampleUrl !== '' && !isDriveLink(input.sampleUrl))
     errors.sampleUrl = 'sampleInvalid';
 
-  if (input.portfolioIds.length > MAX_PORTFOLIO_ITEMS) errors.portfolio = 'portfolioLimit';
   if (input.message.length > MAX_MESSAGE_LENGTH) errors.message = 'messageTooLong';
 
   for (const question of job.questions) {
