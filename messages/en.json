@@ -2602,7 +2602,7 @@
       "previewTitle": "Sample video preview",
       "previewFail": "If it doesn’t play, check that sharing is set to “Anyone with the link”.",
       "previewUnavailable": "We can’t show a preview. Check that this is a link to a Drive file.",
-      "usage": "Usage: used only to decide who to select, never in ads.",
+      "usage": "The sample video you submit is used only to decide whether to select you.",
       "retention": "Retention",
       "retentionTitle": "When is a sample deleted?",
       "retentionItems": {
