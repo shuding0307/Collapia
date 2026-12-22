@@ -25,7 +25,7 @@ export async function BrandRulesSection() {
         <ul className="divide-y divide-neutral-200 rounded-card border border-neutral-200">
           {ITEMS.map((key) => (
             <li key={key} className="flex flex-col gap-1 px-6 py-5">
-              <h3 className="text-[15px] font-semibold text-neutral-900">{t(`${key}.title`)}</h3>
+              <h3 className="text-base font-semibold text-neutral-900">{t(`${key}.title`)}</h3>
               <p className="text-sm leading-relaxed text-neutral-600">{t(`${key}.description`)}</p>
             </li>
           ))}

@@ -43,7 +43,7 @@ export interface VerificationAttachment {
   id: string;
   name: string;
   kind: 'pdf' | 'image';
-  /** 서명 URL (실제 신청만, 5분). 목업이거나 만들지 못하면 없음 */
+  /** 서명 URL (5분). 만들지 못하면 없음 */
   url?: string | null;
 }
 
@@ -87,9 +87,6 @@ export function checklistFor(request: VerificationRequest): ChecklistItem[] {
 }
 
 export const VERIFICATION_MESSAGE_MAX = 500;
-
-// 화면 퍼블리싱용 고정 "오늘" (렌더 중 Date.now() 를 쓰지 않는다)
-export const ADMIN_MOCK_TODAY = '2026-12-06';
 
 export function daysBetween(from: string, to: string) {
   return Math.round((Date.parse(to) - Date.parse(from)) / 86_400_000);

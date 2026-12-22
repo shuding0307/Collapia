@@ -19,7 +19,7 @@ export async function CreatorFlowSection() {
   return (
     <LandingSection id="creator-flow" isFullScreen>
       <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] xl:grid-cols-[auto_minmax(0,1fr)]">
-        <Reveal className="flex flex-col gap-3.5">
+        <Reveal className="flex flex-col gap-4">
           <h2
             id="creator-flow-title"
             className="text-2xl leading-snug font-semibold text-neutral-900 md:text-3xl md:leading-snug md:whitespace-pre-line"
@@ -33,16 +33,14 @@ export async function CreatorFlowSection() {
         <ol className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {STEPS.map(({ key, icon: Icon }, index) => (
             <Reveal as="li" key={key} index={index}>
-              <Card className="flex h-full flex-col gap-2.5 p-5">
-                <div aria-hidden className="flex items-center justify-between gap-3.5">
-                  <span className="rounded-full bg-accent-subtle px-2.5 py-0.5 text-xs font-semibold text-brand-deep tabular-nums">
+              <Card className="flex h-full flex-col gap-3 p-5">
+                <div aria-hidden className="flex items-center justify-between gap-4">
+                  <span className="rounded-full bg-accent-subtle px-3 py-0.5 text-xs font-semibold text-brand-deep tabular-nums">
                     {`0${index + 1}`}
                   </span>
                   <Icon size={26} strokeWidth={1.5} className="text-accent" />
                 </div>
-                <h3 className="mt-1.5 text-[17px] font-semibold text-neutral-900">
-                  {t(`${key}.title`)}
-                </h3>
+                <h3 className="mt-2 text-lg font-semibold text-neutral-900">{t(`${key}.title`)}</h3>
                 <p className="text-sm leading-relaxed text-neutral-600">
                   {t(`${key}.description`)}
                 </p>

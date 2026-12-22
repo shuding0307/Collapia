@@ -19,23 +19,27 @@ import { buttonStyles, EmptyState, Notice, SidePanel } from '@/shared/ui';
 
 import { ApplicantCard } from './ApplicantCard';
 import { ApplicantDetail } from './ApplicantDetail';
+import type { SelectBlock } from './selectBlock';
 
 interface Props {
   jobId: string;
   headcount: number;
   /** 마감일 ("YYYY-MM-DD"), 상시모집은 null */
   deadline: string | null;
+  /** 마감된 공고면 새로 선정할 수 없다 (검토 중 · 불합격은 가능) */
+  isClosed?: boolean;
   initialApplicants: Applicant[];
   /** 관리자 보기: 상태·의견·메모를 바꿀 수 없다 */
   readOnly?: boolean;
   /** 이 공고의 브랜드와 신원정보 등록 여부 (선정에 필요) */
 }
 
-// 13 지원자 보드: 4열 보드(PC 기본)와 목록(모바일 기본), 필터, 카드 → 상세 패널. 상태를 바꾸면 크리에이터의 지원 현황과 채팅에 바로 반영돼요 (목업: 새로고침하면 처음으로).
+// 13 지원자 보드: 4열 보드(PC 기본)와 목록(모바일 기본), 필터, 카드 → 상세 패널. 상태를 바꾸면 크리에이터의 지원 현황과 채팅에 바로 반영돼요.
 export function ApplicantBoard({
   jobId,
   headcount,
   deadline,
+  isClosed = false,
   initialApplicants,
   readOnly = false,
 }: Props) {
@@ -55,6 +59,8 @@ export function ApplicantBoard({
 
   const selectedCount = applicants.filter((item) => item.status === 'selected').length;
   const isFull = selectedCount >= headcount;
+  // 선정을 막는 이유: 마감이 먼저, 그다음 인원 참
+  const selectBlock: SelectBlock = isClosed ? 'closed' : isFull ? 'full' : null;
   const open = applicants.find((item) => item.id === openId) ?? null;
 
   // 상태 칩 개수는 상태 필터를 뺀 나머지 필터를 적용한 결과로 센다.
@@ -110,7 +116,8 @@ export function ApplicantBoard({
   return (
     <div className="flex flex-col gap-4">
       {readOnly && <Notice>{t('readOnlyNotice')}</Notice>}
-      {isFull && !readOnly && (
+      {isClosed && !readOnly && <Notice>{t('closedNotice')}</Notice>}
+      {!isClosed && isFull && !readOnly && (
         <Notice>
           {t('fullNotice', { count: headcount })}{' '}
           <Link href={`/jobs/${jobId}`} className="underline underline-offset-2">
@@ -161,7 +168,7 @@ export function ApplicantBoard({
                       key={applicant.id}
                       applicant={applicant}
                       variant="card"
-                      isFull={isFull}
+                      selectBlock={selectBlock}
                       readOnly={readOnly}
                       onOpen={handleOpen}
                       onStatusChanged={handleStatusChanged}
@@ -182,7 +189,7 @@ export function ApplicantBoard({
                   key={applicant.id}
                   applicant={applicant}
                   variant="row"
-                  isFull={isFull}
+                  selectBlock={selectBlock}
                   readOnly={readOnly}
                   onOpen={handleOpen}
                   onStatusChanged={handleStatusChanged}
@@ -216,7 +223,7 @@ export function ApplicantBoard({
           <ApplicantDetail
             applicant={open}
             rejectIntent={rejectIntent}
-            isFull={isFull}
+            selectBlock={selectBlock}
             readOnly={readOnly}
             onStatusChanged={handleStatusChanged}
             onFeedbackSent={(applicant: Applicant, feedback: SentFeedback) =>

@@ -10,7 +10,7 @@ import { getAvatarUrl } from '@/shared/api/uploads/avatar';
 
 import { pickJobText } from '../lib/localizedJobText';
 
-import type { StudioJobRow } from './listStudioJobs.query';
+import type { StudioJobRow } from '../model/list';
 import type { JobFilters } from '../model/filters';
 import type {
   CurrencyCode,
@@ -29,7 +29,7 @@ const SUMMARY_SELECT = `id, title, title_en, title_ko, job_type, platforms, othe
   pay_type, pay_amount, currency, pay_usd_equiv, headcount, video_length_sec, is_rolling, deadline,
   product_shipping, sample_required, published_at, created_at, applicant_count, selected_count,
   organizations!inner(id, slug, name, logo_path, verification_status),
-  profiles!jobs_posted_by_fkey(id, display_name, account_type)`;
+  profiles!jobs_posted_by_fkey(id, display_name, account_type, avatar_path)`;
 
 const DETAIL_SELECT = `${SUMMARY_SELECT}, status, brief, brief_en, brief_ko, content_lang, reference_video_urls, usage_rights, usage_rights_detail, video_count, video_count_text, hidden_at`;
 
@@ -65,7 +65,12 @@ type SummaryRow = {
     logo_path: string | null;
     verification_status: string;
   };
-  profiles: { id: string; display_name: string | null; account_type: string | null } | null;
+  profiles: {
+    id: string;
+    display_name: string | null;
+    account_type: string | null;
+    avatar_path: string | null;
+  } | null;
 };
 
 function daysLeft(deadline: string | null) {
@@ -89,6 +94,7 @@ function toSummary(row: SummaryRow, locale: string): JobSummary {
       isVerified: org.verification_status === 'verified',
     },
     managerName: poster?.account_type === 'manager' ? (poster.display_name ?? null) : null,
+    photoUrl: getAvatarUrl(poster?.avatar_path) ?? getAvatarUrl(org.logo_path),
     jobType: row.job_type ?? 'single_ugc',
     platforms: row.platforms,
     otherPlatforms: row.other_platforms,
@@ -156,7 +162,6 @@ async function keywordCondition(keyword: string) {
 }
 
 // 공고 찾기: 게시 중 공고를 검색·필터·정렬해 앞에서부터 limit 개와 전체 개수를 돌려준다 (limit 0 이면 개수만).
-// 정렬은 getJobs.query 의 compareJobs 와 같다.
 export async function searchOpenJobs(
   filters: JobFilters,
   limit: number,

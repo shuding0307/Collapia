@@ -25,7 +25,7 @@ function question(
   };
 }
 
-// 질문 템플릿 (API 3-5 listQuestionPresets 의 목업). 질문 글은 브랜드가 고칠 수 있는 기본값이라 화면 언어로 채운다.
+// 질문 템플릿 (API 3-5 listQuestionPresets). 질문 글은 브랜드가 고칠 수 있는 기본값이라 화면 언어로 채운다.
 export function buildPresetQuestions(
   key: QuestionPresetKey,
   texts: QuestionPresetTexts,

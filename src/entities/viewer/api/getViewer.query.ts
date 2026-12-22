@@ -1,51 +1,11 @@
 import 'server-only';
 
 import { cache } from 'react';
-import { cookies } from 'next/headers';
 
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
 import { getAvatarUrl } from '@/shared/api/uploads/avatar';
-import { IS_PREVIEW_ROLE_ENABLED, PREVIEW_ROLE_COOKIE } from '@/shared/config/preview-role';
 
 import type { Viewer, ViewerRole } from '../model/types';
-
-// 로컬·Preview 에서만 쓰는 미리보기 역할 (로그인 세션이 없을 때). 4~9단계에서 화면을 실데이터로 바꾸면서 지운다.
-// Vercel 운영(main)에서는 이 우회가 없다: 세션이 없으면 비로그인이다.
-const MOCK_VIEWERS: Record<ViewerRole, Viewer> = {
-  creator: {
-    id: 'c-1',
-    name: '김하늘',
-    role: 'creator',
-    profileHref: '/creators/haneul',
-    avatarUrl: null,
-    orgs: [],
-  },
-  company: {
-    id: 'o-1',
-    name: '핏플랜',
-    role: 'company',
-    profileHref: '/brands/fitplan',
-    avatarUrl: null,
-    orgs: [{ slug: 'fitplan', role: 'owner' }],
-  },
-  manager: {
-    id: 'm-1',
-    name: '박지훈',
-    role: 'manager',
-    profileHref: '/managers/m-1',
-    avatarUrl: null,
-    orgs: [
-      { slug: 'fitplan', role: 'manager' },
-      { slug: 'glowlab', role: 'manager' },
-      { slug: 'mosaic', role: 'manager' },
-    ],
-  },
-  admin: { id: 'a-1', name: '운영팀', role: 'admin', profileHref: null, avatarUrl: null, orgs: [] },
-};
-
-function isViewerRole(value: string | undefined): value is ViewerRole {
-  return value === 'creator' || value === 'company' || value === 'manager' || value === 'admin';
-}
 
 export interface AuthUser {
   id: string;
@@ -111,9 +71,5 @@ async function readSessionViewer(user: AuthUser): Promise<Viewer | null> {
 /** 로그인한 사용자. 비로그인이거나 온보딩 전이면 null. 쿠키를 읽으므로 반드시 <Suspense> 안에서 부른다. */
 export const getViewer = cache(async (): Promise<Viewer | null> => {
   const user = await getAuthUser();
-  if (user) return readSessionViewer(user);
-
-  if (!IS_PREVIEW_ROLE_ENABLED) return null;
-  const role = (await cookies()).get(PREVIEW_ROLE_COOKIE)?.value ?? 'creator';
-  return isViewerRole(role) ? MOCK_VIEWERS[role] : null;
+  return user ? readSessionViewer(user) : null;
 });

@@ -68,6 +68,7 @@ MVP 는 영상을 업로드받지 않는다 (ADR-0011). 영상은 SNS·구글 �
 | `verification` | private | 관리자만 | 해당 org 멤버 (쓰기만, 다시 읽기 불가) |
 | `chat-attachments` | private | 대화 참여자 | 대화 참여자 |
 | `feedback-attachments` | private | 관리자만 | 의견 작성자 (쓰기만, 다시 읽기 불가) |
+| `job-attachments` | private | 그 브랜드 멤버 + 공개된 공고를 보는 로그인한 사람 (서명 URL 10분) | 그 브랜드 멤버 (`{org_id}/` 경로만) |
 | `warmup-proofs` | private | 그 크리에이터 + 그 브랜드 멤버 (서명 URL 10분) | 그 크리에이터 (본인 협업 경로만) |
 | (나중) `portfolio` | private | 공개 항목은 누구나(서명 URL), 비공개는 본인 | 본인 경로만 |
 | (나중) `application-samples` | private | 지원자 본인 + 해당 공고 org 멤버 | 지원자 본인 |
@@ -136,7 +137,7 @@ MVP 는 영상을 업로드받지 않는다 (ADR-0011). 영상은 SNS·구글 �
 - **보관 기한**: 증빙 90일, 공고 전용 샘플은 지원 단위 (불합격·취소·만료 30일, 공고 종료 시 미선정 30일·선정 90일, API 5장. MVP 는 드라이브 링크 기록을 지우고 크리에이터에게 알림), 탈퇴 회원 데이터 즉시(백업은 롤링 삭제), 감사 로그 1년.
 - 로그에 비밀번호·토큰·연락처 원문을 남기지 않는다.
 - 국외 이전 고지: Supabase·Vercel 리전(서버 위치)을 처리방침에 명시. 서버 위치는 **서울**: Supabase `ap-northeast-2`, Vercel 함수 `icn1` (2026-12-05 확정, 글로벌 확장 때 다시 검토). 번역 보기를 누르면 채팅·공고 텍스트가 Microsoft(Azure Translator)로 전송되므로 함께 고지 (ADR-0017). PC Chrome·Edge 의 내장 번역은 기기 안에서 처리돼 전송 없음.
-- **방문 통계 (2026-12-08)**: Google Tag Manager + GA4 로 방문 · 사전 신청 수를 센다 (운영 배포에만, `NEXT_PUBLIC_GTM_ID`). GA 쿠키를 쓰므로 처리방침에 Google 애널리틱스 이용과 거부 방법을 적는다 (출시 전 확인). dataLayer 이벤트에는 개인정보를 넣지 않는다. 지금 보내는 이벤트: `pre_register_submit` (`role`: `creator` · `brand`, 사전 신청 완료 때 한 번).
+- **방문 통계 (2026-12-08)**: Google Tag Manager + GA4 로 방문 수를 센다 (운영 배포에만, `NEXT_PUBLIC_GTM_ID`). GA 쿠키를 쓰므로 처리방침에 Google 애널리틱스 이용과 거부 방법을 적는다 (출시 전 확인). dataLayer 이벤트에는 개인정보를 넣지 않는다. 지금 보내는 이벤트: `pre_register_submit` (`role`: `creator` · `brand`, 사전 신청 완료 때 한 번).
 
 ---
 

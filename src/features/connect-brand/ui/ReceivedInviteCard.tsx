@@ -3,7 +3,7 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { useState, useTransition } from 'react';
 
-import { daysUntil, OrgVerifiedBadge, type ReceivedInvite } from '@/entities/org';
+import { daysUntil, OrgVerifiedBadge, todayIso, type ReceivedInvite } from '@/entities/org';
 import { Avatar, Button, Card, ConfirmActionButton, Notice } from '@/shared/ui';
 
 import { respondToBrandInvite } from '../api/connectBrand.action';
@@ -38,7 +38,7 @@ export function ReceivedInviteCard({ invite, onResolved }: Props) {
             {t('meta', {
               name: invite.invitedBy,
               date: received,
-              days: daysUntil(invite.expiresOn),
+              days: daysUntil(invite.expiresOn, todayIso()),
             })}
           </p>
         </div>

@@ -7,7 +7,7 @@ import { isWarmupProofMimeType, WARMUP_PROOF_MAX_BYTES } from './warmupProof';
 export async function uploadWarmupProof(
   file: File,
   collaborationId: string,
-): Promise<{ path: string } | { preview: true } | { error: ImageUploadError }> {
+): Promise<{ path: string } | { error: ImageUploadError }> {
   if (!isWarmupProofMimeType(file.type)) return { error: 'INVALID_TYPE' };
   if (file.size > WARMUP_PROOF_MAX_BYTES) return { error: 'TOO_LARGE' };
   return uploadImage(file, { kind: 'warmup', bucket: 'warmup-proofs', collaborationId });

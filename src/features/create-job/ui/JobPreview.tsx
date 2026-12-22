@@ -37,6 +37,7 @@ export function JobPreview({ draft, org, managerName, contentLang }: Props) {
       isVerified: org?.isVerified ?? false,
     },
     managerName,
+    photoUrl: null,
     jobType: draft.jobType,
     platforms: draft.platforms,
     otherPlatforms: draft.otherPlatforms.map((value) => value.trim()).filter(Boolean),

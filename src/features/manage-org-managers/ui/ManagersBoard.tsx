@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
-import { MOCK_TODAY, type OrgConnections, type SentInvite } from '@/entities/org';
+import { todayIso, type OrgConnections, type SentInvite } from '@/entities/org';
 import { Card, EmptyState, LinkTabs } from '@/shared/ui';
 
 import { MANAGER_TABS, type ManagerTab } from '../model/tabs';
@@ -23,7 +23,7 @@ function tabHref(orgId: string, tab: ManagerTab) {
   return tab === 'requests' ? base : `${base}?tab=${tab}`;
 }
 
-// 05-1 담당 매니저 관리: 초대 보내기, 받은 요청 · 보낸 초대 · 담당 매니저 탭. 처리하면 목록이 바로 바뀐다 (목업: 새로고침하면 처음으로).
+// 05-1 담당 매니저 관리: 초대 보내기, 받은 요청 · 보낸 초대 · 담당 매니저 탭. 처리하면 목록이 바로 바뀐다.
 export function ManagersBoard({ orgId, orgName, initial, tab }: Props) {
   const t = useTranslations('orgManagers');
   const [data, setData] = useState(initial);
@@ -43,7 +43,7 @@ export function ManagersBoard({ orgId, orgName, initial, tab }: Props) {
                   name: request.name,
                   agencyName: request.agencyName,
                   openJobCount: 0,
-                  since: MOCK_TODAY,
+                  since: todayIso(),
                 },
               ]
             : prev.managers,

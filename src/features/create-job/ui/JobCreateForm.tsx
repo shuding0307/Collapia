@@ -5,7 +5,7 @@ import { useEffect, useState, useTransition } from 'react';
 
 import { CollaborationTermsNotice } from '@/entities/org';
 import { Link, useRouter } from '@/shared/i18n';
-import { buttonStyles, Checkbox, Notice, StepIndicator } from '@/shared/ui';
+import { buttonStyles, Checkbox, ErrorDialog, Notice, StepIndicator } from '@/shared/ui';
 
 import { publishJob, saveJobDraft, updateOpenJob } from '../api/jobDraft.action';
 import {
@@ -81,6 +81,8 @@ export function JobCreateForm({
   );
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
+  // 닫은 오류 상태. 같은 오류 객체는 다시 열지 않고, 새 오류가 생기면 다시 열린다
+  const [closedError, setClosedError] = useState<Status | null>(null);
   // 한 번 저장하면 생기는 공고 id. 이어서 저장하면 같은 공고를 고친다 (새 공고를 또 만들지 않는다).
   const [jobId, setJobId] = useState<string | null>(initial?.jobId ?? null);
   const isEdit = Boolean(editJobId);
@@ -131,7 +133,12 @@ export function JobCreateForm({
   }
 
   function change(patch: Partial<JobDraft>) {
-    setDraft((prev) => ({ ...prev, ...patch }));
+    // 첨부 파일은 올린 브랜드 폴더에 있어서, 브랜드를 바꾸면 비운다
+    setDraft((prev) => ({
+      ...prev,
+      ...patch,
+      ...(patch.orgId !== undefined && patch.orgId !== prev.orgId ? { attachments: [] } : {}),
+    }));
     // 고친 칸의 오류 문구는 바로 지운다 (다음 저장 때 다시 확인한다)
     const keys = Object.keys(patch);
     setErrors((prev) =>
@@ -165,7 +172,7 @@ export function JobCreateForm({
         setStatus({
           kind: mode === 'draft' ? 'draftSaved' : mode === 'update' ? 'updated' : 'published',
         });
-        // 게시하거나 고치면 그 공고 페이지로 간다 (미리보기 역할은 공고가 없어서 id 가 null 이라 안내만 남는다)
+        // 게시하거나 고치면 그 공고 페이지로 간다
         if (mode !== 'draft' && result.data.jobId) router.push(`/jobs/${result.data.jobId}`);
       } else {
         // 서버가 임시저장은 해 두고 게시만 막혔을 때 공고 id 를 같이 알려 준다
@@ -296,17 +303,22 @@ export function JobCreateForm({
           className="flex min-w-0 flex-col gap-4 md:gap-6"
         >
           {status.kind === 'error' && (
-            <Notice tone="warning">
-              {status.message}
-              {missing.length > 0 && (
-                <>
-                  {' '}
-                  {t('status.missingFields', {
-                    fields: missing.map((key) => t(`fieldNames.${key}`)).join(', '),
-                  })}
-                </>
-              )}
-            </Notice>
+            <ErrorDialog
+              isOpen={closedError !== status}
+              onClose={() => setClosedError(status)}
+              title={t('status.errorTitle')}
+              message={[
+                status.message,
+                missing.length > 0
+                  ? t('status.missingFields', {
+                      fields: missing.map((key) => t(`fieldNames.${key}`)).join(', '),
+                    })
+                  : '',
+              ]
+                .filter(Boolean)
+                .join('\n')}
+              closeLabel={t('status.errorClose')}
+            />
           )}
           {isEdit && status.kind === 'idle' && <Notice>{t('status.editNotice')}</Notice>}
           {isCopy && status.kind === 'idle' && <Notice>{t('status.copied')}</Notice>}

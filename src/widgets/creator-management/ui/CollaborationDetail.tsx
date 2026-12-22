@@ -293,7 +293,6 @@ export function CollaborationDetail({
           <StartActivityButton
             collaborationId={collaboration.id}
             enabled={canStartActivity(collaboration)}
-            stepStatuses={collaboration.steps.map((step) => step.status)}
             onDone={onStarted}
           />
           <p className="text-xs text-neutral-500">{t('startHint')}</p>
@@ -333,7 +332,6 @@ export function CollaborationDetail({
         <EndCollaborationButton
           collaborationId={collaboration.id}
           enabled={collaboration.stage === 'active'}
-          stage={collaboration.stage}
           onDone={onEnded}
         />
       </div>

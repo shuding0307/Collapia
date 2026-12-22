@@ -21,6 +21,8 @@ export interface JobSummary {
   title: string;
   org: { id: string; slug: string; name: string; logoUrl: string | null; isVerified: boolean };
   managerName: string | null;
+  /** 공고에 보이는 사진: 올린 사람의 프로필 사진, 없으면 브랜드 로고, 둘 다 없으면 이름 첫 글자 (2026-12-22) */
+  photoUrl: string | null;
   jobType: JobType;
   platforms: JobPlatform[];
   otherPlatforms: string[];
@@ -78,7 +80,7 @@ export interface JobDetail extends JobSummary {
   /** 제목·브리프가 쓰인 언어 (화면 언어와 다르면 "번역 보기") */
   contentLang: 'ko' | 'en';
   brief: string;
-  /** 목업용 번역문. 실제로는 translateText (ADR-0017) 로 만든다. */
+  /** 번역문. translateText (ADR-0017) 로 만든다 (번역 연결 전이라 아직 없다). */
   translation: { title: string; brief: string; questions: Record<string, string> } | null;
   referenceVideos: ReferenceVideo[];
   usageRights: UsageRights;

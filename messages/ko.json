@@ -38,7 +38,6 @@
     "adminStats": "통계",
     "adminSuffix": "관리자",
     "browseJobs": "공고 둘러보기",
-    "preRegister": "사전 신청하기",
     "login": "로그인",
     "signup": "회원가입",
     "home": "COLLAPIA 홈",
@@ -75,14 +74,6 @@
   "feedback": {
     "fab": "의견 보내기"
   },
-  "previewRole": {
-    "label": "미리보기 역할",
-    "guest": "비로그인",
-    "creator": "크리에이터",
-    "company": "회사",
-    "manager": "매니저",
-    "admin": "관리자"
-  },
   "landing": {
     "tabs": {
       "label": "누구를 위한 안내인지 고르기",
@@ -93,9 +84,7 @@
       "hero": {
         "title": "누구나 참여할 수 있는\n브랜드 콘텐츠 협업, <brand>COLLAPIA</brand>",
         "description": "UGC는 일반 사용자가 직접 만드는 콘텐츠예요.\n팔로워가 많지 않아도, 원하는 브랜드와 협업하고 수익을 얻을 수 있어요.",
-        "primary": "공고 둘러보기",
-        "preRegister": "사전 신청하기",
-        "prelaunchNote": "정식 출시 전이에요. 미리 등록하면 출시 소식을 가장 먼저 알려 드려요."
+        "primary": "공고 둘러보기"
       },
       "flow": {
         "title": "복잡한 절차 없이,\n네 단계로 시작하세요.",
@@ -123,6 +112,8 @@
         "sample": "샘플 영상은 해당 브랜드만 확인",
         "status": "지원 현황을 한눈에 확인",
         "example": {
+          "jobTitle": "앱 리뷰 캔버스 UGC · 영상 30개",
+          "orgName": "핏플랜",
           "open": "모집 중",
           "label": "브랜드 캠페인 예시",
           "pay": "제작 보수",
@@ -157,8 +148,7 @@
         "title": "마음에 드는 협업을 찾아보세요.",
         "description": "나에게 맞는 브랜드 캠페인에 참여하고 새로운 수익 기회를 만들어 보세요.",
         "primary": "공고 둘러보기",
-        "secondary": "협업 참여하기",
-        "preRegister": "사전 신청하기"
+        "secondary": "협업 참여하기"
       }
     },
     "brand": {
@@ -417,7 +407,6 @@
       "tooMany": "{max}개까지 고를 수 있어요.",
       "termsAckRequired": "협업 조건에 동의해 주세요.",
       "consentMissing": "가입할 때 받은 약관 동의 정보를 찾지 못했어요. 로그아웃하고 다시 가입해 주세요.",
-      "roleClosed": "아직 회사만 가입할 수 있어요. 크리에이터와 매니저는 사전 신청으로 먼저 만나 보세요.",
       "representativeAckRequired": "브랜드 페이지를 만들 권한이 있는지 확인해 주세요."
     }
   },
@@ -947,6 +936,7 @@
     "deadline": "마감 {date}",
     "rolling": "상시 모집",
     "fullNotice": "선정 인원({count}명)이 다 찼어요. 더 받지 않으려면 공고를 마감해 주세요.",
+    "closedNotice": "마감된 공고라서 더 선정할 수 없어요. 검토 중 · 불합격 처리는 할 수 있어요.",
     "viewJob": "공고 보기",
     "empty": {
       "title": "아직 지원자가 없어요",
@@ -1011,7 +1001,8 @@
       "sampleSubmitted": "샘플 있음",
       "toManagement": "크리에이터 관리에서 보기",
       "reopen": "검토 중으로 되돌리기",
-      "fullHint": "선정 인원이 다 찼어요"
+      "fullHint": "선정 인원이 다 찼어요",
+      "closedHint": "마감된 공고예요"
     },
     "detail": {
       "close": "닫기",
@@ -1042,6 +1033,7 @@
         "cannotReopen": "불합격은 24시간 안에만 되돌릴 수 있어요.",
         "toManagement": "크리에이터 관리에서 보기",
         "full": "선정 인원이 다 차서 더 선정할 수 없어요.",
+        "closed": "마감된 공고라서 선정할 수 없어요.",
         "selectedNotice": "선정했어요. 크리에이터에게 협업 조건서가 갔고, 7일 안에 동의하면 협업이 시작돼요."
       },
       "feedback": "의견 보내기",
@@ -2492,6 +2484,13 @@
     }
   },
   "jobDetail": {
+    "sampleBanner": "샘플 영상이 필요한 공고예요",
+    "attachments": {
+      "title": "첨부 파일",
+      "open": "열기",
+      "download": "내려받기",
+      "unavailable": "파일을 불러오지 못했어요"
+    },
     "moderation": {
       "hidden": "사유: {message}",
       "editRequested": "운영팀이 수정을 요청했어요. 사유: {message}",
@@ -3029,6 +3028,15 @@
       "attachmentsHint": "PDF·이미지, 최대 {max}개.",
       "addAttachment": "파일 추가",
       "removeAttachment": "{name} 삭제",
+      "attachmentUploading": "올리는 중…",
+      "attachmentNeedOrg": "파일을 올리려면 먼저 위에서 브랜드를 골라 주세요.",
+      "attachmentTooMany": "파일은 최대 {max}개까지 올릴 수 있어요. 넘는 파일은 올리지 않았어요.",
+      "attachmentErrors": {
+        "INVALID_TYPE": "PDF, JPG, PNG, WebP 파일만 올릴 수 있어요.",
+        "TOO_LARGE": "파일 하나당 10MB 까지 올릴 수 있어요.",
+        "INVALID_IMAGE": "파일을 읽을 수 없어요. 다른 파일로 다시 올려 주세요.",
+        "FAILED": "파일을 올리지 못했어요. 잠시 뒤 다시 시도해 주세요."
+      },
       "briefKo": "브리프 (한국어)",
       "briefPlaceholderKo": "제품 설명, 꼭 넣을 내용, 금지 사항, 참고 링크",
       "usageCustom": "사용 권한 내용",
@@ -3150,8 +3158,9 @@
       "publishedBody": "크리에이터가 지원하면 알려 드려요.",
       "viewMyJobs": "내 공고 보기",
       "stepOneMissing": "아직 채우지 않은 항목이 있어요. 빨간 글씨를 확인해 주세요.",
-      "missingFields": "채워야 할 항목: {fields}",
-      "previewNotSaved": "미리보기 역할로는 저장되지 않아요. 실제 계정으로 로그인해서 올려 주세요."
+      "errorTitle": "저장하지 못했어요",
+      "errorClose": "확인",
+      "missingFields": "채워야 할 항목: {fields}"
     },
     "fieldNames": {
       "orgId": "브랜드",
@@ -3559,72 +3568,6 @@
     "addCustom": "\"{value}\" 추가",
     "remove": "{language} 빼기",
     "limitReached": "{max}개까지 넣을 수 있어요."
-  },
-  "preRegister": {
-    "metadata": {
-      "creatorTitle": "UGC 크리에이터 사전 신청"
-    },
-    "backToLanding": "처음 화면으로",
-    "optional": "선택",
-    "submit": "사전 신청하기",
-    "submitting": "보내는 중…",
-    "errors": {
-      "required": "필수 항목이에요.",
-      "invalid": "입력한 값을 다시 확인해 주세요.",
-      "invalidEmail": "이메일 형식이 맞지 않아요.",
-      "invalidUrl": "웹사이트 주소를 다시 확인해 주세요. (예: collapia.com)",
-      "tooLong": "입력할 수 있는 길이를 넘었어요.",
-      "consentRequired": "사전 신청하려면 동의가 필요해요.",
-      "tooFast": "조금 뒤에 다시 눌러 주세요."
-    },
-    "consent": {
-      "privacyLabel": "개인정보 수집·이용 동의 (필수)",
-      "marketingLabel": "광고성 정보(이벤트·혜택) 이메일 수신 동의 (선택)",
-      "detailsLabel": "내용 보기",
-      "itemsLabel": "수집 항목",
-      "purposeLabel": "이용 목적",
-      "purpose": "출시 안내 및 서비스 문의 응대",
-      "retentionLabel": "보유 기간",
-      "retention": "정식 출시 후 6개월 또는 동의 철회 시까지",
-      "refuse": "동의하지 않을 수 있어요. 다만 동의하지 않으면 사전 신청을 할 수 없어요."
-    },
-    "result": {
-      "registeredTitle": "신청이 완료됐어요",
-      "registeredDescription": "출시 소식을 {email} 주소로 가장 먼저 보내 드릴게요.",
-      "duplicateTitle": "이미 신청된 이메일이에요",
-      "duplicateDescription": "{email} 주소로 이미 사전 신청이 되어 있어요. 출시되면 이 이메일로 알려 드릴게요."
-    },
-    "creator": {
-      "eyebrow": "CREATOR",
-      "title": "UGC 크리에이터 사전 신청",
-      "lead": "UGC 협업을 시작하고 싶은 크리에이터라면 미리 등록하고 출시 소식을 받아보세요.",
-      "switchPrompt": "브랜드 담당자이신가요?",
-      "switchLink": "기업 파트너로 신청하기",
-      "fields": {
-        "name": "이름 또는 활동명",
-        "namePlaceholder": "예: 김콜라",
-        "email": "이메일",
-        "platforms": "활동 플랫폼",
-        "platformsHint": "여러 개를 고를 수 있어요.",
-        "ugcExperience": "UGC 경험",
-        "faceOnCamera": "얼굴 출연 가능 여부"
-      },
-      "platform": {
-        "instagram": "Instagram",
-        "tiktok": "TikTok",
-        "youtube": "YouTube"
-      },
-      "ugcExperience": {
-        "experienced": "있음",
-        "none": "없음"
-      },
-      "faceOnCamera": {
-        "available": "가능",
-        "unavailable": "불가능",
-        "depends": "상황에 따라"
-      },
-      "privacyItems": "이름(활동명), 이메일, 활동 플랫폼, UGC 경험, 얼굴 출연 가능 여부"
-    }
   },
   "mfa": {
     "setup": {

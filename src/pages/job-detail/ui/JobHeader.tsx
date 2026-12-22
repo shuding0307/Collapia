@@ -28,6 +28,7 @@ export async function JobHeader({ job }: Props) {
     ...job.platforms.map((platform) => tJob(`platform.${platform}`)),
     ...job.otherPlatforms,
     ...(job.faceRequirement ? [tJob(`face.${job.faceRequirement}`)] : []),
+    ...(job.sampleRequired ? [tJob('sampleRequiredLong')] : []),
     ...job.languages.map(toLanguageLabel((code) => tLanguage(code))),
   ];
 
@@ -39,7 +40,7 @@ export async function JobHeader({ job }: Props) {
       <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-3 md:gap-x-5 md:gap-y-1.5">
         <Avatar
           name={job.org.name}
-          src={job.org.logoUrl}
+          src={job.photoUrl}
           shape="square"
           size="lg"
           className="row-start-1 md:row-span-2"

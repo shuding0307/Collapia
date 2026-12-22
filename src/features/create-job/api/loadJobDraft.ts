@@ -51,7 +51,7 @@ async function loadJobForm(
   const { data: job } = await supabase
     .from('jobs')
     .select(
-      'org_id, status, title_en, title_ko, job_type, brief_en, brief_ko, reference_video_urls, headcount, pay_type, pay_amount, currency, face_requirement, languages, countries, platforms, other_platforms, video_length_sec, video_count, is_rolling, deadline, product_shipping, usage_rights, usage_rights_detail, video_count_text, sample_required',
+      'org_id, status, title_en, title_ko, job_type, brief_en, brief_ko, reference_video_urls, attachment_paths, attachment_names, headcount, pay_type, pay_amount, currency, face_requirement, languages, countries, platforms, other_platforms, video_length_sec, video_count, is_rolling, deadline, product_shipping, usage_rights, usage_rights_detail, video_count_text, sample_required',
     )
     .eq('id', jobId)
     .maybeSingle();
@@ -93,6 +93,10 @@ async function loadJobForm(
     brief: job.brief_en ?? '',
     briefKo: job.brief_ko ?? '',
     referenceUrls: job.reference_video_urls,
+    attachments: job.attachment_paths.map((path, index) => ({
+      path,
+      name: job.attachment_names[index] ?? path,
+    })),
     questions: (questions.data ?? []).filter((row) => row.preset_key === null).map(toQuestionDraft),
     warmupSteps: (steps.data ?? []).map((step) => ({
       id: step.id,

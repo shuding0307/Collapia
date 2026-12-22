@@ -43,11 +43,6 @@ export function AvatarUploader({
         setMessage({ tone: 'error', text: t(`photoErrors.${uploaded.error}`) });
         return;
       }
-      if ('preview' in uploaded) {
-        // 미리보기 역할: 올리지 않고 이 화면에서만 미리 본다.
-        setUrl(URL.createObjectURL(file));
-        return;
-      }
       const saved = await onSave(uploaded.path);
       if (!saved.ok) {
         setMessage({ tone: 'error', text: saved.message });

@@ -2,12 +2,12 @@
 
 import { getTranslations } from 'next-intl/server';
 
-import { chatViewerFrom, getMockTranslation } from '@/entities/chat';
+import { chatViewerFrom } from '@/entities/chat';
 import { getConversation } from '@/entities/chat/server';
 import { getViewer } from '@/entities/viewer';
-import { fail, ok, type ActionResult } from '@/shared/lib';
+import { fail, type ActionResult } from '@/shared/lib';
 
-// 상대 메시지 "번역 보기" (API 3-7 translateMessage, ADR-0017). 목업이라 준비된 번역문만 돌려준다.
+// 상대 메시지 "번역 보기" (API 3-7 translateMessage, ADR-0017). 번역 연결 전이라 "번역할 수 없음"으로 답한다 (TRANSLATION_ENABLED 로 화면에서도 숨김).
 // TODO(6단계): 번역 API 호출, 사용자당 하루 100회·이달 무료 한도, 번역문 캐시.
 export async function translateMessage(
   conversationId: string,
@@ -20,7 +20,7 @@ export async function translateMessage(
   if (!context) return fail('FORBIDDEN', t('FORBIDDEN'));
   if (!(await getConversation(conversationId, context))) return fail('NOT_FOUND', t('NOT_FOUND'));
 
-  const text = await getMockTranslation(conversationId, messageId, targetLang);
-  if (!text) return fail('TRANSLATION_UNAVAILABLE', t('TRANSLATION_UNAVAILABLE'));
-  return ok({ text, lang: targetLang });
+  void messageId;
+  void targetLang;
+  return fail('TRANSLATION_UNAVAILABLE', t('TRANSLATION_UNAVAILABLE'));
 }

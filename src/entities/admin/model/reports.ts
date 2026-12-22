@@ -1,4 +1,4 @@
-import { ADMIN_MOCK_TODAY, daysBetween } from './verification';
+import { daysBetween } from './verification';
 
 // A5 신고 처리 (spec/admin.md A5, policy/reports-and-sanctions)
 // 신고 사유 6개는 정책, "스팸 메시지"는 PNG 에 있는 예시, 뒤 3개는 분쟁 접수 사유.
@@ -90,8 +90,8 @@ export function disputeDueOn(reportedOn: string) {
     .slice(0, 10);
 }
 
-/** today: 실제 신고는 오늘(서울), 목업은 ADMIN_MOCK_TODAY */
-export function disputeDaysLeft(reportedOn: string, today: string = ADMIN_MOCK_TODAY) {
+/** today: 오늘(서울) */
+export function disputeDaysLeft(reportedOn: string, today: string) {
   return daysBetween(today, disputeDueOn(reportedOn));
 }
 

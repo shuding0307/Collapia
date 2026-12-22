@@ -3,9 +3,7 @@
 import { getTranslations } from 'next-intl/server';
 
 import {
-  ADMIN_MOCK_TODAY,
   allowedReportActions,
-  getReportedSampleUrl,
   REPORT_MESSAGE_MAX,
   SAMPLE_REASON_MAX,
   type ReportAction,
@@ -15,7 +13,7 @@ import {
 import { getAdminReport } from '@/entities/admin/server';
 import { getViewer } from '@/entities/viewer';
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
-import { ERROR_CODES, fail, isUuid, ok, type ActionResult, type ErrorCode } from '@/shared/lib';
+import { ERROR_CODES, fail, ok, type ActionResult, type ErrorCode } from '@/shared/lib';
 
 function errorCodeOf(message: string): ErrorCode {
   return (ERROR_CODES as readonly string[]).includes(message) ? (message as ErrorCode) : 'INTERNAL';
@@ -55,10 +53,8 @@ export interface ReportDecisionResult {
 
 // 신고 처리 (API 3-8 adminResolveReport). 관리자만. 기각 · 경고 · 공고 숨김 · 후기 숨김 · 이용 정지, 메모는 신고자에게 결과로 보인다.
 // 실제 신고는 resolve_report RPC (DB 상태로 전이 검사, 제재 적용, 신고자·대상 알림, audit_logs).
-// 목업 신고는 저장하지 않아서 화면이 보고 있는 현재 상태(from)로 검사한다.
 export async function handleReport(
   reportId: string,
-  initialFrom: ReportStatus,
   decision: ReportDecision,
 ): Promise<ActionResult<ReportDecisionResult>> {
   const [tErrors, t, viewer] = await Promise.all([
@@ -70,9 +66,8 @@ export async function handleReport(
   if (viewer.role !== 'admin') return fail('FORBIDDEN', tErrors('FORBIDDEN'));
   const report = await getAdminReport(reportId);
   if (!report) return fail('NOT_FOUND', tErrors('NOT_FOUND'));
-  // 실제 신고는 DB 의 현재 상태로 검사한다
-  const from = isUuid(reportId) ? report.status : initialFrom;
-  if (from !== 'open') return fail('INVALID_TRANSITION', t('closed'));
+  // DB 의 현재 상태로 검사한다
+  if (report.status !== 'open') return fail('INVALID_TRANSITION', t('closed'));
   if (!allowedReportActions(report).includes(decision.action)) {
     return fail('INVALID_TRANSITION', t('notAllowed'));
   }
@@ -89,15 +84,6 @@ export async function handleReport(
     });
   }
   const status = decision.action === 'dismiss' ? 'dismissed' : 'resolved';
-  if (!isUuid(reportId)) {
-    return ok({
-      status,
-      outcome: decision.action,
-      resolution: message,
-      resolvedOn: ADMIN_MOCK_TODAY,
-    });
-  }
-
   const supabase = await createSupabaseServerClient();
   const { error } = await supabase.rpc('resolve_report', {
     p_report_id: reportId,
@@ -120,7 +106,7 @@ export async function handleReport(
 
 // 신고된 지원의 비공개 샘플 보기 (API 3-9 viewReportedSample). 평소에는 관리자도 볼 수 없고, 신고·분쟁이 접수된 지원에 한해
 // 사유를 적어야 열린다. 열 때마다 누가·언제·어떤 지원을·왜 열었는지 감사 로그에 남는다. 팀 메모는 열지 않는다.
-// 실제 신고는 view_reported_sample RPC (분쟁이 접수된 지원의 샘플만, 사유 기록 + 시간당 20회 + audit_logs)로 열고, 목업 신고는 목업 링크를 돌려준다.
+// 실제 신고는 view_reported_sample RPC (분쟁이 접수된 지원의 샘플만, 사유 기록 + 시간당 20회 + audit_logs)로 열고.
 // MFA 확인은 MFA 등록 화면과 함께 건다.
 export async function viewReportedSample(
   reportId: string,
@@ -143,19 +129,14 @@ export async function viewReportedSample(
       reason: t('reasonTooLong', { max: SAMPLE_REASON_MAX }),
     });
   }
-  if (isUuid(reportId)) {
-    const supabase = await createSupabaseServerClient();
-    const { data, error } = await supabase.rpc('view_reported_sample', {
-      p_report_id: reportId,
-      p_reason: text,
-    });
-    if (error) {
-      const code = errorCodeOf(error.message);
-      return fail(code, tErrors(code));
-    }
-    return ok({ urls: (data ?? []).map((row) => row.url) });
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase.rpc('view_reported_sample', {
+    p_report_id: reportId,
+    p_reason: text,
+  });
+  if (error) {
+    const code = errorCodeOf(error.message);
+    return fail(code, tErrors(code));
   }
-  const url = await getReportedSampleUrl(reportId);
-  if (!url) return fail('NOT_FOUND', tErrors('NOT_FOUND'));
-  return ok({ urls: [url] });
+  return ok({ urls: (data ?? []).map((row) => row.url) });
 }

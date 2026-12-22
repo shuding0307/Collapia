@@ -425,7 +425,7 @@ MVP 는 영상을 업로드받지 않는다 (ADR-0011). 아래 흐름은 이미�
 
 ```
 1. 클라: 파일 선택 → 형식·크기 1차 확인
-2. 클라 → POST /api/uploads/sign { kind: 'evidence' | 'avatar' | 'chat' | 'warmup', conversationId?, collaborationId? }
+2. 클라 → POST /api/uploads/sign { kind: 'evidence' | 'avatar' | 'chat' | 'warmup' | 'jobAttachment', conversationId?, collaborationId?, orgId? }
    서버: 권한 확인 → 경로 생성 {bucket}/{owner|conversationId}/{uuid}.{ext} → 업로드 토큰 반환
 3. 클라 → Supabase Storage 직접 업로드 (진행률 표시)
 4. 클라 → POST /api/uploads/complete { path } → 서버 검증

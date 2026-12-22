@@ -1,10 +1,12 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import { useState } from 'react';
 
+import { uploadJobAttachment } from '@/shared/api/uploads/jobAttachment.client';
 import { Button, Chip, Field, FieldGroup, Input, Select, Textarea } from '@/shared/ui';
 
-import { isContentRequired, JOB_LIMITS } from '../model/draft';
+import { isContentRequired, JOB_LIMITS, type AttachmentDraft } from '../model/draft';
 
 import { ContentLangTabs } from './ContentLangTabs';
 import { FormSection } from './FormSection';
@@ -32,6 +34,32 @@ export function ProductionSection({
   const t = useTranslations('jobCreate.production');
   const isKo = contentLang === 'ko';
   const brief = isKo ? draft.briefKo : draft.brief;
+  const [isUploading, setIsUploading] = useState(false);
+  const [uploadError, setUploadError] = useState('');
+
+  // 고른 파일을 그 브랜드 폴더에 올리고, 올라간 것만 목록에 더한다 (남은 자리까지). 하나라도 실패하면 이유를 보여준다.
+  async function addFiles(files: File[]) {
+    setUploadError('');
+    if (files.length === 0) return;
+    if (!draft.orgId) {
+      setUploadError(t('attachmentNeedOrg'));
+      return;
+    }
+    const room = JOB_LIMITS.attachmentsMax - draft.attachments.length;
+    setIsUploading(true);
+    const added: AttachmentDraft[] = [];
+    let failure = '';
+    for (const file of files.slice(0, Math.max(room, 0))) {
+      const result = await uploadJobAttachment(file, draft.orgId);
+      if ('path' in result) added.push({ path: result.path, name: file.name.slice(0, 200) });
+      else failure = t(`attachmentErrors.${'error' in result ? result.error : 'FAILED'}`);
+    }
+    setIsUploading(false);
+    if (files.length > room)
+      failure = failure || t('attachmentTooMany', { max: JOB_LIMITS.attachmentsMax });
+    setUploadError(failure);
+    if (added.length > 0) onChange({ attachments: [...draft.attachments, ...added] });
+  }
 
   return (
     <FormSection id="job-production" number={4} title={t('title')}>
@@ -199,43 +227,41 @@ export function ProductionSection({
         legend={t('attachments')}
         hint={t('attachmentsHint', { max: JOB_LIMITS.attachmentsMax })}
       >
-        {/* 업로드는 4단계 업로드 파이프라인에서 붙인다. 지금은 고른 파일 이름만 목록에 둔다. */}
         <div className="flex flex-col gap-2">
-          <label className="inline-flex h-9 w-fit cursor-pointer items-center rounded-control border border-neutral-200 bg-neutral-0 px-3 text-sm font-medium text-neutral-900 transition-colors hover:border-neutral-300 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent">
-            {t('addAttachment')}
+          <label
+            aria-disabled={isUploading || draft.attachments.length >= JOB_LIMITS.attachmentsMax}
+            className="inline-flex h-9 w-fit cursor-pointer items-center rounded-control border border-neutral-200 bg-neutral-0 px-3 text-sm font-medium text-neutral-900 transition-colors hover:border-neutral-300 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent aria-disabled:cursor-not-allowed aria-disabled:opacity-50"
+          >
+            {isUploading ? t('attachmentUploading') : t('addAttachment')}
             <input
               type="file"
               multiple
               accept="application/pdf,image/png,image/jpeg,image/webp"
+              disabled={isUploading || draft.attachments.length >= JOB_LIMITS.attachmentsMax}
               className="sr-only"
               onChange={(event) => {
-                const names = Array.from(event.target.files ?? []).map((file) => file.name);
-                onChange({
-                  attachmentNames: [...draft.attachmentNames, ...names].slice(
-                    0,
-                    JOB_LIMITS.attachmentsMax,
-                  ),
-                });
+                const files = Array.from(event.target.files ?? []);
                 event.target.value = '';
+                void addFiles(files);
               }}
             />
           </label>
-          {draft.attachmentNames.length > 0 && (
+          {draft.attachments.length > 0 && (
             <ul className="flex flex-wrap gap-2">
-              {draft.attachmentNames.map((name, index) => (
+              {draft.attachments.map((item, index) => (
                 <li
-                  key={`${name}-${index}`}
+                  key={item.path}
                   className="inline-flex items-center gap-1 rounded-control border border-neutral-200 py-1 pr-1 pl-3 text-sm text-neutral-700"
                 >
-                  {name}
+                  {item.name}
                   <Button
                     variant="ghost"
                     size="sm"
                     className="h-7 px-2"
-                    aria-label={t('removeAttachment', { name })}
+                    aria-label={t('removeAttachment', { name: item.name })}
                     onClick={() =>
                       onChange({
-                        attachmentNames: draft.attachmentNames.filter((_, i) => i !== index),
+                        attachments: draft.attachments.filter((_, i) => i !== index),
                       })
                     }
                   >
@@ -244,6 +270,11 @@ export function ProductionSection({
                 </li>
               ))}
             </ul>
+          )}
+          {uploadError && (
+            <p role="alert" className="text-xs text-danger">
+              {uploadError}
+            </p>
           )}
           {errors.attachments && (
             <p role="alert" data-field-error className="text-xs text-danger">

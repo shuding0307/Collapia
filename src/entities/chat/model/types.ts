@@ -13,7 +13,7 @@ export interface ChatAttachment {
   type: string;
   /** chat-attachments 저장 경로 (실제 방만) */
   path?: string;
-  /** 볼 때 만든 서명 URL (10분). 목업이거나 만들지 못하면 없음 */
+  /** 볼 때 만든 서명 URL (10분). 만들지 못하면 없음 */
   url?: string | null;
 }
 
@@ -90,7 +90,7 @@ export interface ConversationSummary {
 
 // 채팅에서 보는 사람 (chatViewerFrom)
 export interface ChatViewerContext {
-  /** 로그인한 사람의 id. uuid 면 DB 를 읽고, 미리보기 역할이면 목업을 쓴다 */
+  /** 로그인한 사람의 id */
   viewerId: string;
   side: ChatSide;
   /** 크리에이터면 내 프로필 주소 */
@@ -122,6 +122,3 @@ export const CHAT_ATTACHMENT_MAX_COUNT = 5;
 
 export const CHAT_TABS = ['all', 'unread', 'requests'] as const;
 export type ChatTab = (typeof CHAT_TABS)[number];
-
-// 목업에서 "지금". 렌더 중에 현재 시각을 읽으면 Cache Components 가 막아서 고정값을 쓴다.
-export const CHAT_MOCK_NOW = '2026-12-05T18:00';

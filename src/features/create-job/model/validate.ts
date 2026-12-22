@@ -169,7 +169,7 @@ export function validateJobDraft(
     else if (!classifyVideoLink(url))
       issues[`referenceUrls.${index}`] = { code: 'notAllowedDomain' };
   });
-  if (draft.attachmentNames.length > JOB_LIMITS.attachmentsMax) {
+  if (draft.attachments.length > JOB_LIMITS.attachmentsMax) {
     issues.attachments = { code: 'tooMany', params: { max: JOB_LIMITS.attachmentsMax } };
   }
 

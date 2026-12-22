@@ -1,5 +1,3 @@
-import { ADMIN_MOCK_TODAY } from './verification';
-
 // A3 공고 관리 (spec/admin.md A3, policy/reports-and-sanctions)
 export const ADMIN_JOB_STATUSES = ['open', 'draft', 'closed', 'hidden'] as const;
 export type AdminJobStatus = (typeof ADMIN_JOB_STATUSES)[number];
@@ -70,11 +68,8 @@ export function matchesAdminJobTab(job: AdminJob, tab: AdminJobTab) {
   return tab === 'review' ? needsReview(job) : job.status === tab;
 }
 
-// 숨김을 풀면 마감 전이면 게시 중, 지났으면 마감으로 돌아간다. today 는 실제 공고면 오늘(서울), 목업이면 ADMIN_MOCK_TODAY
-export function statusAfterUnhide(
-  job: Pick<AdminJob, 'deadline'>,
-  today: string = ADMIN_MOCK_TODAY,
-): AdminJobStatus {
+// 숨김을 풀면 마감 전이면 게시 중, 지났으면 마감으로 돌아간다. today 는 오늘(서울)
+export function statusAfterUnhide(job: Pick<AdminJob, 'deadline'>, today: string): AdminJobStatus {
   return job.deadline && job.deadline < today ? 'closed' : 'open';
 }
 

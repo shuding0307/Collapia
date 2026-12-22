@@ -26,10 +26,7 @@ export async function MyCollaborationPage({ params }: Props) {
 
   const [t, collaboration] = await Promise.all([
     getTranslations('myCollabs.detail'),
-    getCreatorCollaboration(id, {
-      id: viewer.id,
-      handle: viewer.profileHref?.split('/').pop() ?? '',
-    }),
+    getCreatorCollaboration(id, { id: viewer.id }),
   ]);
   if (!collaboration) notFound();
 

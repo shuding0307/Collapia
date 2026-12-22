@@ -1,7 +1,7 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 import { Suspense } from 'react';
 
-import { Card, Notice, Tag } from '@/shared/ui';
+import { Card, Tag } from '@/shared/ui';
 
 import type { JobDetail } from '@/entities/job';
 
@@ -60,7 +60,6 @@ export async function JobActionCard({ job }: Props) {
           />
         </Suspense>
       </Card>
-      {job.sampleRequired && <Notice>{t('sampleNotice')}</Notice>}
     </aside>
   );
 }

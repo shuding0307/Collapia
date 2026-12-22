@@ -14,7 +14,6 @@ import {
 } from '@/entities/chat';
 import type { ImageUploadError } from '@/shared/api/uploads/image.client';
 import { uploadChatAttachment } from '@/shared/api/uploads/chatAttachment.client';
-import { isUuid } from '@/shared/lib';
 import { Button, Textarea } from '@/shared/ui';
 
 import { sendMessage } from '../api/sendMessage.action';
@@ -30,7 +29,7 @@ interface Props {
 }
 
 // 메시지 입력: 글, 파일 첨부(이미지·PDF), 보내기. Enter 로 보내고 Shift+Enter 로 줄을 바꾼다. 영상은 구글 드라이브 링크로 보낸다.
-// 실제 방은 보낼 때 아직 안 올린 파일을 먼저 비공개 버킷에 올리고 경로를 넘긴다. 목업 방은 올리지 않는다.
+// 실제 방은 보낼 때 아직 안 올린 파일을 먼저 비공개 버킷에 올리고 경로를 넘긴다.
 export function MessageComposer({ conversationId, lockedReason, onSent }: Props) {
   const t = useTranslations('chat.composer');
   const tErrors = useTranslations('chat.errors');
@@ -46,11 +45,7 @@ export function MessageComposer({ conversationId, lockedReason, onSent }: Props)
     if (isPending || isLocked) return;
     startTransition(async () => {
       let picked = files;
-      if (
-        isUuid(conversationId) &&
-        picked.length > 0 &&
-        picked.length <= CHAT_ATTACHMENT_MAX_COUNT
-      ) {
+      if (picked.length > 0 && picked.length <= CHAT_ATTACHMENT_MAX_COUNT) {
         const uploaded: PickedFile[] = [];
         for (const item of picked) {
           const result =

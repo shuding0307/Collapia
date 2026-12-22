@@ -29,7 +29,7 @@ export interface VerifyInput {
   role: string;
   methods: string[];
   domainEmail: string;
-  /** 인증 코드를 확인했는지. 목업이라 클라이언트가 알려 주고, 3단계에서는 서버가 코드 확인 기록으로 판단한다. */
+  /** 인증 코드를 확인했는지 (도메인 이메일 인증은 아직 열지 않았다) */
   domainCodeConfirmed: boolean;
   licenseFile: FileMeta | null;
   otherNote: string;

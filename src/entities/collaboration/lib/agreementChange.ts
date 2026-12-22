@@ -1,7 +1,6 @@
 import {
   AGREEMENT_CHANGE_RESPONSE_DAYS,
   AGREEMENT_CHANGE_RETRY_DAYS,
-  COLLABORATION_MOCK_DAY,
   type Agreement,
   type AgreementChange,
   type AgreementTerms,
@@ -19,7 +18,7 @@ export function changeExpiryFrom(proposedOn: string) {
 // 응답 기한이 지났는데 응답이 없는 변경안은 만료로 본다 (6단계에서는 서버가 상태를 expired 로 바꾼다).
 export function effectiveChangeStatus(
   change: Pick<AgreementChange, 'status' | 'expiresOn'>,
-  today: string = COLLABORATION_MOCK_DAY,
+  today: string,
 ): AgreementChange['status'] {
   return change.status === 'pending' && change.expiresOn < today ? 'expired' : change.status;
 }
@@ -33,7 +32,7 @@ export function repeatBlockedUntil(
   changes: AgreementChange[],
   side: AgreementChange['proposedBy'],
   terms: AgreementTerms,
-  today: string = COLLABORATION_MOCK_DAY,
+  today: string,
 ): string | null {
   let until: string | null = null;
   for (const change of changes) {
@@ -69,16 +68,21 @@ export function diffTerms(before: AgreementTerms, after: AgreementTerms): Change
 }
 
 // 상대의 응답을 기다리는 변경안 (기한이 지난 것은 만료라 제외)
-export function pendingChange(agreement: Agreement): AgreementChange | null {
-  return agreement.changes.find((change) => effectiveChangeStatus(change) === 'pending') ?? null;
+export function pendingChange(agreement: Agreement, today: string): AgreementChange | null {
+  return (
+    agreement.changes.find((change) => effectiveChangeStatus(change, today) === 'pending') ?? null
+  );
 }
 
 // 동의가 끝났고 아직 끝나지 않은 협업에서, 상대의 응답을 기다리는 변경안이 없을 때만 새 변경안을 낼 수 있다.
-export function canProposeChange(collaboration: Pick<Collaboration, 'stage' | 'agreement'>) {
+export function canProposeChange(
+  collaboration: Pick<Collaboration, 'stage' | 'agreement'>,
+  today: string,
+) {
   return (
     collaboration.agreement.status === 'accepted' &&
     collaboration.stage !== 'ended' &&
-    pendingChange(collaboration.agreement) === null
+    pendingChange(collaboration.agreement, today) === null
   );
 }
 

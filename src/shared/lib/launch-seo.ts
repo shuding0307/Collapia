@@ -1,4 +1,4 @@
-// 출시 후 robots.txt · sitemap.xml 본문 (policy/crawling). 사전 신청 모드의 본문은 prelaunch-seo.ts.
+// robots.txt · sitemap.xml 본문 (policy/crawling).
 
 // 학습·답변용 AI 크롤러와 데이터 수집 봇. robots.txt 는 규칙을 지키는 봇만 따르므로 방화벽 봇 차단과 함께 쓴다.
 export const BLOCKED_CRAWLERS = [
@@ -23,7 +23,9 @@ export const BLOCKED_CRAWLERS = [
   'Omgilibot',
 ] as const;
 
-// 로그인이 필요한 화면과 로그인 · 가입 화면. `/jobs/` 는 공고 상세만 막고 목록 `/jobs` 는 열어 둔다
+// 로그인이 필요한 화면과 로그인 · 가입 화면.
+// 공고 상세 `/jobs/` 는 일부러 뺀다: 예전에 색인된 주소를 구글이 다시 읽고 로그인 리다이렉트를 봐야 색인에서 빠진다
+// (robots 로 막으면 다시 읽지 못해 옛 색인이 남는다). 색인에서 빠진 걸 확인하면 다시 넣는다 (policy/crawling).
 const PRIVATE_PATHS = [
   '/admin',
   '/studio',
@@ -36,7 +38,6 @@ const PRIVATE_PATHS = [
   '/reset-password',
   '/onboarding',
   '/managers',
-  '/jobs/',
   '/brands',
   '/creators',
 ] as const;

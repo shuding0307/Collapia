@@ -34,13 +34,9 @@ export async function AdminStatsPage({ params, searchParams }: Props) {
   if (viewer?.role !== 'admin') redirect({ href: '/', locale: locale as Locale });
   await requireMfa(viewer, '/admin/stats', locale as Locale);
 
-  const viewerId = viewer?.id ?? '';
-  const today = adminStatsToday(viewerId);
+  const today = adminStatsToday();
   const query = parseStatsQuery(await searchParams, today);
-  const [t, stats] = await Promise.all([
-    getTranslations('adminStats'),
-    getAdminStats(viewerId, query),
-  ]);
+  const [t, stats] = await Promise.all([getTranslations('adminStats'), getAdminStats(query)]);
 
   const hrefFor = (range: (typeof STATS_RANGES)[number]) =>
     range === 'custom'

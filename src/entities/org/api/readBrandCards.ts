@@ -22,7 +22,7 @@ function likePattern(keyword: string) {
 }
 
 // 17 브랜드 둘러보기: 브랜드를 검색·필터·정렬해 앞에서부터 limit 개와 전체 개수를 돌려준다 (익명으로 읽는다, limit 0 이면 개수만).
-// 진행 중 공고 수·마지막 게시 시각은 jobs 트리거가 고치는 organizations 컬럼이다. 정렬은 searchBrands.query 의 compareBrands 와 같다.
+// 진행 중 공고 수·마지막 게시 시각은 jobs 트리거가 고치는 organizations 컬럼이다.
 // 후기 수·평균 별점은 채우지 않는다 (화면에 보일 브랜드만 withReviewStats 로).
 export async function searchBrandCards(
   filters: BrandFilters,
@@ -77,7 +77,7 @@ export async function searchBrandCards(
   };
 }
 
-// DB 브랜드의 후기 수·평균 별점을 채운다 (공개 후기에서 센다, 목업 브랜드는 그대로).
+// DB 브랜드의 후기 수·평균 별점을 채운다 (공개 후기에서 센다).
 export async function withReviewStats(cards: (BrandCard | DbBrandCard)[]): Promise<BrandCard[]> {
   const ids = cards.flatMap((card) => ('orgId' in card ? [card.orgId] : []));
   const reviews = REVIEWS_ENABLED ? await readOrgReviewStats(ids) : new Map();

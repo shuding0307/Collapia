@@ -30,6 +30,11 @@ export interface QuestionDraft {
 export type { WarmupStepDraft } from '@/entities/job';
 
 // 07 공고 등록 폼의 값. 숫자·날짜는 입력 그대로 글자로 들고 있다가 저장할 때 검사한다.
+export interface AttachmentDraft {
+  path: string;
+  name: string;
+}
+
 export interface JobDraft {
   orgId: string;
   /** "이 공고의 협업 계약은 우리 브랜드가 책임집니다" (게시할 때마다 필수, 임시저장에는 필요 없다) */
@@ -69,7 +74,8 @@ export interface JobDraft {
   /** 브리프 한국어 버전 (한국어 제목과 함께) */
   briefKo: string;
   referenceUrls: string[];
-  attachmentNames: string[];
+  /** 올린 첨부 파일: 저장소 경로와 원래 파일 이름 (최대 JOB_LIMITS.attachmentsMax) */
+  attachments: AttachmentDraft[];
   questions: QuestionDraft[];
   warmupSteps: WarmupStepDraft[];
 }
@@ -102,7 +108,7 @@ export const EMPTY_JOB_DRAFT: JobDraft = {
   brief: '',
   briefKo: '',
   referenceUrls: [],
-  attachmentNames: [],
+  attachments: [],
   questions: [],
   warmupSteps: [],
 };
