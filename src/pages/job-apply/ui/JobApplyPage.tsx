@@ -49,33 +49,53 @@ export async function JobApplyPage({ params }: Props) {
   ]);
   if (!creator) redirect({ href: '/onboarding', locale: typedLocale });
   if (!creator) return null;
-  // 샘플 섹션은 공고가 샘플을 필수로 정했을 때만 있어서 뒤 번호가 하나씩 당겨진다.
-  const questionsNumber = job.sampleRequired ? 3 : 2;
+  // 1단계 구역은 순서대로 번호를 자동으로 매긴다. 샘플 구역은 공고가 샘플을 필수로 정했을 때만 들어가서
+  // 구역이 늘거나 줄어도 번호를 손으로 고치지 않는다. 2단계(질문)는 그다음 번호다.
+  const stepOneSections = [
+    {
+      id: 'apply-profile',
+      title: t('profile.title'),
+      aside: undefined,
+      body: (
+        <>
+          <CreatorSummaryCard
+            creator={creator}
+            trailing={
+              <Badge icon={<Check aria-hidden size={12} strokeWidth={1.5} />} className="shrink-0">
+                {t('profile.auto')}
+              </Badge>
+            }
+          />
+          <p className="text-sm text-neutral-500">{t('profile.hint')}</p>
+        </>
+      ),
+    },
+    ...(job.sampleRequired
+      ? [
+          {
+            id: 'apply-sample',
+            title: t('sample.title'),
+            aside: <Badge tone="accent">{t('sample.required')}</Badge>,
+            body: <SampleLinkField />,
+          },
+        ]
+      : []),
+  ];
+  const questionsNumber = stepOneSections.length + 1;
 
   const stepOne = (
     <>
-      <ApplySection id="apply-profile" number={1} title={t('profile.title')}>
-        <CreatorSummaryCard
-          creator={creator}
-          trailing={
-            <Badge icon={<Check aria-hidden size={12} strokeWidth={1.5} />} className="shrink-0">
-              {t('profile.auto')}
-            </Badge>
-          }
-        />
-        <p className="text-sm text-neutral-500">{t('profile.hint')}</p>
-      </ApplySection>
-
-      {job.sampleRequired && (
+      {stepOneSections.map((section, index) => (
         <ApplySection
-          id="apply-sample"
-          number={2}
-          title={t('sample.title')}
-          aside={<Badge tone="accent">{t('sample.required')}</Badge>}
+          key={section.id}
+          id={section.id}
+          number={index + 1}
+          title={section.title}
+          aside={section.aside}
         >
-          <SampleLinkField />
+          {section.body}
         </ApplySection>
-      )}
+      ))}
     </>
   );
 
