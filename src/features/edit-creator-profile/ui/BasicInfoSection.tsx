@@ -9,6 +9,7 @@ import {
   type CreatorProfile,
   type FaceVisibility,
 } from '@/entities/creator';
+import { CREATOR_RATE_ENABLED } from '@/shared/config/features';
 import { useRouter } from '@/shared/i18n';
 import { toMajorUnits, type CurrencyCode, useSectionSave } from '@/shared/lib';
 import {
@@ -59,21 +60,22 @@ export function BasicInfoSection({ profile }: Props) {
 
   const router = useRouter();
   // 활동명·프로필 주소가 헤더(프로필 메뉴)에도 쓰여서 저장하면 새로 읽는다.
+  const input = {
+    displayName,
+    headline,
+    bio,
+    country,
+    languages,
+    faceVisibility: face,
+    rateAmount,
+    currency,
+    categories,
+    handle,
+  };
   const form = useSectionSave(
-    () =>
-      saveBasicInfo({
-        displayName,
-        headline,
-        bio,
-        country,
-        languages,
-        faceVisibility: face,
-        rateAmount,
-        currency,
-        categories,
-        handle,
-      }),
+    () => saveBasicInfo(input),
     () => router.refresh(),
+    input,
   );
   const errors = form.fieldErrors;
 
@@ -84,6 +86,7 @@ export function BasicInfoSection({ profile }: Props) {
       save={{
         onSave: form.save,
         isPending: form.isPending,
+        isDirty: form.isDirty,
         status: form.status,
         message: form.message,
       }}
@@ -189,38 +192,40 @@ export function BasicInfoSection({ profile }: Props) {
           </div>
         </FieldGroup>
 
-        <Field
-          label={t('rate')}
-          htmlFor="basic-rate"
-          error={errors.rateAmount}
-          hint={t('rateHint')}
-        >
-          <div className="grid grid-cols-[1fr_6rem] gap-2">
-            <Input
-              id="basic-rate"
-              type="number"
-              inputMode="decimal"
-              min={0}
-              value={rateAmount}
-              className="tabular-nums"
-              onChange={(event) => {
-                setRateAmount(event.target.value);
-                form.reset();
-              }}
-            />
-            <Select
-              aria-label={t('currency')}
-              value={currency}
-              onChange={(event) => setCurrency(event.target.value as CurrencyCode)}
-            >
-              {CURRENCIES.map((code) => (
-                <option key={code} value={code}>
-                  {code}
-                </option>
-              ))}
-            </Select>
-          </div>
-        </Field>
+        {CREATOR_RATE_ENABLED && (
+          <Field
+            label={t('rate')}
+            htmlFor="basic-rate"
+            error={errors.rateAmount}
+            hint={t('rateHint')}
+          >
+            <div className="grid grid-cols-[1fr_6rem] gap-2">
+              <Input
+                id="basic-rate"
+                type="number"
+                inputMode="decimal"
+                min={0}
+                value={rateAmount}
+                className="tabular-nums"
+                onChange={(event) => {
+                  setRateAmount(event.target.value);
+                  form.reset();
+                }}
+              />
+              <Select
+                aria-label={t('currency')}
+                value={currency}
+                onChange={(event) => setCurrency(event.target.value as CurrencyCode)}
+              >
+                {CURRENCIES.map((code) => (
+                  <option key={code} value={code}>
+                    {code}
+                  </option>
+                ))}
+              </Select>
+            </div>
+          </Field>
+        )}
       </div>
 
       <FieldGroup legend={t('categories')}>

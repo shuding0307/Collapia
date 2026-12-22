@@ -1,5 +1,6 @@
 import { useLocale, useTranslations } from 'next-intl';
 
+import { CREATOR_RATE_ENABLED } from '@/shared/config/features';
 import { useLanguageLabel } from '@/shared/i18n';
 import { formatMoney } from '@/shared/lib';
 import { Avatar, Card, Tag } from '@/shared/ui';
@@ -27,7 +28,7 @@ export function CreatorProfileCard({ profile, footer }: Props) {
     [t('country'), regionNames.of(profile.country) ?? profile.country],
     [t('languages'), profile.languages.map((code) => languageLabel(code)).join(', ')],
     [t('face'), tFace(profile.faceVisibility)],
-    ...(profile.rate
+    ...(CREATOR_RATE_ENABLED && profile.rate
       ? ([
           [
             t('rate'),

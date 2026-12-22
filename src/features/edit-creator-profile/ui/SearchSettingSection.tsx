@@ -17,7 +17,7 @@ interface Props {
 export function SearchSettingSection({ profile }: Props) {
   const t = useTranslations('editProfile.settings');
   const [isIndexable, setIsIndexable] = useState(profile.searchIndexable);
-  const form = useSectionSave(() => saveSearchSetting(isIndexable));
+  const form = useSectionSave(() => saveSearchSetting(isIndexable), undefined, isIndexable);
 
   return (
     <ProfileSection
@@ -26,6 +26,7 @@ export function SearchSettingSection({ profile }: Props) {
       save={{
         onSave: form.save,
         isPending: form.isPending,
+        isDirty: form.isDirty,
         status: form.status,
         message: form.message,
       }}

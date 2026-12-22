@@ -14,6 +14,8 @@ interface Props {
   save: {
     onSave: () => void;
     isPending: boolean;
+    /** false 면 바뀐 게 없어서 저장 버튼을 끈다 (넘기지 않으면 항상 켠다) */
+    isDirty?: boolean;
     status: 'idle' | 'saved' | 'error';
     message: string;
   };
@@ -43,7 +45,12 @@ export function ProfileSection({ id, title, description, action, save, children 
           {save.status === 'saved' && t('saved')}
           {save.status === 'error' && save.message}
         </p>
-        <Button variant="primary" size="sm" onClick={save.onSave} disabled={save.isPending}>
+        <Button
+          variant="primary"
+          size="sm"
+          onClick={save.onSave}
+          disabled={save.isPending || save.isDirty === false}
+        >
           {save.isPending ? t('saving') : t('button')}
         </Button>
       </div>

@@ -337,6 +337,8 @@
       "submitting": "Saving…",
       "languages": "Languages",
       "languagesHint": "Shown on your profile and used when brands search for creators.",
+      "face": "Face on camera",
+      "faceHint": "Tell brands whether you can appear on camera. It's used when brands search for creators, and you can change it later in your profile.",
       "categories": "Categories (optional)",
       "categoriesHint": "You can change these later in your profile."
     },
@@ -2609,6 +2611,7 @@
     },
     "portfolio": {
       "title": "Choose videos from your portfolio",
+      "optional": "(Optional)",
       "max": "(up to {max})",
       "selected": "Selected",
       "thumbnail": "Thumbnail",
