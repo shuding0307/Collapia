@@ -1,5 +1,6 @@
 import { useLocale, useTranslations } from 'next-intl';
 
+import { CREATOR_RATE_ENABLED } from '@/shared/config/features';
 import { useLanguageLabel } from '@/shared/i18n';
 import { formatMoney } from '@/shared/lib';
 import { Avatar } from '@/shared/ui';
@@ -22,7 +23,7 @@ export function CreatorSummaryCard({ creator, trailing }: Props) {
     regionNames.of(creator.country) ?? creator.country,
     creator.languages.map((code) => languageLabel(code)).join(', '),
     t(`face.${creator.faceVisibility}`),
-    ...(creator.rate
+    ...(CREATOR_RATE_ENABLED && creator.rate
       ? [t('rate', { amount: formatMoney(creator.rate.amount, creator.rate.currency, locale) })]
       : []),
   ];
