@@ -4,7 +4,6 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { ReportButton } from '@/features/report-content';
 import {
   AdminTranslatedText,
-  ShowOriginalButton,
   TranslatableText,
   TranslateToggleButton,
 } from '@/features/translate-job-content';
@@ -98,11 +97,10 @@ export async function JobHeader({ job }: Props) {
         </h1>
       </div>
 
-      {(hasTranslation || job.adminOriginal || job.status !== 'open') && (
+      {(hasTranslation || job.status !== 'open') && (
         <div className="flex flex-wrap items-center gap-2">
           {job.status !== 'open' && <Badge>{t(`status.${job.status}`)}</Badge>}
           {hasTranslation && <TranslateToggleButton />}
-          {job.adminOriginal && <ShowOriginalButton />}
         </div>
       )}
 
