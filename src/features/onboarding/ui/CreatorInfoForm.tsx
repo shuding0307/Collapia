@@ -91,7 +91,7 @@ export function CreatorInfoForm({ defaultCountry, defaultLanguage }: Props) {
           ))}
         </Select>
       </Field>
-      <FieldGroup legend={t('languages')} hint={t('languagesHint')} isRequired>
+      <FieldGroup legend={t('languages')} isRequired>
         <LanguageSelect
           value={languages}
           hasError={Boolean(form.errors.languages)}
@@ -106,7 +106,7 @@ export function CreatorInfoForm({ defaultCountry, defaultLanguage }: Props) {
           </p>
         )}
       </FieldGroup>
-      <FieldGroup legend={t('face')} hint={t('faceHint')} isRequired>
+      <FieldGroup legend={t('face')} isRequired>
         <div className="flex flex-wrap gap-2">
           {FACE_OPTIONS.map((value) => (
             <Chip
