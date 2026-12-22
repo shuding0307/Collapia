@@ -15,7 +15,7 @@ export function SampleLinkField() {
   const t = useTranslations('apply.sample');
   const { initial, fieldErrors } = useApplyForm();
   const [url, setUrl] = useState(initial.sampleUrl);
-  const hint = ['guide1', 'guide2', 'guide3', 'guide4'] as const;
+  const hint = ['guide1', 'guide2'] as const;
   const fileId = isDriveLink(url) ? getDriveFileId(url) : null;
   const hasUnsupportedLink = url !== '' && isDriveLink(url) && !fileId;
 
