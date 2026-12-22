@@ -1,7 +1,7 @@
 import { BadgeCheck } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 
-import { Link, useLanguageLabel } from '@/shared/i18n';
+import { Link } from '@/shared/i18n';
 import { cn, formatMoney } from '@/shared/lib';
 import { Avatar, Badge, Tag } from '@/shared/ui';
 
@@ -18,7 +18,6 @@ interface Props {
 export function JobCard({ job, isCompact = false }: Props) {
   const t = useTranslations('job');
   const locale = useLocale();
-  const languageLabel = useLanguageLabel();
   const pay = `${t(`payType.${job.payType}`)} ${formatMoney(job.payAmount, job.currency, locale)}`;
 
   const deadline =
@@ -28,13 +27,11 @@ export function JobCard({ job, isCompact = false }: Props) {
         ? t('deadline.today')
         : t('deadline.daysLeft', { days: job.daysLeft });
 
+  // 콘텐츠 유형 · 언어 · 영상 길이는 카드에서 뺐다 (공고 상세에서 본다, 2026-12-22)
   const tags = [
-    t(`type.${job.jobType}`),
     ...job.platforms.map((platform) => t(`platform.${platform}`)),
     ...job.otherPlatforms,
     ...(job.faceRequirement ? [t(`face.${job.faceRequirement}`)] : []),
-    ...job.languages.map(languageLabel),
-    t('videoLength', { seconds: job.videoLengthSec }),
     ...(job.sampleRequired ? [t('sampleRequired')] : []),
     ...(job.productShipping ? [t('productShipping')] : []),
   ];
