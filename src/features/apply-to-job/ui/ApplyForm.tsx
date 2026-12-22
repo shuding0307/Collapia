@@ -92,8 +92,6 @@ export function ApplyForm({ jobId, backHref, stepOne, stepTwo }: Props) {
         </button>
       </div>
 
-      <Notice>{t('notice')}</Notice>
-
       <div className="fixed inset-x-0 bottom-0 z-30 flex gap-2 border-t border-neutral-200 bg-neutral-0 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
         {step === 1 ? (
           <button

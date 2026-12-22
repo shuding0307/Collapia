@@ -2644,7 +2644,6 @@
       "next": "Next · questions",
       "previous": "Back"
     },
-    "notice": "Your status starts as “Applied”. If the brand reviews your application and starts a chat, you can talk with them.",
     "errors": {
       "sampleRequired": "Paste a link to your sample video.",
       "sampleInvalid": "Only Google Drive (drive.google.com) links are accepted.",
