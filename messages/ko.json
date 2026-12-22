@@ -2558,7 +2558,11 @@
       "usageRights": "사용 권한",
       "videoSpecText": "{seconds}초 이하 · 1인 {videos}"
     },
-    "partyNotice": "COLLAPIA 는 브랜드와 크리에이터를 연결하는 중개 플랫폼이며 협업 계약의 당사자가 아니에요. 선정되면 회사와 크리에이터가 협업 조건에 동의해야 협업이 시작돼요."
+    "partyNotice": "COLLAPIA 는 브랜드와 크리에이터를 연결하는 중개 플랫폼이며 협업 계약의 당사자가 아니에요. 선정되면 회사와 크리에이터가 협업 조건에 동의해야 협업이 시작돼요.",
+    "adminTranslated": {
+      "showOriginal": "원문 보기",
+      "showTranslation": "번역 보기"
+    }
   },
   "creator": {
     "face": {
