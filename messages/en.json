@@ -1297,8 +1297,7 @@
       "noAccount": "No account",
       "accountNotYet": "Account not yet",
       "detail": "Details",
-      "chat": "Chat",
-      "note": "Grouped by brand and visible only to you. Agreements, account registration, warm-up submissions and change requests are collected at the top."
+      "chat": "Chat"
     },
     "detail": {
       "back": "My collaborations",
