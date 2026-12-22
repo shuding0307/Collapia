@@ -36,3 +36,7 @@ export const JOB_FILTERS_ENABLED = false;
 // 공고 작성 "지원서 질문"의 "템플릿 불러오기"(기본 질문 묶음). 화면에서 뺌 (2026-12-22, 수현).
 // 기본 질문 만들기(`model/presets`)는 남겨 둔다. 웜업의 "브랜드 기본 템플릿 불러오기"는 그대로 둔다.
 export const JOB_QUESTION_PRESET_ENABLED = false;
+
+// 크리에이터의 "희망 단가" (프로필 편집 입력 · 프로필 카드 · 크리에이터 요약 · 공개 프로필 머리). 화면에서 뺌 (2026-12-22, 수현).
+// 저장된 값(rate_amount · currency)과 편집 화면의 상태는 그대로 두어서 다시 켜도 값이 남고, 저장해도 지워지지 않는다.
+export const CREATOR_RATE_ENABLED = false;
