@@ -3297,7 +3297,6 @@
     "bodyPlaceholder": "어떤 점이 불편했는지, 어떻게 되면 좋을지 적어 주세요",
     "screenshots": "스크린샷 (선택)",
     "screenshotsHint": "이미지 {max}장까지, 운영팀만 볼 수 있어요",
-    "autoInfo": "문제 확인을 위해 지금 보던 화면 주소({page})와 브라우저 정보를 함께 보내요.",
     "privacy": "연락처나 비밀번호 같은 개인정보는 적지 말아 주세요.",
     "cancel": "취소",
     "submit": "보내기",

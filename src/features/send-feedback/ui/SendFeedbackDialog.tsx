@@ -157,7 +157,6 @@ function FeedbackForm({ onClose }: { onClose: () => void }) {
           </ul>
         )}
       </Field>
-      <p className="text-xs text-neutral-500">{t('autoInfo', { page: context.pageUrl })}</p>
       <p className="text-xs text-neutral-500">{t('privacy')}</p>
       <div className="flex justify-end gap-2">
         <Button onClick={onClose}>{t('cancel')}</Button>
