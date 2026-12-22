@@ -14,7 +14,7 @@ function errorCodeOf(message: string): ErrorCode {
 
 // 대화 차단·해제 (API 3-7 blockConversation · unblockConversation). 방 단위이고, 차단한 쪽만 풀 수 있다.
 // 브랜드 쪽은 그 브랜드의 회사·매니저 누구나 할 수 있고 누가 했는지 기록된다.
-// 실제 방은 block_conversation / unblock_conversation RPC (차단한 사람·시각 기록). 목업 방은 저장하지 않는다.
+// 실제 방은 block_conversation / unblock_conversation RPC (차단한 사람·시각 기록).
 async function authorize(conversationId: string) {
   const [t, viewer] = await Promise.all([getTranslations('errors'), getViewer()]);
   if (!viewer) return { error: fail('UNAUTHENTICATED', t('UNAUTHENTICATED')) };

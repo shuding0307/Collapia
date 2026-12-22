@@ -23,7 +23,7 @@ export async function AdminVerificationsPage({ params }: Props) {
 
   const [t, requests] = await Promise.all([
     getTranslations('adminVerify'),
-    listVerificationRequests(viewer?.id ?? ''),
+    listVerificationRequests(),
   ]);
 
   return (

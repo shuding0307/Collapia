@@ -74,14 +74,6 @@
   "feedback": {
     "fab": "의견 보내기"
   },
-  "previewRole": {
-    "label": "미리보기 역할",
-    "guest": "비로그인",
-    "creator": "크리에이터",
-    "company": "회사",
-    "manager": "매니저",
-    "admin": "관리자"
-  },
   "landing": {
     "tabs": {
       "label": "누구를 위한 안내인지 고르기",
@@ -120,6 +112,8 @@
         "sample": "샘플 영상은 해당 브랜드만 확인",
         "status": "지원 현황을 한눈에 확인",
         "example": {
+          "jobTitle": "앱 리뷰 캔버스 UGC · 영상 30개",
+          "orgName": "핏플랜",
           "open": "모집 중",
           "label": "브랜드 캠페인 예시",
           "pay": "제작 보수",
@@ -3166,8 +3160,7 @@
       "stepOneMissing": "아직 채우지 않은 항목이 있어요. 빨간 글씨를 확인해 주세요.",
       "errorTitle": "저장하지 못했어요",
       "errorClose": "확인",
-      "missingFields": "채워야 할 항목: {fields}",
-      "previewNotSaved": "미리보기 역할로는 저장되지 않아요. 실제 계정으로 로그인해서 올려 주세요."
+      "missingFields": "채워야 할 항목: {fields}"
     },
     "fieldNames": {
       "orgId": "브랜드",

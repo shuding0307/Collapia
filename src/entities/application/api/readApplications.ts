@@ -2,8 +2,7 @@ import 'server-only';
 
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
 
-import type { ApplicationStatus, MyApplicationCard } from '../model/types';
-import type { MyApplicationForJob } from './getMyApplicationForJob.query';
+import type { ApplicationStatus, MyApplicationCard, MyApplicationForJob } from '../model/types';
 
 const day = (iso: string) => iso.slice(0, 10);
 const ENDED: ApplicationStatus[] = ['rejected', 'withdrawn', 'expired'];

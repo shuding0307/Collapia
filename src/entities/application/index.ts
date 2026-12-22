@@ -1,4 +1,3 @@
-export type { MyApplicationForJob } from './api/getMyApplicationForJob.query';
 export { formatMonthDay } from './lib/formatMonthDay';
 export {
   countByTab,
@@ -8,6 +7,7 @@ export {
   MY_APPLICATION_TABS,
   type ApplicationStatus,
   type MyApplicationCard,
+  type MyApplicationForJob,
   type MyApplicationItem,
   type MyApplicationTab,
   type MyOfferItem,

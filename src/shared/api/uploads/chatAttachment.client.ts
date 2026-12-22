@@ -7,7 +7,7 @@ import { uploadImage, type ImageUploadError } from './image.client';
 export async function uploadChatAttachment(
   file: File,
   conversationId: string,
-): Promise<{ path: string } | { preview: true } | { error: ImageUploadError }> {
+): Promise<{ path: string } | { error: ImageUploadError }> {
   if (!isChatFileMimeType(file.type)) return { error: 'INVALID_TYPE' };
   if (file.size > CHAT_FILE_MAX_BYTES) return { error: 'TOO_LARGE' };
   return uploadImage(file, { kind: 'chat', bucket: 'chat-attachments', conversationId });

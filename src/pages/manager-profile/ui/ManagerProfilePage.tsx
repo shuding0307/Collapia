@@ -42,7 +42,7 @@ async function toBrandRows(links: ManagerBrandLink[]): Promise<ManagerBrandRow[]
 }
 
 // 대행 브랜드·내 공고. 본인에게만 보이는 연결 요청 중 브랜드와 내 공고는 DB 매니저일 때 여기서 따로 읽는다 (쿠키를 읽으므로 Suspense 안).
-// 목업 매니저는 프로필에 다 들어 있고, 위젯이 보는 사람에 따라 걸러 보여준다.
+// 프로필에는 전체 정보가 들어 있고, 위젯이 보는 사람에 따라 걸러 보여준다.
 async function ManagerSections({
   manager,
   brands,

@@ -7,7 +7,7 @@ import { uploadImage, type ImageUploadError } from './image.client';
 export async function uploadOrgLogo(
   file: File,
   orgId: string,
-): Promise<{ path: string } | { preview: true } | { error: ImageUploadError }> {
+): Promise<{ path: string } | { error: ImageUploadError }> {
   if (!isAvatarMimeType(file.type)) return { error: 'INVALID_TYPE' };
   if (file.size > AVATAR_MAX_BYTES) return { error: 'TOO_LARGE' };
   return uploadImage(file, { kind: 'orgLogo', bucket: 'avatars', orgId });

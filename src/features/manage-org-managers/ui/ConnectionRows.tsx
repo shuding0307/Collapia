@@ -5,6 +5,7 @@ import { useTransition } from 'react';
 
 import {
   daysUntil,
+  todayIso,
   type ConnectedManager,
   type ManagerRequest,
   type SentInvite,
@@ -126,7 +127,7 @@ export function InviteRow({ orgId, invite, onResent, onCancelled }: InviteProps)
           ? t('metaExpired', { date: monthDay(invite.sentOn, locale) })
           : t('metaPending', {
               date: monthDay(invite.sentOn, locale),
-              days: daysUntil(invite.expiresOn),
+              days: daysUntil(invite.expiresOn, todayIso()),
             })
       }
     >

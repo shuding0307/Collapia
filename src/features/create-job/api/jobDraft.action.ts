@@ -6,7 +6,7 @@ import { listOrgJobs } from '@/entities/job/server';
 import { getOrganizationBySlug } from '@/entities/org/server';
 import { getViewer } from '@/entities/viewer';
 import { normalizeLanguages } from '@/shared/config/languages';
-import { fail, isUuid, ok, type ActionResult } from '@/shared/lib';
+import { fail, ok, type ActionResult } from '@/shared/lib';
 
 import type { JobDraft, PostingOrg } from '../model/draft';
 import { validateJobDraft, type Issues } from '../model/validate';
@@ -60,7 +60,6 @@ async function toResult(issues: Issues, tErrors: Awaited<ReturnType<typeof getTr
 
 type JobSaved = { jobId: string | null };
 
-// 실제 로그인 계정이면 DB 에 저장하고, 미리보기 역할(가짜 id)은 검증까지만 한다 (저장되지 않는다고 알려 준다).
 // 저장은 했는데 게시가 막힌 경우에도 임시저장된 공고 id 를 fieldErrors.jobId 로 알려서, 다음 저장이 새 공고를 또 만들지 않게 한다.
 async function run(
   raw: JobDraft,
@@ -87,11 +86,6 @@ async function run(
   }
   const invalid = await toResult(issues, checked.tErrors);
   if (!invalid.ok) return invalid;
-  // 미리보기 역할은 DB 에 아무것도 남기지 않는다. 성공처럼 보이면 공고가 어디 갔는지 헷갈려서 저장되지 않는다고 알려 준다.
-  if (!isUuid(checked.viewer.id)) {
-    const tStatus = await getTranslations('jobCreate.status');
-    return fail('FORBIDDEN', tStatus('previewNotSaved'));
-  }
 
   if (isUpdate) {
     if (!jobId) return fail('NOT_FOUND', checked.tErrors('NOT_FOUND'));

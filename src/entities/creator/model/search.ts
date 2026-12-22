@@ -99,3 +99,10 @@ export function countActiveCreatorFilters(filters: CreatorSearchFilters) {
     filters.face !== null,
   ].filter(Boolean).length;
 }
+
+export interface CreatorSearchResult {
+  items: CreatorSearchCard[];
+  total: number;
+  page: number;
+  totalPages: number;
+}

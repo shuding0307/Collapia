@@ -28,7 +28,7 @@ function tabHref(tab: MyApplicationTab) {
 
 const TODAY = '2026-12-05';
 
-// 지원 목록과 상태 탭. 지원 취소·제안 거절은 서버 액션이 끝나면 이 화면의 목록에서 바로 바뀐다 (목업: 새로고침하면 처음으로).
+// 지원 목록과 상태 탭. 지원 취소·제안 거절은 서버 액션이 끝나면 이 화면의 목록에서 바로 바뀐다.
 export function MyApplicationsBoard({ initialCards, tab }: Props) {
   const t = useTranslations('myApplications');
   const [cards, setCards] = useState(initialCards);

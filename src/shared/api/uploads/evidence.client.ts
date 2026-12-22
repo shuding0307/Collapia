@@ -7,7 +7,7 @@ import { uploadImage, type ImageUploadError } from './image.client';
 export async function uploadEvidence(
   file: File,
   orgId: string,
-): Promise<{ path: string } | { preview: true } | { error: ImageUploadError }> {
+): Promise<{ path: string } | { error: ImageUploadError }> {
   if (!isEvidenceMimeType(file.type)) return { error: 'INVALID_TYPE' };
   if (file.size > EVIDENCE_MAX_BYTES) return { error: 'TOO_LARGE' };
   return uploadImage(file, { kind: 'evidence', bucket: 'verification', orgId });

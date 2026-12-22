@@ -1,13 +1,8 @@
-import { ADMIN_MOCK_TODAY, daysBetween, type VerificationRequest } from '../model/verification';
+import { daysBetween, type VerificationRequest } from '../model/verification';
 import { needsReview, type AdminJob } from '../model/jobModeration';
 import type { AdminFeedback } from '../model/feedback';
 import type { AdminReport } from '../model/reports';
 import { needsSuspensionReview, type AdminUser } from '../model/users';
-import { listAdminFeedback } from './listAdminFeedback.query';
-import { listAdminReports } from './listAdminReports.query';
-import { listAdminUsers } from './listAdminUsers.query';
-import { listAdminJobs } from './listAdminJobs.query';
-import { listVerificationRequests } from './listVerificationRequests.query';
 import type {
   AdminActionLog,
   AdminDashboard,
@@ -15,56 +10,6 @@ import type {
   DashboardFlow,
   DashboardRange,
 } from '../model/dashboard';
-
-// 미리보기 역할의 목업 대시보드. 처리할 일 만드는 방식(buildAdminDashboard)은 실제 DB 대시보드(adminDashboard.server.ts)와 같이 쓴다.
-
-const FLOWS: Record<DashboardRange, DashboardFlow> = {
-  today: {
-    signups: { total: 6, creator: 5, company: 1, manager: 0 },
-    newJobs: 2,
-    newApplications: 19,
-    selections: 3,
-    openChatRooms: 88,
-  },
-  '7d': {
-    signups: { total: 37, creator: 31, company: 4, manager: 2 },
-    newJobs: 9,
-    newApplications: 126,
-    selections: 14,
-    openChatRooms: 88,
-  },
-  '30d': {
-    signups: { total: 142, creator: 118, company: 16, manager: 8 },
-    newJobs: 41,
-    newApplications: 603,
-    selections: 57,
-    openChatRooms: 88,
-  },
-};
-
-const ACTIONS: AdminActionLog[] = [
-  {
-    id: 'l-1',
-    at: '2026-12-04T14:10:00+09:00',
-    kind: 'warn',
-    target: 'Mark Lee',
-    reason: 'externalContact',
-  },
-  {
-    id: 'l-2',
-    at: '2026-12-04T11:02:00+09:00',
-    kind: 'suspend',
-    target: 'spam_user01',
-    reason: 'spam',
-  },
-  {
-    id: 'l-3',
-    at: '2026-12-03T18:45:00+09:00',
-    kind: 'approveVerification',
-    target: '글로우랩',
-    method: 'businessLicense',
-  },
-];
 
 // 인증 항목은 A2 목록에서 가져와 두 화면의 숫자가 맞게 한다.
 function verificationTodos(requests: VerificationRequest[], today: string): AdminTodo[] {
@@ -194,24 +139,4 @@ export function buildAdminDashboard(
     flow: source.flow,
     actions: source.actions,
   };
-}
-
-export async function getAdminDashboard(range: DashboardRange): Promise<AdminDashboard> {
-  const [verifications, jobs, reports, feedback, users] = await Promise.all([
-    listVerificationRequests(),
-    listAdminJobs(),
-    listAdminReports(),
-    listAdminFeedback(),
-    listAdminUsers(),
-  ]);
-  return buildAdminDashboard(range, {
-    verifications,
-    jobs,
-    reports,
-    feedback,
-    users,
-    today: ADMIN_MOCK_TODAY,
-    flow: FLOWS[range],
-    actions: ACTIONS,
-  });
 }

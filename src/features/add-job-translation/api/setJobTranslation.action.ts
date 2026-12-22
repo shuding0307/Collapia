@@ -6,7 +6,7 @@ import type { AdminJobLang, AdminJobLangVersion } from '@/entities/admin';
 import { getAdminJob } from '@/entities/admin/server';
 import { getViewer } from '@/entities/viewer';
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
-import { ERROR_CODES, fail, isUuid, ok, type ActionResult, type ErrorCode } from '@/shared/lib';
+import { ERROR_CODES, fail, ok, type ActionResult, type ErrorCode } from '@/shared/lib';
 
 // 공고 한도와 같다 (jobs.title_en·title_ko · brief_en·brief_ko check, create-job JOB_LIMITS)
 const TITLE_MAX = 100;
@@ -18,7 +18,6 @@ function errorCodeOf(message: string): ErrorCode {
 
 // 관리자가 공고의 빈 언어 버전을 번역해 올린다 · 고친다 · 지운다 (A3 공고 관리, 2026-12-15). 제목 · 브리프 둘 다 넣거나 둘 다 비운다(지우기).
 // 회사가 쓴 버전은 건드리지 않는다. 실제 공고는 set_job_translation RPC (관리자 확인, 임시저장 제외, audit_logs).
-// 목업 공고는 저장하지 않고 결과만 돌려준다.
 export async function setJobTranslation(
   jobId: string,
   lang: AdminJobLang,
@@ -47,19 +46,17 @@ export async function setJobTranslation(
     return fail('VALIDATION_FAILED', tErrors('VALIDATION_FAILED'), fieldErrors);
   }
 
-  if (isUuid(jobId)) {
-    const supabase = await createSupabaseServerClient();
-    const { error } = await supabase.rpc('set_job_translation', {
-      p_job_id: jobId,
-      p_lang: lang,
-      p_title: title,
-      p_brief: brief,
-    });
-    if (error) {
-      const code = errorCodeOf(error.message);
-      if (code !== 'INVALID_TRANSITION') return fail(code, tErrors(code));
-      return fail(code, error.details === 'brand_version' ? t('brandVersion') : t('draft'));
-    }
+  const supabase = await createSupabaseServerClient();
+  const { error } = await supabase.rpc('set_job_translation', {
+    p_job_id: jobId,
+    p_lang: lang,
+    p_title: title,
+    p_brief: brief,
+  });
+  if (error) {
+    const code = errorCodeOf(error.message);
+    if (code !== 'INVALID_TRANSITION') return fail(code, tErrors(code));
+    return fail(code, error.details === 'brand_version' ? t('brandVersion') : t('draft'));
   }
   return ok({ version: title === '' ? null : { title, brief, source: 'admin' } });
 }

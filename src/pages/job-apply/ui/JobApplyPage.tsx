@@ -50,6 +50,8 @@ export async function JobApplyPage({ params }: Props) {
     getMyCreatorSummary(viewer?.id ?? ''),
     getMyPortfolioItems(viewer?.id ?? ''),
   ]);
+  if (!creator) redirect({ href: '/onboarding', locale: typedLocale });
+  if (!creator) return null;
   // 샘플 섹션은 공고가 샘플을 필수로 정했을 때만 있어서 뒤 번호가 하나씩 당겨진다.
   const questionsNumber = job.sampleRequired ? 4 : 3;
 

@@ -8,7 +8,7 @@ import {
   AgreementTermsDiff,
   applyAcceptedChange,
   canProposeChange,
-  collaborationToday,
+  toSeoulDay,
   effectiveChangeStatus,
   pendingChange,
   updateChangeStatus,
@@ -48,9 +48,11 @@ export function AgreementChangeSection({
   const locale = useLocale();
   const [error, setError] = useState('');
   const [isPending, startTransition] = useTransition();
-  const pending = pendingChange(agreement);
+  // 이 화면은 로그인 정보를 읽은 뒤(요청 시점)에 그려져서 오늘 날짜를 바로 읽는다
+  const today = toSeoulDay();
+  const pending = pendingChange(agreement, today);
   const history = agreement.changes
-    .filter((change) => effectiveChangeStatus(change) !== 'pending')
+    .filter((change) => effectiveChangeStatus(change, today) !== 'pending')
     .reverse();
   const formatDay = (day: string) =>
     new Intl.DateTimeFormat(locale, { month: 'numeric', day: 'numeric', timeZone: 'UTC' }).format(
@@ -58,9 +60,6 @@ export function AgreementChangeSection({
     );
 
   if (agreement.status !== 'accepted') return null;
-
-  // 거두기·거절한 날 (실제 협업은 오늘, 목업은 목업의 "오늘"). 이벤트 처리 중에만 부른다.
-  const respondedToday = () => collaborationToday(collaborationId);
 
   function respond(change: AgreementChange, decision: 'accept' | 'decline') {
     startTransition(async () => {
@@ -138,7 +137,7 @@ export function AgreementChangeSection({
                 }
                 onDone={() =>
                   onAgreementChange(
-                    updateChangeStatus(agreement, pending.id, 'withdrawn', respondedToday()),
+                    updateChangeStatus(agreement, pending.id, 'withdrawn', toSeoulDay()),
                   )
                 }
               />
@@ -161,7 +160,7 @@ export function AgreementChangeSection({
                   }
                   onDone={() =>
                     onAgreementChange(
-                      updateChangeStatus(agreement, pending.id, 'declined', respondedToday()),
+                      updateChangeStatus(agreement, pending.id, 'declined', toSeoulDay()),
                     )
                   }
                 />
@@ -184,7 +183,7 @@ export function AgreementChangeSection({
         <p className="text-sm text-neutral-600">{t('none')}</p>
       )}
 
-      {canProposeChange({ stage, agreement }) && (
+      {canProposeChange({ stage, agreement }, today) && (
         <ProposeChangeButton
           collaborationId={collaborationId}
           stage={stage}
@@ -205,9 +204,11 @@ export function AgreementChangeSection({
               <li key={change.id} className="flex flex-col gap-2 py-3 first:pt-0 last:pb-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge
-                    tone={effectiveChangeStatus(change) === 'accepted' ? 'success' : 'neutral'}
+                    tone={
+                      effectiveChangeStatus(change, today) === 'accepted' ? 'success' : 'neutral'
+                    }
                   >
-                    {t(`statuses.${effectiveChangeStatus(change)}`)}
+                    {t(`statuses.${effectiveChangeStatus(change, today)}`)}
                   </Badge>
                   <span className="text-neutral-900">
                     {t('historyLine', {

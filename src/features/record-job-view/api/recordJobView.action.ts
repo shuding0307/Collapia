@@ -10,7 +10,7 @@ import { isUuid } from '@/shared/lib';
 export async function recordJobView(jobId: string): Promise<void> {
   if (!isUuid(jobId)) return;
   const viewer = await getViewer();
-  if (!viewer || !isUuid(viewer.id)) return;
+  if (!viewer) return;
   const supabase = await createSupabaseServerClient();
   await supabase.rpc('record_job_view', { p_job_id: jobId });
 }

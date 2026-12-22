@@ -11,7 +11,6 @@ import { fail, isUuid, ok, type ActionResult } from '@/shared/lib';
 
 // 브랜드 기본 웜업 템플릿 저장 (API 3-10 saveWarmupTemplate, ADR-0018). 그 브랜드의 owner · admin 만 (브랜드 설정과 같은 권한).
 // 캔버스 UGC 공고를 등록할 때 이 템플릿을 불러와 공고마다 고친다. 이미 올린 공고·진행 중인 협업은 바뀌지 않는다.
-// 목업 브랜드는 저장하지 않는다.
 export async function saveWarmupTemplate(
   orgId: string,
   steps: WarmupStepDraft[],
@@ -40,7 +39,7 @@ export async function saveWarmupTemplate(
       ),
     );
   }
-  if (!isUuid(org.id) || !isUuid(viewer.id)) return ok(null);
+  if (!isUuid(org.id)) return fail('NOT_FOUND', tErrors('NOT_FOUND'));
 
   const supabase = await createSupabaseServerClient();
   const { error } = await supabase.from('warmup_templates').upsert({
