@@ -35,7 +35,8 @@ export async function InfoPage({ params, searchParams }: Props) {
       <div className="flex flex-col gap-3">
         <OnboardingStepper role={roleValue} current="info" />
         <h1 className="text-2xl font-semibold text-neutral-900">{t('title')}</h1>
-        <p className="text-sm text-neutral-600">{t('subtitle')}</p>
+        {/* 크리에이터는 안내 문구 없이 제목만 (2026-12-22, 수현) */}
+        {t.has('subtitle') && <p className="text-sm text-neutral-600">{t('subtitle')}</p>}
       </div>
       {roleValue === 'creator' && (
         <CreatorInfoForm defaultCountry={defaultCountry} defaultLanguage={typedLocale} />
