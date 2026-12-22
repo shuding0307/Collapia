@@ -31,7 +31,7 @@ const SUMMARY_SELECT = `id, title, title_en, title_ko, job_type, platforms, othe
   organizations!inner(id, slug, name, logo_path, verification_status),
   profiles!jobs_posted_by_fkey(id, display_name, account_type, avatar_path)`;
 
-const DETAIL_SELECT = `${SUMMARY_SELECT}, status, brief, brief_en, brief_ko, content_lang, reference_video_urls, usage_rights, usage_rights_detail, video_count, video_count_text, hidden_at`;
+const DETAIL_SELECT = `${SUMMARY_SELECT}, status, brief, brief_en, brief_ko, content_lang, reference_video_urls, usage_rights, usage_rights_detail, video_count, video_count_text, hidden_at, en_source, ko_source`;
 
 type SummaryRow = {
   id: string;
@@ -250,6 +250,26 @@ function toModerationNotice(
   return null;
 }
 
+// 보여 주는 글이 운영팀이 번역해 채운 것이면(그 언어 버전의 출처가 admin) 브랜드가 쓴 다른 언어 원문을 함께 돌려준다 ("원문 보기").
+function toAdminOriginal(
+  row: {
+    title_en: string | null;
+    brief_en: string | null;
+    title_ko: string | null;
+    brief_ko: string | null;
+    en_source: 'brand' | 'admin' | null;
+    ko_source: 'brand' | 'admin' | null;
+  },
+  shown: 'ko' | 'en',
+): JobDetail['adminOriginal'] {
+  const source = shown === 'ko' ? row.ko_source : row.en_source;
+  if (source !== 'admin') return null;
+  const lang = shown === 'ko' ? 'en' : 'ko';
+  const title = (lang === 'en' ? row.title_en : row.title_ko)?.trim();
+  if (!title) return null;
+  return { lang, title, brief: (lang === 'en' ? row.brief_en : row.brief_ko) ?? '' };
+}
+
 // 공고 한 건 (로그인 세션으로 읽는다: 게시 중이면 누구나, 임시저장·마감은 그 브랜드 멤버 등 RLS 가 정한다).
 export async function readJobById(id: string): Promise<JobDetail | null> {
   const supabase = await createSupabaseServerClient();
@@ -270,6 +290,8 @@ export async function readJobById(id: string): Promise<JobDetail | null> {
     video_count_text: string | null;
     usage_rights_detail: { text?: string } | null;
     hidden_at: string | null;
+    en_source: 'brand' | 'admin' | null;
+    ko_source: 'brand' | 'admin' | null;
   };
 
   const [{ data: questions }, { data: moderation }] = await Promise.all([
@@ -299,6 +321,7 @@ export async function readJobById(id: string): Promise<JobDetail | null> {
     ),
     contentLang: text.lang,
     brief: text.brief,
+    adminOriginal: toAdminOriginal(row, text.lang),
     translation: null,
     referenceVideos: toReferenceVideos(row.reference_video_urls),
     usageRights: row.usage_rights ?? 'organic',

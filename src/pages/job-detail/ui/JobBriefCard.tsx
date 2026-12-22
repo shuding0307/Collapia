@@ -1,6 +1,6 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 
-import { TranslatableText } from '@/features/translate-job-content';
+import { AdminTranslatedText, TranslatableText } from '@/features/translate-job-content';
 import { ReferenceVideos, type JobDetail } from '@/entities/job';
 import { Card, ExpandableText } from '@/shared/ui';
 
@@ -12,7 +12,14 @@ interface Props {
 export async function JobBriefCard({ job }: Props) {
   const [t, locale] = await Promise.all([getTranslations('jobDetail'), getLocale()]);
   const translatedLang = locale === 'ko' ? 'ko' : 'en';
-  const brief = job.translation ? (
+  const brief = job.adminOriginal ? (
+    <AdminTranslatedText
+      translated={job.brief}
+      translatedLang={job.contentLang}
+      original={job.adminOriginal.brief}
+      originalLang={job.adminOriginal.lang}
+    />
+  ) : job.translation ? (
     <TranslatableText
       original={job.brief}
       originalLang={job.contentLang}

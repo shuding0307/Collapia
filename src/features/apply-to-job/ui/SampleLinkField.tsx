@@ -56,7 +56,6 @@ export function SampleLinkField() {
       )}
       {hasUnsupportedLink && <p className="text-xs text-neutral-500">{t('previewUnavailable')}</p>}
       <p className="text-sm text-neutral-600">{t('usage')}</p>
-      <p className="text-sm text-neutral-600">{t('visibleOnly')}</p>
       {SAMPLE_RETENTION_NOTICE_ENABLED && (
         <InfoDisclosure label={t('retention')} title={t('retentionTitle')}>
           <ul className="flex flex-col gap-1">
