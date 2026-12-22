@@ -2958,6 +2958,7 @@
       "rollingRulesLabel": "Open-ended rules",
       "rollingRulesTitle": "Expiry of open-ended applications",
       "rollingRules": "If an application has no status change for 90 days, it becomes “expired” and the creator is notified. The sample video of an expired application is deleted 30 days later.",
+      "rollingRulesBasic": "If an application's status doesn't change for 90 days, it expires and the creator is notified.",
       "videosPerCreatorPlaceholder": "e.g. 3, 3–5"
     },
     "conditions": {
