@@ -279,6 +279,7 @@ ARCHITECTURE 13장의 순서(공고 → 지원 → 지원자 → 채팅 → 인�
 - [ ] Supabase 클라우드 프로젝트 2개를 **서울(`ap-northeast-2`)** 에: `collapia-dev`(`dev` 브랜치용), `collapia-prod`(`main` 브랜치용). 리전은 만든 뒤 바꿀 수 없음 — 첫 프로젝트가 시드니(`ap-southeast-2`)로 만들어져 다시 만들고 삭제 (2026-12-05). `vercel.json` 의 `icn1` 이 쓰는 요금제에서 적용되는지 배포 로그로 확인
 - [ ] Vercel 환경변수 등록: Production(=`main`)에는 `collapia-prod` 값, Preview 의 `dev` 브랜치에는 `collapia-dev` 값 — `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `ADMIN_EMAILS` (`.env.example`). 로컬 `.env.local` 은 로컬 DB 또는 `collapia-dev`
 - [ ] Supabase 버킷별 파일 크기·형식 제한 설정 (이미지·PDF, 영상 MIME 없음)
+- [ ] **협업 영상 관리를 켜기 전(2027-01 유료 출시, 2026-12-25)**: Supabase **Pro 로 올리기** (Free 는 파일당 50MB·저장 1GB 라 200MB 영상 못 받음), 협업 영상 버킷(비공개, MP4·MOV 200MB) 설정, 이어올리기(TUS) 확인 (위 4장), `features.ts` 의 영상 관리 스위치 켜기, 결제·가격 정하기 ([policy 열린 결정](./policy/README.md#열린-결정))
 - [ ] Supabase Auth 메일 발송을 Resend SMTP 로 연결 (기본 발송기는 개발용으로 알고 있음)
 - [ ] 웹 푸시 VAPID 키 생성·환경변수 등록
 - [ ] 웹 앱 매니페스트(`display: standalone`)·앱 아이콘(180×180 포함) 준비, iPhone 홈 화면 추가 안내 그림 4장 제작 (NOTIFICATIONS 1-2장)

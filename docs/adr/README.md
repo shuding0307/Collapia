@@ -23,5 +23,6 @@
 | [0019](./0019-static-csp-without-nonce.md) | CSP 는 nonce 없이 정적 헤더로 (공개 페이지 캐시 유지) | 승인 |
 | [0020](./0020-chat-only-when-brand-starts.md) | 채팅은 회사가 직접 걸었을 때만 열림 (지원·제안은 방을 열지 않음) | 승인 |
 | [0021](./0021-collaboration-agreement-and-ad-disclosure.md) | 협업은 표준 조건 동의로 시작, 광고 표기는 끌 수 없는 기본 규칙 (광고 표기 부분은 2026-12-07 철회, MVP 이후 검토) | 승인 (일부 변경) |
+| [0022](./0022-collab-video-upload.md) | 캔버스 UGC 장기 협업의 영상은 직접 업로드로 받고 담당자 검토·수정본·게시 링크를 둔다 (0011 일부 대체) | 승인 |
 
 새 ADR 은 [0000-template.md](./0000-template.md) 복사해서 다음 번호로.
