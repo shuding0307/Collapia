@@ -2986,6 +2986,7 @@
       "sample": "샘플 영상 필수",
       "sampleYes": "예 (지원 시 링크 제출)",
       "sampleNo": "아니오",
+      "sampleGuideNotice": "샘플 영상이 필수라면 아래 브리프에 샘플 영상 가이드를 꼭 써 주세요. 어떤 앱을 쓰는지, 어떤 대본과 영상 구조로 만들면 되는지 알려 주면 지원자가 맞춰 만들 수 있어요.",
       "usageRights": "사용 권한",
       "usageOptions": {
         "organic": "오가닉 게시만",

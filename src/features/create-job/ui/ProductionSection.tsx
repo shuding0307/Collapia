@@ -99,6 +99,9 @@ export function ProductionSection({
               onChange={() => onChange({ sampleRequired: false })}
             />
           </div>
+          {draft.sampleRequired === true && (
+            <p className="text-xs text-neutral-600">{t('sampleGuideNotice')}</p>
+          )}
           {errors.sampleRequired && (
             <p role="alert" data-field-error className="text-xs text-danger">
               {errors.sampleRequired}
