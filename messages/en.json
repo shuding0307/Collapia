@@ -2986,6 +2986,7 @@
       "sample": "Sample video required",
       "sampleYes": "Yes (link at application)",
       "sampleNo": "No",
+      "sampleGuideNotice": "If a sample video is required, please add a sample video guide to the brief below: which app to use, and the script and video structure to follow, so applicants can match it.",
       "usageRights": "Usage rights",
       "usageOptions": {
         "organic": "Organic posts only",
