@@ -896,7 +896,7 @@
         "label": "Note (optional)",
         "count": "{count} / {max}"
       },
-      "selectedNotice": "Once you select a creator, you can start a chat with them right away from Creator management. They don't need to accept; the room opens when you send the first message.",
+      "selectedNotice": "Once you select a creator, you can start a chat with them right away from Creator management.",
       "rejectedNotice": "If you mark it as rejected, the creator is told they can't apply to this job again.",
       "errors": {
         "unknownReason": "Choose a reason from the list.",
