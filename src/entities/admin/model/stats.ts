@@ -104,6 +104,7 @@ export interface AdminStats {
     profileCompleted: number;
     firstApplication: number;
     firstSelection: number;
+    firstActivation: number;
     reselected: number;
   };
   signupPaths: { kakao: number; email: number; google: number };
