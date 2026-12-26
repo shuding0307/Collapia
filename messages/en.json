@@ -896,6 +896,7 @@
         "label": "Note (optional)",
         "count": "{count} / {max}"
       },
+      "selectedNotice": "Once you select a creator, you can start a chat with them right away from Creator management.",
       "rejectedNotice": "If you mark it as rejected, the creator is told they can't apply to this job again.",
       "errors": {
         "unknownReason": "Choose a reason from the list.",
@@ -1021,7 +1022,7 @@
         "toManagement": "View in creator management",
         "full": "All spots are filled, so you can't select more.",
         "closed": "This job is closed, so you can't select applicants.",
-        "selectedNotice": "Selected. The creator has received the collaboration terms; the collaboration starts once they agree within 7 days."
+        "selectedNotice": "Selected. The creator has received the collaboration terms; the collaboration starts once they agree within 7 days. You can start a chat with them from Creator management."
       },
       "feedback": "Send feedback",
       "notes": "Team notes",
@@ -2183,6 +2184,7 @@
       "profileCompleted": "Profile completed",
       "firstApplication": "First application",
       "firstSelection": "First selection",
+      "firstActivation": "Activity started",
       "reselected": "Selected again"
     },
     "charts": {
@@ -2986,6 +2988,7 @@
       "sample": "Sample video required",
       "sampleYes": "Yes (link at application)",
       "sampleNo": "No",
+      "sampleGuideNotice": "If a sample video is required, please add a sample video guide to the brief below: which app to use, and the script and video structure to follow, so applicants can match it.",
       "usageRights": "Usage rights",
       "usageOptions": {
         "organic": "Organic posts only",

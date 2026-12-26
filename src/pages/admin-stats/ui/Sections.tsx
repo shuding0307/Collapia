@@ -66,12 +66,13 @@ export async function FunnelCard({ stats }: { stats: AdminStats }) {
     { key: 'profileCompleted', count: funnel.profileCompleted },
     { key: 'firstApplication', count: funnel.firstApplication },
     { key: 'firstSelection', count: funnel.firstSelection },
+    { key: 'firstActivation', count: funnel.firstActivation },
     { key: 'reselected', count: funnel.reselected },
   ] as const;
   return (
     <Card as="section" aria-labelledby="stats-funnel" className="flex flex-col gap-4">
       <SectionHeading title={<span id="stats-funnel">{t('title')}</span>} />
-      <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+      <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
         {steps.map((step) => {
           const ratio = funnel.signups > 0 ? step.count / funnel.signups : 0;
           return (
