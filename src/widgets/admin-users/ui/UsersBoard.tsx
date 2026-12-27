@@ -25,6 +25,7 @@ import {
   Input,
   ListDetail,
   Select,
+  Switch,
   type BadgeTone,
 } from '@/shared/ui';
 
@@ -53,17 +54,24 @@ export function UsersBoard({ initialUsers }: Props) {
   const [query, setQuery] = useState('');
   const [verification, setVerification] = useState<UserVerificationFilter | ''>('');
   const [path, setPath] = useState<SignupPath | ''>('');
+  const [hideIncomplete, setHideIncomplete] = useState(false);
+
+  // 온보딩 미완료 제외를 켜면 탭 숫자도 같이 줄어든다
+  const base = useMemo(
+    () => (hideIncomplete ? users.filter((user) => user.onboarded) : users),
+    [users, hideIncomplete],
+  );
 
   const counts = Object.fromEntries(
     ADMIN_USER_TABS.map((value) => [
       value,
-      users.filter((user) => matchesAdminUserTab(user, value)).length,
+      base.filter((user) => matchesAdminUserTab(user, value)).length,
     ]),
   ) as Record<AdminUserTab, number>;
 
   const visible = useMemo(() => {
     const text = query.trim().toLowerCase();
-    return users
+    return base
       .filter((user) => matchesAdminUserTab(user, tab))
       .filter((user) => (verification ? user.verification.state === verification : true))
       .filter((user) => (path ? user.signupPath === path : true))
@@ -74,7 +82,7 @@ export function UsersBoard({ initialUsers }: Props) {
             )
           : true,
       );
-  }, [users, tab, verification, path, query]);
+  }, [base, tab, verification, path, query]);
 
   const selected =
     visible.find((user) => user.id === openId) ?? (isDesktop ? (visible[0] ?? null) : null);
@@ -182,6 +190,16 @@ export function UsersBoard({ initialUsers }: Props) {
           ))}
         </Select>
       </div>
+      <div className="flex items-center gap-3">
+        <Switch
+          checked={hideIncomplete}
+          onChange={setHideIncomplete}
+          labelledBy="admin-users-hide-incomplete"
+        />
+        <span id="admin-users-hide-incomplete" className="text-sm text-neutral-700">
+          {t('filters.hideIncomplete')}
+        </span>
+      </div>
       <ListDetail
         isDesktop={isDesktop}
         detail={detail ?? null}
@@ -227,7 +245,12 @@ export function UsersBoard({ initialUsers }: Props) {
                           )}
                         >
                           <span className="flex flex-col">
-                            <span className="font-medium text-neutral-900">{user.name}</span>
+                            <span className="flex items-center gap-2 font-medium text-neutral-900">
+                              {user.name || (
+                                <span className="text-neutral-500">{t('unnamed')}</span>
+                              )}
+                              {!user.onboarded && <Badge tone="warning">{t('incomplete')}</Badge>}
+                            </span>
                             <span className="text-neutral-500">
                               {user.affiliation
                                 ? `${user.affiliation} · ${t(`paths.${user.signupPath}`)}`
