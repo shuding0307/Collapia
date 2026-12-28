@@ -1,6 +1,6 @@
 -- 통계 (admin_stats): 관리자만, 기간 검사, 관리자 계정은 회원으로 세지 않고, 날짜별·합계 숫자가 서로 맞는다
 begin;
-select plan(9);
+select plan(10);
 select tests.create_fixtures();
 
 select tests.authenticate_as('owner_v');
@@ -26,5 +26,6 @@ select is(((select j from s) -> 'totals' ->> 'membersGained')::int,
   '가입 합계는 날짜별 합과 같다');
 select ok(((select j from s) -> 'operations') ? 'openChatRooms', '운영 숫자가 있다');
 select ok(((select j from s) -> 'topJobs') is not null, '공고 성과 목록이 있다');
+select ok(((select j from s) -> 'funnel') ? 'firstActivation', '전환 흐름에 활동 시작 단계가 있다');
 
 select * from finish();

@@ -98,6 +98,7 @@ export function StatusChangeForm({
           </label>
         ))}
       </fieldset>
+      {next === 'selected' && <p className="text-xs text-neutral-600">{t('selectedNotice')}</p>}
       {next === 'rejected' && (
         <>
           <Field
