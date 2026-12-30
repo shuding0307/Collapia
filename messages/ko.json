@@ -1898,8 +1898,11 @@
         "none": "인증 없음"
       },
       "path": "가입 경로",
-      "allPaths": "가입 경로 전체"
+      "allPaths": "가입 경로 전체",
+      "hideIncomplete": "온보딩 미완료 제외"
     },
+    "unnamed": "이름 없음",
+    "incomplete": "온보딩 미완료",
     "listLabel": "회원 목록",
     "empty": "조건에 맞는 회원이 없어요",
     "columns": {
