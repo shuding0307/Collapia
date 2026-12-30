@@ -3649,5 +3649,78 @@
     "confirm": "Delete",
     "cancel": "Cancel",
     "untitled": "Untitled job"
+  },
+  "subscriptionNotice": {
+    "metaTitle": "Video management subscription",
+    "metaDescription": "Pricing, timeline, cancellation and refund terms for the video management, review and payout tracking features opening on January 1, 2027.",
+    "title": "Video management, review and payout tracking are coming",
+    "lead": "We open the new features on January 1, 2027. They are offered as a subscription.",
+    "free": {
+      "title": "Everything you use today stays free",
+      "body": "Posting jobs, managing applicants, chat and your current collaboration tools have no fee. Only the new video management features are part of the subscription. Creators pay nothing, and we charge no matching fee or commission on creator pay."
+    },
+    "what": {
+      "title": "What the new features do",
+      "items": [
+        "Watch the videos creators upload, then leave revision notes or mark them reviewed.",
+        "Review again when a revised video comes in.",
+        "Once you confirm the post link, the video counts toward payout.",
+        "See confirmed videos, the amount due and payment records per creator, by month, on the dashboard. Amounts are for reference; you pay creators directly."
+      ]
+    },
+    "pricing": {
+      "title": "Pricing",
+      "note": "For brands, excluding VAT.",
+      "caption": "Monthly price and included scope by plan",
+      "plan": "Plan",
+      "monthly": "Monthly",
+      "scope": "Video management",
+      "creators": "Up to {count} creators",
+      "videos": "{count} videos per month",
+      "none": "Not included",
+      "plans": {
+        "free": "Free",
+        "basic": "Basic",
+        "pro": "Pro"
+      },
+      "price": {
+        "free": "$0",
+        "basic": "$49 (KRW 69,000 for Korean companies)",
+        "pro": "$149 (KRW 199,000 for Korean companies)"
+      },
+      "currency": "Overseas brands pay in US dollars and Korean brands in won. Won amounts may change with the exchange rate.",
+      "overage": "Above the limit, KRW 5,900 per month is added for each extra creator (30 videos)."
+    },
+    "schedule": {
+      "title": "Timeline",
+      "caption": "Video management timeline",
+      "date": "Date",
+      "what": "What happens",
+      "open": "January 1, 2027",
+      "openBody": "Video management opens, and January is a free trial.",
+      "billing": "February 1, 2027",
+      "billingBody": "After the trial, billing starts for brands that choose to subscribe.",
+      "note": "The billing date may be postponed. We will let you know again if it is."
+    },
+    "ending": {
+      "title": "If you don't subscribe",
+      "body": "Your plan changes to Free. Videos and payout records you already uploaded stay readable and downloadable for 90 days, then are cleaned up under the video retention rules."
+    },
+    "cancel": {
+      "title": "Cancellation and refunds",
+      "items": [
+        "You can cancel anytime; billing stops from the next billing date.",
+        "If you have not used video management within 7 days of your first payment, we refund it in full.",
+        "Otherwise we do not refund the remaining period."
+      ]
+    },
+    "consent": "A subscription starts only after you agree to the pricing and the cancellation and refund terms on the checkout screen. Declining does not affect your existing use of COLLAPIA. These terms are reflected in the Terms of Service from the billing start date.",
+    "contact": "Questions? Send them through \"Send feedback\" at the bottom right of the screen.",
+    "banner": {
+      "text": "Video management opens on January 1 as a subscription. Everything you use today stays free.",
+      "link": "Learn more",
+      "dismiss": "Dismiss notice",
+      "label": "Video management subscription notice"
+    }
   }
 }
