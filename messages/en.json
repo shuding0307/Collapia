@@ -1898,8 +1898,11 @@
         "none": "Not verified"
       },
       "path": "Sign-up path",
-      "allPaths": "All sign-up paths"
+      "allPaths": "All sign-up paths",
+      "hideIncomplete": "Hide unfinished onboarding"
     },
+    "unnamed": "No name",
+    "incomplete": "Onboarding unfinished",
     "listLabel": "Member list",
     "empty": "No members match",
     "columns": {

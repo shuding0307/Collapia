@@ -367,9 +367,9 @@ DB 함수(④)는 오류를 낼 때 `message` 에 위 코드를 담는다 (예: 
 | ② | `listCollaborations` | 🏢 | orgId?, jobId?, stage?(warmup\|review\|active\|ended), page | 14 크리에이터 관리 목록: 크리에이터, 공고, 단계, 웜업 진행(승인 n/전체), 계정 링크, 활동 시작일 |
 | ② | `listMyCollaborations` | 🎨 | status?(ongoing\|ended) | 16 내 협업: 브랜드별로 묶은 협업 목록, 해야 할 일(활동 계정 등록·웜업 제출·보완 요청), 12 선정 카드의 단계 표시 |
 | ② | `getCollaboration` | 그 크리에이터 · 그 org 멤버 | id | 웜업 단계별 제출물·상태, 인증 사진은 서명 URL(10분) |
-| ③ | `submitWarmupStep` | 🎨 (본인 협업) | stepId, accountUrl?, photoPaths[]?(≤3), note?(≤500자), addToProfile?(bool) | ④ `submit_warmup_step`: 켜진 제출물만 받음, 허용 SNS 링크만, `submitted` 로. 필수 단계를 모두 내면 협업을 `review` 로. `addToProfile` 이면 `social_accounts` 에도 추가 |
+| ③ | `submitWarmupStep` | 🎨 (본인 협업) | stepId, accountUrl?, photoPaths[]?(≤3), note?(≤500자), addToProfile?(bool) | ④ `submit_warmup_step`: 켜진 제출물만 받음, 허용 SNS 링크만, `submitted` 로. 웜업 단계를 모두 내고 `activity_account` 를 하나 이상 내면 협업을 `review` 로 (2026-12-25, 이전: 모든 단계). `addToProfile` 이면 `social_accounts` 에도 추가 |
 | ③ | `reviewWarmupStep` | 🏢 | stepId, decision(approve\|request_revision), reviewNote?(보완 요청이면 필수) | ④ `review_warmup_step`. 보완 요청이면 협업을 `warmup` 으로 되돌림 |
-| ③ | `activateCollaboration` | 🏢 | collaborationId | ④ `activate_collaboration`: **장기 협업만**. 모든 단계가 `approved` 이고 단계가 `review` 일 때만 → `active`, `activated_at`·`activated_by`, 채팅에 "정식 활동 시작" 시스템 메시지, 크리에이터 알림 |
+| ③ | `activateCollaboration` | 🏢 | collaborationId | ④ `activate_collaboration`: **장기 협업만**. 제출된 단계가 모두 `approved`(웜업 단계는 전부, `activity_account` 는 하나 이상, 2026-12-25 변경) 이고 단계가 `review` 일 때만 → `active`, `activated_at`·`activated_by`, 채팅에 "정식 활동 시작" 시스템 메시지, 크리에이터 알림 |
 | ③ | `endCollaboration` | 🏢 | collaborationId | ④ `end_collaboration`: `active` → `ended`, 아직 후기를 안 쓴 쪽에 `review.requested`, 인증 사진 삭제 예정일 기록 (장기·단건 공통) |
 
 | ③ | ~~`saveBrandIdentity`~~ (2026-12-18 화면에서 제거, RPC 는 남아 있음) | 🏢 (그 org 멤버) | orgSlug, kind(business\|individual), name, phone, representative?, address?, registrationNumber?(000-00-00000) | ④ `save_brand_identity`: 브랜드마다 한 행. 사업자는 대표자·주소·등록번호 필수. 이미 보낸 조건서에는 스냅샷이라 영향 없음 |
