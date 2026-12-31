@@ -2,7 +2,7 @@
 // 주소로 바로 들어오면 proxy.ts 가 로그인으로 보내고, 화면 안의 링크를 누르면 로그인 안내 창(GuestLinkGate)이 열린다.
 
 /** 이 주소만 연다. 하위 주소는 닫혀 있다 (`/jobs` 는 열고 `/jobs/[id]` 는 닫는다) */
-const OPEN_PATHS: readonly string[] = ['/', '/jobs', '/terms', '/privacy'];
+const OPEN_PATHS: readonly string[] = ['/', '/jobs', '/terms', '/privacy', '/notices/subscription'];
 
 /** 하위 주소까지 연다 (로그인 · 가입) */
 const OPEN_PREFIXES: readonly string[] = [
