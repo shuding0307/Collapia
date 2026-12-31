@@ -3657,9 +3657,9 @@
   },
   "subscriptionNotice": {
     "metaTitle": "Video management subscription",
-    "metaDescription": "Pricing, timeline, cancellation and refund terms for the video management, review and payout tracking features opening on January 1, 2027.",
-    "title": "Video management, review and payout tracking are coming",
-    "lead": "We open the new features on January 1, 2027. They are offered as a subscription.",
+    "metaDescription": "Pricing, timeline, cancellation and refund terms for the video management, review and payout tracking features opening in January 2027 with version 1.1.",
+    "title": "Video management, review and payout tracking are coming soon",
+    "lead": "The new features are planned for January 2027 with version 1.1. They are offered as a subscription.",
     "free": {
       "title": "Everything you use today stays free",
       "body": "Posting jobs, managing applicants, chat and your current collaboration tools have no fee. Only the new video management features are part of the subscription. Creators pay nothing, and we charge no matching fee or commission on creator pay."
@@ -3701,7 +3701,7 @@
       "caption": "Video management timeline",
       "date": "Date",
       "what": "What happens",
-      "open": "January 1, 2027",
+      "open": "January 2027 (version 1.1, exact date to be announced)",
       "openBody": "Video management opens, and January is a free trial.",
       "billing": "February 1, 2027",
       "billingBody": "After the trial, billing starts for brands that choose to subscribe.",
@@ -3722,7 +3722,7 @@
     "consent": "A subscription starts only after you agree to the pricing and the cancellation and refund terms on the checkout screen. Declining does not affect your existing use of COLLAPIA. These terms are reflected in the Terms of Service from the billing start date.",
     "contact": "Questions? Send them through \"Send feedback\" at the bottom right of the screen.",
     "banner": {
-      "text": "Video management opens on January 1 as a subscription. Everything you use today stays free.",
+      "text": "Video management is coming soon.",
       "link": "Learn more",
       "dismiss": "Dismiss notice",
       "label": "Video management subscription notice"
