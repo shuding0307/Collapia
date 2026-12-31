@@ -185,3 +185,4 @@
 | 2026-12-29 | **탈퇴 삭제 범위·기간 초안**: 바로 지움(계정·프로필·받을 방법 등), 상대방이 있는 기록은 이름을 가리고 3년(조건서·확인·입금), 채팅 30일, 영상 파일은 확인 후 3개월. 진행 중 협업·입금 전 정산이 있으면 탈퇴 불가 | [accounts](./accounts.md#탈퇴), [legal/privacy](../legal/privacy.md) |
 | 2026-12-29 | **구독부터 받고 매칭 수수료는 우선 받지 않음** (수현). 구독 대상은 영상 관리·검수·정산(신규 기능), 기존 기능은 무료 그대로 | [subscription](./subscription.md#정한-것-2026-12-29-수현) |
 | 2026-12-31 | **마감된 공고도 공고 찾기에 보임** (수현). 게시 중 공고 뒤에 「마감」 표시, 지원 불가. DB 열람 권한(`jobs_select`)에 closed · filled 를 더함 | [jobs-and-applications](./jobs-and-applications.md#공고), [spec/jobs](../spec/jobs.md#08-공고-검색-joblist) |
+| 2026-12-31 | **영상 관리·검수·정산은 1.1 버전으로 확정, 1월 중 오픈일은 미정** (수현). 공지 화면·고지 문안의 「1월 1일」을 「1월 중 (1.1 버전)」으로 바꿈. 무료 체험(1월)과 결제 시작(2027-02-01)은 오픈일이 정해지면 다시 확인 | [subscription](./subscription.md), [legal/subscription-notice](../legal/subscription-notice.md) |
