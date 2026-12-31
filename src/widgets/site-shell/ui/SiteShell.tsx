@@ -3,9 +3,11 @@ import { Suspense } from 'react';
 import { GuestLinkGate } from '@/features/prompt-login';
 import { FeedbackFab } from '@/features/send-feedback';
 import { getAuthUser, getViewer } from '@/entities/viewer';
+import { SUBSCRIPTION_NOTICE_ENABLED } from '@/shared/config/features';
 
 import { SiteFooter } from './SiteFooter';
 import { SiteHeader } from './SiteHeader';
+import { SubscriptionNoticeBanner } from './SubscriptionNoticeBanner';
 
 interface Props {
   variant?: 'full' | 'minimal';
@@ -23,6 +25,9 @@ async function ViewerChrome({ variant }: { variant: 'full' | 'minimal' }) {
   return (
     <>
       <SiteHeader variant={variant} viewer={viewer} isSignupPending={hasAccount} />
+      {SUBSCRIPTION_NOTICE_ENABLED &&
+        variant === 'full' &&
+        (viewer?.role === 'company' || viewer?.role === 'manager') && <SubscriptionNoticeBanner />}
       {variant === 'full' && viewer && viewer.role !== 'admin' && <FeedbackFab />}
       {isGuest && <GuestLinkGate />}
     </>

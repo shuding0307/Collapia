@@ -27,11 +27,11 @@ const DAY = 24 * 60 * 60 * 1000;
 
 const SUMMARY_SELECT = `id, title, title_en, title_ko, job_type, platforms, other_platforms, face_requirement, languages, countries,
   pay_type, pay_amount, currency, pay_usd_equiv, headcount, video_length_sec, is_rolling, deadline,
-  product_shipping, sample_required, published_at, created_at, applicant_count, selected_count,
+  product_shipping, sample_required, published_at, created_at, applicant_count, selected_count, status,
   organizations!inner(id, slug, name, logo_path, verification_status),
   profiles!jobs_posted_by_fkey(id, display_name, account_type, avatar_path)`;
 
-const DETAIL_SELECT = `${SUMMARY_SELECT}, status, brief, brief_en, brief_ko, content_lang, reference_video_urls, usage_rights, usage_rights_detail, video_count, video_count_text, hidden_at, en_source, ko_source`;
+const DETAIL_SELECT = `${SUMMARY_SELECT}, brief, brief_en, brief_ko, content_lang, reference_video_urls, usage_rights, usage_rights_detail, video_count, video_count_text, hidden_at, en_source, ko_source`;
 
 type SummaryRow = {
   id: string;
@@ -58,6 +58,7 @@ type SummaryRow = {
   created_at: string;
   applicant_count: number;
   selected_count: number;
+  status: 'draft' | 'open' | 'closed' | 'filled';
   organizations: {
     id: string;
     slug: string;
@@ -109,7 +110,8 @@ function toSummary(row: SummaryRow, locale: string): JobSummary {
     applicantCount: row.applicant_count,
     videoLengthSec: row.video_length_sec ?? 0,
     isRolling: row.is_rolling,
-    daysLeft: daysLeft(row.deadline),
+    isClosed: row.status !== 'open',
+    daysLeft: row.status === 'open' ? daysLeft(row.deadline) : null,
     productShipping: row.product_shipping,
     sampleRequired: row.sample_required,
     createdAt: row.published_at ?? row.created_at,
@@ -161,7 +163,8 @@ async function keywordCondition(keyword: string) {
   ].join(',');
 }
 
-// 공고 찾기: 게시 중 공고를 검색·필터·정렬해 앞에서부터 limit 개와 전체 개수를 돌려준다 (limit 0 이면 개수만).
+// 공고 찾기: 게시 중 공고와 마감 공고를 검색·필터·정렬해 앞에서부터 limit 개와 전체 개수를 돌려준다 (limit 0 이면 개수만).
+// 마감 공고는 게시 중 공고 뒤에 둔다 (status 열거형 순서: open → closed → filled). 정렬 기준은 그 안에서 적용된다.
 export async function searchOpenJobs(
   filters: JobFilters,
   limit: number,
@@ -174,7 +177,7 @@ export async function searchOpenJobs(
   let query = createSupabasePublicClient()
     .from('jobs')
     .select(SUMMARY_SELECT, { count: 'exact', head: limit === 0 })
-    .eq('status', 'open');
+    .in('status', ['open', 'closed', 'filled']);
   if (condition) query = query.or(condition);
   if (filters.types.length > 0) query = query.in('job_type', filters.types);
   if (filters.platforms.length > 0) query = query.overlaps('platforms', filters.platforms);
@@ -187,6 +190,7 @@ export async function searchOpenJobs(
   if (filters.verifiedOnly) query = query.eq('organizations.verification_status', 'verified');
   if (filters.rollingOnly) query = query.eq('is_rolling', true);
 
+  query = query.order('status', { ascending: true });
   if (filters.sort === 'pay_desc') {
     query = query.order('pay_usd_equiv', { ascending: false, nullsFirst: false });
   } else if (filters.sort === 'deadline') {

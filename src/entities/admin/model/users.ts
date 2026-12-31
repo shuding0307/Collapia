@@ -42,6 +42,8 @@ export type ModerationEntry = { id: string; at: string; by: string } & (
 export interface AdminUser {
   id: string;
   name: string;
+  /** 온보딩(역할·이름 입력)을 끝냈는지. 끝내지 않은 가입자는 이름이 비어 있다 */
+  onboarded: boolean;
   kind: AdminUserKind;
   /** 소속·대행 브랜드 (회사명, 에이전시명) */
   affiliation: string | null;

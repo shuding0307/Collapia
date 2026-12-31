@@ -45,3 +45,7 @@ export const CREATOR_RATE_ENABLED = false;
 // 공고 작성의 상시 모집 규칙 중 샘플 삭제 문장). 화면에서 뺌 (2026-12-22, 수현). 영상 업로드 기능을 만든 뒤에 다시 보이게 한다.
 // 규칙 자체(삭제 예약 · 90일 만료 · 재지원)는 서버가 그대로 지킨다. 다시 켜기 전에 문구를 정책(policy/jobs-and-applications)과 맞춰 본다.
 export const SAMPLE_RETENTION_NOTICE_ENABLED = false;
+
+// 영상 관리 구독 안내 (회사·매니저 화면 위쪽 배너와 안내 페이지 /notices/subscription). 2026-12-30 수현 요청.
+// 약관 제16조의4 의 30일 사전 고지용이라 고지 기간이 끝나고 구독이 시작되면 끈다. 끄면 배너만 숨고 안내 페이지 주소는 그대로 열린다.
+export const SUBSCRIPTION_NOTICE_ENABLED = true;
