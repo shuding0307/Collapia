@@ -51,7 +51,7 @@ export async function readAdminUsers(filter?: { id: string }): Promise<AdminUser
     (() => {
       const query = supabase
         .from('profiles')
-        .select('id, display_name, account_type, status, suspended_until, created_at')
+        .select('id, display_name, account_type, status, suspended_until, created_at, onboarded_at')
         .order('created_at', { ascending: false })
         .limit(LIST_LIMIT);
       return filter ? query.eq('id', filter.id) : query;
@@ -236,6 +236,7 @@ export async function readAdminUsers(filter?: { id: string }): Promise<AdminUser
     return {
       id: profile.id,
       name: profile.display_name ?? '',
+      onboarded: profile.onboarded_at !== null,
       kind,
       affiliation:
         kind === 'manager'
