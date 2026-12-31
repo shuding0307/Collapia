@@ -702,6 +702,7 @@
   },
   "creatorPublic": {
     "back": "크리에이터 목록",
+    "close": "닫기",
     "bio": "소개",
     "accounts": {
       "title": "계정 링크"

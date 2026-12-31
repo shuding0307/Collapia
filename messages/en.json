@@ -702,6 +702,7 @@
   },
   "creatorPublic": {
     "back": "Creators",
+    "close": "Close",
     "bio": "About",
     "accounts": {
       "title": "Account links"
