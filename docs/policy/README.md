@@ -184,3 +184,4 @@
 | 2026-12-29 | **구독 금액은 금액안 문서(Free/Basic/Pro, 월 $49·$149, 매칭 수수료 $30·$20·$10)를 기준으로 함** (수현 지정, 문서 자체가 확정 전 제안) | [subscription](./subscription.md) |
 | 2026-12-29 | **탈퇴 삭제 범위·기간 초안**: 바로 지움(계정·프로필·받을 방법 등), 상대방이 있는 기록은 이름을 가리고 3년(조건서·확인·입금), 채팅 30일, 영상 파일은 확인 후 3개월. 진행 중 협업·입금 전 정산이 있으면 탈퇴 불가 | [accounts](./accounts.md#탈퇴), [legal/privacy](../legal/privacy.md) |
 | 2026-12-29 | **구독부터 받고 매칭 수수료는 우선 받지 않음** (수현). 구독 대상은 영상 관리·검수·정산(신규 기능), 기존 기능은 무료 그대로 | [subscription](./subscription.md#정한-것-2026-12-29-수현) |
+| 2026-12-31 | **마감된 공고도 공고 찾기에 보임** (수현). 게시 중 공고 뒤에 「마감」 표시, 지원 불가. DB 열람 권한(`jobs_select`)에 closed · filled 를 더함 | [jobs-and-applications](./jobs-and-applications.md#공고), [spec/jobs](../spec/jobs.md#08-공고-검색-joblist) |

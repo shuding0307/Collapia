@@ -20,8 +20,9 @@ export function JobCard({ job, isCompact = false }: Props) {
   const locale = useLocale();
   const pay = `${t(`payType.${job.payType}`)} ${formatMoney(job.payAmount, job.currency, locale)}`;
 
-  const deadline =
-    job.daysLeft === null
+  const deadline = job.isClosed
+    ? t('deadline.closed')
+    : job.daysLeft === null
       ? t('deadline.rolling')
       : job.daysLeft === 0
         ? t('deadline.today')
@@ -39,7 +40,8 @@ export function JobCard({ job, isCompact = false }: Props) {
   return (
     <article
       className={cn(
-        'relative flex gap-4 rounded-card border border-neutral-200 bg-neutral-0 p-4 transition-colors focus-within:border-neutral-300 hover:border-neutral-300',
+        'relative flex gap-4 rounded-card border border-neutral-200 p-4 transition-colors focus-within:border-neutral-300 hover:border-neutral-300',
+        job.isClosed ? 'bg-neutral-50' : 'bg-neutral-0',
         !isCompact && 'md:p-5',
       )}
     >
@@ -52,7 +54,12 @@ export function JobCard({ job, isCompact = false }: Props) {
       />
       <div className="flex min-w-0 flex-1 flex-col gap-2">
         <div className="flex items-start justify-between gap-4">
-          <h3 className="text-base font-semibold text-neutral-900">
+          <h3
+            className={cn(
+              'text-base font-semibold',
+              job.isClosed ? 'text-neutral-600' : 'text-neutral-900',
+            )}
+          >
             <Link
               href={`/jobs/${job.id}`}
               className="after:absolute after:inset-0 after:rounded-card focus-visible:outline-none"

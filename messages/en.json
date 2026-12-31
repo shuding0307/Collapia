@@ -1477,6 +1477,7 @@
     "deadline": {
       "rolling": "Open until filled",
       "today": "Closes today",
+      "closed": "Closed",
       "daysLeft": "{days, plural, one {Closes in # day} other {Closes in # days}}",
       "todayShort": "Today"
     },

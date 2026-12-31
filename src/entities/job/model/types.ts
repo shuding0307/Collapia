@@ -40,7 +40,9 @@ export interface JobSummary {
   applicantCount: number;
   videoLengthSec: number;
   isRolling: boolean;
-  /** 마감까지 남은 날 (오늘 마감 = 0). 상시모집은 null */
+  /** 마감(직접 마감 · 기한 지남 · 정원 충족)된 공고. 공고 찾기에서 마감 표시로 보인다 (2026-12-31) */
+  isClosed: boolean;
+  /** 마감까지 남은 날 (오늘 마감 = 0). 상시모집·마감된 공고는 null */
   daysLeft: number | null;
   productShipping: boolean;
   sampleRequired: boolean;

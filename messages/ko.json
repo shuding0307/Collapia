@@ -1478,6 +1478,7 @@
       "rolling": "상시 모집",
       "today": "오늘 마감",
       "daysLeft": "마감 D-{days}",
+      "closed": "마감",
       "todayShort": "D-day"
     },
     "usageRights": {
