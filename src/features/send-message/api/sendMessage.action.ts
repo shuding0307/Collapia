@@ -1,6 +1,7 @@
 'use server';
 
 import { getTranslations } from 'next-intl/server';
+import { after } from 'next/server';
 
 import {
   CHAT_ATTACHMENT_MAX_BYTES,
@@ -16,6 +17,8 @@ import { getMessage } from '@/entities/chat/server';
 import { getViewer } from '@/entities/viewer';
 import { createSupabaseServerClient } from '@/shared/api/supabase/server';
 import { ERROR_CODES, fail, ok, type ActionResult, type ErrorCode } from '@/shared/lib';
+
+import { pushNewMessage } from './pushNewMessage';
 
 function errorCodeOf(message: string): ErrorCode {
   return (ERROR_CODES as readonly string[]).includes(message) ? (message as ErrorCode) : 'INTERNAL';
@@ -94,6 +97,8 @@ export async function sendMessage(
       .maybeSingle();
     return fail(code, room?.blocked_by ? t('blocked') : t('notAccepted'));
   }
+  // 상대에게 새 메시지 푸시 (응답을 보낸 뒤에 한다. 받는 사람이 방을 열어 두었거나 1시간 안에 이미 보냈으면 DB 가 걸러 준다)
+  after(() => pushNewMessage({ conversationId, senderId: viewer.id, senderName: viewer.name }));
   // 저장된 메시지를 다시 읽어 첨부 서명 URL 까지 붙여 돌려준다
   const saved = await getMessage(conversationId, data, context);
   if (saved?.kind === 'user') return ok(saved);

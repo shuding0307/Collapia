@@ -861,17 +861,20 @@ export type Database = {
       conversation_reads: {
         Row: {
           conversation_id: string;
+          last_push_at: string | null;
           last_read_at: string;
           profile_id: string;
         };
         ComputedFields: never;
         Insert: {
           conversation_id: string;
+          last_push_at?: string | null;
           last_read_at?: string;
           profile_id: string;
         };
         Update: {
           conversation_id?: string;
+          last_push_at?: string | null;
           last_read_at?: string;
           profile_id?: string;
         };
@@ -2972,6 +2975,10 @@ export type Database = {
           type: string;
           user_id: string;
         }[];
+      };
+      claim_message_push: {
+        Args: { p_conversation_id: string; p_recipient_ids: string[] };
+        Returns: string[];
       };
       close_job: { Args: { p_job_id: string }; Returns: undefined };
       complete_onboarding: {

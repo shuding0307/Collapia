@@ -281,7 +281,7 @@ ARCHITECTURE 13장의 순서(공고 → 지원 → 지원자 → 채팅 → 인�
 - [ ] Supabase 버킷별 파일 크기·형식 제한 설정 (이미지·PDF, 영상 MIME 없음)
 - [ ] **협업 영상 관리를 켜기 전(2027-01 유료 출시, 2026-12-25)**: Supabase **Pro 로 올리기** (Free 는 파일당 50MB·저장 1GB 라 200MB 영상 못 받음), 협업 영상 버킷(비공개, MP4·MOV 200MB) 설정, 이어올리기(TUS) 확인 (위 4장), `features.ts` 의 영상 관리 스위치 켜기, 결제·가격 정하기 ([policy 열린 결정](./policy/README.md#열린-결정))
 - [ ] Supabase Auth 메일 발송을 Resend SMTP 로 연결 (기본 발송기는 개발용으로 알고 있음)
-- [ ] 웹 푸시 VAPID 키 생성·환경변수 등록
+- [ ] 웹 푸시 VAPID 키 생성·환경변수 등록 (코드는 2026-12-22 구현. 개발용 키는 로컬 `.env.local` 에 있고, Vercel Production · Preview 에 `NEXT_PUBLIC_VAPID_PUBLIC_KEY` · `VAPID_PRIVATE_KEY` · `VAPID_SUBJECT` 를 등록해야 동작한다)
 - [ ] 웹 앱 매니페스트(`display: standalone`)·앱 아이콘(180×180 포함) 준비, iPhone 홈 화면 추가 안내 그림 4장 제작 (NOTIFICATIONS 1-2장)
 - [ ] iPhone 실기기로 확인: 홈 화면 추가 → 로그인 → 푸시 허용 → 알림 수신, Safari 가 아닌 브라우저에서의 동작
 - [ ] 카카오 디벨로퍼스·Supabase Auth 에 운영 도메인 리다이렉트 주소 등록

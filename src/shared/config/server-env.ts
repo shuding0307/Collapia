@@ -14,6 +14,9 @@ export const serverEnv = z
     CRON_SECRET: z.string().min(1).optional(),
     // 시험용: Resend 대신 이 주소로 보낸다 (가짜 서버로 발송을 확인할 때). 운영에서는 비운다
     RESEND_API_URL: z.url().optional(),
+    // 웹 푸시 (VAPID 개인 키 · 연락처). 공개 키(NEXT_PUBLIC_VAPID_PUBLIC_KEY)와 한 쌍이다. 없으면 푸시를 보내지 않고 건너뛴다
+    VAPID_PRIVATE_KEY: z.string().min(1).optional(),
+    VAPID_SUBJECT: z.string().min(1).optional(),
   })
   .parse({
     SUPABASE_SECRET_KEY: process.env.SUPABASE_SECRET_KEY,
@@ -21,4 +24,6 @@ export const serverEnv = z
     RESEND_FROM: process.env.RESEND_FROM?.trim() || undefined,
     CRON_SECRET: process.env.CRON_SECRET?.trim() || undefined,
     RESEND_API_URL: process.env.RESEND_API_URL?.trim() || undefined,
+    VAPID_PRIVATE_KEY: process.env.VAPID_PRIVATE_KEY?.trim() || undefined,
+    VAPID_SUBJECT: process.env.VAPID_SUBJECT?.trim() || undefined,
   });
