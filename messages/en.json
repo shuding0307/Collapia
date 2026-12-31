@@ -205,7 +205,7 @@
         "badge": "Verified brands show a verification badge.",
         "terms": {
           "title": "Set clear collaboration terms",
-          "description": "Set the pay, schedule, number of revisions and other terms up front,\nand start once both sides have confirmed them."
+          "description": "Set the pay, schedule and other terms up front,\nand start once both sides have confirmed them."
         }
       },
       "cta": {
@@ -1265,7 +1265,7 @@
     "standard": {
       "title": "Standard terms (summary)",
       "items": {
-        "revisions": "Up to 2 revision requests per video are included in the pay. New requests outside the brief need extra pay.",
+        "revisions": "There is no limit on revision requests. New requests outside the brief need extra pay.",
         "payment": "Pay is made directly between you within 14 days of video approval (or posting).",
         "rights": "You keep the copyright; the brand may only use the video within the agreed usage rights.",
         "honest": "No bots, fake engagement or account trading, and no claims about experiences you haven't had.",
