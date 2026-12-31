@@ -39,6 +39,7 @@ export async function CreatorCheckSection() {
     applicantCount: 0,
     videoLengthSec: 30,
     isRolling: false,
+    isClosed: false,
     daysLeft: 17,
     productShipping: false,
     sampleRequired: false,

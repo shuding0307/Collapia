@@ -52,6 +52,7 @@ export function JobPreview({ draft, org, managerName, contentLang }: Props) {
     applicantCount: 0,
     videoLengthSec: toNumber(draft.videoLengthSec),
     isRolling: draft.isRolling,
+    isClosed: false,
     daysLeft: draft.isRolling ? null : draft.deadlineDaysLeft,
     productShipping: draft.productShipping,
     sampleRequired: draft.sampleRequired === true,
