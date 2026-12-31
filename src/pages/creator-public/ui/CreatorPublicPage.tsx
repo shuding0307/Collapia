@@ -1,4 +1,3 @@
-import { ArrowLeft } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 
@@ -23,6 +22,8 @@ import { getViewer } from '@/entities/viewer';
 import { REVIEWS_ENABLED } from '@/shared/config/features';
 import { Link, type Locale } from '@/shared/i18n';
 import { buttonStyles, Card, Notice, PageContainer } from '@/shared/ui';
+
+import { CloseProfileButton } from './CloseProfileButton';
 
 interface Props {
   params: Promise<{ locale: string; handle: string }>;
@@ -69,15 +70,7 @@ export async function CreatorPublicPage({ params }: Props) {
 
   return (
     <PageContainer className="flex flex-col gap-6">
-      {isVerifiedBrand ? (
-        <Link
-          href="/creators"
-          className="inline-flex w-fit items-center gap-1 text-sm text-neutral-600 underline underline-offset-4 hover:text-neutral-900"
-        >
-          <ArrowLeft aria-hidden size={14} strokeWidth={1.5} />
-          {t('back')}
-        </Link>
-      ) : null}
+      {isVerifiedBrand ? <CloseProfileButton label={t('close')} fallbackHref="/creators" /> : null}
 
       <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="flex min-w-0 flex-col gap-6">
